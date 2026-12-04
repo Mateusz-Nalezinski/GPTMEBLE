@@ -1,0 +1,686 @@
+Zaprojektuj mebel do GPTMEBLE v0.1.0-alpha (API v1). Zwróć wyłącznie jeden kompletny obiekt JSON projektu, bez Markdown i kodu. Nie wykonuj skryptów. Używaj tylko dostępnych typów i ich wersji. Jednostki: mm. X = szerokość, Y = wysokość, Z = głębokość; front +Z. Początek lokalny to lewy dolny tylny narożnik. Podaj unikalne ID i materiały z poprawnymi odwołaniami. Nieznanych wymiarów ze zdjęć nie przedstawiaj jako pomiarów: poproś o skalę lub zapisz oszacowania w assumptions.
+Szafka: wymiary zewnętrzne obejmują nakładane plecy i fronty. Wnętrze musi mieć dodatnie prześwity: width > 2*thickness; height > (shelfCount+2)*thickness; depth > backThickness+(doorCount>0?thickness:0); fronty muszą mieć dodatnie wymiary po odjęciu szczelin. Maksymalnie 200 obiektów i 5000 części, JSON do 2 MiB. Brak wersji migracyjnych w alfa; schemaVersion i typeVersion muszą wynosić 1.
+DOSTĘPNE TYPY:
+[
+  {
+    "typeId": "cabinet.basic",
+    "version": 1,
+    "label": "Szafka parametryczna",
+    "category": "Korpusy",
+    "defaults": {
+      "width": 900,
+      "height": 2100,
+      "depth": 400,
+      "thickness": 18,
+      "backThickness": 3,
+      "shelfCount": 5,
+      "doorCount": 2,
+      "gap": 3,
+      "materialId": "white",
+      "frontMaterialId": "cream",
+      "backMaterialId": "hdf"
+    },
+    "fields": [
+      {
+        "key": "width",
+        "label": "Szerokość",
+        "kind": "number",
+        "min": 1,
+        "max": 20000
+      },
+      {
+        "key": "height",
+        "label": "Wysokość",
+        "kind": "number",
+        "min": 1,
+        "max": 20000
+      },
+      {
+        "key": "depth",
+        "label": "Głębokość",
+        "kind": "number",
+        "min": 1,
+        "max": 20000
+      },
+      {
+        "key": "thickness",
+        "label": "Grubość płyty",
+        "kind": "number",
+        "min": 1,
+        "max": 100
+      },
+      {
+        "key": "backThickness",
+        "label": "Grubość pleców",
+        "kind": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "key": "shelfCount",
+        "label": "Liczba półek",
+        "kind": "number",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "doorCount",
+        "label": "Liczba frontów",
+        "kind": "number",
+        "min": 0,
+        "max": 2,
+        "step": 1
+      },
+      {
+        "key": "gap",
+        "label": "Szczelina frontów",
+        "kind": "number",
+        "min": 0,
+        "max": 50,
+        "step": 0.5
+      },
+      {
+        "key": "materialId",
+        "label": "Materiał korpusu",
+        "kind": "material"
+      },
+      {
+        "key": "frontMaterialId",
+        "label": "Materiał frontów",
+        "kind": "material"
+      },
+      {
+        "key": "backMaterialId",
+        "label": "Materiał pleców",
+        "kind": "material"
+      }
+    ],
+    "parameterSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 20000
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 20000
+        },
+        "depth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 20000
+        },
+        "thickness": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "backThickness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "shelfCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "doorCount": {
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 0
+            },
+            {
+              "type": "number",
+              "const": 1
+            },
+            {
+              "type": "number",
+              "const": 2
+            }
+          ]
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "materialId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+        },
+        "frontMaterialId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+        },
+        "backMaterialId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "depth",
+        "thickness",
+        "backThickness",
+        "shelfCount",
+        "doorCount",
+        "gap",
+        "materialId",
+        "frontMaterialId",
+        "backMaterialId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "typeId": "panel.rect",
+    "version": 1,
+    "label": "Płyta prostokątna",
+    "category": "Elementy",
+    "defaults": {
+      "width": 600,
+      "height": 800,
+      "thickness": 18,
+      "materialId": "white",
+      "grainAxis": "height",
+      "edges": {}
+    },
+    "fields": [
+      {
+        "key": "width",
+        "label": "Szerokość",
+        "kind": "number",
+        "min": 1,
+        "max": 20000
+      },
+      {
+        "key": "height",
+        "label": "Wysokość",
+        "kind": "number",
+        "min": 1,
+        "max": 20000
+      },
+      {
+        "key": "thickness",
+        "label": "Grubość płyty",
+        "kind": "number",
+        "min": 1,
+        "max": 100
+      },
+      {
+        "key": "materialId",
+        "label": "Materiał płyty",
+        "kind": "material"
+      },
+      {
+        "key": "grainAxis",
+        "label": "Kierunek słojów",
+        "kind": "grain"
+      },
+      {
+        "key": "edges",
+        "label": "Okleiny",
+        "kind": "edges"
+      }
+    ],
+    "parameterSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 20000
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 20000
+        },
+        "thickness": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "materialId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+        },
+        "grainAxis": {
+          "type": "string",
+          "enum": [
+            "width",
+            "height",
+            "none"
+          ]
+        },
+        "edges": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "bottom": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "left": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "right": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "thickness",
+        "materialId",
+        "grainAxis",
+        "edges"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
+PEŁNY SCHEMAT JSON 2020-12 PROJEKTU (reguły między polami opisano powyżej):
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "units": {
+      "type": "string",
+      "const": "mm"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+    },
+    "materials": {
+      "minItems": 1,
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "textureAsset": {
+            "type": "string",
+            "pattern": "^asset:[a-zA-Z0-9._-]{1,80}$"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "color"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "objects": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+              },
+              "typeVersion": {
+                "type": "number",
+                "const": 1
+              },
+              "position": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -100000,
+                    "maximum": 100000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -100000,
+                    "maximum": 100000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -100000,
+                    "maximum": 100000
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotationYDeg": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              },
+              "type": {
+                "type": "string",
+                "const": "cabinet.basic"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 20000
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 20000
+                  },
+                  "depth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 20000
+                  },
+                  "thickness": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 100
+                  },
+                  "backThickness": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "shelfCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doorCount": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "const": 0
+                      },
+                      {
+                        "type": "number",
+                        "const": 1
+                      },
+                      {
+                        "type": "number",
+                        "const": 2
+                      }
+                    ]
+                  },
+                  "gap": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 50
+                  },
+                  "materialId": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+                  },
+                  "frontMaterialId": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+                  },
+                  "backMaterialId": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+                  }
+                },
+                "required": [
+                  "width",
+                  "height",
+                  "depth",
+                  "thickness",
+                  "backThickness",
+                  "shelfCount",
+                  "doorCount",
+                  "gap",
+                  "materialId",
+                  "frontMaterialId",
+                  "backMaterialId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "typeVersion",
+              "position",
+              "rotationYDeg",
+              "type",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+              },
+              "typeVersion": {
+                "type": "number",
+                "const": 1
+              },
+              "position": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -100000,
+                    "maximum": 100000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -100000,
+                    "maximum": 100000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -100000,
+                    "maximum": 100000
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotationYDeg": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              },
+              "type": {
+                "type": "string",
+                "const": "panel.rect"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 20000
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 20000
+                  },
+                  "thickness": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 100
+                  },
+                  "materialId": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+                  },
+                  "grainAxis": {
+                    "type": "string",
+                    "enum": [
+                      "width",
+                      "height",
+                      "none"
+                    ]
+                  },
+                  "edges": {
+                    "type": "object",
+                    "properties": {
+                      "top": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "bottom": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "left": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "right": {
+                        "type": "string",
+                        "maxLength": 80
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "width",
+                  "height",
+                  "thickness",
+                  "materialId",
+                  "grainAxis",
+                  "edges"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "typeVersion",
+              "position",
+              "rotationYDeg",
+              "type",
+              "params"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "assumptions": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "units",
+    "id",
+    "name",
+    "materials",
+    "objects",
+    "assumptions"
+  ],
+  "additionalProperties": false
+}
+POPRAWNY PRZYKŁAD:
+{
+  "schemaVersion": 1,
+  "units": "mm",
+  "id": "demo",
+  "name": "Szafa demonstracyjna",
+  "materials": [
+    {
+      "id": "white",
+      "name": "Biała płyta",
+      "color": "#f5f5f0"
+    },
+    {
+      "id": "cream",
+      "name": "Kremowy front",
+      "color": "#e5d9c4"
+    },
+    {
+      "id": "hdf",
+      "name": "HDF",
+      "color": "#d5c6af"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cabinet-1",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationYDeg": 0,
+      "type": "cabinet.basic",
+      "params": {
+        "width": 900,
+        "height": 2100,
+        "depth": 400,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 5,
+        "doorCount": 2,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "cream",
+        "backMaterialId": "hdf"
+      }
+    }
+  ],
+  "assumptions": []
+}

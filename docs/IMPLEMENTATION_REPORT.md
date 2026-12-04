@@ -87,3 +87,11 @@ Komputer: Intel Core i5-6300U 2,40 GHz, 4 logiczne CPU, 23,4 GiB RAM. Scena pomi
 3. Wersjonowane okucia/połączenia/wiercenia, cokoły i reguły konstrukcyjne uzgodnione z wykonawcami; jawne migracje przy zmianie kontraktu.
 4. IndexedDB, pakiety materiałów/tekstur i przenośne biblioteki presetów; następnie dokumentacja SVG/DXF/PDF i rozkrój jako oddzielne adaptery.
 5. Osobne cienkie REST/MCP z walidacją transportu, autoryzacją i zgodą na mutacje, wywołujące istniejące API. Bez uzależnienia podstawowego edytora od tych usług.
+
+## Uzupełnienie dokumentacji i zasad zapisu
+
+Dodano `docs/CHATGPT.md` z opisem przepływu od zdjęcia/opisu do importu JSON oraz `docs/CHATGPT_PROMPT.txt` z pełną instrukcją, rejestrem typów, aktualnym schematem i poprawnym przykładem. Prompt pochodzi bezpośrednio z `createGptInstructions()` i jest regenerowany przez `npm run schema`, identycznie jak treść kopiowana przez aplikację. README i dokumentacja API zawierają odnośniki do tych materiałów.
+
+CI sprawdza, czy plik promptu jest śledzony w Git i zgodny z generatorem, obok dotychczasowej kontroli schematów. `AGENTS.md` wymaga utrwalania istotnych materiałów z czatu, bieżącej aktualizacji dokumentacji oraz commitu, push i sprawdzenia synchronizacji gałęzi na zakończenie zadania. Dokumentacja wskazuje, które odtwarzalne katalogi i lokalne artefakty pozostają poza repozytorium.
+
+Po uzupełnieniu ponownie uruchomiono lokalnie `npm run schema`, `npm run lint`, `npm run typecheck`, `npm test` (29/29) i `npm run build` — wszystkie zakończyły się poprawnie. Aktualizacja gałęzi PR uruchamia również pełny workflow GitHub Actions, w tym testy przeglądarkowe i kontrolę wersjonowanego promptu.

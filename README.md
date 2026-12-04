@@ -24,7 +24,7 @@ Katalog `dist/` jest gotowy do dowolnego statycznego hostingu przez HTTPS, równ
 
 1. Wybierz szafkę w scenie lub na liście. Zmieniaj wymiary, grubość, półki, fronty i materiały w prawym panelu. Wartość zatwierdza Enter lub opuszczenie pola; błędna zmiana nie modyfikuje projektu.
 2. Przeciągnij scenę, aby ją obrócić. Kółko przybliża, prawy przycisk przesuwa. Przyciski Przód/Bok/Góra/3D i Dopasuj ustawiają kamerę. „Otwórz fronty” oraz suwak pokazują wnętrze bez zmiany formatek.
-3. „Instrukcja dla ChatGPT” kopiuje pełny schemat, dostępne typy i poprawny przykład. Wklej ją do swojego ChatGPT wraz z opisem/obrazem i wymiarami odniesienia. Poproś o sam JSON. Oszacowania powinny znaleźć się w `assumptions`.
+3. „Instrukcja dla ChatGPT” kopiuje pełny schemat, dostępne typy i poprawny przykład. Wklej ją do swojego ChatGPT wraz z opisem/obrazem i wymiarami odniesienia. Poproś o sam JSON. Oszacowania powinny znaleźć się w `assumptions`. Gotowy [prompt zapisany w repozytorium](docs/CHATGPT_PROMPT.txt) i [instrukcja krok po kroku](docs/CHATGPT.md) są dostępne również bez uruchamiania aplikacji.
 4. „Importuj JSON” obsługuje wklejenie lub plik, również pojedynczy blok Markdown `json`. Zobacz błędy, liczbę części i założenia przed zastąpieniem projektu. Import można cofnąć.
 5. „Eksportuj” zapisuje projekt JSON, formatki CSV, model GLB (metry) albo OBJ (mm, bez MTL). JSON zachowuje parametry; formaty 3D nie odtwarzają semantyki projektu. Eksport 3D domyślnie zamyka fronty.
 6. Własny preset zachowuje parametry typu; można go dodać, usunąć, importować i eksportować. W projekcie docelowym muszą istnieć wskazane materiały. Zapisany preset przetrwa odświeżenie przeglądarki.
@@ -44,7 +44,7 @@ npm run e2e
 npm run measure
 ```
 
-Na Linuxie instalacja przeglądarki na potrzeby CI: `npx playwright install --with-deps chromium`. Testy E2E uruchamiają zbudowaną aplikację przez `preview`. GitHub Actions wykonuje komplet kontroli bez sekretów i bez wdrożenia. Schematy są generowane z Zod; CI odrzuca rozbieżność plików publikowanych i generatora. `npm run measure` mierzy silnik dla 1000 części i początkowy JS gzip. Test przeglądarkowy zapisuje pomiar 60 klatek interakcji i informacje o rendererze. Wynik sprzętowy 30 FPS wymaga weryfikacji na docelowym komputerze z akceleracją.
+Na Linuxie instalacja przeglądarki na potrzeby CI: `npx playwright install --with-deps chromium`. Testy E2E uruchamiają zbudowaną aplikację przez `preview`. GitHub Actions wykonuje komplet kontroli bez sekretów i bez wdrożenia. Schematy są generowane z Zod; `npm run schema` aktualizuje również pełny prompt w `docs/CHATGPT_PROMPT.txt`. CI odrzuca rozbieżność opublikowanych schematów lub promptu z generatorem. `npm run measure` mierzy silnik dla 1000 części i początkowy JS gzip. Test przeglądarkowy zapisuje pomiar 60 klatek interakcji i informacje o rendererze. Wynik sprzętowy 30 FPS wymaga weryfikacji na docelowym komputerze z akceleracją.
 
 ## Architektura i API
 
@@ -58,5 +58,7 @@ Na Linuxie instalacja przeglądarki na potrzeby CI: `npx playwright install --wi
 Publiczny punkt wejścia TypeScript: `import { createApi } from './src/api'`. W konsoli aplikacji ta sama instancja jest dostępna jako `window.gptmeble`. Kontrakt funkcji ma wersję `1.0.0`, dane `schemaVersion: 1`, aplikacja `0.1.0-alpha`. Przyszłe REST/MCP mogą wywoływać tę samą fasadę; alfa nie uruchamia serwera API.
 
 Dokumentacja: [architektura](docs/ARCHITECTURE.md), [API i geometria](docs/API.md), [kryteria alfa](docs/ALPHA.md), [decyzje](docs/DECISIONS.md), [raport wykonania i ograniczenia](docs/IMPLEMENTATION_REPORT.md), [instrukcje agentów](AGENTS.md).
+
+Kod, dokumentacja, prompty AI i przykłady są na bieżąco wersjonowane i wysyłane do GitHuba. Każde zakończone zadanie obejmuje aktualizację potrzebnej dokumentacji, commit i push na gałąź roboczą. Pełne zasady zapisu i synchronizacji opisuje [AGENTS.md](AGENTS.md).
 
 Alfa generuje nominalne wymiary płyt, bez korekty na okleiny, wierceń, kontroli kolizji, doboru okuć, CNC i certyfikacji konstrukcji. Projekt przed wykonaniem wymaga sprawdzenia. Tekstury producentów, STEP/DXF/PDF, nesting, HTTP/MCP i integracja analizy obrazu w aplikacji pozostają poza zakresem.
