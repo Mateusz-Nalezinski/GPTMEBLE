@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { cabinetConstraints, deriveCabinet } from "./cabinet";
 
 export const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
 export const MAX_PARTS = 5000;
@@ -158,23 +159,10 @@ export function validateProject(input: unknown): Validation<Project> {
       }
     }
     if (object.type === "cabinet.basic") {
-      const p = object.params;
-      if (p.width <= 2 * p.thickness)
-        add(`${path}.width`, "Szerokość musi przekraczać dwie grubości boku.");
-      if (p.height - (p.shelfCount + 2) * p.thickness <= 0)
-        add(
-          `${path}.shelfCount`,
-          "Półki nie mieszczą się w wysokości korpusu.",
-        );
-      if (p.depth - p.backThickness - (p.doorCount ? p.thickness : 0) <= 0)
-        add(`${path}.depth`, "Brak dodatniej głębokości korpusu.");
-      if (
-        p.doorCount &&
-        (p.height <= 2 * p.gap || p.width <= (p.doorCount + 1) * p.gap)
-      )
-        add(`${path}.gap`, "Szczeliny nie pozostawiają miejsca na fronty.");
-      partCount +=
-        4 + p.shelfCount + p.doorCount + (p.backThickness > 0 ? 1 : 0);
+      const metrics = deriveCabinet(object.params);
+      for (const rule of cabinetConstraints)
+        if (!rule.valid(metrics)) add(`${path}.${rule.path}`, rule.description);
+      partCount += metrics.partCount;
     } else partCount++;
   });
   if (partCount > MAX_PARTS)

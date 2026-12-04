@@ -3,6 +3,8 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  lazy,
+  Suspense,
   type ReactNode,
 } from "react";
 import { ProjectApi, validationMessages, type ApiResult } from "../api";
@@ -26,6 +28,7 @@ import {
 } from "../library";
 import { Viewport } from "./Viewport";
 import { pl } from "./i18n";
+const AiLab = lazy(() => import("./AiLab"));
 
 const uid = (prefix: string) => `${prefix}-${crypto.randomUUID()}`;
 function download(
@@ -214,6 +217,10 @@ export function App({
   );
   const [importText, setImportText] = useState("");
   const [exportOpen, setExportOpen] = useState(false);
+  const [labOpen, setLabOpen] = useState(false);
+  const [labEnabled] = useState(
+    () => new URLSearchParams(location.search).get("aiLab") === "1",
+  );
   const [presets, setPresets] = useState<Preset[]>(initialPresets);
   const [storageLabel, setStorageLabel] = useState("Projekt lokalny");
   const firstSave = useRef(true);
@@ -366,23 +373,44 @@ export function App({
             {storageLabel}
           </span>
         </div>
-        <button
-          className="gpt-button"
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(createGptInstructions());
-              report(
-                "Skopiowano instrukcję dla ChatGPT ze schematem i przykładem.",
-              );
-            } catch {
-              setModal("prompt");
+        <div className="ai-tools">
+          <button
+            className="gpt-button"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(createGptInstructions());
+                report(
+                  "Skopiowano instrukcję dla ChatGPT ze schematem i przykładem.",
+                );
+              } catch {
+                setModal("prompt");
+              }
+            }}
+          >
+            <Icon name="spark" />
+            {pl.copyGpt}
+            <span>↗</span>
+          </button>
+          <button
+            className="ai-download"
+            aria-label="Pobierz dokumentację AI"
+            title="Pobierz pełny kontrakt AI jako Markdown"
+            onClick={() =>
+              download(
+                createGptInstructions(),
+                "GPTMEBLE-AI.md",
+                "text/markdown;charset=utf-8",
+              )
             }
-          }}
-        >
-          <Icon name="spark" />
-          {pl.copyGpt}
-          <span>↗</span>
-        </button>
+          >
+            ↓ MD
+          </button>
+          {labEnabled && (
+            <button className="outline" onClick={() => setLabOpen(!labOpen)}>
+              AI Lab
+            </button>
+          )}
+        </div>
       </header>
       <nav className="toolbar" aria-label="Operacje projektu">
         <div className="tool-group">
@@ -500,517 +528,533 @@ export function App({
           </button>
         </div>
       )}
-      <main className="workspace">
-        <aside className="library sidebar">
-          <div className="section-title">
-            <h2>{pl.library}</h2>
-            <span>02 TYPY</span>
-          </div>
-          <p className="muted intro">
-            Dodaj obiekt. Dostosuj go do swojego pomysłu.
-          </p>
-          <div className="type-cards">
-            {Object.values(registry).map((def) => (
-              <button
-                className="type-card"
-                key={def.typeId}
-                onClick={() => add(def.typeId)}
-                aria-label={`Dodaj ${def.typeId === "cabinet.basic" ? "szafkę" : "panel"}`}
-              >
-                <div className={`type-art ${def.preview}`}>
-                  <Icon name={def.preview} />
-                </div>
-                <div>
-                  <strong>
-                    {def.typeId === "cabinet.basic" ? "Szafka" : "Płyta"}
-                  </strong>
-                  <span>{def.category}</span>
-                </div>
-                <Icon name="plus" />
-              </button>
-            ))}
-          </div>
-          <div className="section-title spaced">
-            <h2>{pl.objects}</h2>
-            <span>{project.objects.length.toString().padStart(2, "0")}</span>
-          </div>
-          <div className="object-tree">
-            {project.objects.length === 0 && (
-              <p className="empty">Dodaj pierwszy obiekt z biblioteki.</p>
-            )}
-            {project.objects.map((o, index) => (
-              <button
-                key={o.id}
-                className={`object-row ${selected === o.id ? "selected" : ""}`}
-                onClick={() => {
-                  setSelected(o.id);
-                  setSelectedPart("");
-                }}
-              >
-                <Icon name={o.type === "cabinet.basic" ? "cabinet" : "panel"} />
-                <span>
-                  <strong>
-                    {o.type === "cabinet.basic" ? "Szafka" : "Płyta"}{" "}
-                    {index + 1}
-                  </strong>
-                  <small>
-                    {o.params.width} × {o.params.height}
-                    {o.type === "cabinet.basic"
-                      ? ` × ${o.params.depth}`
-                      : ""}{" "}
-                    mm
-                  </small>
-                </span>
-                <i />
-              </button>
-            ))}
-          </div>
-          <div className="section-title spaced">
-            <h2>Moje presety</h2>
-            <button
-              className="text-button"
-              onClick={() => presetFile.current?.click()}
-            >
-              Importuj
-            </button>
-          </div>
-          <input
-            hidden
-            ref={presetFile}
-            type="file"
-            accept=".json,application/json"
-            aria-label="Import presetu"
-            onChange={async (event) => {
-              const file = event.target.files?.[0];
-              event.target.value = "";
-              if (!file) return;
-              if (file.size > MAX_IMPORT_BYTES) {
-                report("Preset przekracza 2 MiB.", true);
-                return;
-              }
-              try {
-                const preset = presetSchema.parse(
-                  JSON.parse(await file.text()),
-                );
-                persistPresets([
-                  ...presets.filter((p) => p.id !== preset.id),
-                  preset,
-                ]);
-              } catch {
-                report(
-                  "Niepoprawny plik presetu. Oczekiwany pojedynczy preset JSON v1.",
-                  true,
-                );
-              }
-            }}
-          />
-          {presets.length === 0 && (
-            <p className="muted preset-hint">
-              Zapisz ustawienia wybranego obiektu, aby użyć ich ponownie.
+      {labOpen ? (
+        <Suspense fallback={<p role="status">Ładowanie AI Lab…</p>}>
+          <AiLab api={api} onClose={() => setLabOpen(false)} />
+        </Suspense>
+      ) : (
+        <main className="workspace">
+          <aside className="library sidebar">
+            <div className="section-title">
+              <h2>{pl.library}</h2>
+              <span>02 TYPY</span>
+            </div>
+            <p className="muted intro">
+              Dodaj obiekt. Dostosuj go do swojego pomysłu.
             </p>
-          )}
-          {presets.map((preset) => (
-            <div className="preset-row" key={preset.id}>
-              <button
-                onClick={() => add(preset.type, preset)}
-                title="Dodaj do projektu"
-              >
-                + {preset.label}
-              </button>
-              <button
-                aria-label={`Eksportuj preset ${preset.label}`}
-                onClick={() =>
-                  download(JSON.stringify(preset, null, 2), `${preset.id}.json`)
-                }
-              >
-                ↓
-              </button>
-              <button
-                aria-label={`Usuń preset ${preset.label}`}
-                onClick={() =>
-                  persistPresets(presets.filter((p) => p.id !== preset.id))
-                }
-              >
-                ×
-              </button>
-            </div>
-          ))}
-          <div className="local-card">
-            <span className="status-dot" />
-            <strong>Twoja lokalna pracownia</strong>
-            <p>
-              Bez konta. Bez klucza API.
-              <br />
-              Dane projektu zostają u Ciebie.
-            </p>
-          </div>
-        </aside>
-        <div className="center-column">
-          <Viewport
-            project={project}
-            selected={object?.id ?? null}
-            angles={state.doorAngles}
-            onPick={(id, part) => {
-              setSelected(id);
-              setSelectedPart(part);
-            }}
-          />
-          <div className="model-summary">
-            <div>
-              <span className="eyebrow">TWÓJ PROJEKT</span>
-              <strong>
-                {object
-                  ? registry[object.type].label
-                  : "Przestrzeń na Twój pomysł"}
-              </strong>
-              <span>
-                {object
-                  ? `${object.params.width} × ${object.params.height}${object.type === "cabinet.basic" ? ` × ${object.params.depth}` : ""} mm`
-                  : "Wybierz obiekt lub dodaj nowy"}
-              </span>
-            </div>
-            <div className="summary-stat">
-              <strong data-testid="part-count">{parts.length}</strong>
-              <span>formatek</span>
-            </div>
-            <button className="outline" onClick={() => setModal("cutlist")}>
-              Zobacz formatki <span>↗</span>
-            </button>
-          </div>
-          {project.assumptions.length > 0 && (
-            <details className="assumptions">
-              <summary>
-                Założenia projektu ({project.assumptions.length})
-              </summary>
-              <ul>
-                {project.assumptions.map((a, i) => (
-                  <li key={i}>{a}</li>
-                ))}
-              </ul>
-            </details>
-          )}
-        </div>
-        <aside className="inspector sidebar">
-          <div className="section-title">
-            <h2>{pl.inspector}</h2>
-            <span className="live-badge">PARAMETRYCZNY</span>
-          </div>
-          {object ? (
-            <>
-              <div className="selected-heading">
-                <div className="mini-icon">
-                  <Icon
-                    name={object.type === "cabinet.basic" ? "cabinet" : "panel"}
-                  />
-                </div>
-                <div>
-                  <strong>{registry[object.type].label}</strong>
-                  <small title={object.id}>{object.id}</small>
-                </div>
-              </div>
-              <div className="object-actions">
+            <div className="type-cards">
+              {Object.values(registry).map((def) => (
                 <button
-                  onClick={() => {
-                    const newId = uid(
-                      object.type === "cabinet.basic" ? "cabinet" : "panel",
-                    );
-                    if (
-                      run({
-                        op: "duplicate_object",
-                        payload: { id: object.id, newId },
-                      })
-                    )
-                      setSelected(newId);
-                  }}
+                  className="type-card"
+                  key={def.typeId}
+                  onClick={() => add(def.typeId)}
+                  aria-label={`Dodaj ${def.typeId === "cabinet.basic" ? "szafkę" : "panel"}`}
                 >
-                  <Icon name="copy" />
-                  Duplikuj
-                </button>
-                <button
-                  onClick={() => {
-                    if (
-                      run({ op: "remove_object", payload: { id: object.id } })
-                    )
-                      setSelected(
-                        project.objects.find((o) => o.id !== object.id)?.id ??
-                          null,
-                      );
-                  }}
-                >
-                  <Icon name="trash" />
-                  Usuń
-                </button>
-              </div>
-              <h3>
-                Wymiary i konstrukcja <span>mm</span>
-              </h3>
-              <div className="parameter-fields" key={object.id}>
-                {registry[object.type].fields
-                  .filter((f) => f.kind === "number")
-                  .map((field) => (
-                    <NumberField
-                      key={field.key}
-                      label={field.label}
-                      value={Number(
-                        (object.params as unknown as Record<string, unknown>)[
-                          field.key
-                        ],
-                      )}
-                      min={field.min}
-                      max={field.max}
-                      step={field.step}
-                      unit={field.key.endsWith("Count") ? undefined : "mm"}
-                      onCommit={(n) => update({ [field.key]: n })}
-                    />
-                  ))}
-              </div>
-              {object.type === "cabinet.basic" && (
-                <div className="doors-control">
-                  <div>
-                    <strong>Podgląd wnętrza</strong>
-                    <span>Fronty otwierane na zawiasach</span>
+                  <div className={`type-art ${def.preview}`}>
+                    <Icon name={def.preview} />
                   </div>
-                  <button
-                    disabled={object.params.doorCount === 0}
-                    className={
-                      (state.doorAngles[object.id] ?? 0) > 0
-                        ? "primary"
-                        : "outline"
-                    }
-                    onClick={() =>
-                      run({
-                        op: "set_door_angle",
-                        payload: {
-                          id: object.id,
-                          angle:
-                            (state.doorAngles[object.id] ?? 0) > 0 ? 0 : 100,
-                        },
-                      })
-                    }
-                  >
-                    {(state.doorAngles[object.id] ?? 0) > 0
-                      ? "Zamknij fronty"
-                      : "Otwórz fronty"}
-                  </button>
-                  <input
-                    aria-label="Kąt otwarcia frontów"
-                    type="range"
-                    min="0"
-                    max="110"
-                    value={state.doorAngles[object.id] ?? 0}
-                    disabled={object.params.doorCount === 0}
-                    onChange={(e) =>
-                      run({
-                        op: "set_door_angle",
-                        payload: {
-                          id: object.id,
-                          angle: Number(e.target.value),
-                        },
-                      })
-                    }
-                  />
-                </div>
+                  <div>
+                    <strong>
+                      {def.typeId === "cabinet.basic" ? "Szafka" : "Płyta"}
+                    </strong>
+                    <span>{def.category}</span>
+                  </div>
+                  <Icon name="plus" />
+                </button>
+              ))}
+            </div>
+            <div className="section-title spaced">
+              <h2>{pl.objects}</h2>
+              <span>{project.objects.length.toString().padStart(2, "0")}</span>
+            </div>
+            <div className="object-tree">
+              {project.objects.length === 0 && (
+                <p className="empty">Dodaj pierwszy obiekt z biblioteki.</p>
               )}
-              <h3>Materiały</h3>
-              {registry[object.type].fields
-                .filter((f) => f.kind === "material")
-                .map((field) => (
-                  <label className="field material-field" key={field.key}>
-                    <span>{field.label}</span>
-                    <div>
-                      <i
-                        style={{
-                          background: project.materials.find(
-                            (m) =>
-                              m.id ===
-                              (
-                                object.params as unknown as Record<
-                                  string,
-                                  unknown
-                                >
-                              )[field.key],
-                          )?.color,
-                        }}
-                      />
-                      <select
-                        aria-label={field.label}
-                        value={String(
+              {project.objects.map((o, index) => (
+                <button
+                  key={o.id}
+                  className={`object-row ${selected === o.id ? "selected" : ""}`}
+                  onClick={() => {
+                    setSelected(o.id);
+                    setSelectedPart("");
+                  }}
+                >
+                  <Icon
+                    name={o.type === "cabinet.basic" ? "cabinet" : "panel"}
+                  />
+                  <span>
+                    <strong>
+                      {o.type === "cabinet.basic" ? "Szafka" : "Płyta"}{" "}
+                      {index + 1}
+                    </strong>
+                    <small>
+                      {o.params.width} × {o.params.height}
+                      {o.type === "cabinet.basic"
+                        ? ` × ${o.params.depth}`
+                        : ""}{" "}
+                      mm
+                    </small>
+                  </span>
+                  <i />
+                </button>
+              ))}
+            </div>
+            <div className="section-title spaced">
+              <h2>Moje presety</h2>
+              <button
+                className="text-button"
+                onClick={() => presetFile.current?.click()}
+              >
+                Importuj
+              </button>
+            </div>
+            <input
+              hidden
+              ref={presetFile}
+              type="file"
+              accept=".json,application/json"
+              aria-label="Import presetu"
+              onChange={async (event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (!file) return;
+                if (file.size > MAX_IMPORT_BYTES) {
+                  report("Preset przekracza 2 MiB.", true);
+                  return;
+                }
+                try {
+                  const preset = presetSchema.parse(
+                    JSON.parse(await file.text()),
+                  );
+                  persistPresets([
+                    ...presets.filter((p) => p.id !== preset.id),
+                    preset,
+                  ]);
+                } catch {
+                  report(
+                    "Niepoprawny plik presetu. Oczekiwany pojedynczy preset JSON v1.",
+                    true,
+                  );
+                }
+              }}
+            />
+            {presets.length === 0 && (
+              <p className="muted preset-hint">
+                Zapisz ustawienia wybranego obiektu, aby użyć ich ponownie.
+              </p>
+            )}
+            {presets.map((preset) => (
+              <div className="preset-row" key={preset.id}>
+                <button
+                  onClick={() => add(preset.type, preset)}
+                  title="Dodaj do projektu"
+                >
+                  + {preset.label}
+                </button>
+                <button
+                  aria-label={`Eksportuj preset ${preset.label}`}
+                  onClick={() =>
+                    download(
+                      JSON.stringify(preset, null, 2),
+                      `${preset.id}.json`,
+                    )
+                  }
+                >
+                  ↓
+                </button>
+                <button
+                  aria-label={`Usuń preset ${preset.label}`}
+                  onClick={() =>
+                    persistPresets(presets.filter((p) => p.id !== preset.id))
+                  }
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+            <div className="local-card">
+              <span className="status-dot" />
+              <strong>Twoja lokalna pracownia</strong>
+              <p>
+                Bez konta. Bez klucza API.
+                <br />
+                Dane projektu zostają u Ciebie.
+              </p>
+            </div>
+          </aside>
+          <div className="center-column">
+            <Viewport
+              project={project}
+              selected={object?.id ?? null}
+              angles={state.doorAngles}
+              onPick={(id, part) => {
+                setSelected(id);
+                setSelectedPart(part);
+              }}
+            />
+            <div className="model-summary">
+              <div>
+                <span className="eyebrow">TWÓJ PROJEKT</span>
+                <strong>
+                  {object
+                    ? registry[object.type].label
+                    : "Przestrzeń na Twój pomysł"}
+                </strong>
+                <span>
+                  {object
+                    ? `${object.params.width} × ${object.params.height}${object.type === "cabinet.basic" ? ` × ${object.params.depth}` : ""} mm`
+                    : "Wybierz obiekt lub dodaj nowy"}
+                </span>
+              </div>
+              <div className="summary-stat">
+                <strong data-testid="part-count">{parts.length}</strong>
+                <span>formatek</span>
+              </div>
+              <button className="outline" onClick={() => setModal("cutlist")}>
+                Zobacz formatki <span>↗</span>
+              </button>
+            </div>
+            {project.assumptions.length > 0 && (
+              <details className="assumptions">
+                <summary>
+                  Założenia projektu ({project.assumptions.length})
+                </summary>
+                <ul>
+                  {project.assumptions.map((a, i) => (
+                    <li key={i}>{a}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
+          <aside className="inspector sidebar">
+            <div className="section-title">
+              <h2>{pl.inspector}</h2>
+              <span className="live-badge">PARAMETRYCZNY</span>
+            </div>
+            {object ? (
+              <>
+                <div className="selected-heading">
+                  <div className="mini-icon">
+                    <Icon
+                      name={
+                        object.type === "cabinet.basic" ? "cabinet" : "panel"
+                      }
+                    />
+                  </div>
+                  <div>
+                    <strong>{registry[object.type].label}</strong>
+                    <small title={object.id}>{object.id}</small>
+                  </div>
+                </div>
+                <div className="object-actions">
+                  <button
+                    onClick={() => {
+                      const newId = uid(
+                        object.type === "cabinet.basic" ? "cabinet" : "panel",
+                      );
+                      if (
+                        run({
+                          op: "duplicate_object",
+                          payload: { id: object.id, newId },
+                        })
+                      )
+                        setSelected(newId);
+                    }}
+                  >
+                    <Icon name="copy" />
+                    Duplikuj
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (
+                        run({ op: "remove_object", payload: { id: object.id } })
+                      )
+                        setSelected(
+                          project.objects.find((o) => o.id !== object.id)?.id ??
+                            null,
+                        );
+                    }}
+                  >
+                    <Icon name="trash" />
+                    Usuń
+                  </button>
+                </div>
+                <h3>
+                  Wymiary i konstrukcja <span>mm</span>
+                </h3>
+                <div className="parameter-fields" key={object.id}>
+                  {registry[object.type].fields
+                    .filter((f) => f.kind === "number")
+                    .map((field) => (
+                      <NumberField
+                        key={field.key}
+                        label={field.label}
+                        value={Number(
                           (object.params as unknown as Record<string, unknown>)[
                             field.key
                           ],
                         )}
-                        onChange={(e) =>
-                          update({ [field.key]: e.target.value })
-                        }
-                      >
-                        {project.materials.map((m) => (
-                          <option key={m.id} value={m.id}>
-                            {m.name}
-                          </option>
-                        ))}
-                      </select>
+                        min={field.min}
+                        max={field.max}
+                        step={field.step}
+                        unit={field.key.endsWith("Count") ? undefined : "mm"}
+                        onCommit={(n) => update({ [field.key]: n })}
+                      />
+                    ))}
+                </div>
+                {object.type === "cabinet.basic" && (
+                  <div className="doors-control">
+                    <div>
+                      <strong>Podgląd wnętrza</strong>
+                      <span>Fronty otwierane na zawiasach</span>
                     </div>
-                  </label>
-                ))}
-              <details className="material-editor">
-                <summary>Edytuj paletę materiałów</summary>
-                {project.materials.map((m) => (
-                  <div className="material-edit-row" key={m.id}>
+                    <button
+                      disabled={object.params.doorCount === 0}
+                      className={
+                        (state.doorAngles[object.id] ?? 0) > 0
+                          ? "primary"
+                          : "outline"
+                      }
+                      onClick={() =>
+                        run({
+                          op: "set_door_angle",
+                          payload: {
+                            id: object.id,
+                            angle:
+                              (state.doorAngles[object.id] ?? 0) > 0 ? 0 : 100,
+                          },
+                        })
+                      }
+                    >
+                      {(state.doorAngles[object.id] ?? 0) > 0
+                        ? "Zamknij fronty"
+                        : "Otwórz fronty"}
+                    </button>
                     <input
-                      type="color"
-                      aria-label={`Kolor: ${m.name}`}
-                      value={m.color}
+                      aria-label="Kąt otwarcia frontów"
+                      type="range"
+                      min="0"
+                      max="110"
+                      value={state.doorAngles[object.id] ?? 0}
+                      disabled={object.params.doorCount === 0}
                       onChange={(e) =>
                         run({
-                          op: "set_material",
-                          payload: { ...m, color: e.target.value },
+                          op: "set_door_angle",
+                          payload: {
+                            id: object.id,
+                            angle: Number(e.target.value),
+                          },
                         })
                       }
                     />
-                    <TextField
-                      label={`Nazwa: ${m.name}`}
-                      value={m.name}
-                      onCommit={(name) =>
-                        run({ op: "set_material", payload: { ...m, name } })
-                      }
-                    />
                   </div>
-                ))}
-                <button
-                  className="outline"
-                  onClick={() =>
-                    run({
-                      op: "set_material",
-                      payload: {
-                        id: uid("material"),
-                        name: "Własny materiał",
-                        color: "#b88a55",
-                      },
-                    })
-                  }
-                >
-                  + Własny materiał
-                </button>
-                {!project.materials.some((m) => m.id === "oak") && (
+                )}
+                <h3>Materiały</h3>
+                {registry[object.type].fields
+                  .filter((f) => f.kind === "material")
+                  .map((field) => (
+                    <label className="field material-field" key={field.key}>
+                      <span>{field.label}</span>
+                      <div>
+                        <i
+                          style={{
+                            background: project.materials.find(
+                              (m) =>
+                                m.id ===
+                                (
+                                  object.params as unknown as Record<
+                                    string,
+                                    unknown
+                                  >
+                                )[field.key],
+                            )?.color,
+                          }}
+                        />
+                        <select
+                          aria-label={field.label}
+                          value={String(
+                            (
+                              object.params as unknown as Record<
+                                string,
+                                unknown
+                              >
+                            )[field.key],
+                          )}
+                          onChange={(e) =>
+                            update({ [field.key]: e.target.value })
+                          }
+                        >
+                          {project.materials.map((m) => (
+                            <option key={m.id} value={m.id}>
+                              {m.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </label>
+                  ))}
+                <details className="material-editor">
+                  <summary>Edytuj paletę materiałów</summary>
+                  {project.materials.map((m) => (
+                    <div className="material-edit-row" key={m.id}>
+                      <input
+                        type="color"
+                        aria-label={`Kolor: ${m.name}`}
+                        value={m.color}
+                        onChange={(e) =>
+                          run({
+                            op: "set_material",
+                            payload: { ...m, color: e.target.value },
+                          })
+                        }
+                      />
+                      <TextField
+                        label={`Nazwa: ${m.name}`}
+                        value={m.name}
+                        onCommit={(name) =>
+                          run({ op: "set_material", payload: { ...m, name } })
+                        }
+                      />
+                    </div>
+                  ))}
                   <button
-                    className="text-button"
+                    className="outline"
                     onClick={() =>
                       run({
                         op: "set_material",
-                        payload: builtInMaterials.find((m) => m.id === "oak"),
+                        payload: {
+                          id: uid("material"),
+                          name: "Własny materiał",
+                          color: "#b88a55",
+                        },
                       })
                     }
                   >
-                    + Dąb przykładowy
+                    + Własny materiał
                   </button>
-                )}
-              </details>
-              {object.type === "panel.rect" && (
-                <>
-                  <label className="field">
-                    <span>Kierunek słojów</span>
-                    <select
-                      aria-label="Kierunek słojów"
-                      value={object.params.grainAxis}
-                      onChange={(e) => update({ grainAxis: e.target.value })}
+                  {!project.materials.some((m) => m.id === "oak") && (
+                    <button
+                      className="text-button"
+                      onClick={() =>
+                        run({
+                          op: "set_material",
+                          payload: builtInMaterials.find((m) => m.id === "oak"),
+                        })
+                      }
                     >
-                      <option value="height">Wzdłuż wysokości</option>
-                      <option value="width">Wzdłuż szerokości</option>
-                      <option value="none">Brak</option>
-                    </select>
-                  </label>
-                  <details>
-                    <summary>Okleiny czterech krawędzi</summary>
-                    {(["top", "bottom", "left", "right"] as const).map(
-                      (edge, index) => (
-                        <TextField
-                          key={edge}
-                          label={
-                            [
-                              "Okleina górna",
-                              "Okleina dolna",
-                              "Okleina lewa",
-                              "Okleina prawa",
-                            ][index]
-                          }
-                          value={object.params.edges[edge] ?? ""}
-                          onCommit={(value) =>
-                            update({
-                              edges: {
-                                ...(object.params as { edges: Edges }).edges,
-                                [edge]: value,
-                              },
-                            })
-                          }
-                        />
-                      ),
-                    )}
-                  </details>
-                </>
-              )}
-              <details className="transform-fields">
-                <summary>Położenie i obrót</summary>
-                {(["X", "Y", "Z"] as const).map((axis, i) => (
+                      + Dąb przykładowy
+                    </button>
+                  )}
+                </details>
+                {object.type === "panel.rect" && (
+                  <>
+                    <label className="field">
+                      <span>Kierunek słojów</span>
+                      <select
+                        aria-label="Kierunek słojów"
+                        value={object.params.grainAxis}
+                        onChange={(e) => update({ grainAxis: e.target.value })}
+                      >
+                        <option value="height">Wzdłuż wysokości</option>
+                        <option value="width">Wzdłuż szerokości</option>
+                        <option value="none">Brak</option>
+                      </select>
+                    </label>
+                    <details>
+                      <summary>Okleiny czterech krawędzi</summary>
+                      {(["top", "bottom", "left", "right"] as const).map(
+                        (edge, index) => (
+                          <TextField
+                            key={edge}
+                            label={
+                              [
+                                "Okleina górna",
+                                "Okleina dolna",
+                                "Okleina lewa",
+                                "Okleina prawa",
+                              ][index]
+                            }
+                            value={object.params.edges[edge] ?? ""}
+                            onCommit={(value) =>
+                              update({
+                                edges: {
+                                  ...(object.params as { edges: Edges }).edges,
+                                  [edge]: value,
+                                },
+                              })
+                            }
+                          />
+                        ),
+                      )}
+                    </details>
+                  </>
+                )}
+                <details className="transform-fields">
+                  <summary>Położenie i obrót</summary>
+                  {(["X", "Y", "Z"] as const).map((axis, i) => (
+                    <NumberField
+                      key={axis}
+                      label={`Pozycja ${axis}`}
+                      value={object.position[i]}
+                      unit="mm"
+                      min={-100000}
+                      max={100000}
+                      onCommit={(n) => {
+                        const position = [...object.position] as [
+                          number,
+                          number,
+                          number,
+                        ];
+                        position[i] = n;
+                        return transform({ position });
+                      }}
+                    />
+                  ))}
                   <NumberField
-                    key={axis}
-                    label={`Pozycja ${axis}`}
-                    value={object.position[i]}
-                    unit="mm"
-                    min={-100000}
-                    max={100000}
-                    onCommit={(n) => {
-                      const position = [...object.position] as [
-                        number,
-                        number,
-                        number,
-                      ];
-                      position[i] = n;
-                      return transform({ position });
-                    }}
+                    label="Obrót Y"
+                    value={object.rotationYDeg}
+                    unit="°"
+                    min={-360}
+                    max={360}
+                    onCommit={(rotationYDeg) => transform({ rotationYDeg })}
                   />
-                ))}
-                <NumberField
-                  label="Obrót Y"
-                  value={object.rotationYDeg}
-                  unit="°"
-                  min={-360}
-                  max={360}
-                  onCommit={(rotationYDeg) => transform({ rotationYDeg })}
-                />
-              </details>
-              <button
-                className="preset-save outline"
-                onClick={() => {
-                  const label = window.prompt(
-                    "Nazwa własnego presetu:",
-                    registry[object.type].label,
-                  );
-                  if (label?.trim())
-                    persistPresets([
-                      ...presets,
-                      {
-                        id: uid("preset"),
-                        label: label.trim(),
-                        type: object.type,
-                        typeVersion: 1,
-                        params: structuredClone(object.params),
-                      } as Preset,
-                    ]);
-                }}
-              >
-                + Zapisz jako preset
-              </button>
-              {selectedPart && (
-                <p className="selected-part">
-                  Wybrana część: <code>{selectedPart}</code>
-                </p>
-              )}
-            </>
-          ) : (
-            <p className="empty">{pl.noSelection}</p>
-          )}
-        </aside>
-      </main>
+                </details>
+                <button
+                  className="preset-save outline"
+                  onClick={() => {
+                    const label = window.prompt(
+                      "Nazwa własnego presetu:",
+                      registry[object.type].label,
+                    );
+                    if (label?.trim())
+                      persistPresets([
+                        ...presets,
+                        {
+                          id: uid("preset"),
+                          label: label.trim(),
+                          type: object.type,
+                          typeVersion: 1,
+                          params: structuredClone(object.params),
+                        } as Preset,
+                      ]);
+                  }}
+                >
+                  + Zapisz jako preset
+                </button>
+                {selectedPart && (
+                  <p className="selected-part">
+                    Wybrana część: <code>{selectedPart}</code>
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="empty">{pl.noSelection}</p>
+            )}
+          </aside>
+        </main>
+      )}
       <footer className="app-footer">
         <span>
           <i className="status-dot" />
