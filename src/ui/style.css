@@ -16,6 +16,21 @@
   --paper: #fbfcf9;
   --accent: #dce7cf;
 }
+.ai-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ai-download {
+  border: 1px solid #d5dfcb;
+  font-size: 10px;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .app-header:has(.ai-tools > .outline) {
+    flex-wrap: wrap;
+  }
+}
 * {
   box-sizing: border-box;
 }

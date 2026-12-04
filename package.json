@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "schema": "tsx scripts/schema.ts",
-    "measure": "tsx scripts/measure.ts"
+    "measure": "tsx scripts/measure.ts",
+    "benchmark": "tsx scripts/benchmark.ts"
   },
   "dependencies": {
     "react": "19.3.1",

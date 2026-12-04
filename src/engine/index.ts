@@ -4,6 +4,7 @@ import type {
   Project,
   Vector3,
 } from "../domain/schema";
+import { deriveCabinet } from "../domain/cabinet";
 
 export interface Part {
   id: string;
@@ -87,8 +88,9 @@ export function generateObject(object: FurnitureObject): Part[] {
   }
   const p = object.params;
   const { width: w, height: h, thickness: t, backThickness: b, gap: g } = p;
-  const d = p.depth - b - (p.doorCount ? t : 0);
-  const innerW = w - 2 * t;
+  const metrics = deriveCabinet(p);
+  const d = metrics.bodyDepth;
+  const innerW = metrics.innerWidth;
   add(
     "side-left",
     "Bok lewy",
@@ -137,7 +139,7 @@ export function generateObject(object: FurnitureObject): Part[] {
     "width",
     { top: "ABS 1 mm" },
   );
-  const clearance = (h - (p.shelfCount + 2) * t) / (p.shelfCount + 1);
+  const clearance = metrics.shelfClearance;
   for (let i = 0; i < p.shelfCount; i++)
     add(
       "shelf",
@@ -155,14 +157,14 @@ export function generateObject(object: FurnitureObject): Part[] {
   if (b > 0)
     add("back", "Plecy", w, h, b, "xy", [0, 0, 0], p.backMaterialId, "none");
   if (p.doorCount) {
-    const fw = (w - (p.doorCount + 1) * g) / p.doorCount;
+    const fw = metrics.doorWidth!;
     for (let i = 0; i < p.doorCount; i++) {
       const x = g + i * (fw + g);
       const front = add(
         "door",
         `Front ${i + 1}`,
         fw,
-        h - 2 * g,
+        metrics.doorHeight!,
         t,
         "xy",
         [x, g, b + d],

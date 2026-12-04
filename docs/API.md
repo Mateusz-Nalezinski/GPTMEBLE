@@ -33,7 +33,7 @@ Projekt: `schemaVersion:1`, `units:'mm'`, `id`, `name`, `materials[]`, `objects[
 
 Schematy strukturalne Zod są źródłem [schematu projektu](../public/schema/project.v1.json), [komend](../public/schema/command.v1.json) i [presetu](../public/schema/preset.v1.json). Generowanie: `npm run schema`. Test sprawdza zgodność opublikowanego schematu i Zod oraz walidację przykładu przez AJV 2020-12. JSON Schema opisuje strukturę i granice pól. Reguły między polami, referencje, unikalność ID i limit wynikowych części są dodatkowo sprawdzane przez `validateProject` i stanowią obowiązkową część kontraktu.
 
-To samo polecenie generuje [pełną instrukcję dla ChatGPT](CHATGPT_PROMPT.txt) z `createGptInstructions()`: aktualne typy, cały schemat projektu i walidowany przykład. Jest to ten sam tekst, który kopiuje przycisk aplikacji. Plik jest wersjonowany; CI odrzuca nieaktualny prompt. [Instrukcja użytkownika](CHATGPT.md) opisuje przekazanie opisu/zdjęcia do ChatGPT oraz import odpowiedzi.
+To samo polecenie generuje [jeden kontrakt AI w Markdown](AI_CONTRACT.md) i tekst zgodności [CHATGPT_PROMPT.txt](CHATGPT_PROMPT.txt). `createAiDocumentation()` w `src/ai/contract.ts` odczytuje rejestr typów i jego defaults, schemat projektu, wspólne definicje reguł `src/domain/cabinet.ts` oraz capability list. Zawiera też instrukcje modyfikacji, przykłady i jawne ograniczenia. `createGptInstructions()` pozostaje aliasem zgodności tego samego dokumentu. UI kopiuje ten tekst albo pobiera go jako `GPTMEBLE-AI.md`. CI odrzuca rozbieżność plików z generatorem. [Instrukcja użytkownika](CHATGPT.md) opisuje import, a [benchmark](../benchmarks/README.md) ocenę odpowiedzi zwykłego ChatGPT bez API.
 
 Limity: import 2 MiB (UTF-8), maksymalnie 200 obiektów, 5000 wynikowych części, 100 materiałów, 100 założeń po 1000 znaków. Wymiary dodatnie do 20000 mm, grubości do 100 mm, plecy od 0 mm, współrzędne od -100000 do 100000 mm, obrót od -360 do 360°, półki całkowite 0–100, fronty 0/1/2, szczeliny 0–50 mm. Wszystkie liczby muszą być skończone. ID mają 1–80 znaków, pierwszy alfanumeryczny, pozostałe alfanumeryczne oraz `._-`; ID obiektów i materiałów są unikalne w swoich kolekcjach. Nazwa projektu ma 1–150 znaków, materiału 1–100. Nieznane typy, wersje i dodatkowe pola są odrzucane. Nie ma niejawnej migracji: jedyną obsługiwaną wersją jest 1.
 
@@ -105,3 +105,11 @@ JSON zachowuje cały model parametryczny. CSV: separator `;`, UTF-8 z BOM, CRLF,
 ## Kolejne adaptery
 
 Docelowe REST `/v1/types`, `/v1/schema`, `/v1/projects`, `/v1/projects/{id}/commands`, `/validate`, `/cutlist`, `/export` i MCP tools powinny delegować do tego samego API. W alfa nie ma HTTP/MCP, autoryzacji sieciowej ani zależności od konkretnego klienta AI. Okucia, wiercenia, relacje, złącza i kontrola konstrukcyjna wymagają kolejnych jawnych wersji kontraktu.
+
+Obowiązujący plan rozwoju: [jeden uniwersalny cabinet](UNIVERSAL_CABINET.md). Nowe moduły są na tym etapie architekturą, nie polami akceptowanymi przez v1. Nie zmieniono znaczenia ani wymaganych pól `cabinet.basic` i `panel.rect`.
+
+## Ocena AI — osobny kontrakt benchmarku
+
+`src/benchmarks` udostępnia katalog, `createBenchmarkPrompt`, `evaluateResponse`, `verifyCase`, `createBenchmarkReport`, `compareReports` i `parseResponseFile`. Wspólne funkcje działają w przeglądarce i CLI, nie wymagają DOM, Three ani backendu. Format próby i wyniki są osobnym wersjonowanym kontraktem benchmarku i nie dodają pól do projektu v1. JSON Schema pliku odpowiedzi: [benchmarks/response.schema.json](../benchmarks/response.schema.json).
+
+Zwrócone przez model `{status:'unsupported',features:[...],reason}` lub `{status:'rejected',reason}` są oceniane przez AI Lab, a nie importowane jako projekt. Poprawny projekt nadal przechodzi przez zwykły walidator i API. Wykrycie błędnego JSON/parametru w odpowiedzi modelu jest błędem AI; błąd referencji zestawu lub nieaktualnych oczekiwań jest błędem schematu benchmarku; nieprawidłowa geometria poprawnego wzorca jest błędem silnika. Każdy rekord przechowuje oryginalny kontrakt, zestaw, model/wersję/serię i surowy tekst. Replay nie zmienia tych metadanych i nie tworzy bieżącego rankingu.

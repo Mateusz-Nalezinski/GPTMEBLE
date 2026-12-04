@@ -1,4 +1,8 @@
 # Produkt i architektura
+## Obowiązujący kierunek — jeden cabinet
+Rozwijamy jeden uniwersalny generator szafki. Szafki podblatowe, wiszące, słupki, komody, szafy ubraniowe, regały i witryny są docelowymi konfiguracjami tego generatora. Nie rozwijamy stołów, krzeseł, łóżek ani innych kategorii. Istniejący `panel.rect` pozostaje pomocniczym typem zgodności alfa. Szczegółowe moduły, resolver, dziedziczenie, stabilne ID, graf zależności i jawne przejście z v1: [UNIVERSAL_CABINET.md](UNIVERSAL_CABINET.md).
+
+Kontrakt AI powstaje z rejestru, schematów, capability list i wspólnych definicji obliczeń walidatora/silnika. Jeden Markdown służy do kopiowania, pobierania i wersjonowanej dokumentacji. [Benchmark](../benchmarks/README.md) i opcjonalny AI Lab współdzielą ocenę odpowiedzi, ale nie są częścią generatora produkcyjnego; dane zestawu są ładowane dopiero na żądanie. Nie ma backendu ani obowiązkowej integracji API AI.
 ## Wizja
 Zwykły Kowalski wysyła wizualizację, zdjęcie, opis lub szkic do swojego ChatGPT, przekazuje mu specyfikację GPTMEBLE i otrzymuje deklaratywny JSON, który wkleja/importuje w aplikacji. Może poprawić wymiary, otworzyć drzwi, dodać półki i eksportować wynik. Nie potrzebuje API OpenAI. Docelowo także własne biblioteki, bezpośrednia integracja HTTP/MCP (zależna od możliwości klienta AI), projekty DIY, rysunki, montaż i rozkrój. Obraz bez wymiarów nie jest dokumentacją produkcyjną.
 ## Stack proponowany dla alfa

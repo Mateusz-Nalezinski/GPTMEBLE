@@ -1,5 +1,5 @@
-import { getProjectSchema } from "../domain/schema";
-import { exampleProject, listTypes } from "../library";
+import { createAiDocumentation } from "../ai/contract";
+/** Backwards-compatible entry point: copying and downloading use the same generated document. */
 export function createGptInstructions(): string {
-  return `Zaprojektuj mebel do GPTMEBLE v0.1.0-alpha (API v1). Zwróć wyłącznie jeden kompletny obiekt JSON projektu, bez Markdown i kodu. Nie wykonuj skryptów. Używaj tylko dostępnych typów i ich wersji. Jednostki: mm. X = szerokość, Y = wysokość, Z = głębokość; front +Z. Początek lokalny to lewy dolny tylny narożnik. Podaj unikalne ID i materiały z poprawnymi odwołaniami. Nieznanych wymiarów ze zdjęć nie przedstawiaj jako pomiarów: poproś o skalę lub zapisz oszacowania w assumptions.\nSzafka: wymiary zewnętrzne obejmują nakładane plecy i fronty. Wnętrze musi mieć dodatnie prześwity: width > 2*thickness; height > (shelfCount+2)*thickness; depth > backThickness+(doorCount>0?thickness:0); fronty muszą mieć dodatnie wymiary po odjęciu szczelin. Maksymalnie 200 obiektów i 5000 części, JSON do 2 MiB. Brak wersji migracyjnych w alfa; schemaVersion i typeVersion muszą wynosić 1.\nDOSTĘPNE TYPY:\n${JSON.stringify(listTypes(), null, 2)}\nPEŁNY SCHEMAT JSON 2020-12 PROJEKTU (reguły między polami opisano powyżej):\n${JSON.stringify(getProjectSchema(), null, 2)}\nPOPRAWNY PRZYKŁAD:\n${JSON.stringify(exampleProject(), null, 2)}`;
+  return createAiDocumentation();
 }

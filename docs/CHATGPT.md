@@ -4,7 +4,7 @@ GPTMEBLE przyjmuje kompletny projekt JSON. Zdjęcie lub szkic przekazujesz do w�
 
 ## Gotowy prompt
 
-Otwórz [CHATGPT_PROMPT.txt](CHATGPT_PROMPT.txt), skopiuj całą zawartość i wklej ją do ChatGPT. W GitHubie można użyć widoku „Raw”, aby skopiować sam tekst. Ten sam prompt jest dostępny w aplikacji pod przyciskiem „Instrukcja dla ChatGPT”.
+Otwórz [AI_CONTRACT.md](AI_CONTRACT.md) albo tekst zgodności [CHATGPT_PROMPT.txt](CHATGPT_PROMPT.txt), skopiuj całą zawartość i wklej ją do ChatGPT. W GitHubie można użyć widoku „Raw”, aby skopiować sam tekst. Ten sam dokument jest kopiowany przez „Instrukcja dla ChatGPT” i pobierany przyciskiem „↓ MD” jako jeden plik Markdown.
 
 Prompt zawiera aktualne typy `cabinet.basic` i `panel.rect`, ich parametry, pełny JSON Schema 2020-12 projektu, reguły konstrukcji, jednostki i poprawny przykład. Plik jest generowany z kodu aplikacji, więc nie wymaga ręcznego przepisywania schematu.
 
@@ -42,6 +42,8 @@ W przypadku obrazu bez skali podaj przynajmniej znany wymiar i potwierdź pozost
 
 Można od razu zaimportować [examples/cabinet.json](../examples/cabinet.json), aby sprawdzić przepływ bez korzystania z ChatGPT. Poprawny przykład daje szafę 900 × 2100 × 400 mm, 5 półek, 2 fronty i 12 formatek.
 
+Jeśli ChatGPT zwróci `status: unsupported` albo `status: rejected`, nie jest to projekt do importu. Odpowiedź wskazuje ograniczenie lub błędne wymaganie. Do automatycznej oceny odpowiedzi służy opcjonalny [AI Lab i benchmark](../benchmarks/README.md), uruchamiany przez `?aiLab=1`. Nieobsługiwane dziś moduły przyszłej szafki są opisane osobno w [planie architektury](UNIVERSAL_CABINET.md).
+
 ## Gdy import zgłasza błąd
 
 Przekaż ChatGPT komunikat z aplikacji i poproś o poprawienie całego JSON zgodnie z pełną instrukcją. Nie zmieniaj ręcznie numerów wersji w celu obejścia walidacji. Błąd nie usuwa bieżącego projektu.
@@ -54,4 +56,4 @@ Najczęstsze przyczyny to brak wymaganych pól, nieznany typ, dodatkowe pola, ni
 npm run schema
 ```
 
-Polecenie odtwarza `docs/CHATGPT_PROMPT.txt` oraz schematy w `public/schema/`. Po zmianie kontraktu lub rejestru typów zapisz te pliki razem z kodem w tym samym zadaniu i wypchnij commit. CI sprawdza zgodność generatora i wersjonowanych plików. Zasady pracy określa [AGENTS.md](../AGENTS.md), a pełny kontrakt [API.md](API.md).
+Polecenie odtwarza `docs/AI_CONTRACT.md`, `docs/CHATGPT_PROMPT.txt`, schematy w `public/schema/` i materiały benchmarku. Po zmianie kontraktu lub rejestru typów zapisz te pliki razem z kodem w tym samym zadaniu i wypchnij commit. CI sprawdza zgodność generatora i wersjonowanych plików. Zasady pracy określa [AGENTS.md](../AGENTS.md), a pełny kontrakt [API.md](API.md).

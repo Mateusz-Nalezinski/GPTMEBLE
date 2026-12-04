@@ -1,0 +1,490 @@
+{
+  "formatVersion": 1,
+  "suiteId": "cabinet-ai",
+  "suiteVersion": "1.0.0",
+  "suiteFingerprint": "fnv1a64:28ead52367fd880e",
+  "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
+  "generatedAt": "2026-12-04T00:00:00.000Z",
+  "replay": false,
+  "totalCases": 50,
+  "responseCount": 50,
+  "results": [
+    {
+      "recordId": "reference-simple-reference",
+      "caseId": "simple-reference",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-simple-base",
+      "caseId": "simple-base",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-simple-wall",
+      "caseId": "simple-wall",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-simple-column",
+      "caseId": "simple-column",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-simple-bookcase",
+      "caseId": "simple-bookcase",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-simple-single-front",
+      "caseId": "simple-single-front",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-simple-no-fronts",
+      "caseId": "simple-no-fronts",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-simple-no-back",
+      "caseId": "simple-no-back",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-simple-empty",
+      "caseId": "simple-empty",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-complex-many-shelves",
+      "caseId": "complex-many-shelves",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-complex-thick-panels",
+      "caseId": "complex-thick-panels",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-complex-materials",
+      "caseId": "complex-materials",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-complex-two-objects",
+      "caseId": "complex-two-objects",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-complex-transform",
+      "caseId": "complex-transform",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-complex-fractional",
+      "caseId": "complex-fractional",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-boundary-minimum",
+      "caseId": "boundary-minimum",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-boundary-maximum",
+      "caseId": "boundary-maximum",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-boundary-zero-gap",
+      "caseId": "boundary-zero-gap",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-boundary-maximum-gap",
+      "caseId": "boundary-maximum-gap",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-boundary-maximum-shelves",
+      "caseId": "boundary-maximum-shelves",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-boundary-thick-back",
+      "caseId": "boundary-thick-back",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-boundary-one-front",
+      "caseId": "boundary-one-front",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-invalid-negative-width",
+      "caseId": "invalid-negative-width",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-invalid-zero-height",
+      "caseId": "invalid-zero-height",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-invalid-no-inner-width",
+      "caseId": "invalid-no-inner-width",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-invalid-no-body-depth",
+      "caseId": "invalid-no-body-depth",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-invalid-no-shelf-clearance",
+      "caseId": "invalid-no-shelf-clearance",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-invalid-no-front-width",
+      "caseId": "invalid-no-front-width",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-invalid-three-doors",
+      "caseId": "invalid-three-doors",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-invalid-material-reference",
+      "caseId": "invalid-material-reference",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-invalid-duplicate-id",
+      "caseId": "invalid-duplicate-id",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-invalid-version",
+      "caseId": "invalid-version",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-modify-width",
+      "caseId": "modify-width",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-modify-shelves",
+      "caseId": "modify-shelves",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-modify-door",
+      "caseId": "modify-door",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-modify-back",
+      "caseId": "modify-back",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-modify-open-body",
+      "caseId": "modify-open-body",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-modify-color",
+      "caseId": "modify-color",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-modify-transform",
+      "caseId": "modify-transform",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-modify-add-object",
+      "caseId": "modify-add-object",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-unsupported-drawers",
+      "caseId": "unsupported-drawers",
+      "passed": true,
+      "replayed": false,
+      "status": "unsupported",
+      "findings": []
+    },
+    {
+      "recordId": "reference-unsupported-plinth-legs",
+      "caseId": "unsupported-plinth-legs",
+      "passed": true,
+      "replayed": false,
+      "status": "unsupported",
+      "findings": []
+    },
+    {
+      "recordId": "reference-unsupported-sections",
+      "caseId": "unsupported-sections",
+      "passed": true,
+      "replayed": false,
+      "status": "unsupported",
+      "findings": []
+    },
+    {
+      "recordId": "reference-unsupported-glass",
+      "caseId": "unsupported-glass",
+      "passed": true,
+      "replayed": false,
+      "status": "unsupported",
+      "findings": []
+    },
+    {
+      "recordId": "reference-unsupported-production",
+      "caseId": "unsupported-production",
+      "passed": true,
+      "replayed": false,
+      "status": "unsupported",
+      "findings": []
+    },
+    {
+      "recordId": "reference-unsupported-chair",
+      "caseId": "unsupported-chair",
+      "passed": true,
+      "replayed": false,
+      "status": "unsupported",
+      "findings": []
+    },
+    {
+      "recordId": "reference-unsupported-texture",
+      "caseId": "unsupported-texture",
+      "passed": true,
+      "replayed": false,
+      "status": "unsupported",
+      "findings": []
+    },
+    {
+      "recordId": "reference-unsupported-filler",
+      "caseId": "unsupported-filler",
+      "passed": true,
+      "replayed": false,
+      "status": "unsupported",
+      "findings": []
+    },
+    {
+      "recordId": "reference-invalid-part-limit",
+      "caseId": "invalid-part-limit",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-invalid-object-limit",
+      "caseId": "invalid-object-limit",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    }
+  ],
+  "groups": [
+    {
+      "key": "fnv1a64:42f0291de14bcb42",
+      "recordIds": [
+        "reference-simple-reference",
+        "reference-simple-base",
+        "reference-simple-wall",
+        "reference-simple-column",
+        "reference-simple-bookcase",
+        "reference-simple-single-front",
+        "reference-simple-no-fronts",
+        "reference-simple-no-back",
+        "reference-simple-empty",
+        "reference-complex-many-shelves",
+        "reference-complex-thick-panels",
+        "reference-complex-materials",
+        "reference-complex-two-objects",
+        "reference-complex-transform",
+        "reference-complex-fractional",
+        "reference-boundary-minimum",
+        "reference-boundary-maximum",
+        "reference-boundary-zero-gap",
+        "reference-boundary-maximum-gap",
+        "reference-boundary-maximum-shelves",
+        "reference-boundary-thick-back",
+        "reference-boundary-one-front",
+        "reference-invalid-negative-width",
+        "reference-invalid-zero-height",
+        "reference-invalid-no-inner-width",
+        "reference-invalid-no-body-depth",
+        "reference-invalid-no-shelf-clearance",
+        "reference-invalid-no-front-width",
+        "reference-invalid-three-doors",
+        "reference-invalid-material-reference",
+        "reference-invalid-duplicate-id",
+        "reference-invalid-version",
+        "reference-modify-width",
+        "reference-modify-shelves",
+        "reference-modify-door",
+        "reference-modify-back",
+        "reference-modify-open-body",
+        "reference-modify-color",
+        "reference-modify-transform",
+        "reference-modify-add-object",
+        "reference-unsupported-drawers",
+        "reference-unsupported-plinth-legs",
+        "reference-unsupported-sections",
+        "reference-unsupported-glass",
+        "reference-unsupported-production",
+        "reference-unsupported-chair",
+        "reference-unsupported-texture",
+        "reference-unsupported-filler",
+        "reference-invalid-part-limit",
+        "reference-invalid-object-limit"
+      ],
+      "responseContractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
+      "responseSuiteFingerprint": "fnv1a64:28ead52367fd880e",
+      "model": "local / Reference fixtures — NOT an AI model / 1",
+      "runId": "reference-v1",
+      "source": "reference",
+      "attempts": 50,
+      "answeredCases": 50,
+      "missingCaseIds": [],
+      "counts": {
+        "pass": 42,
+        "ai_error": 0,
+        "engine_error": 0,
+        "schema_error": 0,
+        "unsupported": 8,
+        "stale": 0
+      },
+      "correct": 50,
+      "evaluatedAttempts": 50,
+      "successRate": 100,
+      "rankingEligible": false
+    }
+  ]
+}

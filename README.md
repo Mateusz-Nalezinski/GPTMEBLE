@@ -2,6 +2,8 @@
 
 Lekki, lokalny projektant mebli parametrycznych. Od opisu, szkicu lub zdjęcia przekazanego własnemu ChatGPT do JSON, edytowalnego modelu 3D i listy formatek. Aplikacja nie wymaga konta, backendu, klucza OpenAI ani sieciowych CDN. Zdjęcia analizujesz w swoim ChatGPT; aplikacja importuje wyłącznie deklaratywne dane.
 
+Aktualny kierunek rozwoju: **jeden uniwersalny generator szafki**. Szafki podblatowe, wiszące, słupki, komody, szafy, regały i witryny będą jego konfiguracjami. Nowy etap dodaje benchmark AI i plan modułów; zachowuje działającą alfę v1. Stoły, krzesła, łóżka i inne kategorie nie są rozwijane.
+
 ## Uruchomienie
 
 Wymagany Node.js **24 LTS** i npm (`.nvmrc` wskazuje 24). W Windows PowerShell, jeżeli polityka blokuje `npm.ps1`, użyj `npm.cmd` zamiast `npm`.
@@ -29,6 +31,24 @@ Katalog `dist/` jest gotowy do dowolnego statycznego hostingu przez HTTPS, równ
 5. „Eksportuj” zapisuje projekt JSON, formatki CSV, model GLB (metry) albo OBJ (mm, bez MTL). JSON zachowuje parametry; formaty 3D nie odtwarzają semantyki projektu. Eksport 3D domyślnie zamyka fronty.
 6. Własny preset zachowuje parametry typu; można go dodać, usunąć, importować i eksportować. W projekcie docelowym muszą istnieć wskazane materiały. Zapisany preset przetrwa odświeżenie przeglądarki.
 
+Przycisk „↓ MD” pobiera [kompletną dokumentację AI](docs/AI_CONTRACT.md) jako jeden plik Markdown: typy, parametry, domyślne wartości, jednostki, zależności, ograniczenia i instrukcje modyfikowania projektu. Jest generowana z rzeczywistych definicji i jest również tekstem kopiowanym dla ChatGPT.
+
+## GPT Benchmark i AI Lab
+
+Otwórz `http://127.0.0.1:5173/?aiLab=1` i kliknij „AI Lab”, aby ręcznie skopiować polecenie do dowolnego modelu i ocenić wklejoną odpowiedź. Tryb jest opcjonalny i ładowany na żądanie. Nie zmienia projektu podczas oceny. Próby można zapisywać, importować, łączyć i porównywać według modelu, wersji i serii, a raport pobrać w JSON/Markdown.
+
+[Benchmark](benchmarks/README.md) zawiera **50 poleceń** z niezależnymi oczekiwaniami parametrów i geometrii, również modyfikacje, błędne wymagania i nieobsługiwane funkcje. Rozdziela błędy AI, silnika i kontraktu oraz archiwalne odpowiedzi. Referencje są oznaczone jako kontrola narzędzia, nie pomiar zewnętrznego AI.
+
+```sh
+npm run benchmark
+npm run benchmark -- --responses benchmarks/responses/model-A.json --out benchmarks/reports/model-A
+npm run benchmark -- compare benchmarks/reports/model-A.json benchmarks/reports/model-B.json --out benchmarks/reports/A-vs-B
+```
+
+Pełny opis formatu, raportowania i powtarzania po zmianie schematu: [benchmarks/README.md](benchmarks/README.md). Plan dziedziczenia, stabilnych ID, modułów i przejścia z v1: [docs/UNIVERSAL_CABINET.md](docs/UNIVERSAL_CABINET.md).
+
+[Raport wdrożenia Cabinet Engine + GPT Benchmark](docs/CABINET_BENCHMARK_REPORT.md) zawiera wyniki testów, ograniczenia i kolejne etapy.
+
 Zmiany projektu zapisują się automatycznie po 350 ms. „Zapisz lokalnie” zapisuje od razu. Pamięć jest związana z przeglądarką i adresem witryny; JSON jest przenośną kopią zapasową. Historia do 100 operacji działa w bieżącej sesji i nie jest zapisywana po odświeżeniu. Błędy pamięci lokalnej są sygnalizowane; eksport pliku nadal działa.
 
 ## Testy i pomiary
@@ -42,9 +62,10 @@ npm run build
 npx playwright install chromium
 npm run e2e
 npm run measure
+npm run benchmark
 ```
 
-Na Linuxie instalacja przeglądarki na potrzeby CI: `npx playwright install --with-deps chromium`. Testy E2E uruchamiają zbudowaną aplikację przez `preview`. GitHub Actions wykonuje komplet kontroli bez sekretów i bez wdrożenia. Schematy są generowane z Zod; `npm run schema` aktualizuje również pełny prompt w `docs/CHATGPT_PROMPT.txt`. CI odrzuca rozbieżność opublikowanych schematów lub promptu z generatorem. `npm run measure` mierzy silnik dla 1000 części i początkowy JS gzip. Test przeglądarkowy zapisuje pomiar 60 klatek interakcji i informacje o rendererze. Wynik sprzętowy 30 FPS wymaga weryfikacji na docelowym komputerze z akceleracją.
+Na Linuxie instalacja przeglądarki na potrzeby CI: `npx playwright install --with-deps chromium`. Testy E2E uruchamiają zbudowaną aplikację przez `preview`. GitHub Actions wykonuje komplet kontroli bez sekretów i bez wdrożenia. `npm run schema` aktualizuje schematy, oba pliki instrukcji AI, katalog, manifest i referencje benchmarku. CI odrzuca rozbieżności wygenerowanych plików i uruchamia benchmark referencyjny. `npm run measure` mierzy silnik dla 1000 części i początkowy JS gzip. Test przeglądarkowy zapisuje pomiar 60 klatek interakcji i informacje o rendererze. Wynik sprzętowy 30 FPS wymaga weryfikacji na docelowym komputerze z akceleracją.
 
 ## Architektura i API
 

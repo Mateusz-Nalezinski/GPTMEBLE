@@ -17,11 +17,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run schema
-      - run: git ls-files --error-unmatch docs/CHATGPT_PROMPT.txt
-      - run: git diff --exit-code public/schema docs/CHATGPT_PROMPT.txt
+      - run: git ls-files --error-unmatch docs/CHATGPT_PROMPT.txt docs/AI_CONTRACT.md benchmarks/cases.v1.json benchmarks/contract.v1.json benchmarks/response.schema.json benchmarks/responses/reference.v1.json benchmarks/reports/reference.v1.json benchmarks/reports/reference.v1.md benchmarks/CASES.md
+      - run: git diff --exit-code public/schema docs/CHATGPT_PROMPT.txt docs/AI_CONTRACT.md benchmarks
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: npm run benchmark -- --out test-results/benchmark-report
       - run: npm run build
       - run: npm run measure
       - run: npx playwright install --with-deps chromium
