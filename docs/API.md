@@ -1,14 +1,107 @@
-# API-first: kontrakt alfa v1 (projekt do implementacji)
-API oznacza publiczny kontrakt danych i funkcji TypeScript, nie wymagany serwer HTTP. Każdy klient (UI, import, przyszłe MCP/REST) używa tej samej logiki.
-## Dane
-Project: schemaVersion:1, units:"mm", id, name, materials[], objects[], assumptions[].
-Object: id, type, typeVersion:1, position:[x,y,z] mm, rotationYDeg, params. Typy alfa: cabinet.basic, panel.rect. Każdy typ ma własny zamknięty schemat. Material: id, name, color (hex), optional texture asset reference (bez pobierania nieznanych URL); kierunek słojów na części. Wymiary dodatnie i skończone, limity, unikalne ID, poprawne odwołania. Nie przyjmować nieznanych wersji/typów ani pól bez diagnostyki. Zod i publikowany JSON Schema dla pełnego projektu oraz komend; przykłady muszą przejść walidację.
-cabinet.basic params: width, height, depth (zewnętrzny korpus wraz z plecami/frontem jeśli występują), thickness, backThickness (0 = brak), shelfCount, doorCount (0/1/2), gap, materialId, frontMaterialId, backMaterialId. W alfa bez cokołu i nóżek; rozszerzenie później. Fronty nakładane w obrysie, grubość jak korpus; plecy nakładane od tyłu. Korpus: pełne boki wysokości H, górna/dolna między bokami, głębokość D-backThickness-(doorCount>0?thickness:0); półki między bokami, głębokość taka jak korpus, równomiernie rozłożone w świetle. Plecy W x H, fronty wysokość H-2*gap, szerokość (W-(doorCount+1)*gap)/doorCount. Nie obliczać frontów przy doorCount=0. Wymagać dodatnich wymiarów wnętrza i prześwitów. Domyślne zawiasy na zewnętrznych bokach; pojedynczy lewy. Każda część ma lokalny układ, wymiary, transformację, rolę, materiał, grainAxis, edges. Semantyka krawędzi: top/bottom/left/right względem lokalnego prostokąta formatki i jego orientacji w dokumentacji. Panel.rect: width,height,thickness,materialId,grainAxis (width/height/none), edges (4 opcjonalne wartości). Pozycja panelu to lewy dolny tylny narożnik, grubość w Z.
-## Komendy i zapytania
-Proponowana fasada: execute(command), query(request), validateProject(input), getSchema(), listTypes(), describeType(type), serializeProject(). Komendy discriminated union: create_project, import_project, add_object, update_params, set_transform, remove_object, duplicate_object, set_material, batch, undo, redo. Aliasy ergonomiczne add_panel/add_cabinet mogą mapować na add_object. Komenda ma op i payload; batch atomowy, nie zagnieżdżać, walidować przed commit. Odpowiedź: {ok:true,revision,data,warnings} lub {ok:false,errors:[{code,path,message}],warnings}; brak częściowych zmian przy błędzie. Zapytania get_project, get_parts, generate_cutlist, validate_project, list_types, describe_type, export_model (osobny adapter asynchroniczny). Ruch drzwi set_door_angle to stan widoku, nie geometria produkcyjna; opcjonalny eksport pozycji otwartej, domyślnie zamkniętej. Stabilne wersje i migracje jawne; dokumentuj sygnatury i przykłady po implementacji.
-## Biblioteki
-TypeDefinition: typeId, version, label, category, parameterSchema, defaults, UI hints, generator (zaufany kod), validate, preview. Rejestr centralny; UI generuje formularz z definicji zamiast osobnych formularzy dla każdej szafki. Preset JSON: id, label, type, typeVersion, params; import, eksport, zapis lokalny, brak skryptów. Materiały: płyta biała, krem, przykładowy dąb (nie deklarować zgodności z konkretnym dekorem producenta), własny kolor; tekstury i katalogi producentów w kolejnych wersjach.
-## Dla ChatGPT
-Aplikacja udostępnia przycisk Kopiuj instrukcję dla GPT: pełny schemat projektu, typy, jednostki i poprawny przykład. GPT ma zwrócić sam JSON bez Markdown, korzystać z typów rejestru, oznaczyć szacowane wymiary w assumptions, nie wymyślać elementów spoza schematu. Import obsługuje także pojedynczy blok fenced JSON przez jawne usunięcie ogrodzenia, ale nie wykonuje kodu. Walidacja przed zmianą projektu; limit rozmiaru np. 2 MiB i liczby obiektów np. 200, limit wynikowych części np. 5000; czytelne błędy.
-## Przyszłość
-REST /v1/types, /v1/schema, /v1/projects, /v1/projects/{id}/commands, /validate, /cutlist, /export oraz MCP tools ze schematami wejścia/wyjścia. Nie implementować serwera w alfa. Złącza, okucia, wiercenia, reguły konstrukcyjne i detekcja kolizji jako kolejne wersjonowane rozszerzenia.
+# API v1 · wdrożone w v0.1.0-alpha
+
+API jest publicznym kontraktem danych i funkcji TypeScript. Nie wymaga serwera. Wszystkie zmiany projektu z UI i importu przechodzą przez `ProjectApi.execute`. Wersja funkcji: `API_VERSION = '1.0.0'`; wersja danych projektu i typów: `1`.
+
+## Fasada
+
+```ts
+import { createApi } from '../src/api';
+const api = createApi(); // albo createApi(validatedProject)
+
+api.execute({ op: 'update_params', payload: { id: 'cabinet-1', params: { width: 1000 } } });
+api.query({ op: 'get_parts' });
+api.query({ op: 'generate_cutlist' });
+api.serializeProject(); // string JSON z wcięciami
+api.importText(json); // limit, usunięcie pojedynczego ogrodzenia, parse, walidacja, commit
+api.validateProject(unknownInput); // wynik walidacji bez mutacji
+api.getSchema(); // { apiVersion, project, command }
+api.listTypes();
+api.describeType('cabinet.basic');
+
+const stop = api.subscribe(() => console.log(api.getSnapshot().revision));
+stop();
+const glb = await api.query({ op: 'export_model', payload: { format: 'glb' } });
+```
+
+W przeglądarce `window.gptmeble` udostępnia bieżącą instancję. `getSnapshot()` zwraca zamrożony snapshot dla `useSyncExternalStore`: `{project, revision, canUndo, canRedo, doorAngles}`. Zapytania projektu i wyniki komend zwracają niezależne kopie. Klienci nie modyfikują snapshotu.
+
+Komendy i zapytania zwracają `{ok:true, revision, data, warnings}` lub `{ok:false, errors:[{code,path,message}], warnings}`. `validateProject` i `parseProject` zwracają taki sam wynik walidacji bez `revision`. `export_model` i `exportModel(format, opened?)` są asynchroniczne i zwracają `ApiResult<Blob>`; pozostałe zapytania są synchroniczne. Niepoprawny stan początkowy konstruktora zgłasza wyjątek. Jest to kod źródłowy w repo, bez osobnego pakietu npm w alfa.
+
+## Dane i walidacja
+
+Projekt: `schemaVersion:1`, `units:'mm'`, `id`, `name`, `materials[]`, `objects[]`, `assumptions[]`. Obiekt: `id`, `type`, `typeVersion:1`, `position:[x,y,z]`, `rotationYDeg`, `params`. Materiał: `id`, `name`, `color:'#rrggbb'`, opcjonalnie `textureAsset:'asset:local-id'`. Alfa zachowuje referencję asset, nie pobiera URL i nie renderuje tekstur; zwraca ostrzeżenie. Nowe materiały i presety są wyłącznie danymi.
+
+Schematy strukturalne Zod są źródłem [schematu projektu](../public/schema/project.v1.json), [komend](../public/schema/command.v1.json) i [presetu](../public/schema/preset.v1.json). Generowanie: `npm run schema`. Test sprawdza zgodność opublikowanego schematu i Zod oraz walidację przykładu przez AJV 2020-12. JSON Schema opisuje strukturę i granice pól. Reguły między polami, referencje, unikalność ID i limit wynikowych części są dodatkowo sprawdzane przez `validateProject` i stanowią obowiązkową część kontraktu.
+
+To samo polecenie generuje [pełną instrukcję dla ChatGPT](CHATGPT_PROMPT.txt) z `createGptInstructions()`: aktualne typy, cały schemat projektu i walidowany przykład. Jest to ten sam tekst, który kopiuje przycisk aplikacji. Plik jest wersjonowany; CI odrzuca nieaktualny prompt. [Instrukcja użytkownika](CHATGPT.md) opisuje przekazanie opisu/zdjęcia do ChatGPT oraz import odpowiedzi.
+
+Limity: import 2 MiB (UTF-8), maksymalnie 200 obiektów, 5000 wynikowych części, 100 materiałów, 100 założeń po 1000 znaków. Wymiary dodatnie do 20000 mm, grubości do 100 mm, plecy od 0 mm, współrzędne od -100000 do 100000 mm, obrót od -360 do 360°, półki całkowite 0–100, fronty 0/1/2, szczeliny 0–50 mm. Wszystkie liczby muszą być skończone. ID mają 1–80 znaków, pierwszy alfanumeryczny, pozostałe alfanumeryczne oraz `._-`; ID obiektów i materiałów są unikalne w swoich kolekcjach. Nazwa projektu ma 1–150 znaków, materiału 1–100. Nieznane typy, wersje i dodatkowe pola są odrzucane. Nie ma niejawnej migracji: jedyną obsługiwaną wersją jest 1.
+
+Import nie wykonuje kodu. Obsługuje sam JSON lub dokładnie jeden blok ogrodzony znacznikiem `json` (także bez etykiety). Błąd importu pozostawia projekt, rewizję i historię bez zmian. Poprawny import jest pojedynczą operacją undo. UI pokazuje założenia i ostrzeżenia przed zatwierdzeniem.
+
+## Geometria i formatki
+
+Jednostki: mm. X = szerokość, Y = wysokość, Z = głębokość; front +Z. Początek obiektu: lewy dolny tylny narożnik. Dodatni obrót Y jest prawoskrętny; np. `[x,y,z]` przy 90° staje się `[z,y,-x]`, potem dodawana jest pozycja obiektu.
+
+`cabinet.basic` wymaga `width, height, depth, thickness, backThickness, shelfCount, doorCount, gap, materialId, frontMaterialId, backMaterialId`. Wymiary W/H/D obejmują nakładane plecy i fronty. Bez cokołu i nóżek. Wszystkie trzy referencje materiałów muszą istnieć, nawet gdy dany element jest wyłączony.
+
+- Głębokość korpusu `C = D - backThickness - (doorCount > 0 ? thickness : 0)`.
+- Boki: `C × H`, grubość T, pełna wysokość. Ich Z zaczyna się za plecami.
+- Góra i dół między bokami: `(W - 2T) × C`, grubość T.
+- Półki: `(W - 2T) × C`, grubość T. Światło między płytami `S = (H - (shelfCount + 2)T)/(shelfCount + 1)`; półka i (od 0) zaczyna się na `Y = T + (i+1)S + iT`.
+- Plecy, jeśli grubość > 0: `W × H`, na Z=0.
+- Fronty, tylko gdy n > 0: szerokość `(W-(n+1)gap)/n`, wysokość `H-2gap`, grubość T, tylna płaszczyzna na Z=`backThickness+C`.
+- Dodatnie muszą pozostać szerokość wnętrza, C, S i wymiary frontu. Testy obejmują również wartości tuż ponad granicami.
+- Zawias lewego/jedynego frontu jest na lewej krawędzi przedniej płaszczyzny; prawego na prawej. Zakres podglądu 0–110°. Obrót nie zmienia projektu ani BOM.
+
+Przykład 900 × 2100 × 400, T=18, plecy=3, półki=5, fronty=2, gap=3 generuje dokładnie 12 części: boki ×2, wieńce ×2, półki ×5, plecy, fronty ×2. Front: 445,5 × 2094 mm, korpus: 379 mm głębokości.
+
+`panel.rect` wymaga `width, height, thickness, materialId, grainAxis, edges`. `grainAxis`: `width | height | none`; `edges` jest zamkniętym obiektem z opcjonalnymi `top,bottom,left,right` (etykiety obrzeża do 80 znaków). Grubość jest w Z. Położenie dotyczy lewego dolnego tylnego narożnika, nie środka.
+
+`Part` ma `id, objectId, role, name, width, height, thickness, plane, position, size, materialId, grainAxis, edges`, opcjonalnie `hinge:{pivot,direction,maxAngleDeg}`. Wymiary i pozycja są lokalne względem obiektu. ID: `objectId/role/index` (np. `cabinet-1/shelf/0`), stabilne przy zmianie wymiarów i parametrów pozostałych części. `size` podaje gabaryty XYZ, a `width/height/thickness` lokalny prostokąt formatki:
+
+| plane | lokalna szerokość | lokalna wysokość | grubość | użycie |
+|---|---|---|---|---|
+| xy | +X | +Y | +Z | front, plecy, panel |
+| yz | +Z | +Y | +X | bok |
+| xz | +X | +Z | +Y | półka, góra, dół |
+
+Top/bottom dotyczą dodatniego/zerowego końca lokalnej wysokości, left/right zerowego/dodatniego końca lokalnej szerokości. Dlatego przednia krawędź boku to `right`, a półki `top`. Korpus ma okleinę przedniej krawędzi `ABS 1 mm`; front wszystkie cztery. Kierunek słojów: boki/fronty wzdłuż wysokości, poziome części wzdłuż szerokości, plecy bez kierunku. W alfa są to jawne domyślne dane generatora; własne ustawienia słojów i oklein udostępnia panel prostokątny. Opisy ABS są przykładowymi etykietami.
+
+Lista formatek ma po jednym wierszu na stabilne ID, `quantity:1`, materiał (ID i nazwa), grubość, słoje, cztery okleiny. Długość kolumny CSV/UI = lokalne `height`, szerokość = lokalne `width` (bez sortowania wymiarów). Wymiary nominalne, bez korekty pod grubość obrzeża. Transformacja obiektu i otwarcie drzwi nie zmieniają wymiarów produkcyjnych.
+
+## Komendy
+
+Każda komenda ma dokładnie `{op, payload}`. Pełne warianty i granice są w schemacie komend.
+
+| op | payload |
+|---|---|
+| create_project | `{id,name}`; pusty projekt z wbudowanymi materiałami |
+| import_project | pełny projekt v1 |
+| add_object | pełny obiekt danego typu |
+| update_params | `{id,params}`; częściowe, znane parametry właściwego typu |
+| set_transform | `{id,position:[x,y,z],rotationYDeg}` |
+| remove_object | `{id}` |
+| duplicate_object | `{id,newId}`; przesunięcie kopii o szerokość + 100 mm w X |
+| set_material | pełny materiał; dodaje lub zastępuje po ID |
+| batch | tablica 1–200 komend modyfikujących; bez batch, undo/redo i stanu drzwi |
+| undo / redo | `{}` |
+| set_door_angle | `{id,angle}`; stan widoku szafki, 0–110°, poza historią projektu |
+
+Batch pracuje na kopii, sprawdza wynik całego zestawu i zatwierdza jedną rewizję. Błąd dowolnej komendy lub walidacji wycofuje wszystko i nie usuwa redo. Poprawna mutacja projektu usuwa redo. Historia obejmuje ostatnie 100 stanów i jest sesyjna. Undo/redo zwiększa monotoniczną rewizję i zamyka fronty. Błędne operacje nie powiadamiają subskrybentów. Stan drzwi powiadamia UI, ale nie zwiększa rewizji projektu. Aliasy `add_panel/add_cabinet` nie są dodatkowymi komendami; UI używa `makeObject` + `add_object`.
+
+Zapytania `{op}`: `get_project`, `get_parts`, `generate_cutlist`, `list_types`. `validate_project` przyjmuje `payload:unknown`, `describe_type` `payload:'cabinet.basic'|'panel.rect'`, `export_model` `payload:{format:'glb'|'obj',opened?:boolean}`. Obiekty żądań query są typowane w TypeScript; runtime JSON Schema dotyczy mutacji. Przyszły transport musi dodatkowo walidować opakowanie zapytań i zapewnić autoryzację.
+
+## Biblioteki, zapis i eksport
+
+Rejestr opisuje typ, wersję, polską etykietę, kategorię, schemat parametrów, defaults, UI hints, zaufany generator, walidator strukturalny i identyfikator podglądu. Formularz inspektora powstaje z tych definicji. Nowy typ wymaga dodania zaufanego modułu i rozszerzenia zamkniętego kontraktu; JSON nie rejestruje wykonywalnych generatorów.
+
+Preset v1: `{id,label,type,typeVersion,params}`. Import/eksport dotyczy pojedynczego presetu, biblioteka lokalna ma limit 100 presetów/2 MiB i unikalne ID. Preset nie zawiera transformacji ani definicji materiałów; odwołania materiałów i całą konstrukcję sprawdza API przy dodaniu do projektu. Brakujący materiał jest błędem, bez cichej podmiany presetów. Wbudowane materiały: biały, krem, HDF i przykładowy dąb (bez deklaracji zgodności z dekorem producenta). Własne kolory są edytowalne.
+
+LocalStorage: `gptmeble.project.v1`, `gptmeble.presets.v1`. Zapis po 350 ms od zmiany, ręczny natychmiast. Wyjątki i limity są obsłużone. Historia/stany otwarcia nie są utrwalane. Uszkodzony projekt przy uruchomieniu powoduje wczytanie przykładu z komunikatem; stary zapis jest zachowany do pierwszej zmiany lub ręcznego zapisu.
+
+JSON zachowuje cały model parametryczny. CSV: separator `;`, UTF-8 z BOM, CRLF, każda komórka cytowana, podwojenie cudzysłowów; początkowe `=,+,-,@` także po białych znakach/kontrolnych otrzymują apostrof przeciw formułom arkusza. GLB: metry, kolory materiałów, osobne nazwane części i transformacje. OBJ: mm, geometria bez MTL. Eksportery ładowane dopiero na żądanie. Domyślne eksporty mają zamknięte fronty; opcjonalny stan otwarty jest dostępny przez API (`opened:true`). Render i eksport przeliczają jednostki na swojej granicy, silnik pozostaje w mm.
+
+## Kolejne adaptery
+
+Docelowe REST `/v1/types`, `/v1/schema`, `/v1/projects`, `/v1/projects/{id}/commands`, `/validate`, `/cutlist`, `/export` i MCP tools powinny delegować do tego samego API. W alfa nie ma HTTP/MCP, autoryzacji sieciowej ani zależności od konkretnego klienta AI. Okucia, wiercenia, relacje, złącza i kontrola konstrukcyjna wymagają kolejnych jawnych wersji kontraktu.

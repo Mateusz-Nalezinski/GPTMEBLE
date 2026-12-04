@@ -1,0 +1,57 @@
+# Od ChatGPT do edytowalnego mebla
+
+GPTMEBLE przyjmuje kompletny projekt JSON. Zdjęcie lub szkic przekazujesz do własnego ChatGPT wraz z instrukcją formatu; otrzymany JSON importujesz do aplikacji. Nie potrzebujesz klucza OpenAI ani płatnej integracji z API.
+
+## Gotowy prompt
+
+Otwórz [CHATGPT_PROMPT.txt](CHATGPT_PROMPT.txt), skopiuj całą zawartość i wklej ją do ChatGPT. W GitHubie można użyć widoku „Raw”, aby skopiować sam tekst. Ten sam prompt jest dostępny w aplikacji pod przyciskiem „Instrukcja dla ChatGPT”.
+
+Prompt zawiera aktualne typy `cabinet.basic` i `panel.rect`, ich parametry, pełny JSON Schema 2020-12 projektu, reguły konstrukcji, jednostki i poprawny przykład. Plik jest generowany z kodu aplikacji, więc nie wymaga ręcznego przepisywania schematu.
+
+Dodaj poniższy opis i zastąp pola w nawiasach własnymi danymi. Możesz dołączyć zdjęcie lub szkic.
+
+```text
+Przygotuj kompletny projekt do GPTMEBLE zgodny z instrukcją powyżej.
+
+Mój mebel: [np. szafa z półkami i dwoma frontami].
+Wymiary zewnętrzne w mm: szerokość [900], wysokość [2100], głębokość [400].
+Grubość płyty: [18] mm. Grubość pleców: [3] mm.
+Liczba półek: [5]. Liczba frontów: [2]. Szczeliny frontów: [3] mm.
+Materiały i kolory: [biały korpus, kremowe fronty, naturalny kolor HDF].
+Dodatkowe wymagania lub informacje o zdjęciu: [wpisz albo usuń tę linię].
+
+Jeśli brakuje podstawowych wymiarów, najpierw mnie o nie zapytaj.
+Nie uznawaj proporcji ze zdjęcia za dokładne pomiary.
+Jawnie zapisz przyjęte założenia i oszacowania w assumptions.
+Po ustaleniu danych zwróć wyłącznie kompletny JSON projektu,
+bez komentarzy, Markdown i dodatkowego tekstu.
+Używaj tylko typów z instrukcji. Nie dodawaj osobnych płyt dla części,
+które szafka parametryczna generuje automatycznie.
+```
+
+W przypadku obrazu bez skali podaj przynajmniej znany wymiar i potwierdź pozostałe wymiary przed przygotowaniem projektu do wykonania. Założenia w JSON pomagają je wychwycić podczas importu; nie zastępują pomiaru.
+
+## Import odpowiedzi
+
+1. Skopiuj odpowiedź JSON z ChatGPT.
+2. W GPTMEBLE kliknij „Importuj JSON”.
+3. Wklej tekst albo wybierz zapisany plik `.json`.
+4. Sprawdź nazwę projektu, liczbę obiektów i formatek oraz założenia i ostrzeżenia.
+5. Jeśli walidacja jest poprawna, kliknij „Zastąp projekt”. Operację można cofnąć.
+6. Edytuj wymiary i materiały, sprawdź wnętrze przy otwartych frontach, a następnie wyeksportuj projekt JSON jako kopię zapasową.
+
+Można od razu zaimportować [examples/cabinet.json](../examples/cabinet.json), aby sprawdzić przepływ bez korzystania z ChatGPT. Poprawny przykład daje szafę 900 × 2100 × 400 mm, 5 półek, 2 fronty i 12 formatek.
+
+## Gdy import zgłasza błąd
+
+Przekaż ChatGPT komunikat z aplikacji i poproś o poprawienie całego JSON zgodnie z pełną instrukcją. Nie zmieniaj ręcznie numerów wersji w celu obejścia walidacji. Błąd nie usuwa bieżącego projektu.
+
+Najczęstsze przyczyny to brak wymaganych pól, nieznany typ, dodatkowe pola, nieistniejący materiał, powtórzone ID lub półki niemieszczące się w korpusie. Alfa obsługuje maksymalnie 200 obiektów, 5000 wynikowych części i import do 2 MiB. Nie przyjmuje dowolnych modeli CAD, skryptów ani geometrii opisanej innym formatem JSON.
+
+## Aktualizacja instrukcji w repozytorium
+
+```sh
+npm run schema
+```
+
+Polecenie odtwarza `docs/CHATGPT_PROMPT.txt` oraz schematy w `public/schema/`. Po zmianie kontraktu lub rejestru typów zapisz te pliki razem z kodem w tym samym zadaniu i wypchnij commit. CI sprawdza zgodność generatora i wersjonowanych plików. Zasady pracy określa [AGENTS.md](../AGENTS.md), a pełny kontrakt [API.md](API.md).

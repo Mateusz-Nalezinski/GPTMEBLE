@@ -1,0 +1,300 @@
+import { commandSchema, getCommandSchema, type Mutation } from "./commands";
+import {
+  getProjectSchema,
+  parseProject,
+  schemaDiagnostics,
+  validateProject,
+  type Diagnostic,
+  type Project,
+  type Validation,
+} from "../domain/schema";
+import { generateCutlist, generateParts } from "../engine";
+import {
+  builtInMaterials,
+  describeType,
+  exampleProject,
+  listTypes,
+  type TypeId,
+} from "../library";
+
+export const API_VERSION = "1.0.0";
+export type ApiResult<T> =
+  | { ok: true; revision: number; data: T; warnings: string[] }
+  | { ok: false; errors: Diagnostic[]; warnings: string[] };
+export type ModelFormat = "glb" | "obj";
+export type Query =
+  | { op: "get_project" | "get_parts" | "generate_cutlist" | "list_types" }
+  | { op: "validate_project"; payload: unknown }
+  | { op: "describe_type"; payload: TypeId };
+export type ExportQuery = {
+  op: "export_model";
+  payload: { format: ModelFormat; opened?: boolean };
+};
+export interface Snapshot {
+  project: Project;
+  revision: number;
+  canUndo: boolean;
+  canRedo: boolean;
+  doorAngles: Record<string, number>;
+}
+function freeze<T>(value: T): T {
+  if (value && typeof value === "object" && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    Object.values(value).forEach(freeze);
+  }
+  return value;
+}
+
+export class ProjectApi {
+  private project: Project;
+  private revision = 0;
+  private past: Project[] = [];
+  private future: Project[] = [];
+  private doorAngles: Record<string, number> = {};
+  private listeners = new Set<() => void>();
+  private snapshot: Snapshot;
+  constructor(initial: unknown = exampleProject()) {
+    const result = validateProject(initial);
+    if (!result.ok)
+      throw new Error(result.errors.map((e) => e.message).join(" "));
+    this.project = freeze(result.data);
+    this.snapshot = this.buildSnapshot();
+  }
+  private buildSnapshot(): Snapshot {
+    return freeze({
+      project: this.project,
+      revision: this.revision,
+      canUndo: this.past.length > 0,
+      canRedo: this.future.length > 0,
+      doorAngles: { ...this.doorAngles },
+    });
+  }
+  getSnapshot = () => this.snapshot;
+  subscribe = (listener: () => void) => {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  };
+  private notify() {
+    this.snapshot = this.buildSnapshot();
+    this.listeners.forEach((listener) => listener());
+  }
+  private success<T>(data: T, warnings: string[] = []): ApiResult<T> {
+    return { ok: true, revision: this.revision, data, warnings };
+  }
+  private fail(message: string, path = ""): ApiResult<never> {
+    return {
+      ok: false,
+      errors: [{ code: "command", path, message }],
+      warnings: [],
+    };
+  }
+
+  execute(input: unknown): ApiResult<Project | null> {
+    const parsed = commandSchema.safeParse(input);
+    if (!parsed.success)
+      return {
+        ok: false,
+        errors: schemaDiagnostics(parsed.error),
+        warnings: [],
+      };
+    const cmd = parsed.data;
+    if (cmd.op === "set_door_angle") {
+      const object = this.project.objects.find((o) => o.id === cmd.payload.id);
+      if (!object || object.type !== "cabinet.basic")
+        return this.fail("Nie znaleziono szafki.", "payload.id");
+      this.doorAngles[object.id] = cmd.payload.angle;
+      this.notify();
+      return this.success(null);
+    }
+    if (cmd.op === "undo" || cmd.op === "redo") {
+      const source = cmd.op === "undo" ? this.past : this.future;
+      const target = cmd.op === "undo" ? this.future : this.past;
+      const previous = source.pop();
+      if (!previous) return this.fail("Brak operacji do przywrócenia.");
+      target.push(this.project);
+      this.project = previous;
+      this.revision++;
+      this.doorAngles = {};
+      this.notify();
+      return this.success(structuredClone(this.project));
+    }
+    let draft = structuredClone(this.project);
+    try {
+      for (const mutation of cmd.op === "batch" ? cmd.payload : [cmd])
+        draft = this.apply(draft, mutation);
+    } catch (error) {
+      return this.fail(
+        error instanceof Error ? error.message : "Błąd komendy.",
+      );
+    }
+    const result = validateProject(draft);
+    if (!result.ok) return result;
+    this.past.push(this.project);
+    if (this.past.length > 100) this.past.shift();
+    this.future = [];
+    this.project = freeze(result.data);
+    this.revision++;
+    this.doorAngles = Object.fromEntries(
+      Object.entries(this.doorAngles).filter(([id]) =>
+        this.project.objects.some((o) => o.id === id),
+      ),
+    );
+    this.notify();
+    return this.success(structuredClone(this.project), result.warnings);
+  }
+  private apply(project: Project, cmd: Mutation): Project {
+    if (cmd.op === "create_project")
+      return {
+        schemaVersion: 1,
+        units: "mm",
+        ...cmd.payload,
+        materials: structuredClone(builtInMaterials),
+        objects: [],
+        assumptions: [],
+      };
+    if (cmd.op === "import_project") return structuredClone(cmd.payload);
+    if (cmd.op === "add_object") {
+      project.objects.push(structuredClone(cmd.payload));
+      return project;
+    }
+    if (cmd.op === "set_material") {
+      const index = project.materials.findIndex((m) => m.id === cmd.payload.id);
+      if (index < 0) project.materials.push(cmd.payload);
+      else project.materials[index] = cmd.payload;
+      return project;
+    }
+    const index = project.objects.findIndex(
+      (object) => object.id === cmd.payload.id,
+    );
+    if (index < 0) throw new Error("Nie znaleziono obiektu.");
+    const object = project.objects[index];
+    switch (cmd.op) {
+      case "update_params":
+        object.params = {
+          ...object.params,
+          ...cmd.payload.params,
+        } as typeof object.params;
+        break;
+      case "set_transform":
+        object.position = cmd.payload.position;
+        object.rotationYDeg = cmd.payload.rotationYDeg;
+        break;
+      case "remove_object":
+        project.objects.splice(index, 1);
+        break;
+      case "duplicate_object":
+        project.objects.push({
+          ...structuredClone(object),
+          id: cmd.payload.newId,
+          position: [
+            object.position[0] + object.params.width + 100,
+            object.position[1],
+            object.position[2],
+          ],
+        });
+        break;
+    }
+    return project;
+  }
+  validateProject = validateProject;
+  getSchema() {
+    return {
+      apiVersion: API_VERSION,
+      project: getProjectSchema(),
+      command: getCommandSchema(),
+    };
+  }
+  listTypes = listTypes;
+  describeType = describeType;
+  serializeProject() {
+    return JSON.stringify(this.project, null, 2);
+  }
+  importText(text: string): ApiResult<Project | null> {
+    const result = parseProject(text);
+    return result.ok
+      ? this.execute({ op: "import_project", payload: result.data })
+      : result;
+  }
+  query(request: ExportQuery): Promise<ApiResult<Blob>>;
+  query(request: { op: "get_project" }): ApiResult<Project>;
+  query(request: {
+    op: "get_parts";
+  }): ApiResult<ReturnType<typeof generateParts>>;
+  query(request: {
+    op: "generate_cutlist";
+  }): ApiResult<ReturnType<typeof generateCutlist>>;
+  query(request: { op: "list_types" }): ApiResult<ReturnType<typeof listTypes>>;
+  query(request: {
+    op: "describe_type";
+    payload: TypeId;
+  }): ApiResult<ReturnType<typeof describeType>>;
+  query(request: {
+    op: "validate_project";
+    payload: unknown;
+  }): ApiResult<Project>;
+  query(request: Query): ApiResult<unknown>;
+  query(
+    request: Query | ExportQuery,
+  ): ApiResult<unknown> | Promise<ApiResult<Blob>> {
+    switch (request.op) {
+      case "get_project":
+        return this.success(structuredClone(this.project));
+      case "get_parts":
+        return this.success(generateParts(this.project));
+      case "generate_cutlist":
+        return this.success(generateCutlist(this.project));
+      case "validate_project": {
+        const result = validateProject(request.payload);
+        return result.ok ? this.success(result.data, result.warnings) : result;
+      }
+      case "list_types":
+        return this.success(listTypes());
+      case "describe_type":
+        return Object.hasOwn(
+          Object.fromEntries(listTypes().map((t) => [t.typeId, true])),
+          request.payload,
+        )
+          ? this.success(describeType(request.payload))
+          : this.fail("Nieznany typ obiektu.");
+      case "export_model":
+        return this.exportModel(request.payload.format, request.payload.opened);
+    }
+  }
+  async exportModel(
+    format: ModelFormat,
+    opened = false,
+  ): Promise<ApiResult<Blob>> {
+    const project = structuredClone(this.project);
+    const revision = this.revision;
+    const angles = opened ? { ...this.doorAngles } : {};
+    try {
+      if (format !== "obj" && format !== "glb")
+        return this.fail("Nieznany format eksportu.");
+      const { exportModel } = await import("../export/model");
+      return {
+        ok: true,
+        revision,
+        data: await exportModel(project, format, angles),
+        warnings: [],
+      };
+    } catch {
+      return this.fail("Nie udało się wyeksportować modelu.");
+    }
+  }
+}
+export function createApi(initial?: unknown) {
+  return new ProjectApi(initial);
+}
+export function validationMessages(
+  result: Validation<unknown> | ApiResult<unknown>,
+): string {
+  return result.ok
+    ? ""
+    : result.errors
+        .map(
+          (error) => `${error.path ? error.path + ": " : ""}${error.message}`,
+        )
+        .join("\n");
+}
