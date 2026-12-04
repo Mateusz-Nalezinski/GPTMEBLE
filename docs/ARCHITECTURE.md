@@ -18,7 +18,10 @@ Project -> instances (typ + wersja + parametry + transformacja) -> deterministyc
 Polski interfejs: centralny widok 3D, biblioteka po lewej, parametry po prawej, góra import/zapis/eksport/undo. Domyślna szafka od razu; edycja na żywo, zaznaczenie elementu, widok przód/bok/góra/izometria, fit, orbit/pan/zoom, otwórz/zamknij fronty. Bez wymogu znajomości CAD. Jedna akcja importu JSON (wklej lub plik), podgląd błędów i założeń przed zatwierdzeniem. Render na żądanie z wyjątkiem animacji, cache/reuse geometrii i materiałów, dispose zasobów, limit DPR, brak ciężkich tekstur i efektów. Cel pomiarowy alfa: 1000 prostych płyt, interakcja >=30 FPS na typowym komputerze z akceleracją; pomiar opisać wraz ze sprzętem, nie obiecywać bez testu. Cel JS <=500 KiB gzip początkowego ładowania, eksportery lazy.
 ## Produkcja i dalszy rozwój
 Lista formatek: ID, nazwa, ilość, długość/szerokość/grubość, materiał, kierunek słojów, okleiny czterech krawędzi. Alfa wymiary nominalne bez korekty pod grubość obrzeża, wyraźnie oznaczone; brak certyfikacji konstrukcji i wierceń. GLB zachowuje wygląd, OBJ alfa geometria bez MTL (ograniczenie standardowego eksportera), JSON zachowuje parametry. STEP, DXF, nesting, CNC, zaawansowane okucia, instrukcje montażu i własne typy parametryczne później. Docelowe HTTP/MCP tylko cienkie adaptery wspólnego API, z autoryzacją i zgodą na zmiany. Nie wymagać dostępu do MCP w zwykłym ChatGPT.
-## Źródła techniczne
+## Implementacja alfa
+Warstwy opisane powyżej są zaimplementowane. API jest udostępnione jako moduł TypeScript i `window.gptmeble`, bez serwera. Snapshoty projektu są zamrożone, batch atomowy, historia sesyjna do 100 stanów, zapis LocalStorage z obsługą błędów. Dla dużych scen statyczne płyty są instancjonowane według materiału; eksport zachowuje osobne części. Szczegóły: [API](API.md), [decyzje](DECISIONS.md), [raport](IMPLEMENTATION_REPORT.md).
+
+## Dokumentacja użytych narzędzi
 https://vite.dev/guide/
 https://threejs.org/docs/pages/GLTFExporter.html
 https://threejs.org/docs/pages/OBJExporter.html

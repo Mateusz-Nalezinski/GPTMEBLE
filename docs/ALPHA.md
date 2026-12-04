@@ -17,3 +17,6 @@ Zbuduj rzeczywistą działającą aplikację, nie sam mockup. Przeczytaj AGENTS.
 - Testy obejmują zero frontów/pleców, minimalne wymiary, powtórzone ID, złą referencję materiału, transformację, historię, batch rollback, przykład i eksport.
 - Raport końcowy: zmienione pliki, uruchomione polecenia i faktyczne wyniki, znane ograniczenia, dalsze kroki. Nie oznaczaj niewykonanych testów jako zaliczone.
 Po implementacji otwórz PR z podsumowaniem. Zakres poza alfa: HTTP/MCP, wizja AI w aplikacji, STEP/DXF/PDF, CNC, optymalizacja rozkroju, kompletna biblioteka okuć, automatyczna kontrola konstrukcyjna.
+
+## Stan implementacji
+Etapy 1–6 mają implementację w gałęzi wersji `v0.1.0-alpha`. Szczegółowe faktyczne wyniki, ograniczenia i warunki pomiarów: [raport wykonania](IMPLEMENTATION_REPORT.md). Kontrakt funkcji i semantyka geometrii: [API](API.md); rozstrzygnięte drobne niejasności: [decyzje](DECISIONS.md). Cel >=30 FPS na komputerze z akceleracją pozostaje do weryfikacji sprzętowej; pomiar SwiftShader nie jest potwierdzeniem tego celu.

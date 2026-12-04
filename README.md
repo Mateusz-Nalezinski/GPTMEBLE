@@ -1,9 +1,62 @@
-# GPTMEBLE
-AI-first, lekki projektant mebli parametrycznych w przeglądarce. Od zdjęcia, szkicu, wizualizacji lub opisu przekazanego zwykłemu ChatGPT do edytowalnego modelu, listy formatek i docelowo dokumentacji wykonawczej. Bez wymaganego konta, klucza AI, instalacji czy serwera w alfa.
-## Dokumentacja
-- [Założenia produktu i architektura](docs/ARCHITECTURE.md)
-- [Kontrakt API i biblioteki](docs/API.md)
-- [Zadanie dla Codexa – alfa](docs/ALPHA.md)
-- [Instrukcje stałe dla agentów](AGENTS.md)
-- [Przykład danych wejściowych](examples/cabinet.json)
-Status: specyfikacja przed implementacją. Nie ma jeszcze działającej aplikacji. Projekt publiczny; nie umieszczać sekretów ani danych klientów.
+# GPTMEBLE · v0.1.0-alpha
+
+Lekki, lokalny projektant mebli parametrycznych. Od opisu, szkicu lub zdjęcia przekazanego własnemu ChatGPT do JSON, edytowalnego modelu 3D i listy formatek. Aplikacja nie wymaga konta, backendu, klucza OpenAI ani sieciowych CDN. Zdjęcia analizujesz w swoim ChatGPT; aplikacja importuje wyłącznie deklaratywne dane.
+
+## Uruchomienie
+
+Wymagany Node.js **24 LTS** i npm (`.nvmrc` wskazuje 24). W Windows PowerShell, jeżeli polityka blokuje `npm.ps1`, użyj `npm.cmd` zamiast `npm`.
+
+```sh
+npm ci
+npm run dev
+```
+
+Otwórz adres wyświetlony przez Vite, domyślnie `http://127.0.0.1:5173`. Startowy projekt to [szafka referencyjna](examples/cabinet.json) 900 × 2100 × 400 mm. Wszystkie wymiary projektu są w milimetrach.
+
+```sh
+npm run build
+npm run preview
+```
+
+Katalog `dist/` jest gotowy do dowolnego statycznego hostingu przez HTTPS, również w podkatalogu (`base: './'`). Nie uruchamiaj przez `file://`. Nie ma automatycznego publicznego wdrożenia. Po pobraniu zasobów aplikacja nie wysyła żądań do zewnętrznych usług; ponowne otwarcie bez sieci wymaga lokalnego serwera lub wcześniejszego dostarczenia zasobów (alfa nie instaluje service workera).
+
+## Pierwszy projekt
+
+1. Wybierz szafkę w scenie lub na liście. Zmieniaj wymiary, grubość, półki, fronty i materiały w prawym panelu. Wartość zatwierdza Enter lub opuszczenie pola; błędna zmiana nie modyfikuje projektu.
+2. Przeciągnij scenę, aby ją obrócić. Kółko przybliża, prawy przycisk przesuwa. Przyciski Przód/Bok/Góra/3D i Dopasuj ustawiają kamerę. „Otwórz fronty” oraz suwak pokazują wnętrze bez zmiany formatek.
+3. „Instrukcja dla ChatGPT” kopiuje pełny schemat, dostępne typy i poprawny przykład. Wklej ją do swojego ChatGPT wraz z opisem/obrazem i wymiarami odniesienia. Poproś o sam JSON. Oszacowania powinny znaleźć się w `assumptions`.
+4. „Importuj JSON” obsługuje wklejenie lub plik, również pojedynczy blok Markdown `json`. Zobacz błędy, liczbę części i założenia przed zastąpieniem projektu. Import można cofnąć.
+5. „Eksportuj” zapisuje projekt JSON, formatki CSV, model GLB (metry) albo OBJ (mm, bez MTL). JSON zachowuje parametry; formaty 3D nie odtwarzają semantyki projektu. Eksport 3D domyślnie zamyka fronty.
+6. Własny preset zachowuje parametry typu; można go dodać, usunąć, importować i eksportować. W projekcie docelowym muszą istnieć wskazane materiały. Zapisany preset przetrwa odświeżenie przeglądarki.
+
+Zmiany projektu zapisują się automatycznie po 350 ms. „Zapisz lokalnie” zapisuje od razu. Pamięć jest związana z przeglądarką i adresem witryny; JSON jest przenośną kopią zapasową. Historia do 100 operacji działa w bieżącej sesji i nie jest zapisywana po odświeżeniu. Błędy pamięci lokalnej są sygnalizowane; eksport pliku nadal działa.
+
+## Testy i pomiary
+
+```sh
+npm run schema
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+npm run e2e
+npm run measure
+```
+
+Na Linuxie instalacja przeglądarki na potrzeby CI: `npx playwright install --with-deps chromium`. Testy E2E uruchamiają zbudowaną aplikację przez `preview`. GitHub Actions wykonuje komplet kontroli bez sekretów i bez wdrożenia. Schematy są generowane z Zod; CI odrzuca rozbieżność plików publikowanych i generatora. `npm run measure` mierzy silnik dla 1000 części i początkowy JS gzip. Test przeglądarkowy zapisuje pomiar 60 klatek interakcji i informacje o rendererze. Wynik sprzętowy 30 FPS wymaga weryfikacji na docelowym komputerze z akceleracją.
+
+## Architektura i API
+
+- `src/domain` — zamknięte schematy Zod, typy, limity i reguły walidacji.
+- `src/engine` — czysty TypeScript: geometria, stabilne ID, formatki i transformacje; bez DOM, Three i React.
+- `src/library` — centralny rejestr typów, parametry, definicje formularzy i materiały.
+- `src/api` — wspólne komendy i zapytania, transakcje, undo/redo, import, prompt GPT i zapis lokalny.
+- `src/render`, `src/export`, `src/ui` — adaptery 3D, eksportery i polski interfejs.
+- `public/schema/*.v1.json` — JSON Schema 2020-12 projektu, komend i presetów.
+
+Publiczny punkt wejścia TypeScript: `import { createApi } from './src/api'`. W konsoli aplikacji ta sama instancja jest dostępna jako `window.gptmeble`. Kontrakt funkcji ma wersję `1.0.0`, dane `schemaVersion: 1`, aplikacja `0.1.0-alpha`. Przyszłe REST/MCP mogą wywoływać tę samą fasadę; alfa nie uruchamia serwera API.
+
+Dokumentacja: [architektura](docs/ARCHITECTURE.md), [API i geometria](docs/API.md), [kryteria alfa](docs/ALPHA.md), [decyzje](docs/DECISIONS.md), [raport wykonania i ograniczenia](docs/IMPLEMENTATION_REPORT.md), [instrukcje agentów](AGENTS.md).
+
+Alfa generuje nominalne wymiary płyt, bez korekty na okleiny, wierceń, kontroli kolizji, doboru okuć, CNC i certyfikacji konstrukcji. Projekt przed wykonaniem wymaga sprawdzenia. Tekstury producentów, STEP/DXF/PDF, nesting, HTTP/MCP i integracja analizy obrazu w aplikacji pozostają poza zakresem.
