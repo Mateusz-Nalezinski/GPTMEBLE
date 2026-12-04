@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "units": "mm",
+  "id": "demo",
+  "name": "Szafa demonstracyjna",
+  "materials": [
+    {
+      "id": "white",
+      "name": "Biała płyta",
+      "color": "#f5f5f0"
+    },
+    {
+      "id": "cream",
+      "name": "Kremowy front",
+      "color": "#e5d9c4"
+    },
+    {
+      "id": "hdf",
+      "name": "HDF",
+      "color": "#d5c6af"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cabinet-1",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 900,
+        "height": 2100,
+        "depth": 400,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 5,
+        "doorCount": 2,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "cream",
+        "backMaterialId": "hdf"
+      }
+    }
+  ],
+  "assumptions": []
+}
