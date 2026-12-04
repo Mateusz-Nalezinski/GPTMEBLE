@@ -1,0 +1,25 @@
+# Produkt i architektura
+## Wizja
+Zwykły Kowalski wysyła wizualizację, zdjęcie, opis lub szkic do swojego ChatGPT, przekazuje mu specyfikację GPTMEBLE i otrzymuje deklaratywny JSON, który wkleja/importuje w aplikacji. Może poprawić wymiary, otworzyć drzwi, dodać półki i eksportować wynik. Nie potrzebuje API OpenAI. Docelowo także własne biblioteki, bezpośrednia integracja HTTP/MCP (zależna od możliwości klienta AI), projekty DIY, rysunki, montaż i rozkrój. Obraz bez wymiarów nie jest dokumentacją produkcyjną.
+## Stack proponowany dla alfa
+Vite + React + TypeScript strict, Three.js bezpośrednio przez adapter (OrbitControls, GLTFExporter, OBJExporter); CSS bez ciężkiego frameworka; Zod do walidacji runtime i generowania/utrzymania JSON Schema 2020-12 (test zgodności); Vitest, Playwright, ESLint. Stan projektu przez prosty reducer/command store; bez Redux na start. Node LTS zgodny z wybranymi wersjami, lockfile. Nie dodawać React Three Fiber, silnika CAD, Pythona, bazy ani backendu bez potrzeby. IndexedDB docelowo dla projektów i tekstur; alfa zapis lokalny małych JSON z obsługą błędów limitu. Statyczny hosting, wszystkie zasoby lokalne, brak obowiązkowych usług sieciowych. Wersje zależności wybierz aktualne kompatybilne stabilne i przypnij.
+## Moduły
+- src/domain: typy, jednostki, schematy, walidacja, migracje.
+- src/engine: czyste generatory, pozycje, części, transformacje, reguły, BOM; bez React/Three/DOM.
+- src/library: rejestr typów, definicje parametrów i materiałów, wbudowane przykłady, bezpieczne własne presety.
+- src/api: fasada command/query, import/export JSON, diagnostyka, historia, publiczna wersjonowana specyfikacja.
+- src/render: adapter Three.js, picking, kamera, animacje, materiały i UV.
+- src/ui: toolbar, viewport, drzewo, inspektor, biblioteka, lista formatek, import GPT.
+- src/export: JSON, CSV, GLB, OBJ; później SVG/DXF, PDF, STEP przez osobny adapter CAD.
+- tests, examples, public/schema, docs.
+## Model
+Project -> instances (typ + wersja + parametry + transformacja) -> deterministyczne części (płyty, okucia itd.) -> renderer/BOM. Źródłem prawdy jest projekt, nie mesh. Stabilne ID części (instanceId/role/index). Wymiary zewnętrzne, grubość, szczeliny, HDF, obrzeża, kierunek słojów, cokoły, półki, fronty, materiały. Oś zawiasu i zakres ruchu jako dane; otwarcie widoku nie zmienia formatek. W przyszłości podzespoły, złącza, wiercenia, relacje, zależności bez cykli. Nie wykonuj obcych skryptów w bibliotece; własne presety JSON, nowe generatory jako zaufane moduły kodu.
+## UX i wydajność
+Polski interfejs: centralny widok 3D, biblioteka po lewej, parametry po prawej, góra import/zapis/eksport/undo. Domyślna szafka od razu; edycja na żywo, zaznaczenie elementu, widok przód/bok/góra/izometria, fit, orbit/pan/zoom, otwórz/zamknij fronty. Bez wymogu znajomości CAD. Jedna akcja importu JSON (wklej lub plik), podgląd błędów i założeń przed zatwierdzeniem. Render na żądanie z wyjątkiem animacji, cache/reuse geometrii i materiałów, dispose zasobów, limit DPR, brak ciężkich tekstur i efektów. Cel pomiarowy alfa: 1000 prostych płyt, interakcja >=30 FPS na typowym komputerze z akceleracją; pomiar opisać wraz ze sprzętem, nie obiecywać bez testu. Cel JS <=500 KiB gzip początkowego ładowania, eksportery lazy.
+## Produkcja i dalszy rozwój
+Lista formatek: ID, nazwa, ilość, długość/szerokość/grubość, materiał, kierunek słojów, okleiny czterech krawędzi. Alfa wymiary nominalne bez korekty pod grubość obrzeża, wyraźnie oznaczone; brak certyfikacji konstrukcji i wierceń. GLB zachowuje wygląd, OBJ alfa geometria bez MTL (ograniczenie standardowego eksportera), JSON zachowuje parametry. STEP, DXF, nesting, CNC, zaawansowane okucia, instrukcje montażu i własne typy parametryczne później. Docelowe HTTP/MCP tylko cienkie adaptery wspólnego API, z autoryzacją i zgodą na zmiany. Nie wymagać dostępu do MCP w zwykłym ChatGPT.
+## Źródła techniczne
+https://vite.dev/guide/
+https://threejs.org/docs/pages/GLTFExporter.html
+https://threejs.org/docs/pages/OBJExporter.html
+https://modelcontextprotocol.io/
