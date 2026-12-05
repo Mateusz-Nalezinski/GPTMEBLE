@@ -203,5 +203,19 @@ Punkt wznowienia: uzyskać wskazane dane producenta lub protokół pomiaru, uzup
 wersjonowane konfiguracje i kwalifikację połączeń; E2 następnie wiąże istniejące5
 płyt z pionowymi bazami prowadnic, zewnętrznym frontem, operacjami i mechaniką,
 dopiero potem publicznym zapisem/UI. Bez drugiego generatora i bez kolejnego labu.
-Nie scalać automatycznie. Hash implementacji i odsyłacz do nowego PR zostaną
-dopisane po utworzeniu commita; ten wpis nie twierdzi, że push już wykonano.
+Nie scalać automatycznie.
+
+Implementacja: `30d26fc52f7302ca6108444f0bb9b1fd1547a6bf`, wysłana na origin.
+Osobny [PR#9](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/9), baza
+`feat/cabinet-functional-core`, pozostaje zależny od otwartego PR#8. Po commicie
+ponowiono `npm run schema`: pusty diff (kontrola odtwarzalności PASS).
+Na końcowym buildzie ponowiono główny nowy przepływ przeglądarkowy:1/1 PASS;
+obejrzano zrzut edytora/rysunku, bez błędów układu. Dodatkowy pomiar starego
+katalogu95: load46,144/150,934 ms, resize0,736/1,723 ms,
+index0,003/0,012 ms, SVG0,253/0,656 ms (mediana/p95). To lokalny pomiar Node,
+nie porównywalna kwalifikacja GPU lub danych produkcyjnych.
+
+[GitHub Actions dla implementacji](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47566290508)
+uruchomiono; wynik zdalny jest niezależny od powyższych kontroli lokalnych.
+Aktualny wynik każdej rewizji znajduje się w
+[Checks PR#9](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/9/checks).
