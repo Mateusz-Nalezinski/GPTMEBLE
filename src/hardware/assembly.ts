@@ -1,3 +1,4 @@
+import { resolveHingeFit } from "./hinge-fit";
 import {
   generateResolvedCabinet,
   type ResolvedCabinet,
@@ -126,6 +127,7 @@ export function resolveHardware(
   cabinet: ResolvedCabinet,
   input: unknown,
   library = gtvLibrary,
+  preparedParts?: Part[],
 ): Assembly {
   const cached = loadedLibraries.get(library);
   if (cached) library = cached;
@@ -137,7 +139,7 @@ export function resolveHardware(
   const plan = hardwarePlanSchema.parse(input);
   if (plan.cabinetId !== cabinet.id)
     throw new Error("Plan wskazuje inną szafkę.");
-  const parts = generateResolvedCabinet(cabinet),
+  const parts = preparedParts ?? generateResolvedCabinet(cabinet),
     visual: MountedPrimitive[] = [],
     colliders: MountedCollider[] = [],
     operations: Operation[] = [],
@@ -238,10 +240,8 @@ export function resolveHardware(
         );
       if (motions.some((m) => m.partIds.includes(door.id)))
         throw new Error("Front ma już przypisaną mechanikę.");
-      const actualOverlay =
-        intent.hand === "left"
-          ? side.position[0] + side.thickness - door.position[0]
-          : door.position[0] + door.width - side.position[0];
+      const { actualOverlay, edgeK, d, depth, setback, plateHeight } =
+        resolveHingeFit(p, door, side, intent.hand);
       if (
         intent.overlay !== undefined &&
         Math.abs(intent.overlay - actualOverlay) > 1e-6
@@ -249,33 +249,11 @@ export function resolveHardware(
         throw new Error(
           "Nałożenie intencji jest sprzeczne z rzeczywistym położeniem frontu.",
         );
-      const table = valueOf(p.profile.overlayTable),
-        row = table?.find((r) => Math.abs(r.overlay - actualOverlay) < 1e-6),
-        edgeK = row && valueOf(row.k);
-      if (edgeK === undefined)
-        throw new Error(
-          "Brak potwierdzonego K dla tego nałożenia. Silnik nie interpoluje pustych komórek tabeli NF/K.",
-        );
       if (
         intent.k !== undefined &&
         (valueOf(intent.k) === undefined || valueOf(intent.k) !== edgeK)
       )
         throw new Error("K niezgodne z kartą techniczną.");
-      const thickness = valueOf(p.boardThickness);
-      if (p.boardThicknessScope !== "front")
-        throw new Error(
-          "Zakres grubości nie potwierdza zastosowania do frontu.",
-        );
-      if (
-        !thickness ||
-        door.thickness < thickness.min ||
-        door.thickness > thickness.max
-      )
-        throw new Error("Grubość frontu poza potwierdzonym zakresem.");
-      const d = required(p.profile.cupDiameter, "cupDiameter"),
-        depth = required(p.profile.cupDepth, "cupDepth"),
-        setback = required(p.profile.plateSetback, "plateSetback"),
-        plateHeight = required(p.profile.plateHeight, "plateHeight");
       const source = p.profile.cupDiameter.sources;
       const hand = intent.hand === "left" ? 1 : -1,
         cupX =

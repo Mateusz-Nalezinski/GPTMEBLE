@@ -21,7 +21,8 @@ jobs:
       - run: git ls-files --error-unmatch benchmarks/testing/cases.v1.json benchmarks/testing/manifest.json benchmarks/testing/history.schema.json public/testing-assets/sketch.png public/testing-assets/raster-sources.json docs/TEST_CASES.md
       - run: git ls-files --error-unmatch public/hardware/gtv.v1.json public/hardware/AI_GUIDE.md public/hardware/library.v1.schema.json public/hardware/model.v1.schema.json public/hardware/plan.v1.schema.json docs/hardware/MISSING_DATA.md docs/hardware/catalogue-audit.json examples/hardware/front.plan.v1.json
       - run: git ls-files --error-unmatch public/hardware/gtv.v2.json public/hardware/index.v2.json public/hardware/catalogue.v2.schema.json public/hardware/operation.v2.schema.json public/hardware/plan.v2.schema.json public/hardware/drawing.v1.schema.json docs/hardware/CATALOGUE_COMPLETENESS.md examples/hardware/drawings/edge-drill.svg public/hardware/ai/knob.md
-      - run: git diff --exit-code public/hardware examples/hardware docs/hardware/MISSING_DATA.md docs/hardware/CATALOGUE_COMPLETENESS.md public/schema public/testing-assets docs/CHATGPT_PROMPT.txt docs/AI_CONTRACT.md docs/TEST_CASES.md benchmarks
+      - run: git ls-files --error-unmatch public/schema/project.v2.json public/schema/command.v2.json docs/AI_CONTRACT_V2.md examples/cabinet-equipment.v2.json
+      - run: git diff --exit-code public/hardware examples/hardware examples/cabinet-equipment.v2.json docs/hardware/MISSING_DATA.md docs/hardware/CATALOGUE_COMPLETENESS.md public/schema public/testing-assets docs/CHATGPT_PROMPT.txt docs/AI_CONTRACT.md docs/AI_CONTRACT_V2.md docs/TEST_CASES.md benchmarks
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

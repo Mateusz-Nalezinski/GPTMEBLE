@@ -9,6 +9,10 @@ export class ViewportController {
   private camera = new THREE.PerspectiveCamera(38, 1, 0.01, 1000);
   private controls: OrbitControls;
   private model: ReturnType<typeof createModel> | null = null;
+  private equipment: ReturnType<
+    typeof import("./equipment").createEquipmentLayer
+  > | null = null;
+  private project: Project | null = null;
   private helper: THREE.BoxHelper | null = null;
   private grid = new THREE.GridHelper(20, 80, "#bac8c0", "#dce3dd");
   private axes = new THREE.AxesHelper(0.5);
@@ -98,6 +102,9 @@ export class ViewportController {
     }
   };
   setProject(project: Project) {
+    this.project = project;
+    this.equipment?.dispose();
+    this.equipment = null;
     const first = !this.model;
     const identity = `${project.id}:${project.objects.map((o) => o.id).join("|")}`;
     const refit = !this.model || identity !== this.sceneIdentity;
@@ -112,6 +119,23 @@ export class ViewportController {
     this.select(this.selectedId);
     if (refit) this.view(first ? "iso" : undefined);
     else this.draw();
+  }
+  async loadEquipment(project: Project) {
+    if (project.schemaVersion !== 2 || !project.equipment.length) return;
+    const [{ resolveProjectEquipment }, { createEquipmentLayer }] =
+      await Promise.all([
+        import("../engine/cabinet/equipment"),
+        import("./equipment"),
+      ]);
+    if (this.disposed || this.project !== project || !this.model) return;
+    this.equipment?.dispose();
+    const results = resolveProjectEquipment(project);
+    this.equipment = createEquipmentLayer(this.model, results);
+    this.equipment.setAngles(this.currentAngles);
+    this.draw();
+    return results
+      .filter((r) => r.technology.scene.motions.length > 0)
+      .map((r) => r.cabinetId);
   }
   select(id: string | null) {
     this.selectedId = id;
@@ -197,6 +221,7 @@ export class ViewportController {
       if (this.currentAngles[key] !== target) moving = true;
     }
     this.model?.setAngles(this.currentAngles);
+    this.equipment?.setAngles(this.currentAngles);
     this.draw();
     if (moving) this.frame = requestAnimationFrame(this.animate);
   };
@@ -206,6 +231,7 @@ export class ViewportController {
     this.resizeObserver.disconnect();
     this.controls.removeEventListener("change", this.draw);
     this.controls.dispose();
+    this.equipment?.dispose();
     this.model?.dispose();
     this.helper?.geometry.dispose();
     if (this.helper) (this.helper.material as THREE.Material).dispose();

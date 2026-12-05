@@ -37,3 +37,11 @@ https://modelcontextprotocol.io/
 ## Wewnętrzny Hardware Engine
 
 `src/hardware` udostępnia zamknięte schematy biblioteki, planu i operacji, `generateFamily`, `resolveHardware`, `poseAssembly`, `inspectMotionRange`, `inspectOperations`, `inspectMachining`, `checkFastening` i `checkCollisions`. To czysty TypeScript bez Three/DOM, komponowany z jednym generatorem cabinet P1. Adapter `src/render/hardware.ts` i opcjonalne `?hardwareLab=1` prezentują wynik. JSON projektu v1, jego komendy, historia i eksporty pozostają zgodne; plan hardwareSchemaVersion:1 nie jest akceptowany jako pole projektu. Szczegóły, ograniczenia i instrukcje: [Hardware Engine](hardware/HARDWARE_ENGINE.md), [GTV](hardware/GTV_CATALOG_ANALYSIS.md), [raport](hardware/IMPLEMENTATION_REPORT.md).
+# Integracja wyposażenia E1
+
+Aktualny przekrój i decyzje migracji opisuje [CABINET_E1.md](CABINET_E1.md).
+Jawna intencja projektu v2 → `resolveCabinetV1` → jeden generator części →
+`resolveCabinetEquipment` → istniejące technology v2, Drawing DTO i adapter 3D.
+Dobór i montaż korzystają ze wspólnego `resolveHingeFit`. UI używa tych samych
+transakcji co import JSON; niemutowalne wyniki są leniwie obliczane i cache'owane.
+Pełna hierarchia, szuflady i podstawy pozostają kolejnymi etapami planu.

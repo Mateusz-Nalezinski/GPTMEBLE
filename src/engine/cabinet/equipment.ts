@@ -1,0 +1,365 @@
+import type { FurnitureObject, Project } from "../../domain/schema";
+import {
+  resolveDoorSettings,
+  cabinetEquipmentSchema,
+  type CabinetEquipment,
+  type EquipmentChoice,
+} from "../../domain/equipment";
+import { generateResolvedCabinet } from "./generate";
+import { resolveCabinetV1 } from "./adapter-v1";
+import { resolveHingeFit } from "../../hardware/hinge-fit";
+import {
+  loadCatalogue,
+  type HardwareCatalogue,
+} from "../../hardware/catalogue/library";
+import { gtvCatalogueInput } from "../../hardware/catalogue/gtv";
+import { resolveTechnology } from "../../hardware/technology/resolve";
+import type { HardwarePlanV2 } from "../../hardware/technology/plan";
+import { valueOf, type Product } from "../../hardware/schema";
+import type { Part } from "../parts";
+import { freezeDeep } from "./model";
+import { BASIC_DOOR_POLICY } from "../../domain/equipment-policy";
+
+let catalogue: HardwareCatalogue | undefined;
+export const equipmentCatalogue = () =>
+  (catalogue ??= loadCatalogue(gtvCatalogueInput()));
+export interface EquipmentRequirement {
+  id: string;
+  componentId: string;
+  role: "hinges" | "handle" | "fastenings" | "shelf-support" | "carcass-joints";
+  status: "resolved" | "unknown" | "disabled" | "incompatible";
+  message: string;
+}
+export interface CabinetComponent {
+  id: string;
+  parentId: string;
+  kind: "door" | "shelf" | "carcass";
+  partIds: string[];
+  settings?: ReturnType<typeof resolveDoorSettings>;
+}
+type Cabinet = Extract<FurnitureObject, { type: "cabinet.basic" }>;
+const ref = (p: Product) => ({
+  manufacturer: p.manufacturer,
+  sku: p.sku,
+  version: p.version,
+});
+const message = (e: unknown) =>
+  e instanceof Error ? e.message : "Nieprawidłowe wyposażenie.";
+
+/** One cabinet, one set of plates, then equipment/operations derived from those plates. */
+export function resolveCabinetEquipment(
+  object: Cabinet,
+  rawEquipment: CabinetEquipment,
+  library = equipmentCatalogue(),
+) {
+  const equipment = cabinetEquipmentSchema.parse(rawEquipment);
+  if (equipment.cabinetId !== object.id)
+    throw new Error("Wyposażenie wskazuje inną szafkę.");
+  if (library.data.version !== equipment.catalogueVersion)
+    throw new Error(
+      "Wersja biblioteki nie odpowiada zapisanej intencji wyposażenia.",
+    );
+  const cabinet = resolveCabinetV1(object);
+  const parts = generateResolvedCabinet(cabinet);
+  const requirements: EquipmentRequirement[] = [];
+  const components: CabinetComponent[] = [];
+  const plan: HardwarePlanV2 = {
+    hardwareSchemaVersion: 2,
+    cabinetId: cabinet.id,
+    legacyIntents: [],
+    mounts: [],
+    workshopOperations: [],
+  };
+  const need = (
+    componentId: string,
+    role: EquipmentRequirement["role"],
+    status: EquipmentRequirement["status"],
+    text: string,
+  ) => {
+    requirements.push({
+      id: `${componentId}/${role}`,
+      componentId,
+      role,
+      status,
+      message: text,
+    });
+  };
+  function choose(
+    choice: EquipmentChoice,
+    family: Product["family"],
+    fit: (p: Product) => void,
+  ) {
+    if (choice.mode === "none" || choice.mode === "generic") return undefined;
+    const products =
+      choice.mode === "manual"
+        ? [library.get(choice.product).legacy]
+        : library.legacy.products.filter((p) => p.family === family);
+    const failures: string[] = [];
+    for (const product of products) {
+      if (!product || product.family !== family) {
+        failures.push("Niezgodna rodzina produktu.");
+        continue;
+      }
+      try {
+        if (!library.get(ref(product)).readiness.visual)
+          throw new Error("Niekompletne dane geometrii montażowej produktu.");
+        fit(product);
+        return product;
+      } catch (e) {
+        failures.push(message(e));
+      }
+    }
+    throw new Error(
+      choice.mode === "manual"
+        ? (failures[0] ?? "Brak obsługi wskazanego produktu.")
+        : `Brak potwierdzonego automatycznego doboru. ${failures[0] ?? "Brak profilu rodziny."}`,
+    );
+  }
+  function resolveChoice(
+    componentId: string,
+    role: "hinges" | "handle",
+    choice: EquipmentChoice,
+    family: Product["family"],
+    fit: (p: Product) => void,
+  ) {
+    try {
+      const selected = choose(choice, family, fit);
+      need(
+        componentId,
+        role,
+        selected ? "resolved" : choice.mode === "none" ? "disabled" : "unknown",
+        selected
+          ? `${selected.manufacturer} ${selected.sku}@${selected.version}: pozycjonowanie; nie jest to zatwierdzenie wykonawcze.`
+          : choice.mode === "none"
+            ? "Jawnie wyłączono wyposażenie; wymaganie konstrukcyjne wymaga decyzji użytkownika."
+            : "Tryb ogólny: brak potwierdzonego SKU, geometrii montażu i wierceń.",
+      );
+      return selected;
+    } catch (e) {
+      need(componentId, role, "incompatible", message(e));
+      return undefined;
+    }
+  }
+  const doors = parts.filter((p) => p.role === "door");
+  for (const [index, door] of doors.entries()) {
+    const componentId = `${door.id}/component`;
+    const settings = resolveDoorSettings(equipment, door.id);
+    components.push({
+      id: componentId,
+      parentId: cabinet.id,
+      kind: "door",
+      partIds: [door.id],
+      settings,
+    });
+    const hand = index === 0 ? "left" : "right";
+    const side = parts.find((p) => p.role === `side-${hand}`)!;
+    // Workshop positioning policy, not manufacturer capacity certification.
+    const margin = Math.min(
+      BASIC_DOOR_POLICY.hingeEndInsetMm,
+      door.height * BASIC_DOOR_POLICY.shortDoorInsetFraction,
+    );
+    const mounts = Array.from({ length: settings.hingeCount }, (_, i) => ({
+      key:
+        i === 0
+          ? "lower"
+          : i === settings.hingeCount - 1
+            ? "upper"
+            : `middle-${i}`,
+      y:
+        door.position[1] +
+        margin +
+        ((door.height - 2 * margin) * i) / (settings.hingeCount - 1),
+    }));
+    const hinge = resolveChoice(
+      componentId,
+      "hinges",
+      settings.hinges,
+      "hinge.cup",
+      (p) => {
+        const fit = resolveHingeFit(p, door, side, hand);
+        if (margin < fit.d / 2 || mounts[1].y - mounts[0].y < fit.d)
+          throw new Error("Puszki zawiasów nie mieszczą się na froncie.");
+      },
+    );
+    if (hinge)
+      plan.legacyIntents.push({
+        id: `door-${index}-hinges`,
+        kind: "hinge",
+        product: ref(hinge),
+        sectionId: "root",
+        doorId: door.id,
+        sideId: side.id,
+        hand,
+        mounts,
+      });
+    const handle = resolveChoice(
+      componentId,
+      "handle",
+      settings.handle,
+      "handle.bar",
+      (p) => {
+        if (p.family !== "handle.bar")
+          throw new Error("Niezgodna rodzina uchwytu.");
+        const pitch = valueOf(p.profile.pitch);
+        const length = valueOf(p.dimensions.drawing.length),
+          width = valueOf(p.dimensions.drawing.width);
+        if (
+          pitch === undefined ||
+          length === undefined ||
+          width === undefined ||
+          length > door.height ||
+          width / 2 > BASIC_DOOR_POLICY.handleEdgeInsetMm ||
+          pitch >= door.height ||
+          door.width < 2 * BASIC_DOOR_POLICY.handleEdgeInsetMm
+        )
+          throw new Error(
+            "Brak miejsca na pionowy uchwyt o potwierdzonym rozstawie.",
+          );
+      },
+    );
+    if (handle)
+      plan.legacyIntents.push({
+        id: `door-${index}-handle`,
+        kind: "handle",
+        product: ref(handle),
+        sectionId: "root",
+        partId: door.id,
+        center: [
+          hand === "left"
+            ? door.width - BASIC_DOOR_POLICY.handleEdgeInsetMm
+            : BASIC_DOOR_POLICY.handleEdgeInsetMm,
+          door.height / 2,
+        ],
+        orientation: "vertical",
+      });
+    if (hinge || handle)
+      need(
+        componentId,
+        "fastenings",
+        "unknown",
+        "Długości śrub, piloty i nośność wymagają potwierdzonych danych. Liczba i pozycje zawiasów to reguła układu basic-door@1, bez potwierdzenia obciążenia.",
+      );
+  }
+  for (const part of parts.filter((p) => p.role === "shelf")) {
+    const id = `${part.id}/component`;
+    components.push({
+      id,
+      parentId: cabinet.id,
+      kind: "shelf",
+      partIds: [part.id],
+    });
+    need(
+      id,
+      "shelf-support",
+      "unknown",
+      "Geometria półki istnieje; sposób podparcia i mocowania nie jest jeszcze rozwiązany automatycznie.",
+    );
+  }
+  const carcassId = `${cabinet.id}/carcass`;
+  components.push({
+    id: carcassId,
+    parentId: cabinet.id,
+    kind: "carcass",
+    partIds: parts
+      .filter((p) => !["door", "shelf"].includes(p.role))
+      .map((p) => p.id),
+  });
+  need(
+    carcassId,
+    "carcass-joints",
+    "unknown",
+    "Połączenia korpusu nie zostały automatycznie zatwierdzone.",
+  );
+  const technology = resolveTechnology(cabinet, plan, library, parts);
+  // The chosen layout is a workshop design decision, not a manufacturer hole position.
+  for (const op of technology.operations) {
+    op.authority = "workshop";
+    op.sources = [...new Set([...op.sources, BASIC_DOOR_POLICY.sourceId])];
+    for (const fact of [op.uv, op.entry])
+      if (fact.state === "known") {
+        fact.sources = [
+          ...new Set([...fact.sources, BASIC_DOOR_POLICY.sourceId]),
+        ];
+        fact.note +=
+          " Rozmieszczenie według jawnej reguły basic-door@1; bez kwalifikacji nośności.";
+      }
+  }
+  const hardware = new Map<
+    string,
+    { product: ReturnType<typeof ref>; instances: number; intentIds: string[] }
+  >();
+  for (const intent of plan.legacyIntents) {
+    const key = `${intent.product.manufacturer}/${intent.product.sku}@${intent.product.version}`;
+    const row = hardware.get(key) ?? {
+      product: intent.product,
+      instances: 0,
+      intentIds: [],
+    };
+    row.instances +=
+      intent.kind === "hinge"
+        ? intent.mounts.length
+        : intent.kind === "slide"
+          ? 2
+          : 1;
+    row.intentIds.push(intent.id);
+    hardware.set(key, row);
+  }
+  const billOfMaterials = {
+    hardware: [...hardware.values()],
+    fastenings: technology.fastenings.flatMap((f) =>
+      f.requirements.map((requirement) => ({
+        intentId: f.hardwareId,
+        role: requirement.role,
+        quantity:
+          valueOf(requirement.quantity) === undefined
+            ? null
+            : valueOf(requirement.quantity)! * f.instances,
+        requirement,
+      })),
+    ),
+    orderingReady: false as const,
+  };
+  return {
+    cabinetId: cabinet.id,
+    equipment,
+    components,
+    requirements,
+    parts,
+    technology,
+    billOfMaterials,
+    layoutPolicy: BASIC_DOOR_POLICY,
+    productionReady: false as const,
+  };
+}
+export type FunctionalCabinet = ReturnType<typeof resolveCabinetEquipment>;
+const cache = new WeakMap<object, FunctionalCabinet[]>();
+const deeplyFrozen = (value: unknown): boolean =>
+  !value ||
+  typeof value !== "object" ||
+  (Object.isFrozen(value) && Object.values(value).every(deeplyFrozen));
+/** Frozen API snapshots may be cached; mutable caller input is recalculated. */
+export function resolveProjectEquipment(project: Project): FunctionalCabinet[] {
+  if (project.schemaVersion !== 2) return [];
+  const cached = cache.get(project);
+  if (cached) return cached;
+  const results = project.equipment.map((equipment) => {
+    const cabinet = project.objects.find(
+      (o): o is Cabinet =>
+        o.id === equipment.cabinetId && o.type === "cabinet.basic",
+    );
+    if (!cabinet) throw new Error("Brak szafki dla wyposażenia.");
+    return resolveCabinetEquipment(cabinet, equipment);
+  });
+  if (deeplyFrozen(project)) {
+    freezeDeep(results);
+    cache.set(project, results);
+  }
+  return results;
+}
+export function componentForPart(
+  result: FunctionalCabinet,
+  part: Part | string,
+) {
+  const id = typeof part === "string" ? part : part.id;
+  return result.components.find((c) => c.partIds.includes(id));
+}

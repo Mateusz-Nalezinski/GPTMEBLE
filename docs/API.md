@@ -122,3 +122,13 @@ Zwrócone przez model `{status:'unsupported',features:[...],reason}` lub `{statu
 ## Wewnętrzne API okuć — osobny kontrakt
 
 `src/hardware` udostępnia zamknięte schematy biblioteki, planu i operacji, `generateFamily`, `resolveHardware`, `poseAssembly`, `inspectMotionRange`, `inspectOperations`, `inspectMachining`, `checkFastening` i `checkCollisions`. To czysty TypeScript bez Three/DOM, komponowany z jednym generatorem cabinet P1. Adapter `src/render/hardware.ts` i opcjonalne `?hardwareLab=1` prezentują wynik. JSON projektu v1, jego komendy, historia i eksporty pozostają zgodne; plan hardwareSchemaVersion:1 nie jest akceptowany jako pole projektu. Szczegóły, ograniczenia i instrukcje: [Hardware Engine](hardware/HARDWARE_ENGINE.md), [GTV](hardware/GTV_CATALOG_ANALYSIS.md), [raport](hardware/IMPLEMENTATION_REPORT.md).
+# Rozszerzenie E1 — jawny projekt v2
+
+Dotychczasowy kontrakt v1 opisany poniżej pozostaje obsługiwany i zamrożony.
+Wyposażenie w głównym edytorze używa jawnego projektu v2 i nowych komend:
+[CABINET_E1.md](CABINET_E1.md). Schematy wejścia:
+`public/schema/project.v2.json`, `public/schema/command.v2.json`;
+przykład `examples/cabinet-equipment.v2.json`. `validateProject`/`parseProject`
+pozostają walidatorami v1; aplikacja korzysta z `validateSupportedProject`/
+`parseSupportedProject`. `api.getSchemaV2()`, `previewUpgradeV2()` i
+`resolveEquipment(cabinetId)` udostępniają nowy zakres bez backendu.

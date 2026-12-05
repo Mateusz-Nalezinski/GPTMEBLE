@@ -1269,3 +1269,39 @@ td strong {
     font-size: 17px;
   }
 }
+/* Optional main-editor equipment inspector, loaded only when requested. */
+.cabinet-equipment {
+  margin-top: 16px;
+  font-size: 12px;
+}
+.cabinet-equipment p,
+.cabinet-equipment li {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.cabinet-equipment details {
+  margin: 12px 0;
+}
+.component-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.component-list button {
+  padding: 6px 9px;
+}
+.equipment-requirements {
+  padding-left: 18px;
+}
+.equipment-requirements li {
+  margin: 8px 0;
+}
+.equipment-requirements [data-status="incompatible"] {
+  color: #983d28;
+}
+.sheet-preview {
+  width: 100%;
+  background: white;
+  border: 1px solid #d5ddd6;
+}

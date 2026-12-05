@@ -4,6 +4,12 @@ Lekki, lokalny projektant mebli parametrycznych. Od opisu, szkicu lub zdjęcia p
 
 Aktualny kierunek rozwoju: **jeden uniwersalny generator szafki**. Wdrożony rdzeń P1 zawiera `ResolvedCabinet`, dziedziczenie, wersjonowane profile, stabilne klucze i adapter v1. Szafki podblatowe, wiszące, słupki, komody, regały i szafy są konfiguracjami tego samego generatora. UI i publiczny format projektów zachowują zgodność z alfą. Witryny i nowe moduły konstrukcyjne pozostają dalszym etapem. Stoły, krzesła, łóżka i inne kategorie nie są rozwijane.
 
+Rozwój według [MASTER_PLAN](docs/MASTER_PLAN.md): [stan realizacji](docs/IMPLEMENTATION_STATUS.md).
+Pierwsza integracja **E1 PARTIAL** dodaje w głównym edytorze wyposażenie drzwi,
+rysunki i jawny zapis projektu v2, zachowując v1. [Instrukcja i ograniczenia](docs/CABINET_E1.md),
+[generowany kontrakt AI v2](docs/AI_CONTRACT_V2.md). Domyślne18/3 wymaga nadal
+potwierdzenia zgodnego zestawu zawiasów; nie deklarujemy kompletnego montażu produkcyjnego.
+
 ## Uruchomienie
 
 Wymagany Node.js **24 LTS** i npm (`.nvmrc` wskazuje 24). W Windows PowerShell, jeżeli polityka blokuje `npm.ps1`, użyj `npm.cmd` zamiast `npm`.

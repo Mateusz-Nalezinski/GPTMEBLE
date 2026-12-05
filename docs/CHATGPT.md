@@ -57,3 +57,8 @@ npm run schema
 ```
 
 Polecenie odtwarza `docs/AI_CONTRACT.md`, `docs/CHATGPT_PROMPT.txt`, schematy w `public/schema/` i materiały benchmarku. Po zmianie kontraktu lub rejestru typów zapisz te pliki razem z kodem w tym samym zadaniu i wypchnij commit. CI sprawdza zgodność generatora i wersjonowanych plików. Zasady pracy określa [AGENTS.md](../AGENTS.md), a pełny kontrakt [API.md](API.md).
+Wyposażenie w głównym edytorze korzysta z jawnego projektu v2:
+[instrukcja użycia](CABINET_E1.md), [generowana dokumentacja AI v2](AI_CONTRACT_V2.md).
+Główne przyciski kopiowania/pobierania dobierają instrukcję do wersji aktualnego
+projektu. Poniższa instrukcja v1 i historyczne benchmarki pozostają zachowane;
+nie rozszerzaj ich po cichu o pola okuć.

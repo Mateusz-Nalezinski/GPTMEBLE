@@ -20,3 +20,8 @@ Po implementacji otwórz PR z podsumowaniem. Zakres poza alfa: HTTP/MCP, wizja A
 
 ## Stan implementacji
 Etapy 1–6 mają implementację w gałęzi wersji `v0.1.0-alpha`. Szczegółowe faktyczne wyniki, ograniczenia i warunki pomiarów: [raport wykonania](IMPLEMENTATION_REPORT.md). Kontrakt funkcji i semantyka geometrii: [API](API.md); rozstrzygnięte drobne niejasności: [decyzje](DECISIONS.md). Cel >=30 FPS na komputerze z akceleracją pozostaje do weryfikacji sprzętowej; pomiar SwiftShader nie jest potwierdzeniem tego celu.
+Aktualny rozwój według [MASTER_PLAN](MASTER_PLAN.md): przekrój
+[E1 PARTIAL](CABINET_E1.md) integruje intencję wyposażenia i rysunki z głównym
+edytorem przez jawny projekt v2. Poniższe wymagania i zamrożony kontrakt v1
+pozostają obsługiwane. Stan bramek i wyniki kontroli są w
+[IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).

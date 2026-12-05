@@ -69,3 +69,7 @@ Dokumentacja AI, biblioteka, schematy, przykłady i raport braków: `npm run sch
 3. Rozszerzać rodziny etapami: inne K/H i mocowania zawiasów, pozostałe długości prowadnic, uchwyty/gałki, podpórki i złącza, nogi/zawieszki, push, prowadnice ukryte.
 4. Zaprojektować jawny publiczny kontrakt projektu v2 lub wersjonowaną komendę sidecar z historią i migracją. Nie doklejać pola do JSON v1.
 5. Osobny benchmark wizualny/pomiarowy kinematyki, kontrola wielu jednoczesnych ruchów i precyzyjniejsze bryły dla potwierdzonych przypadków. Oryginały modeli tylko z udokumentowaną zgodą redystrybucji.
+Integracja E1: [CABINET_E1.md](../CABINET_E1.md) opisuje jawny zapis intencji
+wyposażenia w projekcie v2, główny inspektor i istniejący viewport. Kontrakty
+sidecar v1/v2 i publiczny projekt v1 opisane poniżej pozostają obsługiwane.
+Reguła poglądowego rozmieszczenia ma własne źródło; nie zastępuje danych producenta.
