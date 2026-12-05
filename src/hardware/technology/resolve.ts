@@ -204,7 +204,8 @@ export function resolveTechnology(
       hardwareId: intent.id,
       instances:
         intent.kind === "row"
-          ? intent.count * intent.columns.length
+          ? (intent.occupiedRows?.length ?? intent.count) *
+            intent.columns.length
           : intent.kind === "joint"
             ? intent.stations.length
             : intent.kind === "undermount"
@@ -301,7 +302,8 @@ export function resolveTechnology(
             id = `${intent.id}/c${col}/r${row}`;
           for (const t of templates)
             addOp({ ...t, authority: "workshop" }, p, id, intent.face, uv);
-          place(entry, p, intent.face, uv, id);
+          if (!intent.occupiedRows || intent.occupiedRows.includes(row))
+            place(entry, p, intent.face, uv, id);
         }
       report(
         intent.id,

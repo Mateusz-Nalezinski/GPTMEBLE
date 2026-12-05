@@ -33,7 +33,20 @@ export function generateObject(object: FurnitureObject): Part[] {
   ];
 }
 export function generateParts(project: Project): Part[] {
-  return project.objects.flatMap(generateObject);
+  return project.objects.flatMap((object) => {
+    const equipment =
+      project.schemaVersion === 2
+        ? project.equipment.find((e) => e.cabinetId === object.id)
+        : undefined;
+    return object.type === "cabinet.basic" &&
+      equipment?.policy === "cabinet-core@1" &&
+      equipment.shelves?.kind === "adjustable"
+      ? generateResolvedCabinet(
+          resolveCabinetV1(object),
+          equipment.shelves.clearance,
+        )
+      : generateObject(object);
+  });
 }
 export function generateCutlist(project: Project): CutRow[] {
   return generateParts(project).map((part) => ({

@@ -109,8 +109,18 @@ export function generateFamily(product: Product): FamilyModel {
       );
     const setback = required(product.profile.plateSetback, "plateSetback"),
       platePitch = required(product.profile.platePitch, "platePitch");
-    for (const [i, z] of [setback, setback + platePitch].entries())
-      mount(`plate-pilot-${i}`, [0, 0, -z], [1, 0, 0], "pilot", source);
+    const platePoints: Vec[] =
+      product.profile.plateLayout === "cross"
+        ? [
+            [0, -platePitch / 2, -setback],
+            [0, platePitch / 2, -setback],
+          ]
+        : [
+            [0, 0, -setback],
+            [0, 0, -setback - platePitch],
+          ];
+    for (const [i, point] of platePoints.entries())
+      mount(`plate-pilot-${i}`, point, [1, 0, 0], "pilot", source);
     planes.push({
       key: "front-back",
       origin: known(

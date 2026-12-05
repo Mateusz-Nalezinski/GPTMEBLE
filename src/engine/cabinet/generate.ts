@@ -6,9 +6,20 @@ import { generateCrowns } from "./modules/crowns";
 import { generateShelves } from "./modules/shelves";
 import { generateBack } from "./modules/back";
 import { generateFronts } from "./modules/fronts";
+import { generateDrawerParts, type ResolvedDrawer } from "./modules/drawers";
 
 /** One pipeline for every cabinet profile and the v1 adapter; no rendering dependencies. */
-export function generateResolvedCabinet(cabinet: ResolvedCabinet): Part[] {
+export function generateResolvedCabinet(
+  cabinet: ResolvedCabinet,
+  shelfClearance = 0,
+  drawers: readonly ResolvedDrawer[] = [],
+): Part[] {
+  if (
+    !Number.isFinite(shelfClearance) ||
+    shelfClearance < 0 ||
+    2 * shelfClearance >= cabinet.metrics.innerWidth
+  )
+    throw new Error("Nieprawidłowy luz montażowy półki.");
   const parts: Part[] = [];
   const bindings = new Map(
     cabinet.bindings.map((b) => [`${b.role}/${b.index}`, b]),
@@ -22,6 +33,16 @@ export function generateResolvedCabinet(cabinet: ResolvedCabinet): Part[] {
       parts.push(
         createPart({
           ...geometry,
+          ...(role === "shelf"
+            ? {
+                width: geometry.width - 2 * shelfClearance,
+                position: [
+                  geometry.position[0] + shelfClearance,
+                  geometry.position[1],
+                  geometry.position[2],
+                ] as [number, number, number],
+              }
+            : {}),
           id: binding.id,
           objectId: cabinet.id,
           role,
@@ -41,5 +62,25 @@ export function generateResolvedCabinet(cabinet: ResolvedCabinet): Part[] {
     generateFronts,
   ])
     module(context);
+  if (new Set(drawers.map((d) => d.key)).size !== drawers.length)
+    throw new Error("Powtórzony klucz szuflady.");
+  for (const drawer of drawers) {
+    const added = generateDrawerParts(cabinet, drawer);
+    for (const a of added)
+      for (const b of parts)
+        if (
+          [0, 1, 2].every(
+            (axis) =>
+              Math.min(
+                a.position[axis] + a.size[axis],
+                b.position[axis] + b.size[axis],
+              ) -
+                Math.max(a.position[axis], b.position[axis]) >
+              1e-6,
+          )
+        )
+          throw new Error(`Szuflada koliduje z płytą ${b.id}.`);
+    parts.push(...added);
+  }
   return parts;
 }

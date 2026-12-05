@@ -43,6 +43,11 @@ export function resolveHingeFit(
     required(product.profile.cupPitch, "cupPitch") / 2,
   );
   if (depth >= door.thickness) throw new Error("Puszka przebija płytę.");
+  const platePitch = required(product.profile.platePitch, "platePitch");
+  const lastDepth =
+    setback + (product.profile.plateLayout === "cross" ? 0 : platePitch);
+  if (lastDepth >= side.width || setback <= 0)
+    throw new Error("Prowadnik nie mieści się na głębokości boku.");
   return {
     actualOverlay,
     edgeK,

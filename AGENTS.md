@@ -20,6 +20,15 @@ AI Testing Lab: przed zmianami przeczytaj docs/AI_TESTING.md, docs/TESTING_ARCHI
 
 ## Hardware Engine
 
+Kontynuacja E1: przed zmianami przeczytaj docs/CABINET_E1_CONSTRUCTION.md.
+basic-door@1 i katalog2.0.0 pozostają przypięte; cabinet-core@1 używa2.1.0.
+MR-TDL@2 ma nominalny styk derived, a nie zmierzone pasowanie. Nie zmieniaj
+NF/K FCHC090 w oparciu o podobny FCHC09. Nowe UI poprzedza komendę podglądem
+api.previewEquipment; stary podgląd nie może nadpisać nowszej rewizji.
+occupiedRows liczy tylko rzeczywiście obsadzone podpórki, nie każdy otwór.
+Drawer jest wewnętrznym przygotowaniem E2, bez zapisu projektu/UI/wierceń/ruchu;
+nie ogłaszaj go jako gotowej szuflady i nie dodawaj go do JSON bez jawnego kontraktu.
+
 Rozbudowa biblioteki: przeczytaj docs/hardware/TECHNOLOGY_V2.md i EXPANSION_REPORT.md. Katalog/produkt i plan/operacje v2 są jawnym sidecar; v1 pozostaje obsługiwany. Nie przenoś starych konwencji N do UVN v2 bez migrateOperationV1. Definicje w src/hardware/catalogue generują public/hardware/gtv.v2.json, index.v2.json, ai/*.md, CATALOGUE_COMPLETENESS.md oraz przykłady/SVG. Katalog walidujemy przy loadCatalogue, wpisy są zamrożone. Ruchome części otrzymują motionId istniejącego frontu. Unknown i konflikty nie mogą awansować do productionReady. Testy: test:hardware, tests/browser/technology.spec.ts, measure:hardware; zachowaj stare złote testy i archiwa AI.
 
 Przed zmianami okuć przeczytaj docs/hardware/HARDWARE_ENGINE.md, GTV_CATALOG_ANALYSIS.md i ADDING_PRODUCTS.md. Zachowuj jeden cabinet, publiczny JSON v1 i stare złote testy. Hardware to jawny osobny kontrakt v1, obecnie wewnętrzny; nie ogłaszaj planned jako implemented ani nie zapisuj go po cichu w projekcie. Każdy istotny parametr ma dowód/status lub unknown. Nie zgaduj pilotów, śrub, obciążeń ani rzeczywistej kinematyki. Profile SKU są wersjonowane, generator wspólny dla rodziny. Nie publikuj oryginałów PDF/STEP/OBJ bez potwierdzonej zgody redystrybucji. Obecny GTV PDF jest lokalnie ignorowany, ale jego hash/audyt i własny kod są w Git. Artefakty public/hardware, examples/hardware i docs/hardware/MISSING_DATA.md generuje npm run schema; pełna regresja obejmuje test:hardware i browser/hardware.spec.ts.

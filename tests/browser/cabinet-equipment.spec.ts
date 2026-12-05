@@ -42,14 +42,15 @@ test("opts in from the main editor, preserves v1 geometry and undoes migration a
   await page
     .getByRole("button", { name: "Włącz wyposażenie (projekt v2)" })
     .click();
+  await page
+    .getByRole("button", { name: "Zastosuj wyposażenie", exact: true })
+    .click();
   const panel = page.getByRole("region", { name: "Wyposażenie szafki" });
   await expect(panel).toBeVisible();
-  await expect(panel).toContainText(
-    "Brak potwierdzonego automatycznego doboru",
-  );
+  await expect(panel).toContainText("ZM-FCHC090BEO@1");
   await expect(
     page.getByRole("button", { name: "Otwórz fronty" }),
-  ).toBeDisabled();
+  ).toBeEnabled();
   const parts = await page.evaluate(() =>
     window.gptmeble.query({ op: "get_parts" }),
   );
@@ -158,6 +159,9 @@ test("edits one door override with history and checks the same motion range", as
   await panel
     .getByLabel("Uchwyt tych drzwi", { exact: true })
     .selectOption("none");
+  await panel
+    .getByRole("button", { name: "Zastosuj wyposażenie", exact: true })
+    .click();
   expect(
     await page.evaluate(() => {
       const p = window.gptmeble.getSnapshot().project;

@@ -1,3 +1,4 @@
+import { resolveBallSlideFit } from "./slide-fit";
 import { resolveHingeFit } from "./hinge-fit";
 import {
   generateResolvedCabinet,
@@ -317,7 +318,7 @@ export function resolveHardware(
                 source,
                 "Punkty rodziny względem puszki.",
               ),
-              u("Średnica pilotująca unknown."),
+              p.profile.cupPilotDiameter ?? u("Średnica pilotująca unknown."),
               u("Głębokość pilotująca unknown."),
               source,
             ),
@@ -338,12 +339,12 @@ export function resolveHardware(
               derived(
                 [
                   door.position[2] + pos[2] - side.position[2],
-                  mount.y - side.position[1],
+                  mount.y + pos[1] - side.position[1],
                 ],
                 source,
                 "Punkty rodziny od przedniej krawędzi boku w głąb.",
               ),
-              u("Średnica pilotująca unknown."),
+              p.profile.platePilotDiameter ?? u("Średnica pilotująca unknown."),
               u("Głębokość pilotująca unknown."),
               source,
             ),
@@ -457,31 +458,8 @@ export function resolveHardware(
         throw new Error("Intencja prowadnicy wymaga rodziny slide.ball.");
       const left = part(intent.leftId, "side-left"),
         right = part(intent.rightId, "side-right");
-      const clearance = required(p.profile.sideClearance, "sideClearance"),
-        railLength = required(p.dimensions.nominal.length, "length"),
-        railHeight = required(p.dimensions.drawing.height, "height");
-      const outerWidth = cabinet.metrics.innerWidth - 2 * clearance,
-        innerWidth = outerWidth - 2 * intent.drawerWall;
-      if (
-        innerWidth <= 0 ||
-        (valueOf(p.profile.maxWidthToLength) && outerWidth > railLength)
-      )
-        throw new Error(
-          "Szerokość szuflady przekracza dozwolony zakres prowadnicy.",
-        );
-      if (
-        intent.frontSetback + railLength > cabinet.metrics.bodyDepth ||
-        intent.height < left.position[1] ||
-        intent.height + Math.max(railHeight, intent.drawerHeight) >
-          cabinet.effective.height - cabinet.effective.thickness
-      )
-        throw new Error("Prowadnica lub szuflada nie mieści się w korpusie.");
-      const rear = valueOf(p.profile.rearClearance);
-      if (
-        rear !== undefined &&
-        intent.frontSetback + railLength + rear > cabinet.metrics.bodyDepth
-      )
-        throw new Error("Brak wymaganego luzu z tyłu.");
+      const { clearance, railLength, outerWidth, innerWidth } =
+        resolveBallSlideFit(cabinet, p, intent);
       const mechanics = family(p).mechanics;
       if (mechanics.kind !== "telescopic")
         throw new Error("Nieprawidłowa mechanika rodziny.");

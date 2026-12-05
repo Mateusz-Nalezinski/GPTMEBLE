@@ -16,6 +16,7 @@ import {
   type Validation,
 } from "../domain/schema";
 import { z } from "zod";
+import { cabinetEquipmentSchema } from "../domain/equipment";
 import type { FunctionalCabinet } from "../engine/cabinet/equipment";
 import { generateCutlist, generateParts } from "../engine";
 import {
@@ -250,7 +251,7 @@ export class ProjectApi {
   }
   getSchemaV2() {
     return {
-      apiVersion: "2.0.0-alpha",
+      apiVersion: "2.1.0-alpha",
       project: z.toJSONSchema(projectV2Schema, { io: "input" }),
       command: getCommandSchemaV2(),
     };
@@ -287,6 +288,60 @@ export class ProjectApi {
     } catch (e) {
       return this.fail(
         e instanceof Error ? e.message : "Błąd resolvera wyposażenia.",
+      );
+    }
+  }
+  /** Read-only preview uses the same validated intent and resolver as the command. */
+  async previewEquipment(input: unknown) {
+    const project = this.project,
+      revision = this.revision;
+    try {
+      const equipment = cabinetEquipmentSchema.parse(input);
+      const candidate = structuredClone(
+        project.schemaVersion === 2
+          ? project
+          : { ...project, schemaVersion: 2 as const, equipment: [] },
+      );
+      candidate.equipment = candidate.equipment.filter(
+        (e) => e.cabinetId !== equipment.cabinetId,
+      );
+      candidate.equipment.push(equipment);
+      const validation = validateSupportedProject(candidate);
+      if (!validation.ok) return validation;
+      const { resolveProjectEquipment } =
+        await import("../engine/cabinet/equipment");
+      const before = resolveProjectEquipment(project).find(
+        (r) => r.cabinetId === equipment.cabinetId,
+      );
+      const after = resolveProjectEquipment(validation.data).find(
+        (r) => r.cabinetId === equipment.cabinetId,
+      )!;
+      const oldParts = generateParts(project).filter(
+        (p) => p.objectId === equipment.cabinetId,
+      );
+      return {
+        ok: true as const,
+        revision,
+        warnings: [],
+        data: {
+          equipment,
+          before: before?.billOfMaterials.hardware ?? [],
+          after: after.billOfMaterials.hardware,
+          changedParts: after.parts
+            .filter((p) => {
+              const old = oldParts.find((o) => o.id === p.id);
+              return !old || JSON.stringify(old) !== JSON.stringify(p);
+            })
+            .map((p) => p.id),
+          operationsBefore: before?.technology.operations.length ?? 0,
+          operationsAfter: after.technology.operations.length,
+          requirements: after.requirements,
+          selections: after.selections,
+        },
+      };
+    } catch (e) {
+      return this.fail(
+        e instanceof Error ? e.message : "Błąd podglądu wyposażenia.",
       );
     }
   }

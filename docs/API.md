@@ -132,3 +132,10 @@ przykład `examples/cabinet-equipment.v2.json`. `validateProject`/`parseProject`
 pozostają walidatorami v1; aplikacja korzysta z `validateSupportedProject`/
 `parseSupportedProject`. `api.getSchemaV2()`, `previewUpgradeV2()` i
 `resolveEquipment(cabinetId)` udostępniają nowy zakres bez backendu.
+
+Kontynuacja [CABINET_E1_CONSTRUCTION.md](CABINET_E1_CONSTRUCTION.md):
+`api.previewEquipment(intent)` oblicza bez mutacji/historii wymagania, poprzedni
+i nowy BOM, zmienione części i liczbę operacji. Zwrócona rewizja musi odpowiadać
+projektowi przed zastosowaniem komendy. Nowe półki/połączenia wymagają jawnych
+`policy:"cabinet-core@1"`, `catalogueVersion:"2.1.0"`; starszy basic-door@1
+zachowuje2.0.0. Zapis Drawer nie jest jeszcze publiczną funkcją.

@@ -19,10 +19,17 @@ import { valueOf, type Product } from "../../hardware/schema";
 import type { Part } from "../parts";
 import { freezeDeep } from "./model";
 import { BASIC_DOOR_POLICY } from "../../domain/equipment-policy";
+import { CABINET_CORE_POLICY } from "../../domain/construction-policy";
+import { gtvCoreCatalogueInput } from "../../hardware/catalogue/gtv-core";
+import { selectEquipment, type SelectionTrace } from "./equipment-selection";
+import { resolveConstruction } from "./equipment-construction";
 
 let catalogue: HardwareCatalogue | undefined;
 export const equipmentCatalogue = () =>
   (catalogue ??= loadCatalogue(gtvCatalogueInput()));
+let coreCatalogue: HardwareCatalogue | undefined;
+export const coreEquipmentCatalogue = () =>
+  (coreCatalogue ??= loadCatalogue(gtvCoreCatalogueInput()));
 export interface EquipmentRequirement {
   id: string;
   componentId: string;
@@ -50,7 +57,9 @@ const message = (e: unknown) =>
 export function resolveCabinetEquipment(
   object: Cabinet,
   rawEquipment: CabinetEquipment,
-  library = equipmentCatalogue(),
+  library = rawEquipment.catalogueVersion === "2.1.0"
+    ? coreEquipmentCatalogue()
+    : equipmentCatalogue(),
 ) {
   const equipment = cabinetEquipmentSchema.parse(rawEquipment);
   if (equipment.cabinetId !== object.id)
@@ -59,9 +68,23 @@ export function resolveCabinetEquipment(
     throw new Error(
       "Wersja biblioteki nie odpowiada zapisanej intencji wyposażenia.",
     );
+  if (
+    (equipment.policy === "cabinet-core@1") !==
+    (equipment.catalogueVersion === "2.1.0")
+  )
+    throw new Error(
+      "Reguła cabinet-core@1 wymaga przypiętego katalogu2.1.0; basic-door@1 zachowuje2.0.0.",
+    );
   const cabinet = resolveCabinetV1(object);
-  const parts = generateResolvedCabinet(cabinet);
+  const parts = generateResolvedCabinet(
+    cabinet,
+    equipment.policy === "cabinet-core@1" &&
+      equipment.shelves?.kind === "adjustable"
+      ? equipment.shelves.clearance
+      : 0,
+  );
   const requirements: EquipmentRequirement[] = [];
+  const selections: SelectionTrace[] = [];
   const components: CabinetComponent[] = [];
   const plan: HardwarePlanV2 = {
     hardwareSchemaVersion: 2,
@@ -123,7 +146,21 @@ export function resolveCabinetEquipment(
     fit: (p: Product) => void,
   ) {
     try {
-      const selected = choose(choice, family, fit);
+      const selected =
+        equipment.policy === "cabinet-core@1"
+          ? selectEquipment(
+              library,
+              choice,
+              family,
+              (entry) => {
+                if (!entry.legacy || !entry.readiness.visual)
+                  throw new Error("Niekompletna geometria produktu.");
+                fit(entry.legacy);
+              },
+              componentId + "/" + role,
+              selections,
+            )?.legacy
+          : choose(choice, family, fit);
       need(
         componentId,
         role,
@@ -248,12 +285,13 @@ export function resolveCabinetEquipment(
       kind: "shelf",
       partIds: [part.id],
     });
-    need(
-      id,
-      "shelf-support",
-      "unknown",
-      "Geometria półki istnieje; sposób podparcia i mocowania nie jest jeszcze rozwiązany automatycznie.",
-    );
+    if (equipment.policy !== "cabinet-core@1")
+      need(
+        id,
+        "shelf-support",
+        "unknown",
+        "Geometria półki istnieje; sposób podparcia i mocowania nie jest jeszcze rozwiązany automatycznie.",
+      );
   }
   const carcassId = `${cabinet.id}/carcass`;
   components.push({
@@ -264,24 +302,72 @@ export function resolveCabinetEquipment(
       .filter((p) => !["door", "shelf"].includes(p.role))
       .map((p) => p.id),
   });
-  need(
-    carcassId,
-    "carcass-joints",
-    "unknown",
-    "Połączenia korpusu nie zostały automatycznie zatwierdzone.",
+  if (equipment.policy !== "cabinet-core@1")
+    need(
+      carcassId,
+      "carcass-joints",
+      "unknown",
+      "Połączenia korpusu nie zostały automatycznie zatwierdzone.",
+    );
+  resolveConstruction(
+    parts,
+    equipment,
+    library,
+    plan,
+    requirements,
+    selections,
   );
   const technology = resolveTechnology(cabinet, plan, library, parts);
+  // Explicit conservative shelf-grid / hinge-bore proximity; unknown pilot diameters never imply clearance.
+  const constructionConflicts = technology.operations
+    .filter((o) => o.hardwareId.startsWith("shelf-"))
+    .flatMap((shelfOp) => {
+      const uv = valueOf(shelfOp.uv);
+      if (!uv) return [];
+      return technology.operations
+        .filter(
+          (o) =>
+            o.partId === shelfOp.partId && o.hardwareId.includes("-hinges/"),
+        )
+        .flatMap((hingeOp) => {
+          const other = valueOf(hingeOp.uv);
+          if (!other) return [];
+          const a = valueOf(shelfOp.diameter),
+            b = valueOf(hingeOp.diameter);
+          const distance = Math.hypot(uv[0] - other[0], uv[1] - other[1]);
+          // 8mm is a workshop review radius, not an asserted bore size or a manufacturer tolerance.
+          return distance <=
+            (a !== undefined && b !== undefined
+              ? (a + b) / 2
+              : CABINET_CORE_POLICY.boreReviewRadiusMm)
+            ? [
+                {
+                  shelfOperationId: shelfOp.id,
+                  hingeOperationId: hingeOp.id,
+                  partId: shelfOp.partId,
+                  status:
+                    a === undefined || b === undefined
+                      ? ("unknown" as const)
+                      : ("potential" as const),
+                  message:
+                    "Siatka półki blisko mocowania zawiasu; sprawdź średnice, tolerancje i bryły. Promień przeglądu8 mm jest regułą warsztatową, bez certyfikacji prześwitu.",
+                },
+              ]
+            : [];
+        });
+    });
+  const layout =
+    equipment.policy === "cabinet-core@1"
+      ? CABINET_CORE_POLICY
+      : BASIC_DOOR_POLICY;
   // The chosen layout is a workshop design decision, not a manufacturer hole position.
   for (const op of technology.operations) {
     op.authority = "workshop";
-    op.sources = [...new Set([...op.sources, BASIC_DOOR_POLICY.sourceId])];
+    op.sources = [...new Set([...op.sources, layout.sourceId])];
     for (const fact of [op.uv, op.entry])
       if (fact.state === "known") {
-        fact.sources = [
-          ...new Set([...fact.sources, BASIC_DOOR_POLICY.sourceId]),
-        ];
-        fact.note +=
-          " Rozmieszczenie według jawnej reguły basic-door@1; bez kwalifikacji nośności.";
+        fact.sources = [...new Set([...fact.sources, layout.sourceId])];
+        fact.note += ` Rozmieszczenie według jawnej reguły ${layout.id}; bez kwalifikacji nośności.`;
       }
   }
   const hardware = new Map<
@@ -301,6 +387,24 @@ export function resolveCabinetEquipment(
         : intent.kind === "slide"
           ? 2
           : 1;
+    row.intentIds.push(intent.id);
+    hardware.set(key, row);
+  }
+  for (const intent of plan.mounts) {
+    const key = `${intent.product.manufacturer}/${intent.product.sku}@${intent.product.version}`;
+    const row = hardware.get(key) ?? {
+      product: intent.product,
+      instances: 0,
+      intentIds: [],
+    };
+    row.instances +=
+      intent.kind === "row"
+        ? (intent.occupiedRows?.length ?? intent.count) * intent.columns.length
+        : intent.kind === "joint"
+          ? intent.stations.length
+          : intent.kind === "undermount"
+            ? 2
+            : 1;
     row.intentIds.push(intent.id);
     hardware.set(key, row);
   }
@@ -327,7 +431,9 @@ export function resolveCabinetEquipment(
     parts,
     technology,
     billOfMaterials,
-    layoutPolicy: BASIC_DOOR_POLICY,
+    layoutPolicy: layout,
+    selections,
+    constructionConflicts,
     productionReady: false as const,
   };
 }

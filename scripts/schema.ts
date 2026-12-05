@@ -10,7 +10,11 @@ import { generateHardwareArtifacts } from "./hardware-artifacts";
 import {
   createEquipmentInstructions,
   equipmentProjectExample,
+  createQuickStart,
+  coreEquipmentProjectExamples,
 } from "../src/ai/equipment-contract";
+import { gtvCoreCatalogueInput } from "../src/hardware/catalogue/gtv-core";
+import { coreEquipmentCatalogue } from "../src/engine/cabinet/equipment";
 import { projectV2Schema } from "../src/domain/schema";
 import { getCommandSchemaV2 } from "../src/api/commands";
 mkdirSync("public/schema", { recursive: true });
@@ -41,6 +45,32 @@ writeFileSync(
   JSON.stringify(getCommandSchemaV2(), null, 2) + "\n",
 );
 writeFileSync("docs/AI_CONTRACT_V2.md", createEquipmentInstructions());
+writeFileSync("docs/CHATGPT_QUICK_START.md", createQuickStart());
+writeFileSync(
+  "public/hardware/gtv.2.1.0.json",
+  JSON.stringify(gtvCoreCatalogueInput(), null, 2) + "\n",
+);
+writeFileSync(
+  "docs/hardware/CORE_COMPLETENESS.md",
+  "# Katalog2.1.0 — uzupełnienia E1\n\nWygenerowano z rzeczywistych definicji. Bazowe95 wpisów pozostaje bez zmian. 97 definicji / 96 SKU; zero zatwierdzonych do produkcji.\n\n" +
+    coreEquipmentCatalogue()
+      .data.products.filter((p) => p.version === 2 || p.sku === "ZM-FCHC090BEO")
+      .map((p) => {
+        const entry = coreEquipmentCatalogue().get(p);
+        return (
+          `## ${p.sku}@${p.version}\n\nGotowość: ${JSON.stringify(entry.readiness)}\n\n` +
+          entry.missing.map((path) => `- ${path}`).join("\n") +
+          "\n"
+        );
+      })
+      .join("\n"),
+);
+coreEquipmentProjectExamples.forEach((example, i) =>
+  writeFileSync(
+    `examples/cabinet-${i === 0 ? "adjustable" : "fixed"}.v2.json`,
+    JSON.stringify(example, null, 2) + "\n",
+  ),
+);
 writeFileSync(
   "examples/cabinet-equipment.v2.json",
   JSON.stringify(equipmentProjectExample, null, 2) + "\n",

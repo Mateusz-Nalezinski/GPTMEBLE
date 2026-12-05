@@ -87,6 +87,20 @@ export function catalogueModel(p: CatalogueProduct): FamilyModel {
       range = valueOf(p.profile.heightRange);
     if (d && range)
       put("leg", [d, range.min, d], "cylinder", [-d / 2, -range.min, -d / 2]);
+  } else if (
+    p.family === "support.shelf" &&
+    p.profile.style === "pin" &&
+    valueOf(p.profile.contactHeight) !== undefined
+  ) {
+    const height = valueOf(p.profile.contactHeight)!,
+      insertion = valueOf(p.profile.insertion),
+      length = valueOf(p.profile.body.length);
+    if (insertion !== undefined && length !== undefined)
+      put("body", [2 * height, 2 * height, length], "box", [
+        -height,
+        -height,
+        -insertion,
+      ]);
   } else {
     const d = p.dimensions.drawing,
       l = valueOf(d.length),

@@ -1,5 +1,10 @@
 # E1 — wyposażenie szafki w głównym edytorze
 
+**Kontynuacja:** [CABINET_E1_CONSTRUCTION.md](CABINET_E1_CONSTRUCTION.md) dodaje
+regułę cabinet-core@1/katalog2.1.0: NF15, półki, połączenia i podgląd przed
+zapisem. Poniższe ograniczenia NF15/podparcia opisują historyczny basic-door@1
+i katalog2.0.0, zachowane dla starych projektów. E1 nadal PARTIAL.
+
 Stan: **PARTIAL**, nie zatwierdzenie produkcyjne. Kolejność i bramki pozostają
 w [MASTER_PLAN.md](MASTER_PLAN.md). Audyt bazowy: [E0_AUDIT.md](E0_AUDIT.md),
 commit `441a1b753bc3c5e71d8a0132e0f7cdfae82b1b43`.

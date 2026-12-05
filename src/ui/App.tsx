@@ -1099,6 +1099,7 @@ export function App({
                     {equipmentOpen && (
                       <Suspense fallback={<p>Wczytywanie wyposażenia…</p>}>
                         <CabinetEquipment
+                          key={object.id}
                           api={api}
                           cabinetId={object.id}
                           selectedPart={selectedPart}
