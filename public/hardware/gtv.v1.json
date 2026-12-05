@@ -1,0 +1,1214 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "sources": [
+    {
+      "id": "gtv-2025",
+      "title": "GTV Furniture Accessories 2025",
+      "kind": "catalog",
+      "url": "https://gtv.com.pl/wp-content/uploads/2025/07/Furniture-Accessories-2025-PL-EN-UA-HU-6.pdf",
+      "sha256": "237f8a12719d95be85086d4f0e2d26c703606ffe288440c904ba3e114676984d",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "cat-slide",
+      "title": "GTV 2025 PRESTIGE",
+      "kind": "catalog",
+      "url": "https://gtv.com.pl/wp-content/uploads/2025/07/Furniture-Accessories-2025-PL-EN-UA-HU-6.pdf",
+      "pdfPage": 147,
+      "printedPage": 145,
+      "sha256": "237f8a12719d95be85086d4f0e2d26c703606ffe288440c904ba3e114676984d",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "cat-handle",
+      "title": "GTV 2025 G1 — rysunek i tabela",
+      "kind": "catalog",
+      "url": "https://gtv.com.pl/wp-content/uploads/2025/07/Furniture-Accessories-2025-PL-EN-UA-HU-6.pdf",
+      "pdfPage": 484,
+      "printedPage": 482,
+      "sha256": "237f8a12719d95be85086d4f0e2d26c703606ffe288440c904ba3e114676984d",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "cat-fastener",
+      "title": "GTV 2025 wkręty do drewna",
+      "kind": "catalog",
+      "url": "https://gtv.com.pl/wp-content/uploads/2025/07/Furniture-Accessories-2025-PL-EN-UA-HU-6.pdf",
+      "pdfPage": 272,
+      "printedPage": 270,
+      "sha256": "237f8a12719d95be85086d4f0e2d26c703606ffe288440c904ba3e114676984d",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "cat-confirmat",
+      "title": "GTV 2025 konfirmaty",
+      "kind": "catalog",
+      "url": "https://gtv.com.pl/wp-content/uploads/2025/07/Furniture-Accessories-2025-PL-EN-UA-HU-6.pdf",
+      "pdfPage": 274,
+      "printedPage": 272,
+      "sha256": "237f8a12719d95be85086d4f0e2d26c703606ffe288440c904ba3e114676984d",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "dchcb-tech",
+      "title": "DCHCB 3D — planowanie, montaż, tabela NF/K",
+      "kind": "technical-sheet",
+      "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-DCHCB_9.pdf",
+      "pdfPage": 1,
+      "sha256": "564f9b9fc07af6f49ee4b5b310af2bde5ef92eb0c657260d18affe02e8d8b086",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "dchcb-page",
+      "title": "GTV ZM-DCHCB09-3DBEO — dane produktu",
+      "kind": "product-page",
+      "url": "https://gtv.com.pl/produkt/ZM-DCHCB09-3DBEO/",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "g1-page",
+      "title": "GTV UZ-G1-128-05",
+      "kind": "product-page",
+      "url": "https://gtv.com.pl/produkt/UZ-G1-128-05/",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "slides-folder",
+      "title": "GTV Prowadnice — PRESTIGE",
+      "kind": "technical-sheet",
+      "url": "https://gtv.com.pl/wp-content/uploads/2024/04/GTV-Prowadnice.pdf",
+      "pdfPage": 13,
+      "printedPage": 13,
+      "sha256": "df0dc718fda721ef371f9ecde6861cb131e3b9b86a02a026c9eab36e09fb8e57",
+      "checkedAt": "2026-12-05"
+    }
+  ],
+  "products": [
+    {
+      "schemaVersion": 1,
+      "manufacturer": "GTV",
+      "sku": "ZM-DCHCB09-3DBEO",
+      "version": 1,
+      "label": "DCHCB 3D H0 — nakładany",
+      "generatorVersion": 1,
+      "variant": {
+        "finish": {
+          "state": "known",
+          "value": "nikiel",
+          "verification": "documented",
+          "sources": [
+            "dchcb-tech"
+          ],
+          "note": ""
+        },
+        "handedness": {
+          "state": "known",
+          "value": "universal",
+          "verification": "documented",
+          "sources": [
+            "dchcb-tech"
+          ],
+          "note": ""
+        }
+      },
+      "dimensions": {
+        "nominal": {
+          "length": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "width": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "height": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          }
+        },
+        "drawing": {
+          "length": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "width": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "height": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          }
+        },
+        "measured": {
+          "length": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "width": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "height": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          }
+        }
+      },
+      "frame": "RH-mm:X-width,Y-up,Z-front;origin-mount",
+      "boardThicknessScope": "front",
+      "boardThickness": {
+        "state": "known",
+        "value": {
+          "min": 16,
+          "max": 18
+        },
+        "verification": "documented",
+        "sources": [
+          "dchcb-tech"
+        ],
+        "note": "Zakres Gf dotyczy frontu, nie boku."
+      },
+      "minimumGap": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "load": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "fastenings": [
+        {
+          "role": "cup",
+          "quantity": {
+            "state": "known",
+            "value": 2,
+            "verification": "documented",
+            "sources": [
+              "dchcb-tech"
+            ],
+            "note": ""
+          },
+          "kind": "wood-screw",
+          "diameter": {
+            "state": "unknown",
+            "reason": "Średnica niepotwierdzona dla tego produktu.",
+            "sources": [
+              "dchcb-tech"
+            ]
+          },
+          "length": {
+            "state": "unknown",
+            "reason": "Długość niepotwierdzona dla tego montażu.",
+            "sources": [
+              "dchcb-tech"
+            ]
+          },
+          "thread": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "headDiameter": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "product": {
+            "state": "unknown",
+            "reason": "Brak potwierdzonego producenta, SKU i wersji mocowania.",
+            "sources": []
+          },
+          "included": {
+            "state": "unknown",
+            "reason": "Tabela produktu i opis przeczą sobie co do dołączonych wkrętów.",
+            "sources": [
+              "dchcb-page"
+            ]
+          }
+        },
+        {
+          "role": "plate",
+          "quantity": {
+            "state": "known",
+            "value": 2,
+            "verification": "documented",
+            "sources": [
+              "dchcb-tech"
+            ],
+            "note": ""
+          },
+          "kind": "wood-screw",
+          "diameter": {
+            "state": "unknown",
+            "reason": "Średnica niepotwierdzona dla tego produktu.",
+            "sources": [
+              "dchcb-tech"
+            ]
+          },
+          "length": {
+            "state": "unknown",
+            "reason": "Długość niepotwierdzona dla tego montażu.",
+            "sources": [
+              "dchcb-tech"
+            ]
+          },
+          "thread": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "headDiameter": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "product": {
+            "state": "unknown",
+            "reason": "Brak potwierdzonego producenta, SKU i wersji mocowania.",
+            "sources": []
+          },
+          "included": {
+            "state": "unknown",
+            "reason": "Zawartość opakowania wymaga potwierdzenia.",
+            "sources": [
+              "dchcb-page"
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "Osobny SKU DCHCB z karty technicznej, nie DCHC SOLID PLUS z katalogu 2025.",
+        "Weryfikacja dokumentacyjna; brak pomiaru fizycznego. Ruch przybliżony, bez poświadczenia braku kolizji."
+      ],
+      "family": "hinge.cup",
+      "profile": {
+        "cupDiameter": {
+          "state": "known",
+          "value": 35,
+          "verification": "documented",
+          "sources": [
+            "dchcb-tech"
+          ],
+          "note": ""
+        },
+        "cupDepth": {
+          "state": "known",
+          "value": 12,
+          "verification": "documented",
+          "sources": [
+            "dchcb-tech"
+          ],
+          "note": ""
+        },
+        "cupPitch": {
+          "state": "known",
+          "value": 45,
+          "verification": "documented",
+          "sources": [
+            "dchcb-tech"
+          ],
+          "note": ""
+        },
+        "cupScrewOffset": {
+          "state": "known",
+          "value": 9.5,
+          "verification": "documented",
+          "sources": [
+            "dchcb-tech"
+          ],
+          "note": "Od linii wkrętów do środka puszki."
+        },
+        "plateHeight": {
+          "state": "known",
+          "value": 0,
+          "verification": "documented",
+          "sources": [
+            "dchcb-tech"
+          ],
+          "note": ""
+        },
+        "plateSetback": {
+          "state": "known",
+          "value": 24,
+          "verification": "documented",
+          "sources": [
+            "dchcb-tech"
+          ],
+          "note": ""
+        },
+        "platePitch": {
+          "state": "known",
+          "value": 32,
+          "verification": "documented",
+          "sources": [
+            "dchcb-tech"
+          ],
+          "note": "Prowadnik prosty: rozstaw wzdłuż głębokości boku."
+        },
+        "overlayTable": {
+          "state": "known",
+          "value": [
+            {
+              "overlay": 17,
+              "k": {
+                "state": "known",
+                "value": 3,
+                "verification": "documented",
+                "sources": [
+                  "dchcb-tech"
+                ],
+                "note": ""
+              }
+            },
+            {
+              "overlay": 18,
+              "k": {
+                "state": "known",
+                "value": 4,
+                "verification": "documented",
+                "sources": [
+                  "dchcb-tech"
+                ],
+                "note": ""
+              }
+            },
+            {
+              "overlay": 19,
+              "k": {
+                "state": "known",
+                "value": 5,
+                "verification": "documented",
+                "sources": [
+                  "dchcb-tech"
+                ],
+                "note": ""
+              }
+            }
+          ],
+          "verification": "documented",
+          "sources": [
+            "dchcb-tech"
+          ],
+          "note": "Puste komórki NF15 i NF16 nie uprawniają do interpolacji."
+        },
+        "maxAngle": {
+          "state": "known",
+          "value": 105,
+          "verification": "documented",
+          "sources": [
+            "dchcb-tech"
+          ],
+          "note": ""
+        },
+        "linkage": {
+          "state": "unknown",
+          "reason": "Brak długości i osi ogniw wieloczłonowych.",
+          "sources": [
+            "dchcb-tech"
+          ]
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "manufacturer": "GTV",
+      "sku": "PK-0-H45-450",
+      "version": 1,
+      "label": "PRESTIGE H45 L450",
+      "generatorVersion": 1,
+      "variant": {
+        "finish": {
+          "state": "known",
+          "value": "ocynk",
+          "verification": "documented",
+          "sources": [
+            "cat-slide"
+          ],
+          "note": ""
+        },
+        "handedness": {
+          "state": "known",
+          "value": "pair",
+          "verification": "documented",
+          "sources": [
+            "cat-slide"
+          ],
+          "note": ""
+        }
+      },
+      "dimensions": {
+        "nominal": {
+          "length": {
+            "state": "known",
+            "value": 450,
+            "verification": "documented",
+            "sources": [
+              "cat-slide"
+            ],
+            "note": ""
+          },
+          "width": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "height": {
+            "state": "known",
+            "value": 45,
+            "verification": "documented",
+            "sources": [
+              "cat-slide"
+            ],
+            "note": ""
+          }
+        },
+        "drawing": {
+          "length": {
+            "state": "known",
+            "value": 450,
+            "verification": "documented",
+            "sources": [
+              "cat-slide"
+            ],
+            "note": ""
+          },
+          "width": {
+            "state": "known",
+            "value": 12.7,
+            "verification": "documented",
+            "sources": [
+              "cat-slide"
+            ],
+            "note": ""
+          },
+          "height": {
+            "state": "known",
+            "value": 44.5,
+            "verification": "documented",
+            "sources": [
+              "cat-slide"
+            ],
+            "note": ""
+          }
+        },
+        "measured": {
+          "length": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "width": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "height": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          }
+        }
+      },
+      "frame": "RH-mm:X-width,Y-up,Z-front;origin-mount",
+      "boardThicknessScope": "unknown",
+      "boardThickness": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "minimumGap": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "load": {
+        "state": "known",
+        "value": {
+          "kg": 35,
+          "basis": {
+            "state": "unknown",
+            "reason": "Katalog podaje 35 kg bez pe?nej definicji jednostki obci??anej.",
+            "sources": []
+          },
+          "conditions": {
+            "state": "unknown",
+            "reason": "Zakres warunków certyfikatu, rozkład obciążenia i mocowanie wymagają potwierdzenia.",
+            "sources": [
+              "cat-slide",
+              "slides-folder"
+            ]
+          }
+        },
+        "verification": "documented",
+        "sources": [
+          "cat-slide"
+        ],
+        "note": "Deklaracja katalogowa dla rodziny; nie obliczenie nośności mebla."
+      },
+      "fastenings": [
+        {
+          "role": "cabinet-and-drawer",
+          "quantity": {
+            "state": "unknown",
+            "reason": "Liczba wymaganych wkrętów nie jest specyfikowana przez same zaznaczone otwory.",
+            "sources": []
+          },
+          "kind": "wood-screw",
+          "diameter": {
+            "state": "unknown",
+            "reason": "Średnica niepotwierdzona dla tego produktu.",
+            "sources": [
+              "cat-slide"
+            ]
+          },
+          "length": {
+            "state": "unknown",
+            "reason": "Długość niepotwierdzona dla tego montażu.",
+            "sources": [
+              "cat-slide"
+            ]
+          },
+          "thread": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "headDiameter": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "product": {
+            "state": "unknown",
+            "reason": "Brak potwierdzonego producenta, SKU i wersji mocowania.",
+            "sources": []
+          },
+          "included": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          }
+        }
+      ],
+      "notes": [
+        "Brak potwierdzonej tolerancji, pionowego odniesienia wierceń, śrub i pełnych warunków nośności.",
+        "Kształty segmentów i kolejność ich wysuwania są uproszczone."
+      ],
+      "family": "slide.ball",
+      "profile": {
+        "segments": {
+          "state": "known",
+          "value": 3,
+          "verification": "documented",
+          "sources": [
+            "slides-folder"
+          ],
+          "note": "Model trójsegmentowy widoczny na rysunku."
+        },
+        "sideClearance": {
+          "state": "known",
+          "value": 12.7,
+          "verification": "documented",
+          "sources": [
+            "cat-slide"
+          ],
+          "note": "Nominalna rezerwa na stronę; tolerancja montażowa unknown."
+        },
+        "clearanceTolerance": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "extensionLoss": {
+          "state": "known",
+          "value": 0,
+          "verification": "documented",
+          "sources": [
+            "cat-slide"
+          ],
+          "note": "Symbol — w AV i pełny wysuw: brak nominalnej straty, nie tolerancja."
+        },
+        "rearClearance": {
+          "state": "unknown",
+          "reason": "Brak pełnej instrukcji zabudowy tego SKU.",
+          "sources": []
+        },
+        "maxWidthToLength": {
+          "state": "known",
+          "value": true,
+          "verification": "documented",
+          "sources": [
+            "cat-slide"
+          ],
+          "note": "Szerokość szuflady nie może przekraczać długości nominalnej prowadnicy."
+        },
+        "fixedHoleOffsets": {
+          "state": "known",
+          "value": [
+            37,
+            101,
+            261
+          ],
+          "verification": "documented",
+          "sources": [
+            "cat-slide"
+          ],
+          "note": "Wybrane okrągłe otwory wzdłuż długości L450; pionowe odniesienie unknown."
+        },
+        "movingHoleOffsets": {
+          "state": "known",
+          "value": [
+            35,
+            195,
+            387
+          ],
+          "verification": "documented",
+          "sources": [
+            "cat-slide"
+          ],
+          "note": "Wybrane otwory L450; nie obowiązkowa liczba wkrętów."
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "manufacturer": "GTV",
+      "sku": "UZ-G1-128-05",
+      "version": 1,
+      "label": "G1 — uchwyt 128 mm",
+      "generatorVersion": 1,
+      "variant": {
+        "finish": {
+          "state": "known",
+          "value": "aluminium / ZnAl",
+          "verification": "documented",
+          "sources": [
+            "g1-page"
+          ],
+          "note": ""
+        },
+        "handedness": {
+          "state": "known",
+          "value": "universal",
+          "verification": "documented",
+          "sources": [
+            "g1-page"
+          ],
+          "note": ""
+        }
+      },
+      "dimensions": {
+        "nominal": {
+          "length": {
+            "state": "known",
+            "value": 142,
+            "verification": "documented",
+            "sources": [
+              "cat-handle"
+            ],
+            "note": ""
+          },
+          "width": {
+            "state": "known",
+            "value": 22,
+            "verification": "documented",
+            "sources": [
+              "cat-handle"
+            ],
+            "note": ""
+          },
+          "height": {
+            "state": "known",
+            "value": 26,
+            "verification": "documented",
+            "sources": [
+              "cat-handle"
+            ],
+            "note": ""
+          }
+        },
+        "drawing": {
+          "length": {
+            "state": "known",
+            "value": 142,
+            "verification": "documented",
+            "sources": [
+              "cat-handle"
+            ],
+            "note": ""
+          },
+          "width": {
+            "state": "known",
+            "value": 22,
+            "verification": "documented",
+            "sources": [
+              "cat-handle"
+            ],
+            "note": ""
+          },
+          "height": {
+            "state": "known",
+            "value": 26,
+            "verification": "documented",
+            "sources": [
+              "cat-handle"
+            ],
+            "note": ""
+          }
+        },
+        "measured": {
+          "length": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "width": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "height": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          }
+        }
+      },
+      "frame": "RH-mm:X-width,Y-up,Z-front;origin-mount",
+      "boardThicknessScope": "unknown",
+      "boardThickness": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "minimumGap": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "load": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "fastenings": [
+        {
+          "role": "handle",
+          "quantity": {
+            "state": "known",
+            "value": 2,
+            "verification": "documented",
+            "sources": [
+              "cat-handle"
+            ],
+            "note": "Dwa punkty mocowania."
+          },
+          "kind": "machine-screw",
+          "diameter": {
+            "state": "unknown",
+            "reason": "Średnica niepotwierdzona dla tego produktu.",
+            "sources": [
+              "g1-page"
+            ]
+          },
+          "length": {
+            "state": "unknown",
+            "reason": "Długość niepotwierdzona dla tego montażu.",
+            "sources": [
+              "g1-page"
+            ]
+          },
+          "thread": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "headDiameter": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "product": {
+            "state": "unknown",
+            "reason": "Brak potwierdzonego producenta, SKU i wersji mocowania.",
+            "sources": []
+          },
+          "included": {
+            "state": "known",
+            "value": true,
+            "verification": "documented",
+            "sources": [
+              "g1-page"
+            ],
+            "note": ""
+          }
+        }
+      ],
+      "notes": [
+        "Gabaryty i rozstaw zgodne między katalogiem 2025 i stroną SKU.",
+        "Nie przyjmujemy domyślnie M4 ani otworu 5 mm."
+      ],
+      "family": "handle.bar",
+      "profile": {
+        "pitch": {
+          "state": "known",
+          "value": 128,
+          "verification": "documented",
+          "sources": [
+            "cat-handle"
+          ],
+          "note": ""
+        },
+        "holeDiameter": {
+          "state": "unknown",
+          "reason": "Brak średnicy wiercenia dla G1.",
+          "sources": []
+        },
+        "threadEngagement": {
+          "state": "unknown",
+          "reason": "Brak gwintu i wymaganej długości zazębienia.",
+          "sources": []
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "manufacturer": "GTV",
+      "sku": "WK-D0416-001",
+      "version": 1,
+      "label": "Wkręt do drewna 4×16",
+      "generatorVersion": 1,
+      "variant": {
+        "finish": {
+          "state": "known",
+          "value": "chrom / stal",
+          "verification": "documented",
+          "sources": [
+            "cat-fastener"
+          ],
+          "note": ""
+        },
+        "handedness": {
+          "state": "known",
+          "value": "universal",
+          "verification": "documented",
+          "sources": [
+            "cat-fastener"
+          ],
+          "note": ""
+        }
+      },
+      "dimensions": {
+        "nominal": {
+          "length": {
+            "state": "known",
+            "value": 16,
+            "verification": "documented",
+            "sources": [
+              "cat-fastener"
+            ],
+            "note": ""
+          },
+          "width": {
+            "state": "known",
+            "value": 4,
+            "verification": "documented",
+            "sources": [
+              "cat-fastener"
+            ],
+            "note": ""
+          },
+          "height": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          }
+        },
+        "drawing": {
+          "length": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "width": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "height": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          }
+        },
+        "measured": {
+          "length": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "width": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "height": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          }
+        }
+      },
+      "frame": "RH-mm:X-width,Y-up,Z-front;origin-mount",
+      "boardThicknessScope": "unknown",
+      "boardThickness": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "minimumGap": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "load": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "fastenings": [],
+      "notes": [
+        "Zweryfikowane wymiary nominalne; nie jest to automatyczne zatwierdzenie zgodności z zawiasem lub prowadnicą."
+      ],
+      "family": "fastener.screw",
+      "profile": {
+        "diameter": {
+          "state": "known",
+          "value": 4,
+          "verification": "documented",
+          "sources": [
+            "cat-fastener"
+          ],
+          "note": ""
+        },
+        "length": {
+          "state": "known",
+          "value": 16,
+          "verification": "documented",
+          "sources": [
+            "cat-fastener"
+          ],
+          "note": ""
+        },
+        "headDiameter": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "headHeight": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "thread": {
+          "state": "unknown",
+          "reason": "Brak udokumentowanego skoku i parametrów gwintu.",
+          "sources": []
+        },
+        "pilotDiameter": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "pilotDepth": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "countersinkAngle": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "manufacturer": "GTV",
+      "sku": "WK-CF0750-01",
+      "version": 1,
+      "label": "Konfirmat 7×50",
+      "generatorVersion": 1,
+      "variant": {
+        "finish": {
+          "state": "known",
+          "value": "chrom / stal",
+          "verification": "documented",
+          "sources": [
+            "cat-confirmat"
+          ],
+          "note": ""
+        },
+        "handedness": {
+          "state": "known",
+          "value": "universal",
+          "verification": "documented",
+          "sources": [
+            "cat-confirmat"
+          ],
+          "note": ""
+        }
+      },
+      "dimensions": {
+        "nominal": {
+          "length": {
+            "state": "known",
+            "value": 50,
+            "verification": "documented",
+            "sources": [
+              "cat-confirmat"
+            ],
+            "note": ""
+          },
+          "width": {
+            "state": "known",
+            "value": 7,
+            "verification": "documented",
+            "sources": [
+              "cat-confirmat"
+            ],
+            "note": ""
+          },
+          "height": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          }
+        },
+        "drawing": {
+          "length": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "width": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "height": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          }
+        },
+        "measured": {
+          "length": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "width": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          },
+          "height": {
+            "state": "unknown",
+            "reason": "Brak potwierdzenia w źródłach.",
+            "sources": []
+          }
+        }
+      },
+      "frame": "RH-mm:X-width,Y-up,Z-front;origin-mount",
+      "boardThicknessScope": "unknown",
+      "boardThickness": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "minimumGap": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "load": {
+        "state": "unknown",
+        "reason": "Brak potwierdzenia w źródłach.",
+        "sources": []
+      },
+      "fastenings": [],
+      "notes": [
+        "Zweryfikowane wymiary nominalne; nie jest to automatyczne zatwierdzenie zgodności z zawiasem lub prowadnicą."
+      ],
+      "family": "fastener.confirmat",
+      "profile": {
+        "diameter": {
+          "state": "known",
+          "value": 7,
+          "verification": "documented",
+          "sources": [
+            "cat-confirmat"
+          ],
+          "note": ""
+        },
+        "length": {
+          "state": "known",
+          "value": 50,
+          "verification": "documented",
+          "sources": [
+            "cat-confirmat"
+          ],
+          "note": ""
+        },
+        "headDiameter": {
+          "state": "known",
+          "value": 10,
+          "verification": "documented",
+          "sources": [
+            "cat-confirmat"
+          ],
+          "note": ""
+        },
+        "headHeight": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "thread": {
+          "state": "unknown",
+          "reason": "Brak udokumentowanego skoku i parametrów gwintu.",
+          "sources": []
+        },
+        "pilotDiameter": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "pilotDepth": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "countersinkAngle": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        }
+      }
+    }
+  ]
+}

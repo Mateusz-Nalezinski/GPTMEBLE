@@ -1,0 +1,22 @@
+{
+  "hardwareSchemaVersion": 1,
+  "cabinetId": "hardware-cabinet",
+  "intents": [
+    {
+      "id": "drawer",
+      "product": {
+        "manufacturer": "GTV",
+        "sku": "PK-0-H45-450",
+        "version": 1
+      },
+      "sectionId": "root",
+      "kind": "slide",
+      "leftId": "hardware-cabinet/root/side-left/main",
+      "rightId": "hardware-cabinet/root/side-right/main",
+      "height": 100,
+      "frontSetback": 10,
+      "drawerWall": 16,
+      "drawerHeight": 150
+    }
+  ]
+}

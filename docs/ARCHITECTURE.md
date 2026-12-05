@@ -32,3 +32,8 @@ https://vite.dev/guide/
 https://threejs.org/docs/pages/GLTFExporter.html
 https://threejs.org/docs/pages/OBJExporter.html
 https://modelcontextprotocol.io/
+
+
+## Wewn?trzny Hardware Engine
+
+`src/hardware` udost?pnia zamkni?te schematy biblioteki, planu i operacji, `generateFamily`, `resolveHardware`, `poseAssembly`, `inspectMotionRange`, `inspectOperations`, `inspectMachining`, `checkFastening` i `checkCollisions`. To czysty TypeScript bez Three/DOM, komponowany z jednym generatorem cabinet P1. Adapter `src/render/hardware.ts` i opcjonalne `?hardwareLab=1` prezentuj? wynik. JSON projektu v1, jego komendy, historia i eksporty pozostaj? zgodne; plan hardwareSchemaVersion:1 nie jest akceptowany jako pole projektu. Szczeg??y, ograniczenia i instrukcje: [Hardware Engine](hardware/HARDWARE_ENGINE.md), [GTV](hardware/GTV_CATALOG_ANALYSIS.md), [raport](hardware/IMPLEMENTATION_REPORT.md).
