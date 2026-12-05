@@ -1,0 +1,118 @@
+{
+  "exampleVersion": 1,
+  "cabinet": {
+    "id": "hardware-cabinet",
+    "instance": {
+      "modules": {
+        "dimensions": {
+          "width": 450,
+          "height": 720,
+          "depth": 560
+        },
+        "shelves": {
+          "count": 0
+        },
+        "fronts": {
+          "count": 1,
+          "gap": 1
+        }
+      }
+    }
+  },
+  "plan": {
+    "hardwareSchemaVersion": 2,
+    "cabinetId": "hardware-cabinet",
+    "legacyIntents": [],
+    "mounts": [
+      {
+        "id": "fl",
+        "kind": "attach",
+        "product": {
+          "manufacturer": "GTV",
+          "sku": "NM-MLA-85-125",
+          "version": 1
+        },
+        "bindings": {
+          "bottom": "hardware-cabinet/root/bottom/main"
+        },
+        "face": "A",
+        "anchor": [
+          0,
+          0
+        ],
+        "offset": [
+          80,
+          80
+        ],
+        "angle": 0
+      },
+      {
+        "id": "fr",
+        "kind": "attach",
+        "product": {
+          "manufacturer": "GTV",
+          "sku": "NM-MLA-85-125",
+          "version": 1
+        },
+        "bindings": {
+          "bottom": "hardware-cabinet/root/bottom/main"
+        },
+        "face": "A",
+        "anchor": [
+          1,
+          0
+        ],
+        "offset": [
+          -80,
+          80
+        ],
+        "angle": 0
+      },
+      {
+        "id": "bl",
+        "kind": "attach",
+        "product": {
+          "manufacturer": "GTV",
+          "sku": "NM-MLA-85-125",
+          "version": 1
+        },
+        "bindings": {
+          "bottom": "hardware-cabinet/root/bottom/main"
+        },
+        "face": "A",
+        "anchor": [
+          0,
+          1
+        ],
+        "offset": [
+          80,
+          -80
+        ],
+        "angle": 0
+      },
+      {
+        "id": "br",
+        "kind": "attach",
+        "product": {
+          "manufacturer": "GTV",
+          "sku": "NM-MLA-85-125",
+          "version": 1
+        },
+        "bindings": {
+          "bottom": "hardware-cabinet/root/bottom/main"
+        },
+        "face": "A",
+        "anchor": [
+          1,
+          1
+        ],
+        "offset": [
+          -80,
+          -80
+        ],
+        "angle": 0
+      }
+    ],
+    "workshopOperations": []
+  }
+}

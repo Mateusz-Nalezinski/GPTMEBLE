@@ -39,7 +39,7 @@ window.gptmeble = api;
 createRoot(document.getElementById("root")!).render(
   new URLSearchParams(location.search).get("hardwareLab") === "1" ? (
     <Suspense fallback={<p>Ładowanie laboratorium okuć…</p>}>
-      <HardwareLab />
+      <HardwareLab api={api} />
     </Suspense>
   ) : (
     <App api={api} initialNotice={notice} initialPresets={presets} />

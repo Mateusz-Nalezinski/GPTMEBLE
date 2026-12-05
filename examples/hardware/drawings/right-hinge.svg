@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1005" role="img" aria-labelledby="title description"><title id="title">Front 1 — technologia</title><desc id="description">Lokalne współrzędne UVN w mm. Widok B jest lustrzanym widokiem fizycznej tylnej powierzchni. Dane produkcyjne nie są zatwierdzone.</desc><style>text{font-family:Arial,sans-serif;font-size:12px;fill:#173c35} .heading{font-size:20px;font-weight:bold}.small{font-size:10px}.dimension{stroke:#71857c;stroke-width:.7}.hole{stroke:#164e85;fill:none;stroke-width:1}.unknown{stroke:#b36d00;fill:none;stroke-dasharray:3 2}.board{stroke:#173c35;fill:#f4f3e8;stroke-width:1}.warn{fill:#934400}.grain{stroke:#557750;stroke-width:1}</style><rect width="100%" height="100%" fill="white"/>
+<text x="28" y="30" class="heading">Front 1 — hardware-cabinet/root/door/d-0</text>
+<text x="28" y="53" class="">W×L×T: 448×718×18 mm | materiał: cream | słoje: height</text>
+<text x="28" y="75" class="warn">PODGLĄD • NIE ZATWIERDZONO DO WYKONANIA • brakujące dane: ?</text>
+<text x="60" y="89" class="">Powierzchnia A</text>
+<rect class="board" x="60" y="104" width="212.145" height="340"/>
+<text x="60" y="460" class="small">0 → 448 mm</text>
+<line class="grain" x1="254.145" y1="122" x2="254.145" y2="147"/>
+<text x="214.145" y="117" class="small">słoje</text>
+<text x="600" y="89" class="">Powierzchnia B — widok odwrócony</text>
+<rect class="board" x="600" y="104" width="212.145" height="340"/>
+<text x="600" y="460" class="small">0 → 448 mm (0 po prawej)</text>
+<text x="600" y="474" class="small">Rozstawy: V=520; V=45; V=475; V=45</text>
+<circle class="hole" cx="609.708" cy="397.12" r="8.287"/>
+<text x="615.708" y="392.12" class="small">1: cup Ø35 /12</text>
+<line class="dimension" x1="609.708" y1="397.12" x2="609.708" y2="444"/>
+<line class="dimension" x1="609.708" y1="397.12" x2="812.145" y2="397.12"/>
+<text x="710.926" y="441" class="small">427.5</text>
+<text x="815.145" y="420.56" class="small">99</text>
+<line class="unknown" x1="601.209" y1="407.774" x2="609.209" y2="407.774"/>
+<line class="unknown" x1="605.209" y1="403.774" x2="605.209" y2="411.774"/>
+<text x="611.209" y="402.774" class="small">2: pilot Ø? /?</text>
+<line class="dimension" x1="605.209" y1="407.774" x2="605.209" y2="444"/>
+<line class="dimension" x1="605.209" y1="407.774" x2="812.145" y2="407.774"/>
+<text x="708.677" y="441" class="small">437</text>
+<text x="815.145" y="425.887" class="small">76.5</text>
+<line class="unknown" x1="601.209" y1="386.465" x2="609.209" y2="386.465"/>
+<line class="unknown" x1="605.209" y1="382.465" x2="605.209" y2="390.465"/>
+<text x="611.209" y="381.465" class="small">3: pilot Ø? /?</text>
+<line class="dimension" x1="605.209" y1="386.465" x2="605.209" y2="444"/>
+<line class="dimension" x1="605.209" y1="386.465" x2="812.145" y2="386.465"/>
+<text x="708.677" y="441" class="small">437</text>
+<text x="815.145" y="415.233" class="small">121.5</text>
+<circle class="hole" cx="609.708" cy="150.88" r="8.287"/>
+<text x="615.708" y="145.88" class="small">4: cup Ø35 /12</text>
+<line class="dimension" x1="609.708" y1="150.88" x2="609.708" y2="444"/>
+<line class="dimension" x1="609.708" y1="150.88" x2="812.145" y2="150.88"/>
+<text x="710.926" y="441" class="small">427.5</text>
+<text x="815.145" y="297.44" class="small">619</text>
+<line class="unknown" x1="601.209" y1="161.535" x2="609.209" y2="161.535"/>
+<line class="unknown" x1="605.209" y1="157.535" x2="605.209" y2="165.535"/>
+<text x="611.209" y="156.535" class="small">5: pilot Ø? /?</text>
+<line class="dimension" x1="605.209" y1="161.535" x2="605.209" y2="444"/>
+<line class="dimension" x1="605.209" y1="161.535" x2="812.145" y2="161.535"/>
+<text x="708.677" y="441" class="small">437</text>
+<text x="815.145" y="302.767" class="small">596.5</text>
+<line class="unknown" x1="601.209" y1="140.226" x2="609.209" y2="140.226"/>
+<line class="unknown" x1="605.209" y1="136.226" x2="605.209" y2="144.226"/>
+<text x="611.209" y="135.226" class="small">6: pilot Ø? /?</text>
+<line class="dimension" x1="605.209" y1="140.226" x2="605.209" y2="444"/>
+<line class="dimension" x1="605.209" y1="140.226" x2="812.145" y2="140.226"/>
+<text x="708.677" y="441" class="small">437</text>
+<text x="815.145" y="292.113" class="small">641.5</text>
+<line class="grain" x1="794.145" y1="122" x2="794.145" y2="147"/>
+<text x="754.145" y="117" class="small">słoje</text>
+<text x="36" y="531" class="">Powierzchnia U0 — widok odwrócony</text>
+<rect class="board" x="36" y="546" width="220" height="5.515"/>
+<text x="36" y="567.515" class="small">0 → 718 mm (0 po prawej)</text>
+<text x="306" y="531" class="">Powierzchnia U1</text>
+<rect class="board" x="306" y="546" width="220" height="5.515"/>
+<text x="306" y="567.515" class="small">0 → 718 mm</text>
+<text x="576" y="531" class="">Powierzchnia V0</text>
+<rect class="board" x="576" y="546" width="220" height="8.839"/>
+<text x="576" y="570.839" class="small">0 → 448 mm</text>
+<text x="846" y="531" class="">Powierzchnia V1 — widok odwrócony</text>
+<rect class="board" x="846" y="546" width="220" height="8.839"/>
+<text x="846" y="570.839" class="small">0 → 448 mm (0 po prawej)</text>
+<text x="28" y="664" class="">Operacje: 6 | okleiny: U0=ABS 1 mm, U1=ABS 1 mm, V0=ABS 1 mm, V1=ABS 1 mm</text>
+<text x="28" y="684" class="">Nr | ID operacji / okucia | strona | U, V [mm] | średnica / głębokość | status</text>
+<text x="28" y="706" class="small">1 | hardware-cabinet/hardware/hinges/lower/cup | B | 427.5, 99 | Ø35 / 12 | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="726" class="small">2 | hardware-cabinet/hardware/hinges/lower/cup-pilot-0 | B | 437, 76.5 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="746" class="small">3 | hardware-cabinet/hardware/hinges/lower/cup-pilot-1 | B | 437, 121.5 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="766" class="small">4 | hardware-cabinet/hardware/hinges/upper/cup | B | 427.5, 619 | Ø35 / 12 | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="786" class="small">5 | hardware-cabinet/hardware/hinges/upper/cup-pilot-0 | B | 437, 596.5 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="806" class="small">6 | hardware-cabinet/hardware/hinges/upper/cup-pilot-1 | B | 437, 641.5 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="849" class="small">Okucie: hardware-cabinet/hardware/hinges/lower | mocowania: unknown</text>
+<text x="28" y="866" class="small">Okucie: hardware-cabinet/hardware/hinges/upper | mocowania: unknown</text>
+<text x="28" y="903" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="920" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="937" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="954" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="971" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="988" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+</svg>

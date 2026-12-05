@@ -98,3 +98,21 @@
     padding: 16px;
   }
 }
+.technology-panel {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 2px solid #728e7f;
+}
+.technology-drawing {
+  display: block;
+  width: 100%;
+  background: white;
+  margin: 12px 0;
+}
+.technology-panel select {
+  max-width: 100%;
+  padding: 6px;
+}
+.technology-panel details {
+  padding: 12px 0;
+}

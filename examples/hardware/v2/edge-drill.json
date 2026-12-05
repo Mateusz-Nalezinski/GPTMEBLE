@@ -1,0 +1,45 @@
+{
+  "exampleVersion": 1,
+  "cabinet": {
+    "id": "hardware-cabinet",
+    "instance": {
+      "modules": {
+        "dimensions": {
+          "width": 450,
+          "height": 720,
+          "depth": 560
+        },
+        "shelves": {
+          "count": 0
+        },
+        "fronts": {
+          "count": 1,
+          "gap": 1
+        }
+      }
+    }
+  },
+  "plan": {
+    "hardwareSchemaVersion": 2,
+    "cabinetId": "hardware-cabinet",
+    "legacyIntents": [],
+    "mounts": [
+      {
+        "id": "confirmat",
+        "product": {
+          "manufacturer": "GTV",
+          "sku": "WK-CF0750-01",
+          "version": 1
+        },
+        "kind": "joint",
+        "sideId": "hardware-cabinet/root/side-left/main",
+        "crossId": "hardware-cabinet/root/bottom/main",
+        "stations": [
+          120,
+          410
+        ]
+      }
+    ],
+    "workshopOperations": []
+  }
+}

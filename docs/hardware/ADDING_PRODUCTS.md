@@ -1,5 +1,11 @@
 # Dodawanie okuć innych producentów
 
+Aktualna ścieżka rozbudowy to **katalog v2** opisany w [TECHNOLOGY_V2.md](TECHNOLOGY_V2.md); poniższe kroki v1 pozostają instrukcją zgodności starego API. W v2 używaj catalogueSchema/loadCatalogue oraz zamkniętego profilu rodziny. Przykład producenta użytkownika jest testem syntetycznym w tests/technology-integration.test.ts, bez dodawania go do rzeczywistego katalogu GTV.
+
+Przy dodawaniu v2: przygotuj sources i products, wypełnij wszystkie pola faktami known/unknown, dodaj konflikty źródeł, wybierz rodzinę, mounting i wymagane mocowania. Profile w src/hardware/catalogue/schema.ts są jedynym schematem. familyTemplates i catalogueModel obsługują rodzinę, nigdy SKU. Load tworzy zamrożony snapshot; po zmianie definicji utwórz nową wersję i załaduj nowy katalog. Nie mutuj wpisu zwróconego przez get. Materiał docelowy, gwint, łeb, zakotwienie i pilot pozostają unknown bez dowodu.
+
+Indeks oraz raport braków powstają z tych samych definicji. Generowane pliki public/hardware/gtv.v2.json, index.v2.json, ai/*.md, schematy, examples/hardware/v2 i drawings oraz CATALOGUE_COMPLETENESS.md odtwarza npm run schema; nie edytuj ich ręcznie. Dodaj niezależny test wymiarów z rysunku, montażu i transformacji A/B oraz aktualizuj raport źródeł. Uruchom test:hardware, lint, typecheck, test, build, e2e i measure:hardware.
+
 1. Wybierz istniejącą rodzinę i jej wersję. Jeżeli wymaga innej mechaniki lub parametrów technologicznych, najpierw zmień zamknięty profil rodziny i dodaj testy. Nie dodawaj warunków po SKU do generatora. Rodziny planned nie mają jeszcze produkcyjnego schematu.
 2. Zbierz oficjalną kartę, rysunek i instrukcję dokładnego SKU oraz wariantu. Zapisz URL, datę kontroli, stronę PDF i drukowaną; dla lokalnego dokumentu hash. Nie przenoś danych z podobnego numeru, starszej karty lub z niewyjaśnioną jednostką. Nie wykorzystuj sklepowego wymiaru opakowania jako geometrii.
 3. Przygotuj obiekt zgodny z `library.v1.schema.json`: manufacturer, sku, version, generatorVersion, wariant, wymiary nominal/drawing/measured, układ, zakres grubości i jego zastosowanie, szczeliny, obciążenie i warunki, mocowania oraz profil. Każdy istotny parametr jest known z dowodem lub unknown z przyczyną. Brak danych nie jest domyślnym zerem. Nie deklaruj measured bez rzeczywistego pomiaru.

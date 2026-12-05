@@ -1,5 +1,7 @@
 # Analiza katalogu GTV i mapa rodzin
 
+Rozszerzenie analizy i biblioteki do 95 konfiguracji: [GTV_EXPANSION_SOURCES.md](GTV_EXPANSION_SOURCES.md), [CATALOGUE_COMPLETENESS.md](CATALOGUE_COMPLETENESS.md). Poniższy pierwotny audyt i jego hashe zachowano; stany planowane dotyczą bazowego API v1.
+
 Stan przeglądu: 2026-12-05. Źródło użytkownika: `Furniture-Accessories-2025-PL-EN-UA-HU-6.pdf`, 193 217 449 B, 788 stron PDF, SHA-256 `237f8a12719d95be85086d4f0e2d26c703606ffe288440c904ba3e114676984d`. Odpowiednik: [katalog producenta](https://gtv.com.pl/wp-content/uploads/2025/07/Furniture-Accessories-2025-PL-EN-UA-HU-6.pdf). Daty metadanych pliku: utworzenie 2025-07-09, modyfikacja 2025-07-10.
 
 ## Zakres rzeczywiście wykonanej analizy

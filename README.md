@@ -102,3 +102,7 @@ To jawny osobny plan `hardwareSchemaVersion:1` oparty o istniejący `ResolvedCab
 - [Jeden generowany plik AI Markdown](public/hardware/AI_GUIDE.md), [biblioteka](public/hardware/gtv.v1.json), [przykłady](examples/hardware/).
 
 `npm run test:hardware` uruchamia testy okuć. Zwykłe `npm test` i `npm run e2e` zawierają je w pełnej regresji; `npm run schema` odtwarza wszystkie artefakty okuć. Nie dodano zależności runtime.
+
+W tym samym laboratorium przycisk **„Technologia i katalog (v2)”** otwiera bibliotekę 95 konfiguracji GTV, wybór rzeczywistej formatki, szablony montażu, import planu AI, przeliczenie szerokości z undo/redo oraz podgląd/pobieranie SVG i danych rysunku. Dostępnych jest 15 scenariuszy odbiorowych. Brakujące dane montażowe pozostają unknown, a nieistniejące płyty skrzynki szuflady są wymaganiami. Żaden SKU nie jest obecnie zatwierdzony do produkcji.
+
+[Kontrakt technologii v2 i użycie](docs/hardware/TECHNOLOGY_V2.md), [kompletność każdego SKU](docs/hardware/CATALOGUE_COMPLETENESS.md), [raport rozbudowy](docs/hardware/EXPANSION_REPORT.md), [mały indeks](public/hardware/index.v2.json), [instrukcje AI według rodzin](public/hardware/ai/). Nowy katalog i panel są ładowane dopiero na żądanie. Oryginały modeli i PDF pozostają poza repozytorium. `npm run measure:hardware` mierzy ładowanie katalogu, przeliczenie, filtrację i SVG.

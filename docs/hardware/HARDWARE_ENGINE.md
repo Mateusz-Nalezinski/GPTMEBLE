@@ -1,5 +1,7 @@
 # Hardware Engine v1 — architektura i użycie
 
+Rozbudowa zachowująca ten kontrakt: [TECHNOLOGY_V2.md](TECHNOLOGY_V2.md). Katalog v2 zawiera 95 konfiguracji w 15 rodzinach i osobny plan/operacje v2, szablony technologiczne oraz SVG. Opis pięciu produktów i mapa planned poniżej dotyczą wyłącznie pierwotnego API v1. Nie zmieniono publicznego formatu projektu.
+
 Zakres zlecenia: uniwersalne rodziny okuć dla jednego generatora cabinet, mała biblioteka GTV, pochodzenie i status parametrów, intencje montażu, operacje technologiczne, geometria/ruch/kolizje i testy. Osobna gałąź `feat/hardware-engine-gtv` powstała z `feat/ai-testing-lab` (4c8c760). Bez backendu, dodatkowych bibliotek runtime, płatnego API, scalania i niejawnej zmiany JSON projektu v1.
 
 ## Kontrakty

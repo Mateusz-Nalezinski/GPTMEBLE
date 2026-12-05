@@ -1,0 +1,52 @@
+{
+  "exampleVersion": 1,
+  "cabinet": {
+    "id": "hardware-cabinet",
+    "instance": {
+      "modules": {
+        "dimensions": {
+          "width": 450,
+          "height": 720,
+          "depth": 560
+        },
+        "shelves": {
+          "count": 0
+        },
+        "fronts": {
+          "count": 1,
+          "gap": 1
+        }
+      }
+    }
+  },
+  "plan": {
+    "hardwareSchemaVersion": 2,
+    "cabinetId": "hardware-cabinet",
+    "legacyIntents": [],
+    "mounts": [
+      {
+        "id": "horizontal",
+        "kind": "attach",
+        "product": {
+          "manufacturer": "GTV",
+          "sku": "UZ-G1-128-05",
+          "version": 1
+        },
+        "bindings": {
+          "front": "hardware-cabinet/root/door/d-0"
+        },
+        "face": "B",
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "angle": 0
+      }
+    ],
+    "workshopOperations": []
+  }
+}

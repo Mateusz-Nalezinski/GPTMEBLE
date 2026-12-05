@@ -1,0 +1,270 @@
+{
+  "exampleVersion": 1,
+  "cabinet": {
+    "id": "hardware-cabinet",
+    "instance": {
+      "modules": {
+        "dimensions": {
+          "width": 450,
+          "height": 720,
+          "depth": 560
+        },
+        "shelves": {
+          "count": 0
+        },
+        "fronts": {
+          "count": 1,
+          "gap": 1
+        }
+      }
+    }
+  },
+  "plan": {
+    "hardwareSchemaVersion": 2,
+    "cabinetId": "hardware-cabinet",
+    "legacyIntents": [],
+    "mounts": [],
+    "workshopOperations": [
+      {
+        "schemaVersion": 2,
+        "id": "workshop/hole-1",
+        "hardwareId": "workshop",
+        "partId": "hardware-cabinet/root/door/d-0",
+        "templateKey": "hole-1",
+        "kind": "blind",
+        "face": "A",
+        "uv": {
+          "state": "known",
+          "value": [
+            60,
+            80
+          ],
+          "verification": "documented",
+          "sources": [
+            "workshop-example"
+          ],
+          "note": ""
+        },
+        "entry": {
+          "state": "known",
+          "value": [
+            61,
+            81,
+            560
+          ],
+          "verification": "derived",
+          "sources": [
+            "workshop-example"
+          ],
+          "note": "Wyprowadzone z fizycznych UVN formatki."
+        },
+        "direction": {
+          "state": "known",
+          "value": [
+            0,
+            0,
+            -1
+          ],
+          "verification": "derived",
+          "sources": [
+            "engine-sheet-v2"
+          ],
+          "note": "Normalna do wybranej fizycznej powierzchni."
+        },
+        "diameter": {
+          "state": "known",
+          "value": 8,
+          "verification": "documented",
+          "sources": [
+            "workshop-example"
+          ],
+          "note": "Jawna polityka demonstracyjna, nie dane producenta."
+        },
+        "depth": {
+          "state": "known",
+          "value": 10,
+          "verification": "documented",
+          "sources": [
+            "workshop-example"
+          ],
+          "note": "Jawna polityka demonstracyjna, nie dane producenta."
+        },
+        "length": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "width": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "angle": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "axis": "u",
+        "through": false,
+        "tolerance": {
+          "state": "known",
+          "value": 0.1,
+          "verification": "documented",
+          "sources": [
+            "workshop-example"
+          ],
+          "note": "Jawna polityka demonstracyjna, nie dane producenta."
+        },
+        "constraints": {
+          "edgeMargin": {
+            "state": "known",
+            "value": 5,
+            "verification": "documented",
+            "sources": [
+              "workshop-example"
+            ],
+            "note": "Jawna polityka demonstracyjna, nie dane producenta."
+          },
+          "remainingMaterial": {
+            "state": "known",
+            "value": 3,
+            "verification": "documented",
+            "sources": [
+              "workshop-example"
+            ],
+            "note": "Jawna polityka demonstracyjna, nie dane producenta."
+          }
+        },
+        "fastening": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "authority": "workshop",
+        "sources": [
+          "workshop-example"
+        ]
+      },
+      {
+        "schemaVersion": 2,
+        "id": "workshop/hole-2",
+        "hardwareId": "workshop",
+        "partId": "hardware-cabinet/root/door/d-0",
+        "templateKey": "hole-2",
+        "kind": "blind",
+        "face": "A",
+        "uv": {
+          "state": "known",
+          "value": [
+            62,
+            80
+          ],
+          "verification": "documented",
+          "sources": [
+            "workshop-example"
+          ],
+          "note": ""
+        },
+        "entry": {
+          "state": "known",
+          "value": [
+            63,
+            81,
+            560
+          ],
+          "verification": "derived",
+          "sources": [
+            "workshop-example"
+          ],
+          "note": "Wyprowadzone z fizycznych UVN formatki."
+        },
+        "direction": {
+          "state": "known",
+          "value": [
+            0,
+            0,
+            -1
+          ],
+          "verification": "derived",
+          "sources": [
+            "engine-sheet-v2"
+          ],
+          "note": "Normalna do wybranej fizycznej powierzchni."
+        },
+        "diameter": {
+          "state": "known",
+          "value": 8,
+          "verification": "documented",
+          "sources": [
+            "workshop-example"
+          ],
+          "note": "Jawna polityka demonstracyjna, nie dane producenta."
+        },
+        "depth": {
+          "state": "known",
+          "value": 10,
+          "verification": "documented",
+          "sources": [
+            "workshop-example"
+          ],
+          "note": "Jawna polityka demonstracyjna, nie dane producenta."
+        },
+        "length": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "width": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "angle": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "axis": "u",
+        "through": false,
+        "tolerance": {
+          "state": "known",
+          "value": 0.1,
+          "verification": "documented",
+          "sources": [
+            "workshop-example"
+          ],
+          "note": "Jawna polityka demonstracyjna, nie dane producenta."
+        },
+        "constraints": {
+          "edgeMargin": {
+            "state": "known",
+            "value": 5,
+            "verification": "documented",
+            "sources": [
+              "workshop-example"
+            ],
+            "note": "Jawna polityka demonstracyjna, nie dane producenta."
+          },
+          "remainingMaterial": {
+            "state": "known",
+            "value": 3,
+            "verification": "documented",
+            "sources": [
+              "workshop-example"
+            ],
+            "note": "Jawna polityka demonstracyjna, nie dane producenta."
+          }
+        },
+        "fastening": {
+          "state": "unknown",
+          "reason": "Brak potwierdzenia w źródłach.",
+          "sources": []
+        },
+        "authority": "workshop",
+        "sources": [
+          "workshop-example"
+        ]
+      }
+    ]
+  }
+}

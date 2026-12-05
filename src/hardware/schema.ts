@@ -16,7 +16,7 @@ export const familyIds = [
   "push",
 ] as const;
 export const id = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._/-]{0,499}$/);
-const localKey = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$/);
+export const localKey = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$/);
 export const finite = z.number().finite().min(-100000).max(100000);
 export const positive = z.number().finite().positive().max(100000);
 export const vec = z.tuple([finite, finite, finite]);
@@ -190,6 +190,15 @@ const confirmat = z.strictObject({
   family: z.literal("fastener.confirmat"),
   profile: fastenerProfile,
 });
+/** Shared canonical definitions for the explicit catalogue-v2 adapter. */
+export const productFieldsV1 = base;
+export const profileSchemasV1 = {
+  "hinge.cup": hinge.shape.profile,
+  "slide.ball": slide.shape.profile,
+  "handle.bar": handle.shape.profile,
+  "fastener.screw": screw.shape.profile,
+  "fastener.confirmat": confirmat.shape.profile,
+} as const;
 export const productSchema = z
   .discriminatedUnion("family", [hinge, slide, handle, screw, confirmat])
   .superRefine((p, ctx) => {

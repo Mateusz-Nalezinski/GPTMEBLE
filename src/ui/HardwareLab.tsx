@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, lazy, Suspense } from "react";
 import { hardwareExample } from "../hardware/examples";
 import { resolveHardware } from "../hardware/assembly";
 import { inspectMotionRange, poseAssembly } from "../hardware/motion";
 import { createHardwareViewport } from "../render/hardware";
 import { gtvLibrary } from "../hardware/gtv";
 import "./hardware-lab.css";
+import type { ProjectApi } from "../api";
+const TechnologyPanel = lazy(() => import("./TechnologyPanel"));
 const text = {
   title: "Laboratorium okuć",
   subtitle: "Wewnętrzny kontrakt hardware v1 • mm • GTV",
@@ -32,13 +34,14 @@ function save(value: unknown) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export default function HardwareLab() {
+export default function HardwareLab({ api }: { api?: ProjectApi }) {
   const [mode, setMode] = useState<"front" | "drawer">("front"),
     [progress, setProgress] = useState(0),
     [custom, setCustom] = useState<unknown>(null),
     [input, setInput] = useState<string | null>(null),
     [error, setError] = useState(""),
-    [range, setRange] = useState("");
+    [range, setRange] = useState(""),
+    [technology, setTechnology] = useState(false);
   const example = useMemo(() => hardwareExample(mode), [mode]);
   const assembly = useMemo(
     () =>
@@ -192,6 +195,18 @@ export default function HardwareLab() {
           </ul>
         </section>
       </div>
+      <button onClick={() => setTechnology((v) => !v)}>
+        Technologia i katalog (v2)
+      </button>
+      {technology && (
+        <Suspense fallback={<p>Wczytywanie katalogu…</p>}>
+          <TechnologyPanel
+            cabinet={example.cabinet}
+            plan={assembly.plan}
+            api={api}
+          />
+        </Suspense>
+      )}
       <details>
         <summary>{text.sources}</summary>
         {gtvLibrary.products.map((p) => (
