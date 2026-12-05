@@ -88,3 +88,21 @@ następnie rzeczywiste płyty szuflady E2 w modułach jednego generatora. Nie do
 kolejnego laboratorium ani katalogu dla zwiększenia liczby pozycji. Rzeczywiste
 próby ChatGPT i obserwacja UX pozostają NOT_RUN. Hash commita implementacji i PR
 zostaną dopisane w kolejnym wpisie po zapisie Git; nie scalać automatycznie.
+
+## 2026-12-05 — zapis Git i przekazanie do przeglądu
+
+- E0: `441a1b753bc3c5e71d8a0132e0f7cdfae82b1b43`.
+- Implementacja E1 i raport kontroli: `ee5bdd9f2d88a4902a78b6b1cc00dfe5969e52a6`.
+- Wypchnięta gałąź: `feat/cabinet-functional-core`, baza planu `c464964`.
+- [Pull Request #8](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/8),
+  base `docs/master-plan-cabinet`; zależny od #7 i stanu #6. Bez scalania.
+- Powtórne generowanie po dodaniu do indeksu: brak driftu schematów, przykładów,
+  instrukcji AI i benchmarków; `git diff --cached --check` PASS. Po korekcie
+  końcowego znaku nowej linii generatora ponowiono build i22 testy E1: PASS.
+- [Bieżące GitHub Actions / Checks](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/8/checks)
+  przechowują wynik dla każdej rewizji PR; CI obejmuje również nowe artefakty v2,
+  22 testy jednostkowe i4 przeglądarkowe. Powyżej zapisano wyniki rzeczywiście
+  wykonane lokalnie, bez utożsamiania ich z przyszłym wynikiem zdalnego uruchomienia.
+
+Wznowienie: E1 PARTIAL według sekcji powyżej i docs/CABINET_E1.md; nie rozpoczynać
+od kolejnego audytu bez sprawdzenia nowszych commitów, nie oznaczać E2–E6 DONE.
