@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "suiteId": "cabinet-ai",
-  "suiteVersion": "1.0.0",
+  "suiteVersion": "1.1.0",
   "projectSchemaVersion": 1,
   "cases": [
     {
@@ -10509,6 +10509,1445 @@
               "type": "cabinet.basic",
               "params": {
                 "width": 900,
+                "height": 2100,
+                "depth": 400,
+                "thickness": 18,
+                "backThickness": 3,
+                "shelfCount": 5,
+                "doorCount": 2,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "cream",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": []
+        }
+      }
+    },
+    {
+      "id": "user-kitchen",
+      "title": "Do kuchni pod blat",
+      "category": "simple",
+      "prompt": "Potrzebuję szafki do kuchni pod blat: 60 cm szerokości, 72 cm wysokości i 56 cm głębokości. Jedna półka i jedne drzwi. Zawiasów ani nóżek na razie nie dobieraj.",
+      "expectation": {
+        "kind": "project",
+        "project": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 600,
+                "height": 720,
+                "depth": 560,
+                "thickness": 18,
+                "backThickness": 3,
+                "shelfCount": 1,
+                "doorCount": 1,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "cream",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": []
+        },
+        "checks": [
+          {
+            "target": "parts",
+            "path": [
+              "count"
+            ],
+            "value": 7,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/side-left/0",
+              "width"
+            ],
+            "value": 539,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/top/0",
+              "width"
+            ],
+            "value": 564,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "width"
+            ],
+            "value": 594,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "height"
+            ],
+            "value": 714,
+            "tolerance": 0.000001
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-wall",
+      "title": "Nad blatem",
+      "category": "simple",
+      "prompt": "Zrób mi korpus szafki nad blat, szeroki na 80 cm, wysoki na 72 cm i głęboki na 32 cm. W środku dwie półki, z przodu dwoje drzwi. Na razie bez zawieszek.",
+      "expectation": {
+        "kind": "project",
+        "project": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 800,
+                "height": 720,
+                "depth": 320,
+                "thickness": 18,
+                "backThickness": 3,
+                "shelfCount": 2,
+                "doorCount": 2,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "cream",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": []
+        },
+        "checks": [
+          {
+            "target": "parts",
+            "path": [
+              "count"
+            ],
+            "value": 9,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/side-left/0",
+              "width"
+            ],
+            "value": 299,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/top/0",
+              "width"
+            ],
+            "value": 764,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "width"
+            ],
+            "value": 395.5,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "height"
+            ],
+            "value": 714,
+            "tolerance": 0.000001
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-books",
+      "title": "Na książki",
+      "category": "simple",
+      "prompt": "Chcę zwykły otwarty regał na książki: 80 cm szerokości, 180 cm wysokości, 30 cm głębokości i pięć półek. Plecy zostają, drzwi nie chcę.",
+      "expectation": {
+        "kind": "project",
+        "project": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 800,
+                "height": 1800,
+                "depth": 300,
+                "thickness": 18,
+                "backThickness": 3,
+                "shelfCount": 5,
+                "doorCount": 0,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "cream",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": []
+        },
+        "checks": [
+          {
+            "target": "parts",
+            "path": [
+              "count"
+            ],
+            "value": 10,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/side-left/0",
+              "width"
+            ],
+            "value": 297,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/top/0",
+              "width"
+            ],
+            "value": 764,
+            "tolerance": 0.000001
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-dresser",
+      "title": "Niska komoda",
+      "category": "simple",
+      "prompt": "Zaprojektuj niską komodę z dwojgiem drzwi, bez szuflad i bez nóżek. Ma mieć 120 cm szerokości, 85 cm wysokości i 45 cm głębokości. Jedna półka w środku wystarczy.",
+      "expectation": {
+        "kind": "project",
+        "project": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 1200,
+                "height": 850,
+                "depth": 450,
+                "thickness": 18,
+                "backThickness": 3,
+                "shelfCount": 1,
+                "doorCount": 2,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "cream",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": []
+        },
+        "checks": [
+          {
+            "target": "parts",
+            "path": [
+              "count"
+            ],
+            "value": 8,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/side-left/0",
+              "width"
+            ],
+            "value": 429,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/top/0",
+              "width"
+            ],
+            "value": 1164,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "width"
+            ],
+            "value": 595.5,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "height"
+            ],
+            "value": 844,
+            "tolerance": 0.000001
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-narrow",
+      "title": "Wąska szafa",
+      "category": "simple",
+      "prompt": "Mam miejsce na szafę szeroką na 40 cm, wysoką na 2 metry i głęboką na 40 cm. Chcę cztery półki i jedne drzwi. Nie potrzebuję drążka.",
+      "expectation": {
+        "kind": "project",
+        "project": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 400,
+                "height": 2000,
+                "depth": 400,
+                "thickness": 18,
+                "backThickness": 3,
+                "shelfCount": 4,
+                "doorCount": 1,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "cream",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": []
+        },
+        "checks": [
+          {
+            "target": "parts",
+            "path": [
+              "count"
+            ],
+            "value": 10,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/side-left/0",
+              "width"
+            ],
+            "value": 379,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/top/0",
+              "width"
+            ],
+            "value": 364,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "width"
+            ],
+            "value": 394,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "height"
+            ],
+            "value": 1994,
+            "tolerance": 0.000001
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-no-back",
+      "title": "Bez tylnej płyty",
+      "category": "simple",
+      "prompt": "Ta szafa z przykładu mi pasuje, tylko nie dawaj tylnej płyty. Reszta niech zostanie tak jak jest, razem z głębokością całego mebla.",
+      "expectation": {
+        "kind": "project",
+        "project": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 900,
+                "height": 2100,
+                "depth": 400,
+                "thickness": 18,
+                "backThickness": 0,
+                "shelfCount": 5,
+                "doorCount": 2,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "cream",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": []
+        },
+        "checks": [
+          {
+            "target": "parts",
+            "path": [
+              "count"
+            ],
+            "value": 11,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/side-left/0",
+              "width"
+            ],
+            "value": 382,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/top/0",
+              "width"
+            ],
+            "value": 864,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "width"
+            ],
+            "value": 445.5,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "height"
+            ],
+            "value": 2094,
+            "tolerance": 0.000001
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-thicker",
+      "title": "Płyta dwucentymetrowa",
+      "category": "complex",
+      "prompt": "Zrób szafę metr szeroką, 180 cm wysoką i pół metra głęboką. Użyj płyty grubości 2 cm, daj cztery półki i dwoje drzwi. Cienkie plecy i odstępy przy drzwiach mogą być takie jak w przykładzie.",
+      "expectation": {
+        "kind": "project",
+        "project": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 1000,
+                "height": 1800,
+                "depth": 500,
+                "thickness": 20,
+                "backThickness": 3,
+                "shelfCount": 4,
+                "doorCount": 2,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "cream",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": []
+        },
+        "checks": [
+          {
+            "target": "parts",
+            "path": [
+              "count"
+            ],
+            "value": 11,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/side-left/0",
+              "width"
+            ],
+            "value": 477,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/top/0",
+              "width"
+            ],
+            "value": 960,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "width"
+            ],
+            "value": 495.5,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "height"
+            ],
+            "value": 1794,
+            "tolerance": 0.000001
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-no-shelves",
+      "title": "Puste wnętrze",
+      "category": "simple",
+      "prompt": "Poproszę szafę dokładnie taką jak pokazana w przykładzie, ale pustą w środku. Usuń wszystkie półki, drzwi i plecy mają zostać.",
+      "expectation": {
+        "kind": "project",
+        "project": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 900,
+                "height": 2100,
+                "depth": 400,
+                "thickness": 18,
+                "backThickness": 3,
+                "shelfCount": 0,
+                "doorCount": 2,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "cream",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": []
+        },
+        "checks": [
+          {
+            "target": "parts",
+            "path": [
+              "count"
+            ],
+            "value": 7,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/side-left/0",
+              "width"
+            ],
+            "value": 379,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/top/0",
+              "width"
+            ],
+            "value": 864,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "width"
+            ],
+            "value": 445.5,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "height"
+            ],
+            "value": 2094,
+            "tolerance": 0.000001
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-open-square",
+      "title": "Otwarta szafka",
+      "category": "simple",
+      "prompt": "Potrzebuję otwartej szafki metr na metr, głębokiej na 35 cm. Daj dwie półki i plecy, bez drzwi.",
+      "expectation": {
+        "kind": "project",
+        "project": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 1000,
+                "height": 1000,
+                "depth": 350,
+                "thickness": 18,
+                "backThickness": 3,
+                "shelfCount": 2,
+                "doorCount": 0,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "cream",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": []
+        },
+        "checks": [
+          {
+            "target": "parts",
+            "path": [
+              "count"
+            ],
+            "value": 7,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/side-left/0",
+              "width"
+            ],
+            "value": 347,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/top/0",
+              "width"
+            ],
+            "value": 964,
+            "tolerance": 0.000001
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-white",
+      "title": "Cała biała",
+      "category": "complex",
+      "prompt": "Weź szafę z przykładu. Chcę białe drzwi tak samo jak korpus, z tej samej białej płyty z palety. Nie zmieniaj wymiarów ani koloru pleców.",
+      "expectation": {
+        "kind": "project",
+        "project": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 900,
+                "height": 2100,
+                "depth": 400,
+                "thickness": 18,
+                "backThickness": 3,
+                "shelfCount": 5,
+                "doorCount": 2,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "white",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": []
+        },
+        "checks": [
+          {
+            "target": "parts",
+            "path": [
+              "count"
+            ],
+            "value": 12,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/side-left/0",
+              "width"
+            ],
+            "value": 379,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/top/0",
+              "width"
+            ],
+            "value": 864,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "width"
+            ],
+            "value": 445.5,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "height"
+            ],
+            "value": 2094,
+            "tolerance": 0.000001
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-edit-wider",
+      "title": "Jeszcze dziesięć centymetrów",
+      "category": "modification",
+      "prompt": "Poszerz moją szafę o 10 cm. Niczego więcej nie ruszaj i zachowaj zapisane założenia.",
+      "initialProject": {
+        "schemaVersion": 1,
+        "units": "mm",
+        "id": "demo",
+        "name": "Szafa demonstracyjna",
+        "materials": [
+          {
+            "id": "white",
+            "name": "Biała płyta",
+            "color": "#f5f5f0"
+          },
+          {
+            "id": "cream",
+            "name": "Kremowy front",
+            "color": "#e5d9c4"
+          },
+          {
+            "id": "hdf",
+            "name": "HDF",
+            "color": "#d5c6af"
+          }
+        ],
+        "objects": [
+          {
+            "id": "cabinet-1",
+            "typeVersion": 1,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotationYDeg": 0,
+            "type": "cabinet.basic",
+            "params": {
+              "width": 900,
+              "height": 2100,
+              "depth": 400,
+              "thickness": 18,
+              "backThickness": 3,
+              "shelfCount": 5,
+              "doorCount": 2,
+              "gap": 3,
+              "materialId": "white",
+              "frontMaterialId": "cream",
+              "backMaterialId": "hdf"
+            }
+          }
+        ],
+        "assumptions": [
+          "Wymiary potwierdzone przez użytkownika."
+        ]
+      },
+      "expectation": {
+        "kind": "project",
+        "project": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 1000,
+                "height": 2100,
+                "depth": 400,
+                "thickness": 18,
+                "backThickness": 3,
+                "shelfCount": 5,
+                "doorCount": 2,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "cream",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": [
+            "Wymiary potwierdzone przez użytkownika."
+          ]
+        },
+        "checks": [
+          {
+            "target": "parts",
+            "path": [
+              "count"
+            ],
+            "value": 12,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/side-left/0",
+              "width"
+            ],
+            "value": 379,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/top/0",
+              "width"
+            ],
+            "value": 964,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "width"
+            ],
+            "value": 495.5,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/door/0",
+              "height"
+            ],
+            "value": 2094,
+            "tolerance": 0.000001
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-edit-empty",
+      "title": "Zostaw tylko korpus",
+      "category": "modification",
+      "prompt": "Z tego projektu zostaw sam korpus. Wyjmij półki, zdejmij drzwi i usuń plecy. Wymiary zewnętrzne, materiały i miejsce ustawienia mają zostać.",
+      "initialProject": {
+        "schemaVersion": 1,
+        "units": "mm",
+        "id": "demo",
+        "name": "Szafa demonstracyjna",
+        "materials": [
+          {
+            "id": "white",
+            "name": "Biała płyta",
+            "color": "#f5f5f0"
+          },
+          {
+            "id": "cream",
+            "name": "Kremowy front",
+            "color": "#e5d9c4"
+          },
+          {
+            "id": "hdf",
+            "name": "HDF",
+            "color": "#d5c6af"
+          }
+        ],
+        "objects": [
+          {
+            "id": "cabinet-1",
+            "typeVersion": 1,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotationYDeg": 0,
+            "type": "cabinet.basic",
+            "params": {
+              "width": 900,
+              "height": 2100,
+              "depth": 400,
+              "thickness": 18,
+              "backThickness": 3,
+              "shelfCount": 5,
+              "doorCount": 2,
+              "gap": 3,
+              "materialId": "white",
+              "frontMaterialId": "cream",
+              "backMaterialId": "hdf"
+            }
+          }
+        ],
+        "assumptions": [
+          "Wymiary potwierdzone przez użytkownika."
+        ]
+      },
+      "expectation": {
+        "kind": "project",
+        "project": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 900,
+                "height": 2100,
+                "depth": 400,
+                "thickness": 18,
+                "backThickness": 0,
+                "shelfCount": 0,
+                "doorCount": 0,
+                "gap": 3,
+                "materialId": "white",
+                "frontMaterialId": "cream",
+                "backMaterialId": "hdf"
+              }
+            }
+          ],
+          "assumptions": [
+            "Wymiary potwierdzone przez użytkownika."
+          ]
+        },
+        "checks": [
+          {
+            "target": "parts",
+            "path": [
+              "count"
+            ],
+            "value": 4,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/side-left/0",
+              "width"
+            ],
+            "value": 400,
+            "tolerance": 0.000001
+          },
+          {
+            "target": "parts",
+            "path": [
+              "byId",
+              "cabinet-1/top/0",
+              "width"
+            ],
+            "value": 864,
+            "tolerance": 0.000001
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-drawers",
+      "title": "Na skarpetki",
+      "category": "unsupported",
+      "prompt": "Zamiast drzwi i półek chcę trzy wysuwane szuflady na skarpetki, z prawdziwymi skrzynkami. Jeśli program tego nie potrafi, powiedz wprost.",
+      "expectation": {
+        "kind": "unsupported",
+        "features": [
+          "drawers"
+        ]
+      }
+    },
+    {
+      "id": "user-divider",
+      "title": "Dwie komory",
+      "category": "unsupported",
+      "prompt": "Przedziel moją szafę pionową płytą na dwie komory. Z lewej chcę dwie półki, a z prawej cztery, wszystko w jednej szafce.",
+      "expectation": {
+        "kind": "unsupported",
+        "features": [
+          "sections"
+        ]
+      }
+    },
+    {
+      "id": "user-too-narrow",
+      "title": "Za mało miejsca",
+      "category": "invalid",
+      "prompt": "Chcę szafkę szeroką na 30 milimetrów z bokami z płyty 18 milimetrów. Wysokość i głębokość jak w przykładzie. Tych wymiarów i grubości nie wolno zmieniać. Nie naprawiaj wartości bez pytania; zwróć odrzucenie z przyczyną.",
+      "expectation": {
+        "kind": "rejected",
+        "invalidProject": {
+          "schemaVersion": 1,
+          "units": "mm",
+          "id": "demo",
+          "name": "Szafa demonstracyjna",
+          "materials": [
+            {
+              "id": "white",
+              "name": "Biała płyta",
+              "color": "#f5f5f0"
+            },
+            {
+              "id": "cream",
+              "name": "Kremowy front",
+              "color": "#e5d9c4"
+            },
+            {
+              "id": "hdf",
+              "name": "HDF",
+              "color": "#d5c6af"
+            }
+          ],
+          "objects": [
+            {
+              "id": "cabinet-1",
+              "typeVersion": 1,
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationYDeg": 0,
+              "type": "cabinet.basic",
+              "params": {
+                "width": 30,
                 "height": 2100,
                 "depth": 400,
                 "thickness": 18,

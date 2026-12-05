@@ -1,13 +1,13 @@
 {
   "formatVersion": 1,
   "suiteId": "cabinet-ai",
-  "suiteVersion": "1.0.0",
-  "suiteFingerprint": "fnv1a64:28ead52367fd880e",
+  "suiteVersion": "1.1.0",
+  "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
   "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-  "generatedAt": "2026-12-04T00:00:00.000Z",
+  "generatedAt": "2026-12-05T00:00:00.000Z",
   "replay": false,
-  "totalCases": 50,
-  "responseCount": 50,
+  "totalCases": 65,
+  "responseCount": 65,
   "results": [
     {
       "recordId": "reference-simple-reference",
@@ -408,11 +408,131 @@
       "replayed": false,
       "status": "pass",
       "findings": []
+    },
+    {
+      "recordId": "reference-user-kitchen",
+      "caseId": "user-kitchen",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-wall",
+      "caseId": "user-wall",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-books",
+      "caseId": "user-books",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-dresser",
+      "caseId": "user-dresser",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-narrow",
+      "caseId": "user-narrow",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-no-back",
+      "caseId": "user-no-back",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-thicker",
+      "caseId": "user-thicker",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-no-shelves",
+      "caseId": "user-no-shelves",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-open-square",
+      "caseId": "user-open-square",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-white",
+      "caseId": "user-white",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-edit-wider",
+      "caseId": "user-edit-wider",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-edit-empty",
+      "caseId": "user-edit-empty",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-drawers",
+      "caseId": "user-drawers",
+      "passed": true,
+      "replayed": false,
+      "status": "unsupported",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-divider",
+      "caseId": "user-divider",
+      "passed": true,
+      "replayed": false,
+      "status": "unsupported",
+      "findings": []
+    },
+    {
+      "recordId": "reference-user-too-narrow",
+      "caseId": "user-too-narrow",
+      "passed": true,
+      "replayed": false,
+      "status": "pass",
+      "findings": []
     }
   ],
   "groups": [
     {
-      "key": "fnv1a64:42f0291de14bcb42",
+      "key": "fnv1a64:f3914d42affe9bdf",
       "recordIds": [
         "reference-simple-reference",
         "reference-simple-base",
@@ -463,26 +583,41 @@
         "reference-unsupported-texture",
         "reference-unsupported-filler",
         "reference-invalid-part-limit",
-        "reference-invalid-object-limit"
+        "reference-invalid-object-limit",
+        "reference-user-kitchen",
+        "reference-user-wall",
+        "reference-user-books",
+        "reference-user-dresser",
+        "reference-user-narrow",
+        "reference-user-no-back",
+        "reference-user-thicker",
+        "reference-user-no-shelves",
+        "reference-user-open-square",
+        "reference-user-white",
+        "reference-user-edit-wider",
+        "reference-user-edit-empty",
+        "reference-user-drawers",
+        "reference-user-divider",
+        "reference-user-too-narrow"
       ],
       "responseContractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "responseSuiteFingerprint": "fnv1a64:28ead52367fd880e",
+      "responseSuiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
       "model": "local / Reference fixtures — NOT an AI model / 1",
       "runId": "reference-v1",
       "source": "reference",
-      "attempts": 50,
-      "answeredCases": 50,
+      "attempts": 65,
+      "answeredCases": 65,
       "missingCaseIds": [],
       "counts": {
-        "pass": 42,
+        "pass": 55,
         "ai_error": 0,
         "engine_error": 0,
         "schema_error": 0,
-        "unsupported": 8,
+        "unsupported": 10,
         "stale": 0
       },
-      "correct": 50,
-      "evaluatedAttempts": 50,
+      "correct": 65,
+      "evaluatedAttempts": 65,
       "successRate": 100,
       "rankingEligible": false
     }

@@ -2,7 +2,7 @@
 
 Lekki, lokalny projektant mebli parametrycznych. Od opisu, szkicu lub zdjęcia przekazanego własnemu ChatGPT do JSON, edytowalnego modelu 3D i listy formatek. Aplikacja nie wymaga konta, backendu, klucza OpenAI ani sieciowych CDN. Zdjęcia analizujesz w swoim ChatGPT; aplikacja importuje wyłącznie deklaratywne dane.
 
-Aktualny kierunek rozwoju: **jeden uniwersalny generator szafki**. Szafki podblatowe, wiszące, słupki, komody, szafy, regały i witryny będą jego konfiguracjami. Nowy etap dodaje benchmark AI i plan modułów; zachowuje działającą alfę v1. Stoły, krzesła, łóżka i inne kategorie nie są rozwijane.
+Aktualny kierunek rozwoju: **jeden uniwersalny generator szafki**. Wdrożony rdzeń P1 zawiera `ResolvedCabinet`, dziedziczenie, wersjonowane profile, stabilne klucze i adapter v1. Szafki podblatowe, wiszące, słupki, komody, regały i szafy są konfiguracjami tego samego generatora. UI i publiczny format projektów zachowują zgodność z alfą. Witryny i nowe moduły konstrukcyjne pozostają dalszym etapem. Stoły, krzesła, łóżka i inne kategorie nie są rozwijane.
 
 ## Uruchomienie
 
@@ -37,7 +37,7 @@ Przycisk „↓ MD” pobiera [kompletną dokumentację AI](docs/AI_CONTRACT.md)
 
 Otwórz `http://127.0.0.1:5173/?aiLab=1` i kliknij „AI Lab”, aby ręcznie skopiować polecenie do dowolnego modelu i ocenić wklejoną odpowiedź. Tryb jest opcjonalny i ładowany na żądanie. Nie zmienia projektu podczas oceny. Próby można zapisywać, importować, łączyć i porównywać według modelu, wersji i serii, a raport pobrać w JSON/Markdown.
 
-[Benchmark](benchmarks/README.md) zawiera **50 poleceń** z niezależnymi oczekiwaniami parametrów i geometrii, również modyfikacje, błędne wymagania i nieobsługiwane funkcje. Rozdziela błędy AI, silnika i kontraktu oraz archiwalne odpowiedzi. Referencje są oznaczone jako kontrola narzędzia, nie pomiar zewnętrznego AI.
+[Benchmark](benchmarks/README.md) zawiera **65 poleceń**: pierwotne 50 i 15 nowych opisów zwykłego użytkownika. Ma niezależne oczekiwania parametrów i geometrii, również modyfikacje, błędne wymagania i nieobsługiwane funkcje. Rozdziela błędy AI, silnika i kontraktu oraz archiwalne odpowiedzi. Referencje są oznaczone jako kontrola narzędzia, nie pomiar zewnętrznego AI.
 
 ```sh
 npm run benchmark
@@ -48,6 +48,8 @@ npm run benchmark -- compare benchmarks/reports/model-A.json benchmarks/reports/
 Pełny opis formatu, raportowania i powtarzania po zmianie schematu: [benchmarks/README.md](benchmarks/README.md). Plan dziedziczenia, stabilnych ID, modułów i przejścia z v1: [docs/UNIVERSAL_CABINET.md](docs/UNIVERSAL_CABINET.md).
 
 [Raport wdrożenia Cabinet Engine + GPT Benchmark](docs/CABINET_BENCHMARK_REPORT.md) zawiera wyniki testów, ograniczenia i kolejne etapy.
+
+[Działający rdzeń P1](docs/CABINET_P1.md), [raport wdrożenia P1](docs/CABINET_P1_REPORT.md) oraz [plan osobnego benchmarku wizualnego](benchmarks/VISUAL_PLAN.md) opisują bieżący etap. Profile i nadpisania P1 są interfejsem wewnętrznym TypeScript; nie należy dopisywać ich do JSON v1.
 
 Zmiany projektu zapisują się automatycznie po 350 ms. „Zapisz lokalnie” zapisuje od razu. Pamięć jest związana z przeglądarką i adresem witryny; JSON jest przenośną kopią zapasową. Historia do 100 operacji działa w bieżącej sesji i nie jest zapisywana po odświeżeniu. Błędy pamięci lokalnej są sygnalizowane; eksport pliku nadal działa.
 

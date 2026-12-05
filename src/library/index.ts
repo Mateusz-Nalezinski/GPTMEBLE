@@ -8,6 +8,7 @@ import {
   type Material,
 } from "../domain/schema";
 import { generateObject } from "../engine";
+import { CABINET_V1_DEFAULTS } from "../domain/cabinet-defaults";
 
 export type TypeId = FurnitureObject["type"];
 export interface FieldHint {
@@ -28,19 +29,7 @@ const dimensions: FieldHint[] = [
   { key: "width", label: "Szerokość", kind: "number", min: 1, max: 20000 },
   { key: "height", label: "Wysokość", kind: "number", min: 1, max: 20000 },
 ];
-const cabinetDefaults = cabinetParamsSchema.parse({
-  width: 900,
-  height: 2100,
-  depth: 400,
-  thickness: 18,
-  backThickness: 3,
-  shelfCount: 5,
-  doorCount: 2,
-  gap: 3,
-  materialId: "white",
-  frontMaterialId: "cream",
-  backMaterialId: "hdf",
-});
+const cabinetDefaults = cabinetParamsSchema.parse(CABINET_V1_DEFAULTS);
 const panelDefaults = panelParamsSchema.parse({
   width: 600,
   height: 800,

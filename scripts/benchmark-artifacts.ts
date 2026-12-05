@@ -44,7 +44,7 @@ export function generateBenchmarkArtifacts() {
       version: "1",
     },
     source: "reference",
-    createdAt: "2026-12-04T00:00:00.000Z",
+    createdAt: "2026-12-05T00:00:00.000Z",
     contractFingerprint: currentContract,
     suiteFingerprint: currentSuite,
     rawResponse: JSON.stringify(
@@ -72,7 +72,7 @@ export function generateBenchmarkArtifacts() {
     responses,
     suite,
     {},
-    "2026-12-04T00:00:00.000Z",
+    "2026-12-05T00:00:00.000Z",
   );
   // Fixture failure blocks generation/CI instead of manufacturing a green AI score.
   if (report.results.some((r) => !r.passed))

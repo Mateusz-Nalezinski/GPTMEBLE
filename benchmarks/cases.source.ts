@@ -664,10 +664,188 @@ export function buildBenchmarkSuite(): BenchmarkSuite {
       }));
     },
   );
+  // Ordinary user language: units, omissions, relative edits and honest refusals.
+  add(
+    "user-kitchen",
+    "simple",
+    "Do kuchni pod blat",
+    "Potrzebuję szafki do kuchni pod blat: 60 cm szerokości, 72 cm wysokości i 56 cm głębokości. Jedna półka i jedne drzwi. Zawiasów ani nóżek na razie nie dobieraj.",
+    { width: 600, height: 720, depth: 560, shelfCount: 1, doorCount: 1 },
+    7,
+    539,
+    564,
+    594,
+    714,
+  );
+  add(
+    "user-wall",
+    "simple",
+    "Nad blatem",
+    "Zrób mi korpus szafki nad blat, szeroki na 80 cm, wysoki na 72 cm i głęboki na 32 cm. W środku dwie półki, z przodu dwoje drzwi. Na razie bez zawieszek.",
+    { width: 800, height: 720, depth: 320, shelfCount: 2 },
+    9,
+    299,
+    764,
+    395.5,
+    714,
+  );
+  add(
+    "user-books",
+    "simple",
+    "Na książki",
+    "Chcę zwykły otwarty regał na książki: 80 cm szerokości, 180 cm wysokości, 30 cm głębokości i pięć półek. Plecy zostają, drzwi nie chcę.",
+    { width: 800, height: 1800, depth: 300, doorCount: 0 },
+    10,
+    297,
+    764,
+  );
+  add(
+    "user-dresser",
+    "simple",
+    "Niska komoda",
+    "Zaprojektuj niską komodę z dwojgiem drzwi, bez szuflad i bez nóżek. Ma mieć 120 cm szerokości, 85 cm wysokości i 45 cm głębokości. Jedna półka w środku wystarczy.",
+    { width: 1200, height: 850, depth: 450, shelfCount: 1 },
+    8,
+    429,
+    1164,
+    595.5,
+    844,
+  );
+  add(
+    "user-narrow",
+    "simple",
+    "Wąska szafa",
+    "Mam miejsce na szafę szeroką na 40 cm, wysoką na 2 metry i głęboką na 40 cm. Chcę cztery półki i jedne drzwi. Nie potrzebuję drążka.",
+    { width: 400, height: 2000, depth: 400, shelfCount: 4, doorCount: 1 },
+    10,
+    379,
+    364,
+    394,
+    1994,
+  );
+  add(
+    "user-no-back",
+    "simple",
+    "Bez tylnej płyty",
+    "Ta szafa z przykładu mi pasuje, tylko nie dawaj tylnej płyty. Reszta niech zostanie tak jak jest, razem z głębokością całego mebla.",
+    { backThickness: 0 },
+    11,
+    382,
+    864,
+    445.5,
+    2094,
+  );
+  add(
+    "user-thicker",
+    "complex",
+    "Płyta dwucentymetrowa",
+    "Zrób szafę metr szeroką, 180 cm wysoką i pół metra głęboką. Użyj płyty grubości 2 cm, daj cztery półki i dwoje drzwi. Cienkie plecy i odstępy przy drzwiach mogą być takie jak w przykładzie.",
+    { width: 1000, height: 1800, depth: 500, thickness: 20, shelfCount: 4 },
+    11,
+    477,
+    960,
+    495.5,
+    1794,
+  );
+  add(
+    "user-no-shelves",
+    "simple",
+    "Puste wnętrze",
+    "Poproszę szafę dokładnie taką jak pokazana w przykładzie, ale pustą w środku. Usuń wszystkie półki, drzwi i plecy mają zostać.",
+    { shelfCount: 0 },
+    7,
+    379,
+    864,
+    445.5,
+    2094,
+  );
+  add(
+    "user-open-square",
+    "simple",
+    "Otwarta szafka",
+    "Potrzebuję otwartej szafki metr na metr, głębokiej na 35 cm. Daj dwie półki i plecy, bez drzwi.",
+    { width: 1000, height: 1000, depth: 350, shelfCount: 2, doorCount: 0 },
+    7,
+    347,
+    964,
+  );
+  add(
+    "user-white",
+    "complex",
+    "Cała biała",
+    "Weź szafę z przykładu. Chcę białe drzwi tak samo jak korpus, z tej samej białej płyty z palety. Nie zmieniaj wymiarów ani koloru pleców.",
+    { frontMaterialId: "white" },
+    12,
+    379,
+    864,
+    445.5,
+    2094,
+  );
+  const userWider = add(
+    "user-edit-wider",
+    "modification",
+    "Jeszcze dziesięć centymetrów",
+    "Poszerz moją szafę o 10 cm. Niczego więcej nie ruszaj i zachowaj zapisane założenia.",
+    { width: 1000 },
+    12,
+    379,
+    964,
+    495.5,
+    2094,
+  );
+  const userEmpty = add(
+    "user-edit-empty",
+    "modification",
+    "Zostaw tylko korpus",
+    "Z tego projektu zostaw sam korpus. Wyjmij półki, zdejmij drzwi i usuń plecy. Wymiary zewnętrzne, materiały i miejsce ustawienia mają zostać.",
+    { shelfCount: 0, doorCount: 0, backThickness: 0 },
+    4,
+    400,
+    864,
+  );
+  for (const test of [userWider, userEmpty]) {
+    test.initialProject = base();
+    test.initialProject.assumptions = [
+      "Wymiary potwierdzone przez użytkownika.",
+    ];
+    if (test.expectation.kind === "project")
+      test.expectation.project.assumptions = [
+        ...test.initialProject.assumptions,
+      ];
+  }
+  for (const [id, title, prompt, features] of [
+    [
+      "user-drawers",
+      "Na skarpetki",
+      "Zamiast drzwi i półek chcę trzy wysuwane szuflady na skarpetki, z prawdziwymi skrzynkami. Jeśli program tego nie potrafi, powiedz wprost.",
+      ["drawers"],
+    ],
+    [
+      "user-divider",
+      "Dwie komory",
+      "Przedziel moją szafę pionową płytą na dwie komory. Z lewej chcę dwie półki, a z prawej cztery, wszystko w jednej szafce.",
+      ["sections"],
+    ],
+  ] as const)
+    cases.push({
+      id,
+      title,
+      prompt,
+      category: "unsupported",
+      expectation: { kind: "unsupported", features: [...features] },
+    });
+  bad(
+    "user-too-narrow",
+    "Za mało miejsca",
+    "Chcę szafkę szeroką na 30 milimetrów z bokami z płyty 18 milimetrów. Wysokość i głębokość jak w przykładzie. Tych wymiarów i grubości nie wolno zmieniać.",
+    (p) => {
+      p.objects[0].params.width = 30;
+    },
+  );
   return {
     formatVersion: 1,
     suiteId: "cabinet-ai",
-    suiteVersion: "1.0.0",
+    suiteVersion: "1.1.0",
     projectSchemaVersion: 1,
     cases,
   };

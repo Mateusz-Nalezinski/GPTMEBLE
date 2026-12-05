@@ -53,10 +53,13 @@ const grade = (record: ResponseRecord) =>
   evaluateResponse(record, benchmarkSuite);
 
 describe("versioned cabinet benchmark", () => {
-  it("has 50 real prompts across all six categories with independent expected geometry", () => {
-    expect(benchmarkSuite.cases).toHaveLength(50);
+  it("has the original 50 prompts plus 15 user-language cases across all six categories", () => {
+    expect(benchmarkSuite.cases).toHaveLength(65);
+    expect(
+      benchmarkSuite.cases.filter((c) => c.id.startsWith("user-")),
+    ).toHaveLength(15);
     expect(new Set(benchmarkSuite.cases.map((c) => c.category)).size).toBe(6);
-    expect(new Set(benchmarkSuite.cases.map((c) => c.id)).size).toBe(50);
+    expect(new Set(benchmarkSuite.cases.map((c) => c.id)).size).toBe(65);
     for (const test of benchmarkSuite.cases)
       expect(verifyCase(test), test.id).toEqual({
         status: "pass",
@@ -67,14 +70,14 @@ describe("versioned cabinet benchmark", () => {
     const report = createBenchmarkReport(references, benchmarkSuite);
     expect(report.results.every((r) => r.passed)).toBe(true);
     expect(report.groups[0].counts).toEqual({
-      pass: 42,
-      unsupported: 8,
+      pass: 55,
+      unsupported: 10,
       ai_error: 0,
       engine_error: 0,
       schema_error: 0,
       stale: 0,
     });
-    expect(report.groups[0].answeredCases).toBe(50);
+    expect(report.groups[0].answeredCases).toBe(65);
     expect(report.groups[0].rankingEligible).toBe(false);
     expect(reportMarkdown(report)).toContain(
       "Brak wyników zewnętrznych modeli",
@@ -214,7 +217,7 @@ describe("versioned cabinet benchmark", () => {
       successRate: 50,
       rankingEligible: true,
     });
-    expect(report.groups[0].missingCaseIds).toHaveLength(49);
+    expect(report.groups[0].missingCaseIds).toHaveLength(64);
     const broken = createBenchmarkReport([good], benchmarkSuite, {
       generate: () => {
         throw new Error("engine");

@@ -1,6 +1,6 @@
 # Jeden uniwersalny cabinet — architektura i migracja
 
-Status: decyzja architektoniczna i plan, nie lista funkcji wdrożonych w alfa. W obecnym importerze działają wyłącznie `cabinet.basic` v1 i pomocniczy `panel.rect` v1. Nie wolno przedstawiać poniższego formatu przyszłego jako aktualnie obsługiwanego. Rozwijamy wyłącznie szafki: wariant podblatowy, wiszący, słupek, komoda, szafa, regał i witryna mają być presetami jednego generatora. Nie powstaną osobne generatory tych wariantów ani nowe kategorie stołów, krzeseł czy łóżek.
+Status: P0 i wewnętrzny rdzeń P1 wdrożone; szczegóły P1 w [CABINET_P1.md](CABINET_P1.md). Pozostałe moduły są planem. W obecnym importerze działają wyłącznie `cabinet.basic` v1 i pomocniczy `panel.rect` v1. Nie wolno przedstawiać poniższego formatu przyszłego jako aktualnie obsługiwanego. Rozwijamy wyłącznie szafki: wariant podblatowy, wiszący, słupek, komoda, szafa, regał i witryna mają być presetami jednego generatora. Nie powstaną osobne generatory tych wariantów ani nowe kategorie stołów, krzeseł czy łóżek.
 
 ## Przepływ danych
 
@@ -19,7 +19,7 @@ flowchart LR
 
 `ResolvedCabinet` jest wewnętrznym, kompletnym i niemutowalnym modelem po rozwiązaniu dziedziczenia. Publiczny zapis ma być rzadki: zapisuje zamiar użytkownika i jawne nadpisania. Renderer nie zna reguł konstrukcyjnych, a BOM nie jest wyliczany z meshów. Import projektu i komendy używają tej samej walidacji, normalizacji oraz transakcji.
 
-W tym zadaniu współdzielone definicje `src/domain/cabinet.ts` już dostarczają walidatorowi i silnikowi alfa obliczenia światła, korpusu, frontów i liczby części. Definicje zawierają także nazwy, zależności i opisy wzorów dla generowanej instrukcji AI. Nie są jeszcze implementacją przyszłych modułów.
+Współdzielone definicje `src/domain/cabinet.ts` dostarczają walidatorowi i resolverowi obliczenia światła, korpusu, frontów i liczby części. Definicje zawierają także nazwy, zależności i opisy wzorów dla generowanej instrukcji AI. P1 w `src/engine/cabinet` wdraża niemutowalny `ResolvedCabinet`, domyślne, dziedziczenie profili/projektu/instancji, wersjonowane presety, adapter v1, stabilne klucze i rdzeń nadpisań produkcyjnych. Korpus, wieńce, półki, plecy i fronty są modułami jednego generatora w dotychczasowym zakresie geometrii v1; nowe warianty konstrukcyjne i sekcje pozostają kolejnymi etapami.
 
 ## Moduły parametrów
 
@@ -116,8 +116,8 @@ Komenda lub batch: kopia projektu -> walidacja wejścia -> rozwiązanie dziedzic
 
 | Etap | Zakres | Bramka odbioru |
 |---|---|---|
-| P0 — bieżące zadanie | Wspólne reguły v1, generowany kontrakt, 50 testów i AI Lab, niniejsza architektura | Alfa bez regresji; rozdzielone błędy AI/silnika/schematu; archiwizacja i replay |
-| P1 | Resolver defaults, wersjonowane profile, adapter v1, stabilne klucze wewnętrzne | Pełna równoważność części i BOM golden v1; tylko jeden generator |
+| P0 — wdrożone | Wspólne reguły v1, generowany kontrakt, pierwotne 50 testów i AI Lab, niniejsza architektura | Alfa bez regresji; rozdzielone błędy AI/silnika/schematu; archiwizacja i replay |
+| P1 — wdrożone wewnętrznie | Resolver defaults, wersjonowane profile, adapter v1, stabilne klucze i rdzeń nadpisań; 15 dodatkowych opisów użytkownika | Pełna równoważność części i BOM golden v1; tylko jeden generator; publiczne v1 bez zmian |
 | P2 | Materiały, okleiny, słoje i dozwolone nadpisania części | Jednoznaczne krawędzie/pochodzenie wartości; round-trip i undo |
 | P3 | Moduły korpusu, pleców i wieńców; nowy kontrakt i jawny migrator | Dodatnie światła i równoważna migracja, dokumentacja AI z faktycznych definicji |
 | P4 | Podziały i zagnieżdżone sekcje, półki o stabilnych kluczach | Brak cykli/przekroczeń, ID niezmienne przy zmianie kolejności, testy granic |
