@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "pricingVerified": false,
+  "pricingVerifiedAt": "2000-01-01T00:00:00Z",
+  "model": "WYBIERZ-DOSTEPNY-SNAPSHOT-RRRR-MM-DD",
+  "maxCostMicroUsd": 0,
+  "maxRequests": 1,
+  "maxInputTokens": 20000,
+  "maxOutputTokens": 5000,
+  "worstInputMicroUsdPerMillion": 0,
+  "outputMicroUsdPerMillion": 0
+}

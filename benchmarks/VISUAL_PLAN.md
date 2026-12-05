@@ -1,6 +1,6 @@
 # Osobny benchmark wizualny — plan
 
-Status: plan kolejnego zadania, bez wdrożonego rankingu obrazów, nowej usługi AI ani nowych kontrolek AI Lab. Obecne testy przeglądarkowe i ich screenshoty pozostają testami działania aplikacji; nie udajemy, że mierzą podobieństwo mebla do zdjęcia.
+Status: ranking podobieństwa obrazów pozostaje planem. AI Testing Lab dodaje teraz siedem scenariuszy H, sześć własnych ilustracji SVG/PNG z hashami, wejście własnej fotografii H03 oraz podgląd oczekiwanego/uzyskanego 3D. Są to materiały wejściowe i kontrola geometrii odpowiedzi, a nie wdrożony pomiar podobieństwa obrazu do zdjęcia. H03 bez rzeczywistej fotografii jest SKIPPED; H04/H06 mają syntetyczne odpowiedniki, a warianty na zdjęciach pozostają do zebrania. Szczegóły: [AI_TESTING.md](../docs/AI_TESTING.md). Screenshoty E2E nadal są dowodem działania UI, nie oceną widzenia modelu.
 
 ## Zakres i dane
 

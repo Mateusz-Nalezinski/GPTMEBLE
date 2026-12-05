@@ -1,7 +1,7 @@
 # GPTMEBLE — raport benchmarku AI
 
 Zestaw: cabinet-ai 1.1.0; przypadki: 65; zapisane odpowiedzi: 65.
-Kontrakt: fnv1a64:d75fbc1a9b0409f8; zestaw: fnv1a64:c4b8b769f147c7b4.
+Kontrakt: fnv1a64:1fa7a34c08c8b5c7; zestaw: fnv1a64:ef3f5a2f73e11609.
 Utworzono: 2026-12-05T00:00:00.000Z; ponowne przeliczenie: nie.
 
 Źródło external oznacza ręcznie zadeklarowaną odpowiedź modelu. Reference/synthetic to kontrola narzędzi, nigdy dowód skuteczności zewnętrznego AI. Każda próba jest liczona, bez wybierania najlepszej odpowiedzi. Wynik procentowy obejmuje odpowiedzi poprawne, poprawne odrzucenia i poprawnie wykryte ograniczenia; błędy infrastruktury i nieaktualne odpowiedzi są liczone osobno.
@@ -12,7 +12,7 @@ Utworzono: 2026-12-05T00:00:00.000Z; ponowne przeliczenie: nie.
 
 **Brak wyników zewnętrznych modeli kwalifikujących się do rankingu.**
 
-Grupa fnv1a64:f3914d42affe9bdf: kontrakt odpowiedzi fnv1a64:d75fbc1a9b0409f8, zestaw odpowiedzi fnv1a64:c4b8b769f147c7b4.
+Grupa fnv1a64:239d643c40ebc2a3: kontrakt odpowiedzi fnv1a64:1fa7a34c08c8b5c7, zestaw odpowiedzi fnv1a64:ef3f5a2f73e11609.
 
 ## Wyniki przypadków
 

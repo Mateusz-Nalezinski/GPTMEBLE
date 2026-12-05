@@ -18,11 +18,17 @@ jobs:
       - run: npm ci
       - run: npm run schema
       - run: git ls-files --error-unmatch docs/CHATGPT_PROMPT.txt docs/AI_CONTRACT.md benchmarks/cases.v1.json benchmarks/contract.v1.json benchmarks/response.schema.json benchmarks/responses/reference.v1.json benchmarks/reports/reference.v1.json benchmarks/reports/reference.v1.md benchmarks/CASES.md
-      - run: git diff --exit-code public/schema docs/CHATGPT_PROMPT.txt docs/AI_CONTRACT.md benchmarks
+      - run: git ls-files --error-unmatch benchmarks/testing/cases.v1.json benchmarks/testing/manifest.json benchmarks/testing/history.schema.json public/testing-assets/sketch.png public/testing-assets/raster-sources.json docs/TEST_CASES.md
+      - run: git diff --exit-code public/schema public/testing-assets docs/CHATGPT_PROMPT.txt docs/AI_CONTRACT.md docs/TEST_CASES.md benchmarks
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm run benchmark -- --out test-results/benchmark-report
+      - run: npm run test:geometry
+      - run: npm run test:ai:smoke
+      - run: npm run test:ai -- --out test-results/ai-testing
+      - run: npm run test:ai:extended
+      - run: npm run test:report -- --responses test-results/ai-extended.history.json --out test-results/ai-extended-report
       - run: npm run build
       - run: npm run measure
       - run: npx playwright install --with-deps chromium

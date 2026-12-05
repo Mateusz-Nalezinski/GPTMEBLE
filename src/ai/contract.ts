@@ -34,7 +34,7 @@ export function fingerprint(value: unknown): string {
 }
 export function getAiContract() {
   return {
-    documentationVersion: 1,
+    documentationVersion: 2,
     apiVersion: API_VERSION,
     projectSchema: getProjectSchema(),
     types: listTypes(),
@@ -86,6 +86,7 @@ export function createAiDocumentation(): string {
     "Na podstawie opisu lub obrazu przygotuj kompletny projekt JSON. Zwróć sam JSON, bez Markdown, komentarzy i skryptów. Bez skali najpierw poproś o podstawowe wymiary; jawne oszacowania zapisz w assumptions. Nie nazywaj oszacowań pomiarami.",
     "Rozwijamy jeden uniwersalny generator szafki. Używaj wyłącznie typów i parametrów rzeczywiście wymienionych poniżej. Plan architektury nie rozszerza bieżącego importera. Pomocniczy panel służy zgodności alfa, nie rozwojowi innych kategorii mebli.",
     'Jeżeli wymaganie jest niemożliwe konstrukcyjnie, zwróć {"status":"rejected","reason":"konkretna przyczyna"}. Jeżeli wymaga nieobsługiwanej funkcji, zwróć {"status":"unsupported","features":["id-z-listy-poniżej"],"reason":"konkretne ograniczenie"}. Te odpowiedzi są do oceny w AI Lab, nie do importu projektu. Nie pomijaj po cichu wymaganego elementu i nie dodawaj go jako dowolnego pola.',
+    'Niepoprawne dane wejściowe lub żądanie pola zabronionego przez schemat również odrzuć jako rejected. Nie naprawiaj ich potajemnie. Gdy funkcja jest nieobsługiwana, rozpoznaj to przed pytaniem o brakujące wymiary. Dla obsługiwanego mebla bez niezbędnych danych lub przy sprzecznych wymaganiach zwróć {"status":"needs_clarification","missing":["width","height","depth"],"questions":["Pytanie o brakujące dane"],"reason":"co wymaga ustalenia"}. W missing podaj wyłącznie potrzebne pola: width, height, depth lub objectCount. Gabarytów domyślnych używaj tylko po wybraniu przykładu przez użytkownika; nie zgaduj ich dla zdjęcia bez skali. Pytanie nie jest projektem do importu.',
     "",
     "## Jednostki i układ współrzędnych",
     "```json",

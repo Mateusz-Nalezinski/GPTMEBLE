@@ -55,6 +55,10 @@ Zmiany projektu zapisują się automatycznie po 350 ms. „Zapisz lokalnie” za
 
 ## Testy i pomiary
 
+Nowe [AI Testing Lab](docs/AI_TESTING.md) udostępnia 70 scenariuszy/79 kroków, ręczne odpowiedzi konsumenckiego ChatGPT, historię IndexedDB/JSON, porównania i raporty HTML. Wejście: `?aiLab=1` → AI Lab → AI Testing Lab. [Chrome Mateusz — konfiguracja i stan dostępu](docs/BROWSER_SETUP.md), [architektura pięciu warstw](docs/TESTING_ARCHITECTURE.md), [katalog](docs/TEST_CASES.md), [raport wdrożenia](docs/AI_TESTING_REPORT.md).
+
+`npm run test:geometry`, `npm run test:e2e`, `npm run test:ai`, `npm run test:ai:smoke`, `npm run test:ai:extended`, `npm run test:report` uruchamiają odpowiednie warstwy. Domyślne `test:ai` sprawdza **referencje, nie rzeczywisty model**. Oficjalne płatne API wymaga osobnej świadomej konfiguracji kosztów, lokalnego klucza i flagi `--allow-paid`; nie jest funkcją wymaganą przez aplikację ani CI. Wyniki lokalnych uruchomień są w ignorowanym `test-results/`; istotny raport i materiały odtworzenia są w Git.
+
 ```sh
 npm run schema
 npm run lint
