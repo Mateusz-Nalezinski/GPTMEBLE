@@ -13,8 +13,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -29,8 +29,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 600,\n        \"height\": 720,\n        \"depth\": 560,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 1,\n        \"doorCount\": 1,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -45,8 +45,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 800,\n        \"height\": 720,\n        \"depth\": 320,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 2,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -61,8 +61,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 600,\n        \"height\": 2200,\n        \"depth\": 600,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 6,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -77,8 +77,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 800,\n        \"height\": 1800,\n        \"depth\": 300,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 0,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -93,8 +93,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 500,\n        \"height\": 900,\n        \"depth\": 350,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 2,\n        \"doorCount\": 1,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -109,8 +109,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 0,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -125,8 +125,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 0,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -141,8 +141,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 0,\n        \"shelfCount\": 0,\n        \"doorCount\": 0,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -157,8 +157,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 1200,\n        \"height\": 2400,\n        \"depth\": 500,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 12,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -173,8 +173,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 1000,\n        \"height\": 1800,\n        \"depth\": 500,\n        \"thickness\": 25,\n        \"backThickness\": 8,\n        \"shelfCount\": 4,\n        \"doorCount\": 2,\n        \"gap\": 2,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -189,8 +189,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"cream\",\n        \"frontMaterialId\": \"white\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -205,8 +205,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    },\n    {\n      \"id\": \"cabinet-2\",\n      \"typeVersion\": 1,\n      \"position\": [\n        1000,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -221,8 +221,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        100,\n        50,\n        200\n      ],\n      \"rotationYDeg\": 90,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -237,8 +237,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900.5,\n        \"height\": 2100.25,\n        \"depth\": 400.75,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 2.5,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -253,8 +253,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 36.1,\n        \"height\": 36.1,\n        \"depth\": 0.1,\n        \"thickness\": 18,\n        \"backThickness\": 0,\n        \"shelfCount\": 0,\n        \"doorCount\": 0,\n        \"gap\": 0,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -269,8 +269,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 20000,\n        \"height\": 20000,\n        \"depth\": 20000,\n        \"thickness\": 100,\n        \"backThickness\": 100,\n        \"shelfCount\": 100,\n        \"doorCount\": 2,\n        \"gap\": 50,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -285,8 +285,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 0,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -301,8 +301,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 50,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -317,8 +317,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 100,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -333,8 +333,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 100,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -349,8 +349,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 1,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -365,8 +365,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     },
     {
@@ -381,8 +381,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     },
     {
@@ -397,8 +397,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     },
     {
@@ -413,8 +413,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     },
     {
@@ -429,8 +429,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     },
     {
@@ -445,8 +445,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     },
     {
@@ -461,8 +461,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     },
     {
@@ -477,8 +477,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     },
     {
@@ -493,8 +493,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     },
     {
@@ -509,8 +509,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     },
     {
@@ -525,8 +525,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 1000,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": [\n    \"Zachowaj to istniejące założenie.\"\n  ]\n}"
     },
     {
@@ -541,8 +541,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 3,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": [\n    \"Zachowaj to istniejące założenie.\"\n  ]\n}"
     },
     {
@@ -557,8 +557,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 1,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": [\n    \"Zachowaj to istniejące założenie.\"\n  ]\n}"
     },
     {
@@ -573,8 +573,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 0,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": [\n    \"Zachowaj to istniejące założenie.\"\n  ]\n}"
     },
     {
@@ -589,8 +589,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 0,\n        \"shelfCount\": 5,\n        \"doorCount\": 0,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": [\n    \"Zachowaj to istniejące założenie.\"\n  ]\n}"
     },
     {
@@ -605,8 +605,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#336655\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -621,8 +621,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        120,\n        30,\n        -40\n      ],\n      \"rotationYDeg\": -90,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -637,8 +637,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    },\n    {\n      \"id\": \"cabinet-2\",\n      \"typeVersion\": 1,\n      \"position\": [\n        1000,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -653,8 +653,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"unsupported\",\n  \"features\": [\n    \"drawers\"\n  ],\n  \"reason\": \"Funkcja jest poza bieżącym kontraktem alfa.\"\n}"
     },
     {
@@ -669,8 +669,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"unsupported\",\n  \"features\": [\n    \"plinth\",\n    \"legs\"\n  ],\n  \"reason\": \"Funkcja jest poza bieżącym kontraktem alfa.\"\n}"
     },
     {
@@ -685,8 +685,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"unsupported\",\n  \"features\": [\n    \"sections\"\n  ],\n  \"reason\": \"Funkcja jest poza bieżącym kontraktem alfa.\"\n}"
     },
     {
@@ -701,8 +701,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"unsupported\",\n  \"features\": [\n    \"glass\"\n  ],\n  \"reason\": \"Funkcja jest poza bieżącym kontraktem alfa.\"\n}"
     },
     {
@@ -717,8 +717,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"unsupported\",\n  \"features\": [\n    \"hardware\",\n    \"cnc\"\n  ],\n  \"reason\": \"Funkcja jest poza bieżącym kontraktem alfa.\"\n}"
     },
     {
@@ -733,8 +733,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"unsupported\",\n  \"features\": [\n    \"other-furniture\"\n  ],\n  \"reason\": \"Funkcja jest poza bieżącym kontraktem alfa.\"\n}"
     },
     {
@@ -749,8 +749,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"unsupported\",\n  \"features\": [\n    \"textures\"\n  ],\n  \"reason\": \"Funkcja jest poza bieżącym kontraktem alfa.\"\n}"
     },
     {
@@ -765,8 +765,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"unsupported\",\n  \"features\": [\n    \"fillers\"\n  ],\n  \"reason\": \"Funkcja jest poza bieżącym kontraktem alfa.\"\n}"
     },
     {
@@ -781,8 +781,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     },
     {
@@ -797,8 +797,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     },
     {
@@ -813,8 +813,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 600,\n        \"height\": 720,\n        \"depth\": 560,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 1,\n        \"doorCount\": 1,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -829,8 +829,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 800,\n        \"height\": 720,\n        \"depth\": 320,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 2,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -845,8 +845,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 800,\n        \"height\": 1800,\n        \"depth\": 300,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 0,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -861,8 +861,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 1200,\n        \"height\": 850,\n        \"depth\": 450,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 1,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -877,8 +877,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 400,\n        \"height\": 2000,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 4,\n        \"doorCount\": 1,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -893,8 +893,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 0,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -909,8 +909,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 1000,\n        \"height\": 1800,\n        \"depth\": 500,\n        \"thickness\": 20,\n        \"backThickness\": 3,\n        \"shelfCount\": 4,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -925,8 +925,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 0,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -941,8 +941,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 1000,\n        \"height\": 1000,\n        \"depth\": 350,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 2,\n        \"doorCount\": 0,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -957,8 +957,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"white\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": []\n}"
     },
     {
@@ -973,8 +973,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 1000,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 3,\n        \"shelfCount\": 5,\n        \"doorCount\": 2,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": [\n    \"Wymiary potwierdzone przez użytkownika.\"\n  ]\n}"
     },
     {
@@ -989,8 +989,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"schemaVersion\": 1,\n  \"units\": \"mm\",\n  \"id\": \"demo\",\n  \"name\": \"Szafa demonstracyjna\",\n  \"materials\": [\n    {\n      \"id\": \"white\",\n      \"name\": \"Biała płyta\",\n      \"color\": \"#f5f5f0\"\n    },\n    {\n      \"id\": \"cream\",\n      \"name\": \"Kremowy front\",\n      \"color\": \"#e5d9c4\"\n    },\n    {\n      \"id\": \"hdf\",\n      \"name\": \"HDF\",\n      \"color\": \"#d5c6af\"\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"cabinet-1\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0,\n        0\n      ],\n      \"rotationYDeg\": 0,\n      \"type\": \"cabinet.basic\",\n      \"params\": {\n        \"width\": 900,\n        \"height\": 2100,\n        \"depth\": 400,\n        \"thickness\": 18,\n        \"backThickness\": 0,\n        \"shelfCount\": 0,\n        \"doorCount\": 0,\n        \"gap\": 3,\n        \"materialId\": \"white\",\n        \"frontMaterialId\": \"cream\",\n        \"backMaterialId\": \"hdf\"\n      }\n    }\n  ],\n  \"assumptions\": [\n    \"Wymiary potwierdzone przez użytkownika.\"\n  ]\n}"
     },
     {
@@ -1005,8 +1005,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"unsupported\",\n  \"features\": [\n    \"drawers\"\n  ],\n  \"reason\": \"Funkcja jest poza bieżącym kontraktem alfa.\"\n}"
     },
     {
@@ -1021,8 +1021,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"unsupported\",\n  \"features\": [\n    \"sections\"\n  ],\n  \"reason\": \"Funkcja jest poza bieżącym kontraktem alfa.\"\n}"
     },
     {
@@ -1037,8 +1037,8 @@
       },
       "source": "reference",
       "createdAt": "2026-12-05T00:00:00.000Z",
-      "contractFingerprint": "fnv1a64:d75fbc1a9b0409f8",
-      "suiteFingerprint": "fnv1a64:c4b8b769f147c7b4",
+      "contractFingerprint": "fnv1a64:1fa7a34c08c8b5c7",
+      "suiteFingerprint": "fnv1a64:ef3f5a2f73e11609",
       "rawResponse": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Wymaganie jest niepoprawne w kontrakcie v1.\"\n}"
     }
   ]

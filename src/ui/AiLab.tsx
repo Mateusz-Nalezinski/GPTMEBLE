@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useMemo, useRef, useState } from "react";
+const TestingLab = lazy(() => import("./TestingLab"));
 import type { ProjectApi } from "../api";
 import { benchmarkSuite } from "../benchmarks/catalog";
 import { createBenchmarkPrompt } from "../benchmarks/prompt";
@@ -67,6 +68,7 @@ export default function AiLab({
   onClose: () => void;
 }) {
   const [initial] = useState(restore);
+  const [testing, setTesting] = useState(false);
   const [records, setRecords] = useState<ResponseRecord[]>(initial.records);
   const [caseId, setCaseId] = useState(benchmarkSuite.cases[0].id);
   const [raw, setRaw] = useState("");
@@ -101,6 +103,12 @@ export default function AiLab({
       );
     }
   }
+  if (testing)
+    return (
+      <Suspense fallback={<p>Ładowanie środowiska testowego…</p>}>
+        <TestingLab api={api} onClose={() => setTesting(false)} />
+      </Suspense>
+    );
   return (
     <section className="ai-lab" aria-label="AI Lab">
       <header className="lab-header">
@@ -114,6 +122,7 @@ export default function AiLab({
           </p>
         </div>
         <button onClick={onClose}>Zamknij AI Lab</button>
+        <button onClick={() => setTesting(true)}>AI Testing Lab</button>
       </header>
       {notice && (
         <p className="lab-notice" role="status">

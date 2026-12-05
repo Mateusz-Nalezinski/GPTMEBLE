@@ -42,7 +42,7 @@ W przypadku obrazu bez skali podaj przynajmniej znany wymiar i potwierdź pozost
 
 Można od razu zaimportować [examples/cabinet.json](../examples/cabinet.json), aby sprawdzić przepływ bez korzystania z ChatGPT. Poprawny przykład daje szafę 900 × 2100 × 400 mm, 5 półek, 2 fronty i 12 formatek.
 
-Jeśli ChatGPT zwróci `status: unsupported` albo `status: rejected`, nie jest to projekt do importu. Odpowiedź wskazuje ograniczenie lub błędne wymaganie. Do automatycznej oceny odpowiedzi służy opcjonalny [AI Lab i benchmark](../benchmarks/README.md), uruchamiany przez `?aiLab=1`. Nieobsługiwane dziś moduły przyszłej szafki są opisane osobno w [planie architektury](UNIVERSAL_CABINET.md).
+Jeśli ChatGPT zwróci `status: unsupported`, `status: rejected` lub `status: needs_clarification`, nie jest to projekt do importu. Odpowiedź wskazuje ograniczenie, błędne wymaganie lub pytania o niezbędne dane. Do automatycznej oceny służy opcjonalny [AI Testing Lab](AI_TESTING.md), uruchamiany przez `?aiLab=1` → AI Lab → AI Testing Lab; starszy [benchmark](../benchmarks/README.md) nadal działa. Nieobsługiwane dziś moduły przyszłej szafki są opisane osobno w [planie architektury](UNIVERSAL_CABINET.md).
 
 ## Gdy import zgłasza błąd
 

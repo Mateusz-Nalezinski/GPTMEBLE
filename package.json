@@ -17,7 +17,15 @@
     "e2e": "playwright test",
     "schema": "tsx scripts/schema.ts",
     "measure": "tsx scripts/measure.ts",
-    "benchmark": "tsx scripts/benchmark.ts"
+    "benchmark": "tsx scripts/benchmark.ts",
+    "test:unit": "vitest run tests/api.test.ts tests/export-storage.test.ts tests/cabinet-resolver.test.ts tests/testing-unit.test.ts tests/testing-provider.test.ts",
+    "test:geometry": "vitest run tests/engine.test.ts tests/cabinet-resolver.test.ts tests/testing-geometry.test.ts",
+    "test:e2e": "playwright test",
+    "test:ai": "tsx scripts/testing.ts",
+    "test:ai:smoke": "tsx scripts/testing.ts --suite SMOKE --out test-results/ai-smoke",
+    "test:ai:extended": "tsx scripts/testing.ts --suite EXTENDED --out test-results/ai-extended",
+    "test:report": "tsx scripts/testing.ts report",
+    "testing:images": "tsx scripts/testing-images.ts"
   },
   "dependencies": {
     "react": "19.3.1",

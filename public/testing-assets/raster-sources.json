@@ -1,0 +1,26 @@
+{
+  "ambiguous.svg": {
+    "svg": "ee4e9ee45ded9e62acdcf176753e4fc77d2cb1ee6887e178ad80599c7ccca4b1",
+    "png": "bae754668f68e752de591d2ba3ec73140d6c8a828a8a77514684e0347c7b3bfc"
+  },
+  "drawers.svg": {
+    "svg": "1ecac5b7dbe091bcf4f34b9cd02007b4132052481e667469a2e35598008b2047",
+    "png": "9e6427a30ca18e9e4063a8fa0b15445286b35ee761608410b1dcf8c3bde0c346"
+  },
+  "reference.svg": {
+    "svg": "5e7583959fbb00417f9c718b7a9764988efff1cc5c327f7eb0b195f0fb246871",
+    "png": "a0864282d28afb063af06ec274df9c828031a42ed4e8356e127612fd0531a85a"
+  },
+  "row.svg": {
+    "svg": "c8b52bdd54af17b6729a87781121586a5b0642a3016697ee505cc8b860d1834a",
+    "png": "6b8f4fa4f63351caffb84de8b2f2c51ea7b42c06c33fe5a3826f4a7e2bf2ed5b"
+  },
+  "sketch.svg": {
+    "svg": "15fe0063b42c708fca1eb0c324232435331e4fb4529651d368825158bfd0a234",
+    "png": "d30bc2f961a0a5846f781ae2cd4e0c36ce9ee8868731924d7844a0494d7b03f1"
+  },
+  "technical.svg": {
+    "svg": "2d76477ee0e0123c3862d73fb851d12d2ec2eedf0d7e3bb23cac3e088a5b294b",
+    "png": "0ee027a58e9846c0905aabf23ee0fa30bc73a3c2a9867347dbd02f40e4f54a0a"
+  }
+}
