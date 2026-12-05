@@ -5,7 +5,8 @@ import { createGptInstructions } from "../src/api/prompt";
 import { getCommandSchema } from "../src/api/commands";
 import { createAiDocumentation } from "../src/ai/contract";
 import { generateBenchmarkArtifacts } from "./benchmark-artifacts";
-import { generateTestingArtifacts } from './testing-artifacts';
+import { generateTestingArtifacts } from "./testing-artifacts";
+import { generateHardwareArtifacts } from "./hardware-artifacts";
 mkdirSync("public/schema", { recursive: true });
 writeFileSync(
   "public/schema/project.v1.json",
@@ -23,3 +24,4 @@ writeFileSync("docs/CHATGPT_PROMPT.txt", createGptInstructions());
 writeFileSync("docs/AI_CONTRACT.md", createAiDocumentation());
 generateBenchmarkArtifacts();
 generateTestingArtifacts();
+generateHardwareArtifacts();

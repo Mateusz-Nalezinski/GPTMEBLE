@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "partId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "hardwareId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "through",
+        "blind",
+        "edge",
+        "cup",
+        "pilot",
+        "counterbore",
+        "countersink",
+        "groove"
+      ]
+    },
+    "face": {
+      "type": "string",
+      "enum": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ]
+    },
+    "at": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "const": "known"
+            },
+            "value": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/__schema1"
+                },
+                {
+                  "$ref": "#/$defs/__schema1"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "verification": {
+              "type": "string",
+              "enum": [
+                "documented",
+                "cross-checked",
+                "measured",
+                "derived",
+                "approximate"
+              ]
+            },
+            "sources": {
+              "minItems": 1,
+              "maxItems": 10,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "verification",
+            "sources",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "const": "unknown"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "sources": {
+              "maxItems": 10,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "state",
+            "reason",
+            "sources"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "diameter": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "depth": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "length": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "width": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "angle": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "const": "known"
+            },
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 180
+            },
+            "verification": {
+              "type": "string",
+              "enum": [
+                "documented",
+                "cross-checked",
+                "measured",
+                "derived",
+                "approximate"
+              ]
+            },
+            "sources": {
+              "minItems": 1,
+              "maxItems": 10,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "verification",
+            "sources",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "const": "unknown"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "sources": {
+              "maxItems": 10,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "state",
+            "reason",
+            "sources"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "axis": {
+      "type": "string",
+      "enum": [
+        "u",
+        "v"
+      ]
+    },
+    "sources": {
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema0"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "partId",
+    "hardwareId",
+    "kind",
+    "face",
+    "at",
+    "diameter",
+    "depth",
+    "length",
+    "width",
+    "angle",
+    "axis",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,499}$"
+    },
+    "__schema1": {
+      "type": "number",
+      "minimum": -100000,
+      "maximum": 100000
+    },
+    "__schema2": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "const": "known"
+            },
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100000
+            },
+            "verification": {
+              "type": "string",
+              "enum": [
+                "documented",
+                "cross-checked",
+                "measured",
+                "derived",
+                "approximate"
+              ]
+            },
+            "sources": {
+              "minItems": 1,
+              "maxItems": 10,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "verification",
+            "sources",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "const": "unknown"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "sources": {
+              "maxItems": 10,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "state",
+            "reason",
+            "sources"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

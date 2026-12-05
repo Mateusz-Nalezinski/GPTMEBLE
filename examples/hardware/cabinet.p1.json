@@ -1,0 +1,19 @@
+{
+  "id": "hardware-cabinet",
+  "instance": {
+    "modules": {
+      "dimensions": {
+        "width": 450,
+        "height": 720,
+        "depth": 560
+      },
+      "shelves": {
+        "count": 0
+      },
+      "fronts": {
+        "count": 1,
+        "gap": 1
+      }
+    }
+  }
+}

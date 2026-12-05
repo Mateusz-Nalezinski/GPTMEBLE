@@ -16,3 +16,8 @@ AI Testing Lab: przed zmianami przeczytaj docs/AI_TESTING.md, docs/TESTING_ARCHI
 - Po zakończeniu zadania sprawdź diff, wykonaj właściwe kontrole, zrób commit i push na aktualną gałąź roboczą oraz zaktualizuj istniejący PR. Na zakończenie zweryfikuj synchronizację gałęzi z GitHubem i podaj commit lub PR. Gdy push jest niemożliwy, zgłoś konkretną blokadę zamiast deklarować zapis w GitHubie.
 - Git przechowuje źródła i materiały projektu. Sekrety i dane klientów nie trafiają do repo. Odtwarzalne katalogi `node_modules/`, `dist/`, `.tools/`, cache, lokalne logi i wyniki testów pozostają ignorowane; istotne wyniki są podsumowane w dokumentacji, a artefakty testowe przechowuje CI.
 - Korzystaj z gałęzi i PR; scalanie oraz wdrażanie wykonuj zgodnie z zakresem zlecenia.
+
+
+## Hardware Engine
+
+Przed zmianami okuć przeczytaj docs/hardware/HARDWARE_ENGINE.md, GTV_CATALOG_ANALYSIS.md i ADDING_PRODUCTS.md. Zachowuj jeden cabinet, publiczny JSON v1 i stare złote testy. Hardware to jawny osobny kontrakt v1, obecnie wewnętrzny; nie ogłaszaj planned jako implemented ani nie zapisuj go po cichu w projekcie. Każdy istotny parametr ma dowód/status lub unknown. Nie zgaduj pilotów, śrub, obciążeń ani rzeczywistej kinematyki. Profile SKU są wersjonowane, generator wspólny dla rodziny. Nie publikuj oryginałów PDF/STEP/OBJ bez potwierdzonej zgody redystrybucji. Obecny GTV PDF jest lokalnie ignorowany, ale jego hash/audyt i własny kod są w Git. Artefakty public/hardware, examples/hardware i docs/hardware/MISSING_DATA.md generuje npm run schema; pełna regresja obejmuje test:hardware i browser/hardware.spec.ts.

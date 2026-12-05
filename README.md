@@ -89,3 +89,16 @@ Dokumentacja: [architektura](docs/ARCHITECTURE.md), [API i geometria](docs/API.m
 Kod, dokumentacja, prompty AI i przykłady są na bieżąco wersjonowane i wysyłane do GitHuba. Każde zakończone zadanie obejmuje aktualizację potrzebnej dokumentacji, commit i push na gałąź roboczą. Pełne zasady zapisu i synchronizacji opisuje [AGENTS.md](AGENTS.md).
 
 Alfa generuje nominalne wymiary płyt, bez korekty na okleiny, wierceń, kontroli kolizji, doboru okuć, CNC i certyfikacji konstrukcji. Projekt przed wykonaniem wymaga sprawdzenia. Tekstury producentów, STEP/DXF/PDF, nesting, HTTP/MCP i integracja analizy obrazu w aplikacji pozostają poza zakresem.
+
+
+## Hardware Engine i GTV (wewnętrzny kontrakt)
+
+Uruchom `npm run dev`, następnie otwórz `http://127.0.0.1:5173/?hardwareLab=1`. Laboratorium umożliwia podgląd własnych uproszczonych okuć, ruch frontu i prowadnicy, sprawdzenie planu montażu, kontrolę zakresu ruchu oraz pobranie wyniku i generowanej dokumentacji AI. Pięć konfiguracji GTV: zawias DCHCB H0, PRESTIGE H45 L450, uchwyt G1 128, wkręt 4×16 i konfirmat 7×50. Wymagania mocowań nie są potwierdzeniem doboru konkretnego wkrętu.
+
+To jawny osobny plan `hardwareSchemaVersion:1` oparty o istniejący `ResolvedCabinet`; JSON projektu v1 i jego eksporty zachowują dotychczasowe znaczenie. Niekompletne dane pozostają `unknown`. Ruch i bryły są przybliżone; brak zatwierdzenia produkcyjnego i certyfikacji braku kolizji. Oryginałów PDF/STEP/OBJ nie dołączamy do publicznego repozytorium.
+
+- [Silnik, schemat i API](docs/hardware/HARDWARE_ENGINE.md), [analiza wszystkich 788 stron i licencja GTV](docs/hardware/GTV_CATALOG_ANALYSIS.md).
+- [Raport wdrożenia](docs/hardware/IMPLEMENTATION_REPORT.md), [brakujące dane](docs/hardware/MISSING_DATA.md), [dodawanie innych producentów](docs/hardware/ADDING_PRODUCTS.md).
+- [Jeden generowany plik AI Markdown](public/hardware/AI_GUIDE.md), [biblioteka](public/hardware/gtv.v1.json), [przykłady](examples/hardware/).
+
+`npm run test:hardware` uruchamia testy okuć. Zwykłe `npm test` i `npm run e2e` zawierają je w pełnej regresji; `npm run schema` odtwarza wszystkie artefakty okuć. Nie dodano zależności runtime.

@@ -1,0 +1,100 @@
+.hardware-lab {
+  max-width: 1600px;
+  margin: auto;
+  padding: 28px;
+  overflow: auto;
+  height: 100dvh;
+  background: #f4f6f1;
+  color: #20382e;
+}
+.hardware-lab header,
+.hardware-lab nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.hardware-lab h1 {
+  font-size: 30px;
+  margin: 0;
+}
+.hardware-lab h2 {
+  font-size: 18px;
+}
+.hardware-lab a {
+  color: #245e49;
+  text-decoration: underline;
+}
+.hardware-warning {
+  padding: 14px;
+  background: #fff0c8;
+  border-left: 4px solid #aa7927;
+}
+.hardware-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+}
+.hardware-lab section {
+  min-width: 0;
+}
+.hardware-canvas {
+  height: 480px;
+  background: #e8ede8;
+  border: 1px solid #bac8bc;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.hardware-lab textarea {
+  display: block;
+  width: 100%;
+  height: 330px;
+  font-family: monospace;
+  font-size: 12px;
+  padding: 12px;
+  margin: 8px 0;
+}
+.hardware-lab button {
+  margin: 6px 6px 6px 0;
+  padding: 10px 14px;
+  border: 1px solid #9aae9c;
+  background: white;
+  border-radius: 8px;
+  color: #20382e;
+}
+.hardware-lab input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+.hardware-diagnostics {
+  max-height: 240px;
+  overflow: auto;
+  padding-left: 22px;
+  font-size: 13px;
+}
+.hardware-diagnostics li {
+  margin: 8px 0;
+}
+.hardware-lab details {
+  padding: 18px;
+  background: white;
+  border: 1px solid #bac8bc;
+  margin-top: 24px;
+}
+.hardware-lab [role="alert"] {
+  color: #a32222;
+}
+@media (max-width: 850px) {
+  .hardware-grid {
+    grid-template-columns: 1fr;
+  }
+  .hardware-canvas {
+    height: 350px;
+  }
+  .hardware-lab {
+    padding: 16px;
+  }
+}

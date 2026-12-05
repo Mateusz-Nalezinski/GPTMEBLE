@@ -25,7 +25,8 @@
     "test:ai:smoke": "tsx scripts/testing.ts --suite SMOKE --out test-results/ai-smoke",
     "test:ai:extended": "tsx scripts/testing.ts --suite EXTENDED --out test-results/ai-extended",
     "test:report": "tsx scripts/testing.ts report",
-    "testing:images": "tsx scripts/testing-images.ts"
+    "testing:images": "tsx scripts/testing-images.ts",
+    "test:hardware": "vitest run tests/hardware.test.ts"
   },
   "dependencies": {
     "react": "19.3.1",
