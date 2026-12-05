@@ -240,8 +240,15 @@ export function resolveHardware(
         );
       if (motions.some((m) => m.partIds.includes(door.id)))
         throw new Error("Front ma już przypisaną mechanikę.");
-      const { actualOverlay, edgeK, d, depth, setback, plateHeight } =
-        resolveHingeFit(p, door, side, intent.hand);
+      const {
+        actualOverlay,
+        edgeK,
+        d,
+        depth,
+        setback,
+        plateHeight,
+        mountHalfSpan,
+      } = resolveHingeFit(p, door, side, intent.hand);
       if (
         intent.overlay !== undefined &&
         Math.abs(intent.overlay - actualOverlay) > 1e-6
@@ -380,11 +387,13 @@ export function resolveHardware(
         // Arm is an authored link proxy. Actual four-bar linkage remains unknown.
         put(`${mountId}/link`, p, cupFrame, owner, 1, "arm");
         if (
-          at[1] - d / 2 < 0 ||
-          at[1] + d / 2 > door.height ||
+          at[1] - mountHalfSpan < 0 ||
+          at[1] + mountHalfSpan > door.height ||
           depth >= door.thickness
         )
-          throw new Error("Puszka poza frontem lub przebija płytę.");
+          throw new Error(
+            "Puszka lub punkty mocowania poza frontem albo przebicie płyty.",
+          );
       }
       fastenings.splice(
         fastenings.findIndex((f) => f.hardwareId === owner),

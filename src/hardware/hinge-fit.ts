@@ -36,6 +36,20 @@ export function resolveHingeFit(
     depth = required(product.profile.cupDepth, "cupDepth"),
     setback = required(product.profile.plateSetback, "plateSetback"),
     plateHeight = required(product.profile.plateHeight, "plateHeight");
+  if (edgeK + d > door.width)
+    throw new Error("Puszka wychodzi poza szerokość frontu.");
+  const mountHalfSpan = Math.max(
+    d / 2,
+    required(product.profile.cupPitch, "cupPitch") / 2,
+  );
   if (depth >= door.thickness) throw new Error("Puszka przebija płytę.");
-  return { actualOverlay, edgeK, d, depth, setback, plateHeight };
+  return {
+    actualOverlay,
+    edgeK,
+    d,
+    depth,
+    setback,
+    plateHeight,
+    mountHalfSpan,
+  };
 }

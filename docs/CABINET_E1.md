@@ -21,6 +21,9 @@ commit `441a1b753bc3c5e71d8a0132e0f7cdfae82b1b43`.
 - Rozwiązany wynik ma podobiekty korpusu, półek i drzwi, rodzica, powiązania płyt,
   wymagania i statusy. To pierwszy przekrój, **nie pełna hierarchia przyszłego v2**.
 - K i nałożenie oblicza wspólne `resolveHingeFit`, używane przy doborze i montażu.
+  Dopasowanie odrzuca puszkę wystającą poza szerokość frontu oraz układ, którego
+  puszka lub środki mocowań wychodzą poza górę/dół; średnice nieznanych pilotów
+  nadal nie otrzymują wymyślonych wartości.
   Płyty powstają w dotychczasowym generatorze; technologia otrzymuje te same części,
   zamiast generować drugi korpus. Operacje, kolizje i SVG korzystają z technology v2.
 - Main editor: wybór podobiektu/płyty, ustawienia drzwi, ręczny wybór istniejącego

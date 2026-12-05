@@ -1,6 +1,6 @@
 # GPTMEBLE — projekt v2 i intencja wyposażenia
 
-Wygenerowano z definicji aplikacji. Kontrakt 2.0.0-alpha; fingerprint fnv1a64:b163c56358029221.
+Wygenerowano z definicji aplikacji. Kontrakt 2.0.0-alpha; fingerprint fnv1a64:e556ed58b3810460.
 
 Zwróć sam JSON projektu (ewentualnie blok json). Wszystko działa lokalnie; nie potrzebujesz klucza API.
 
@@ -80,6 +80,103 @@ Rozmieszczenie 2–6 zawiasów jest regułą poglądowego układu, nie obliczeni
   "handleEdgeInsetMm": 30,
   "description": "Zawiasy równomiernie pomiędzy odsunięciami min(100 mm, wysokość frontu/4); pionowy uchwyt w połowie wysokości, 30 mm od wolnej krawędzi. Nie określa wymaganej nośności, mocowań, pilotów ani odstępów wytrzymałościowych."
 }
+
+## Reguły konstrukcyjne i zależności z definicji silnika
+
+```json
+
+{
+  "rules": [
+    {
+      "id": "inner-width",
+      "path": "width",
+      "description": "Szerokość musi przekraczać dwie grubości boku.",
+      "condition": "innerWidth > 0"
+    },
+    {
+      "id": "shelf-clearance",
+      "path": "shelfCount",
+      "description": "Półki nie mieszczą się w wysokości korpusu.",
+      "condition": "shelfClearance > 0"
+    },
+    {
+      "id": "body-depth",
+      "path": "depth",
+      "description": "Brak dodatniej głębokości korpusu.",
+      "condition": "bodyDepth > 0"
+    },
+    {
+      "id": "front-clearance",
+      "path": "gap",
+      "description": "Szczeliny nie pozostawiają miejsca na fronty.",
+      "condition": "doorCount = 0 lub (doorWidth > 0 i doorHeight > 0)"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "innerWidth",
+      "label": "Szerokość wnętrza",
+      "dependsOn": [
+        "width",
+        "thickness"
+      ],
+      "formula": "width - 2 * thickness"
+    },
+    {
+      "id": "bodyDepth",
+      "label": "Głębokość korpusu",
+      "dependsOn": [
+        "depth",
+        "backThickness",
+        "doorCount",
+        "thickness"
+      ],
+      "formula": "depth - backThickness - (doorCount > 0 ? thickness : 0)"
+    },
+    {
+      "id": "shelfClearance",
+      "label": "Światło między półkami",
+      "dependsOn": [
+        "height",
+        "shelfCount",
+        "thickness"
+      ],
+      "formula": "(height - (shelfCount + 2) * thickness) / (shelfCount + 1)"
+    },
+    {
+      "id": "doorWidth",
+      "label": "Szerokość frontu",
+      "dependsOn": [
+        "width",
+        "doorCount",
+        "gap"
+      ],
+      "formula": "doorCount > 0 ? (width - (doorCount + 1) * gap) / doorCount : null"
+    },
+    {
+      "id": "doorHeight",
+      "label": "Wysokość frontu",
+      "dependsOn": [
+        "height",
+        "doorCount",
+        "gap"
+      ],
+      "formula": "doorCount > 0 ? height - 2 * gap : null"
+    },
+    {
+      "id": "partCount",
+      "label": "Liczba części",
+      "dependsOn": [
+        "shelfCount",
+        "doorCount",
+        "backThickness"
+      ],
+      "formula": "4 + shelfCount + doorCount + (backThickness > 0 ? 1 : 0)"
+    }
+  ]
+}
+
+```
 
 ## Istniejące profile — dostępność nie oznacza zgodności konkretnego zastosowania
 

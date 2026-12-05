@@ -28,6 +28,8 @@ import { poseAssembly } from "../src/hardware/motion";
 import { createModel } from "../src/render/model";
 import { createEquipmentLayer } from "../src/render/equipment";
 import { Vector3 } from "three";
+import { resolveCabinetV1 } from "../src/engine/cabinet";
+import { resolveHardware } from "../src/hardware/assembly";
 
 const product = (sku: string) => ({ manufacturer: "GTV", sku, version: 1 });
 function fixture(gap = 1, doorCount = 1, width = 450) {
@@ -409,6 +411,29 @@ describe("door requirements, inheritance and honest compatibility", () => {
 });
 
 describe("shared production drawing and motion adapters", () => {
+  it("rejects cups wider than the front and mounting centers beyond its vertical edges in both entry paths", () => {
+    expect(
+      result(fixture(1, 2, 70))
+        .requirements.filter((q) => q.role === "hinges")
+        .every((q) => q.status === "incompatible"),
+    ).toBe(true);
+    const short = fixture();
+    update(short, { height: 82, shelfCount: 0 });
+    expect(
+      result(short).requirements.find((q) => q.role === "hinges")?.status,
+    ).toBe("incompatible");
+    const api = fixture(),
+      r = result(api),
+      plan = structuredClone(r.technology.scene.plan);
+    const hinge = plan.intents.find((i) => i.kind === "hinge")!;
+    if (hinge.kind !== "hinge") throw new Error();
+    hinge.mounts[0].y = 20; // cup centre is 19 mm above the front base: 35 cup fits, 45 pitch does not.
+    const cabinet = api.getSnapshot().project.objects[0];
+    if (cabinet.type !== "cabinet.basic") throw new Error();
+    expect(() => resolveHardware(resolveCabinetV1(cabinet), plan)).toThrow(
+      "punkty mocowania poza frontem",
+    );
+  });
   it("derives drawings from exactly the resolved technology, retaining unknown pilots and false readiness", () => {
     const r = result(fixture()),
       part = r.parts.find((p) => p.role === "door")!;

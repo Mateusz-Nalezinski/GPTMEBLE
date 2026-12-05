@@ -106,3 +106,34 @@ zostaną dopisane w kolejnym wpisie po zapisie Git; nie scalać automatycznie.
 
 Wznowienie: E1 PARTIAL według sekcji powyżej i docs/CABINET_E1.md; nie rozpoczynać
 od kolejnego audytu bez sprawdzenia nowszych commitów, nie oznaczać E2–E6 DONE.
+
+## 2026-12-05 — końcowa kontrola obrysu zawiasów
+
+Baza poprawki: `651d4b810a7b6c1946d0d537ab4d50e66b874cc4`.
+[GitHub Actions dla tej bazy](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47559822929)
+zakończyły się SUCCESS:329 Vitest i29 E2E, pozostałe kroki również PASS.
+
+W końcowym przeglądzie wykryto błąd kodu niezależny od nieznanych danych GTV:
+kontrola puszki nie obejmowała całej szerokości frontu i pionowego rozstawu
+punktów mocowania45 mm. Wspólne `resolveHingeFit` odrzuca zbyt wąski front;
+resolver układu i montaż ręczny sprawdzają również półrozstaw punktów, nie tylko
+promień puszki. Testy niezależnie obejmują wąskie dwoje drzwi, niski front oraz
+ręczny montaż z puszką mieszczącą się w płycie, lecz punktami poza jej obrysem.
+Nie dodano średnic pilotów ani nowych reguł nośności. Formatki i ID pozostają bez zmian.
+
+Instrukcja AI v2 zawiera teraz także reguły konstrukcyjne i zależności pobierane
+wprost z `cabinetConstraints` i `cabinetMetrics`, a nie osobną kopię formuł.
+
+Kontrole lokalne po poprawce: lint, typecheck, build PASS; pełny Vitest
+**330/330** (23 nowe). E2E:28/29 w powtórzeniu, jeden stary test AI Lab trafił
+w zimny import po reload i przekroczył domyślne5 s, przy widocznym „Ładowanie
+AI Lab…”. Dodano jawne oczekiwanie na zakończenie tego ładowania do15 s,
+bez zmiany sprawdzeń historii/odpowiedzi; ponowienie tego testu1/1 PASS.
+Wszystkie4 nowe testy głównego edytora ponowione:4/4 PASS. Po uzupełnieniu
+instrukcji ponowiono również23 testy E1:23/23 PASS. Bieżące pełne CI dla poprawki
+jest dostępne w Checks PR #8, niezależnie od opisanego wyżej wyniku dla bazy.
+
+Ostatni pomiar lokalny: initial JS253,47 KiB gzip, silnik1000 płyt8,310/15,355 ms,
+formatki7,786/12,956 ms (mediana/p95). Zmienność pomiarów nie jest dowodem
+przyspieszenia; budżet rozmiaru nadal zachowany. Status E1 i punkt wznowienia
+pozostają PARTIAL; ta poprawka nie uzupełnia brakujących mocowań ani zestawu18/3.

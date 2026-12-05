@@ -177,7 +177,7 @@ export function resolveCabinetEquipment(
       "hinge.cup",
       (p) => {
         const fit = resolveHingeFit(p, door, side, hand);
-        if (margin < fit.d / 2 || mounts[1].y - mounts[0].y < fit.d)
+        if (margin < fit.mountHalfSpan || mounts[1].y - mounts[0].y < fit.d)
           throw new Error("Puszki zawiasów nie mieszczą się na froncie.");
       },
     );

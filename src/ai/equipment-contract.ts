@@ -7,6 +7,7 @@ import {
 import { equipmentCatalogue } from "../engine/cabinet/equipment";
 import { fingerprint } from "./contract";
 import { BASIC_DOOR_POLICY } from "../domain/equipment-policy";
+import { cabinetConstraints, cabinetMetrics } from "../domain/cabinet";
 
 export const equipmentProjectExample = {
   schemaVersion: 2,
@@ -30,6 +31,20 @@ export function getEquipmentContract() {
   return {
     version: "2.0.0-alpha",
     layoutPolicy: BASIC_DOOR_POLICY,
+    constructionRules: cabinetConstraints.map(
+      ({ id, path, description, condition }) => ({
+        id,
+        path,
+        description,
+        condition,
+      }),
+    ),
+    dependencies: Object.entries(cabinetMetrics).map(([id, rule]) => ({
+      id,
+      label: rule.label,
+      dependsOn: rule.dependsOn,
+      formula: rule.formula,
+    })),
     projectSchema: z.toJSONSchema(projectV2Schema, { io: "input" }),
     equipmentDefaults: resolveDoorSettings(parsed, "cabinet/door/0"),
     products: equipmentCatalogue()
@@ -70,6 +85,17 @@ export function createEquipmentInstructions() {
       "```",
       "## Jawna reguła poglądowego rozmieszczenia (nie dane producenta)",
       JSON.stringify(contract.layoutPolicy, null, 2),
+      "## Reguły konstrukcyjne i zależności z definicji silnika",
+      "```json",
+      JSON.stringify(
+        {
+          rules: contract.constructionRules,
+          dependencies: contract.dependencies,
+        },
+        null,
+        2,
+      ),
+      "```",
       "## Istniejące profile — dostępność nie oznacza zgodności konkretnego zastosowania",
       "```json",
       JSON.stringify(contract.products, null, 2),
