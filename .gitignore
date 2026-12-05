@@ -8,3 +8,5 @@ coverage/
 *.tsbuildinfo
 *.local.json
 *.ledger.json*
+# Local manufacturer catalogue: source hash/analysis are versioned, original is not redistributable here.
+/Furniture-Accessories-2025-PL-EN-UA-HU-6.pdf
