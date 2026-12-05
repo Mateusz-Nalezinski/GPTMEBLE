@@ -6,18 +6,22 @@ export function Viewport({
   selected,
   angles,
   onPick,
+  onEquipmentReady,
 }: {
   project: Project;
   selected: string | null;
   angles: Record<string, number>;
   onPick: (id: string, part: string) => void;
+  onEquipmentReady?: (project: Project, cabinetIds: string[]) => void;
 }) {
   const host = useRef<HTMLDivElement>(null),
     controller = useRef<ViewportController | null>(null);
   const pick = useRef(onPick);
+  const ready = useRef(onEquipmentReady);
   useEffect(() => {
     pick.current = onPick;
-  }, [onPick]);
+    ready.current = onEquipmentReady;
+  }, [onPick, onEquipmentReady]);
   const [error, setError] = useState(false);
   const [view, setView] = useState<CameraView>("iso");
   useEffect(() => {
@@ -36,7 +40,20 @@ export function Viewport({
     };
   }, []);
   useEffect(() => {
+    let active = true;
     controller.current?.setProject(project);
+    // Resolution errors are shown in the inspector; the board editor remains usable.
+    void controller.current
+      ?.loadEquipment(project)
+      .then((ids) => {
+        if (active) ready.current?.(project, ids ?? []);
+      })
+      .catch(() => {
+        if (active) ready.current?.(project, []);
+      });
+    return () => {
+      active = false;
+    };
   }, [project]);
   useEffect(() => {
     controller.current?.select(selected);

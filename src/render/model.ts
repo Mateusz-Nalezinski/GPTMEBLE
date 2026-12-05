@@ -40,6 +40,7 @@ export function createModel(
     maxAngleDeg: number;
   }[] = [];
   const meshes: THREE.Mesh[] = [];
+  const partMeshes = new Map<string, THREE.Mesh>();
   const batches = new Map<string, THREE.Mesh[]>();
   const instances: THREE.InstancedMesh[] = [];
   for (const object of project.objects) {
@@ -54,6 +55,7 @@ export function createModel(
     const parent = objects.get(part.objectId)!;
     const mesh = new THREE.Mesh(geometry, materials.get(part.materialId));
     mesh.name = part.id;
+    partMeshes.set(part.id, mesh);
     mesh.userData = { objectId: part.objectId, partId: part.id };
     mesh.scale.fromArray(part.size);
     mesh.position.set(
@@ -115,6 +117,7 @@ export function createModel(
     objects,
     hinges,
     meshes,
+    partMeshes,
     setAngles(angles: Record<string, number>) {
       for (const hinge of hinges)
         hinge.pivot.rotation.y =

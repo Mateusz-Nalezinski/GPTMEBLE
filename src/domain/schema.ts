@@ -1,5 +1,8 @@
 import { z } from "zod";
 import { cabinetConstraints, deriveCabinet } from "./cabinet";
+import { cabinetEquipmentSchema } from "./equipment";
+import { CABINET_V1_DEFAULTS } from "./cabinet-defaults";
+import { DEFAULT_MATERIALS } from "./material-defaults";
 
 export const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
 export const MAX_PARTS = 5000;
@@ -70,6 +73,51 @@ export const projectSchema = z.strictObject({
   objects: z.array(objectSchema).max(200),
   assumptions: z.array(z.string().max(1000)).max(100),
 });
+/** Explicit opt-in; the original strict v1 schema remains unchanged. */
+const intentParams = cabinetParamsSchema.extend({
+  width: dimension.default(CABINET_V1_DEFAULTS.width),
+  height: dimension.default(CABINET_V1_DEFAULTS.height),
+  depth: dimension.default(CABINET_V1_DEFAULTS.depth),
+  thickness: cabinetParamsSchema.shape.thickness.default(
+    CABINET_V1_DEFAULTS.thickness,
+  ),
+  backThickness: cabinetParamsSchema.shape.backThickness.default(
+    CABINET_V1_DEFAULTS.backThickness,
+  ),
+  shelfCount: cabinetParamsSchema.shape.shelfCount.default(
+    CABINET_V1_DEFAULTS.shelfCount,
+  ),
+  doorCount: cabinetParamsSchema.shape.doorCount.default(
+    CABINET_V1_DEFAULTS.doorCount,
+  ),
+  gap: cabinetParamsSchema.shape.gap.default(CABINET_V1_DEFAULTS.gap),
+  materialId: id.default(CABINET_V1_DEFAULTS.materialId),
+  frontMaterialId: id.default(CABINET_V1_DEFAULTS.frontMaterialId),
+  backMaterialId: id.default(CABINET_V1_DEFAULTS.backMaterialId),
+});
+const objectIntentSchema = z.discriminatedUnion("type", [
+  objectSchema.options[0].extend({
+    typeVersion: z.literal(1).default(1),
+    position: vectorSchema.default([0, 0, 0]),
+    rotationYDeg: common.rotationYDeg.default(0),
+    params: intentParams,
+  }),
+  objectSchema.options[1],
+]);
+export const projectV2Schema = projectSchema.extend({
+  schemaVersion: z.literal(2),
+  id: id.default("project"),
+  name: projectSchema.shape.name.default("Projekt szafki"),
+  units: z.literal("mm").default("mm"),
+  materials: projectSchema.shape.materials.default(DEFAULT_MATERIALS),
+  assumptions: projectSchema.shape.assumptions.default([]),
+  objects: z.array(objectIntentSchema).max(200),
+  equipment: z.array(cabinetEquipmentSchema).max(200).default([]),
+});
+export const supportedProjectSchema = z.discriminatedUnion("schemaVersion", [
+  projectSchema,
+  projectV2Schema,
+]);
 export const presetSchema = z.discriminatedUnion("type", [
   z.strictObject({
     id,
@@ -86,7 +134,8 @@ export const presetSchema = z.discriminatedUnion("type", [
     params: panelParamsSchema,
   }),
 ]);
-export type Project = z.infer<typeof projectSchema>;
+export type ProjectV1 = z.infer<typeof projectSchema>;
+export type Project = z.infer<typeof supportedProjectSchema>;
 export type FurnitureObject = z.infer<typeof objectSchema>;
 export type CabinetParams = z.infer<typeof cabinetParamsSchema>;
 export type PanelParams = z.infer<typeof panelParamsSchema>;
@@ -128,8 +177,11 @@ export function schemaDiagnostics(error: z.ZodError): Diagnostic[] {
 }
 
 /** Structural schema is also published as JSON Schema; cross-field rules below are authoritative. */
-export function validateProject(input: unknown): Validation<Project> {
-  const parsed = projectSchema.safeParse(input);
+function validateWithSchema(
+  input: unknown,
+  schema: typeof projectSchema | typeof supportedProjectSchema,
+): Validation<Project> {
+  const parsed = schema.safeParse(input);
   if (!parsed.success)
     return { ok: false, errors: schemaDiagnostics(parsed.error), warnings: [] };
   const project = parsed.data;
@@ -148,6 +200,31 @@ export function validateProject(input: unknown): Validation<Project> {
     });
   }
   const materialIds = new Set(project.materials.map((m) => m.id));
+  if (project.schemaVersion === 2) {
+    const seen = new Set<string>();
+    project.equipment.forEach((equipment, index) => {
+      const object = project.objects.find((o) => o.id === equipment.cabinetId);
+      const path = `equipment.${index}`;
+      if (!object || object.type !== "cabinet.basic")
+        add(path, "Wyposażenie wymaga istniejącej szafki.");
+      if (seen.has(equipment.cabinetId))
+        add(path, "Powtórzone wyposażenie szafki.");
+      seen.add(equipment.cabinetId);
+      const overrides = new Set<string>();
+      for (const override of equipment.doorOverrides) {
+        // v2 preserves v1 plate identities; disabled doors keep their saved overrides.
+        if (
+          ![0, 1].some(
+            (i) => override.partId === `${equipment.cabinetId}/door/${i}`,
+          )
+        )
+          add(path, "Nadpisanie wymaga stabilnego ID drzwi tej szafki.");
+        if (overrides.has(override.partId))
+          add(path, "Powtórzone nadpisanie drzwi.");
+        overrides.add(override.partId);
+      }
+    });
+  }
   let partCount = 0;
   project.objects.forEach((object, index) => {
     const path = `objects.${index}.params`;
@@ -182,7 +259,23 @@ export function validateProject(input: unknown): Validation<Project> {
   };
 }
 
-export function parseProject(text: string): Validation<Project> {
+/** Frozen v1 entry point used by historical benchmarks and API-v1 callers. */
+export function validateProject(input: unknown): Validation<ProjectV1> {
+  const result = validateWithSchema(input, projectSchema);
+  if (!result.ok) return result;
+  if (result.data.schemaVersion !== 1)
+    throw new Error("Niezgodny walidator v1.");
+  return { ...result, data: result.data };
+}
+export const validateSupportedProject = (input: unknown): Validation<Project> =>
+  validateWithSchema(input, supportedProjectSchema);
+export const parseProject = (text: string) => parseWith(text, validateProject);
+export const parseSupportedProject = (text: string) =>
+  parseWith(text, validateSupportedProject);
+function parseWith<T>(
+  text: string,
+  validate: (input: unknown) => Validation<T>,
+): Validation<T> {
   if (new TextEncoder().encode(text).length > MAX_IMPORT_BYTES)
     return {
       ok: false,
@@ -199,7 +292,7 @@ export function parseProject(text: string): Validation<Project> {
     .trim()
     .replace(/^```(?:json)?\s*\n([\s\S]*?)\n```$/i, "$1");
   try {
-    return validateProject(JSON.parse(stripped));
+    return validate(JSON.parse(stripped));
   } catch {
     return {
       ok: false,

@@ -39,9 +39,10 @@ export function resolveTechnology(
   cabinet: ResolvedCabinet,
   input: unknown,
   library: HardwareCatalogue,
+  preparedParts?: Part[],
 ) {
   const plan = planV2Schema.parse(input);
-  // The only cabinet generation is inside the existing assembly pipeline.
+  // Reuse caller geometry or generate once in the existing assembly pipeline.
   const scene = resolveHardware(
     cabinet,
     {
@@ -50,6 +51,7 @@ export function resolveTechnology(
       intents: plan.legacyIntents,
     },
     library.legacy,
+    preparedParts,
   );
   const operations = scene.operations.map((o) =>
     migrateOperationV1(

@@ -27,3 +27,14 @@ Przed zmianami okuć przeczytaj docs/hardware/HARDWARE_ENGINE.md, GTV_CATALOG_AN
 ## Nadrzędny plan rozwoju
 
 Przed kolejnymi zmianami przeczytaj [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md) i [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md). Priorytet: jakość obecnych okuć i podstawowych inteligentnych podobiektów oraz prostota dla użytkownika i zwykłego ChatGPT. Realizuj pionowe przekroje w głównym edytorze; aktualizuj rejestr stanu po każdym etapie. Nie rozbudowuj liczby SKU kosztem poprawności i integracji.
+# Przekrój E1 (2026-12-05)
+
+Przed zmianami integracji wyposażenia przeczytaj docs/CABINET_E1.md i bieżący
+docs/IMPLEMENTATION_STATUS.md. Projekt v2 jest jawnym rozszerzeniem; nie zmieniaj
+v1 walidatorów/benchmarków ani historycznych fingerprintów. `validateProject` i
+`parseProject` są nadal strict v1; główny edytor/import/localStorage używają
+wariantów Supported. Instrukcję docs/AI_CONTRACT_V2.md i schematy v2 generuje
+`npm run schema`. Zachowaj politykę basic-door@1 i przypiętą wersję katalogu;
+zmiana tych definicji wymaga nowej wersji. Reguła poglądowa nie kwalifikuje nośności
+ani mocowań. Nie deklaruj E1 DONE przed zamknięciem opisanych braków18/3,
+podparcia półek i połączeń korpusu. Właściwe wznowienie jest w rejestrze realizacji.

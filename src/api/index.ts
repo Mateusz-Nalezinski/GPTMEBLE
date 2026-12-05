@@ -1,13 +1,22 @@
-import { commandSchema, getCommandSchema, type Mutation } from "./commands";
+import {
+  commandSchema,
+  getCommandSchema,
+  getCommandSchemaV2,
+  type Mutation,
+} from "./commands";
 import {
   getProjectSchema,
-  parseProject,
+  projectV2Schema,
+  parseSupportedProject,
   schemaDiagnostics,
   validateProject,
+  validateSupportedProject,
   type Diagnostic,
   type Project,
   type Validation,
 } from "../domain/schema";
+import { z } from "zod";
+import type { FunctionalCabinet } from "../engine/cabinet/equipment";
 import { generateCutlist, generateParts } from "../engine";
 import {
   builtInMaterials,
@@ -54,7 +63,7 @@ export class ProjectApi {
   private listeners = new Set<() => void>();
   private snapshot: Snapshot;
   constructor(initial: unknown = exampleProject()) {
-    const result = validateProject(initial);
+    const result = validateSupportedProject(initial);
     if (!result.ok)
       throw new Error(result.errors.map((e) => e.message).join(" "));
     this.project = freeze(result.data);
@@ -129,7 +138,7 @@ export class ProjectApi {
         error instanceof Error ? error.message : "Błąd komendy.",
       );
     }
-    const result = validateProject(draft);
+    const result = validateSupportedProject(draft);
     if (!result.ok) return result;
     this.past.push(this.project);
     if (this.past.length > 100) this.past.shift();
@@ -145,6 +154,20 @@ export class ProjectApi {
     return this.success(structuredClone(this.project), result.warnings);
   }
   private apply(project: Project, cmd: Mutation): Project {
+    if (cmd.op === "upgrade_project_v2")
+      return project.schemaVersion === 2
+        ? project
+        : { ...project, schemaVersion: 2, equipment: [] };
+    if (cmd.op === "set_cabinet_equipment") {
+      if (project.schemaVersion !== 2)
+        throw new Error("Najpierw jawnie przejdź na projekt v2.");
+      const index = project.equipment.findIndex(
+        (e) => e.cabinetId === cmd.payload.cabinetId,
+      );
+      if (index < 0) project.equipment.push(structuredClone(cmd.payload));
+      else project.equipment[index] = structuredClone(cmd.payload);
+      return project;
+    }
     if (cmd.op === "create_project")
       return {
         schemaVersion: 1,
@@ -183,6 +206,10 @@ export class ProjectApi {
         break;
       case "remove_object":
         project.objects.splice(index, 1);
+        if (project.schemaVersion === 2)
+          project.equipment = project.equipment.filter(
+            (e) => e.cabinetId !== object.id,
+          );
         break;
       case "duplicate_object":
         project.objects.push({
@@ -194,11 +221,26 @@ export class ProjectApi {
             object.position[2],
           ],
         });
+        if (project.schemaVersion === 2) {
+          const equipment = project.equipment.find(
+            (e) => e.cabinetId === object.id,
+          );
+          if (equipment)
+            project.equipment.push({
+              ...structuredClone(equipment),
+              cabinetId: cmd.payload.newId,
+              doorOverrides: equipment.doorOverrides.map((d) => ({
+                ...structuredClone(d),
+                partId: cmd.payload.newId + d.partId.slice(object.id.length),
+              })),
+            });
+        }
         break;
     }
     return project;
   }
   validateProject = validateProject;
+  validateProjectV2 = validateSupportedProject;
   getSchema() {
     return {
       apiVersion: API_VERSION,
@@ -206,13 +248,55 @@ export class ProjectApi {
       command: getCommandSchema(),
     };
   }
+  getSchemaV2() {
+    return {
+      apiVersion: "2.0.0-alpha",
+      project: z.toJSONSchema(projectV2Schema, { io: "input" }),
+      command: getCommandSchemaV2(),
+    };
+  }
+  previewUpgradeV2() {
+    return {
+      from: this.project.schemaVersion,
+      to: 2 as const,
+      geometryChanged: false,
+      materialChanged: false,
+      partIdMapping: generateParts(this.project).map((p) => ({
+        from: p.id,
+        to: p.id,
+      })),
+      warnings: [
+        "Wyposażenie jest zapisywane w projekcie v2. Eksport do v1 wymagałby jawnej utraty tych danych; automatyczny downgrade nie jest dostępny.",
+      ],
+    };
+  }
+  async resolveEquipment(
+    cabinetId: string,
+  ): Promise<ApiResult<FunctionalCabinet>> {
+    const project = this.project,
+      revision = this.revision;
+    try {
+      const { resolveProjectEquipment } =
+        await import("../engine/cabinet/equipment");
+      const result = resolveProjectEquipment(project).find(
+        (c) => c.cabinetId === cabinetId,
+      );
+      return result
+        ? { ok: true, revision, data: result, warnings: [] }
+        : this.fail("Szafka nie ma intencji wyposażenia w projekcie v2.");
+    } catch (e) {
+      return this.fail(
+        e instanceof Error ? e.message : "Błąd resolvera wyposażenia.",
+      );
+    }
+  }
   listTypes = listTypes;
   describeType = describeType;
   serializeProject() {
     return JSON.stringify(this.project, null, 2);
   }
   importText(text: string): ApiResult<Project | null> {
-    const result = parseProject(text);
+    const result = parseSupportedProject(text);
     return result.ok
       ? this.execute({ op: "import_project", payload: result.data })
       : result;

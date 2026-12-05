@@ -1,6 +1,6 @@
 import {
   MAX_IMPORT_BYTES,
-  parseProject,
+  parseSupportedProject,
   presetSchema,
   type Preset,
   type Project,
@@ -24,7 +24,7 @@ export function saveLocalProject(
 }
 export function loadLocalProject(storage: Storage): Validation<Project> | null {
   const value = storage.getItem(PROJECT_KEY);
-  return value ? parseProject(value) : null;
+  return value ? parseSupportedProject(value) : null;
 }
 export function loadPresets(storage: Storage): Preset[] {
   const value = storage.getItem(PRESETS_KEY);

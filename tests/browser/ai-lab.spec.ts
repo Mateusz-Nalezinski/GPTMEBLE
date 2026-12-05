@@ -140,6 +140,10 @@ test("copies a real benchmark prompt, grades manually pasted responses and persi
   ).toHaveCount(0);
   await page.reload();
   await page.getByRole("button", { name: "AI Lab", exact: true }).click();
+  // Reload creates a cold lazy import; wait for its actual completion before checking stored rows.
+  await expect(page.getByText("Ładowanie AI Lab…", { exact: true })).toBeHidden(
+    { timeout: 15000 },
+  );
   await expect(page.locator(".lab-report table")).toContainText(
     "Browser fixture",
   );

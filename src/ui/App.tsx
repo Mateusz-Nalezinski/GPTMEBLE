@@ -12,10 +12,11 @@ import { createGptInstructions } from "../api/prompt";
 import { saveLocalProject, savePresets } from "../api/storage";
 import {
   MAX_IMPORT_BYTES,
-  parseProject,
+  parseSupportedProject,
   presetSchema,
   type Edges,
   type FurnitureObject,
+  type Project,
   type Preset,
 } from "../domain/schema";
 import { generateCutlist, generateParts } from "../engine";
@@ -29,6 +30,7 @@ import {
 import { Viewport } from "./Viewport";
 import { pl } from "./i18n";
 const AiLab = lazy(() => import("./AiLab"));
+const CabinetEquipment = lazy(() => import("./CabinetEquipment"));
 
 const uid = (prefix: string) => `${prefix}-${crypto.randomUUID()}`;
 function download(
@@ -210,12 +212,20 @@ export function App({
     project.objects[0]?.id ?? null,
   );
   const [selectedPart, setSelectedPart] = useState("");
+  const [equipmentOpen, setEquipmentOpen] = useState(
+    project.schemaVersion === 2,
+  );
   const [notice, setNotice] = useState(initialNotice);
+  const [equipmentMotion, setEquipmentMotion] = useState<{
+    project: Project;
+    cabinetIds: string[];
+  } | null>(null);
   const [isError, setIsError] = useState(Boolean(initialNotice));
   const [modal, setModal] = useState<"import" | "cutlist" | "prompt" | null>(
     null,
   );
   const [importText, setImportText] = useState("");
+  const [promptText, setPromptText] = useState("");
   const [exportOpen, setExportOpen] = useState(false);
   const [labOpen, setLabOpen] = useState(false);
   const [labEnabled] = useState(
@@ -225,14 +235,26 @@ export function App({
   const [storageLabel, setStorageLabel] = useState("Projekt lokalny");
   const firstSave = useRef(true);
   const presetFile = useRef<HTMLInputElement>(null);
-  const object = project.objects.find((o) => o.id === selected);
+  const object =
+    project.objects.find((o) => o.id === selected) ?? project.objects[0];
+  const movementBlocked =
+    project.schemaVersion === 2 &&
+    project.equipment.some((e) => e.cabinetId === object?.id) &&
+    (equipmentMotion?.project !== project ||
+      !equipmentMotion.cabinetIds.includes(object?.id ?? ""));
   const parts = generateParts(project),
     cutlist = generateCutlist(project);
-  const imported = importText.trim() ? parseProject(importText) : null;
+  const imported = importText.trim() ? parseSupportedProject(importText) : null;
 
   function report(message: string, error = false) {
     setNotice(message);
     setIsError(error);
+  }
+  async function currentInstructions() {
+    if (project.schemaVersion === 1) return createGptInstructions();
+    const { createEquipmentInstructions } =
+      await import("../ai/equipment-contract");
+    return createEquipmentInstructions();
   }
   function run(command: unknown): boolean {
     const result = api.execute(command);
@@ -377,12 +399,14 @@ export function App({
           <button
             className="gpt-button"
             onClick={async () => {
+              const instructions = await currentInstructions();
               try {
-                await navigator.clipboard.writeText(createGptInstructions());
+                await navigator.clipboard.writeText(instructions);
                 report(
                   "Skopiowano instrukcję dla ChatGPT ze schematem i przykładem.",
                 );
               } catch {
+                setPromptText(instructions);
                 setModal("prompt");
               }
             }}
@@ -395,9 +419,9 @@ export function App({
             className="ai-download"
             aria-label="Pobierz dokumentację AI"
             title="Pobierz pełny kontrakt AI jako Markdown"
-            onClick={() =>
+            onClick={async () =>
               download(
-                createGptInstructions(),
+                await currentInstructions(),
                 "GPTMEBLE-AI.md",
                 "text/markdown;charset=utf-8",
               )
@@ -691,6 +715,9 @@ export function App({
               project={project}
               selected={object?.id ?? null}
               angles={state.doorAngles}
+              onEquipmentReady={(project, cabinetIds) =>
+                setEquipmentMotion({ project, cabinetIds })
+              }
               onPick={(id, part) => {
                 setSelected(id);
                 setSelectedPart(part);
@@ -811,10 +838,16 @@ export function App({
                   <div className="doors-control">
                     <div>
                       <strong>Podgląd wnętrza</strong>
-                      <span>Fronty otwierane na zawiasach</span>
+                      <span>
+                        {movementBlocked
+                          ? "Sprawdź wymagania zawiasów w wyposażeniu"
+                          : "Przybliżony podgląd ruchu frontów"}
+                      </span>
                     </div>
                     <button
-                      disabled={object.params.doorCount === 0}
+                      disabled={
+                        object.params.doorCount === 0 || movementBlocked
+                      }
                       className={
                         (state.doorAngles[object.id] ?? 0) > 0
                           ? "primary"
@@ -841,7 +874,9 @@ export function App({
                       min="0"
                       max="110"
                       value={state.doorAngles[object.id] ?? 0}
-                      disabled={object.params.doorCount === 0}
+                      disabled={
+                        object.params.doorCount === 0 || movementBlocked
+                      }
                       onChange={(e) =>
                         run({
                           op: "set_door_angle",
@@ -1051,6 +1086,28 @@ export function App({
                     Wybrana część: <code>{selectedPart}</code>
                   </p>
                 )}
+                {object.type === "cabinet.basic" && (
+                  <>
+                    <button
+                      className="outline"
+                      onClick={() => setEquipmentOpen((v) => !v)}
+                    >
+                      {equipmentOpen
+                        ? "Zwiń wyposażenie"
+                        : "Wyposażenie i wiercenia"}
+                    </button>
+                    {equipmentOpen && (
+                      <Suspense fallback={<p>Wczytywanie wyposażenia…</p>}>
+                        <CabinetEquipment
+                          api={api}
+                          cabinetId={object.id}
+                          selectedPart={selectedPart}
+                          onSelect={setSelectedPart}
+                        />
+                      </Suspense>
+                    )}
+                  </>
+                )}
               </>
             ) : (
               <p className="empty">{pl.noSelection}</p>
@@ -1061,7 +1118,7 @@ export function App({
       <footer className="app-footer">
         <span>
           <i className="status-dot" />
-          v0.1.0-alpha · API v1
+          v0.1.0-alpha · Projekt v{project.schemaVersion}
         </span>
         <span>Projektuj swobodnie. Weryfikuj przed produkcją.</span>
         <span>100% w przeglądarce</span>
@@ -1221,7 +1278,7 @@ export function App({
           <textarea
             aria-label="Instrukcja dla ChatGPT"
             readOnly
-            value={createGptInstructions()}
+            value={promptText}
             onFocus={(e) => e.currentTarget.select()}
           />
         </Modal>

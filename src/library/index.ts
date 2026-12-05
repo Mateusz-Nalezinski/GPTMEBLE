@@ -1,3 +1,4 @@
+import { DEFAULT_MATERIALS } from "../domain/material-defaults";
 import { z } from "zod";
 import example from "../../examples/cabinet.json";
 import {
@@ -19,12 +20,7 @@ export interface FieldHint {
   max?: number;
   step?: number;
 }
-export const builtInMaterials: Material[] = [
-  { id: "white", name: "Biała płyta", color: "#f5f5f0" },
-  { id: "cream", name: "Kremowy front", color: "#e5d9c4" },
-  { id: "hdf", name: "HDF", color: "#d5c6af" },
-  { id: "oak", name: "Dąb przykładowy", color: "#b88a55" },
-];
+export const builtInMaterials: Material[] = structuredClone(DEFAULT_MATERIALS);
 const dimensions: FieldHint[] = [
   { key: "width", label: "Szerokość", kind: "number", min: 1, max: 20000 },
   { key: "height", label: "Wysokość", kind: "number", min: 1, max: 20000 },

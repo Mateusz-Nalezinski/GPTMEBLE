@@ -6,8 +6,20 @@ export async function exportModel(
   angles: Record<string, number> = {},
 ): Promise<Blob> {
   const model = createModel(project, format === "glb" ? 0.001 : 1);
+  let equipment:
+    | ReturnType<typeof import("../render/equipment").createEquipmentLayer>
+    | undefined;
   try {
     model.setAngles(angles);
+    if (project.schemaVersion === 2 && project.equipment.length) {
+      const [{ resolveProjectEquipment }, { createEquipmentLayer }] =
+        await Promise.all([
+          import("../engine/cabinet/equipment"),
+          import("../render/equipment"),
+        ]);
+      equipment = createEquipmentLayer(model, resolveProjectEquipment(project));
+      equipment.setAngles(angles);
+    }
     model.root.updateMatrixWorld(true);
     if (format === "obj") {
       const { OBJExporter } =
@@ -29,6 +41,7 @@ export async function exportModel(
       throw new Error("Eksporter nie zwrócił GLB.");
     return new Blob([output], { type: "model/gltf-binary" });
   } finally {
+    equipment?.dispose();
     model.dispose();
   }
 }
