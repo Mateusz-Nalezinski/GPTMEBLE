@@ -405,6 +405,9 @@ export function App({
           >
             ↓ MD
           </button>
+          <a className="outline" href="?hardwareLab=1">
+            Okucia i technologia
+          </a>
           {labEnabled && (
             <button className="outline" onClick={() => setLabOpen(!labOpen)}>
               AI Lab

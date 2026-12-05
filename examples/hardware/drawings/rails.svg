@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 877" role="img" aria-labelledby="title description"><title id="title">Bok lewy — technologia</title><desc id="description">Lokalne współrzędne UVN w mm. Widok B jest lustrzanym widokiem fizycznej tylnej powierzchni. Dane produkcyjne nie są zatwierdzone.</desc><style>text{font-family:Arial,sans-serif;font-size:12px;fill:#173c35} .heading{font-size:20px;font-weight:bold}.small{font-size:10px}.dimension{stroke:#71857c;stroke-width:.7}.hole{stroke:#164e85;fill:none;stroke-width:1}.unknown{stroke:#b36d00;fill:none;stroke-dasharray:3 2}.board{stroke:#173c35;fill:#f4f3e8;stroke-width:1}.warn{fill:#934400}.grain{stroke:#557750;stroke-width:1}</style><rect width="100%" height="100%" fill="white"/>
+<text x="28" y="30" class="heading">Bok lewy — hardware-cabinet/root/side-left/main</text>
+<text x="28" y="53" class="">W×L×T: 557×720×18 mm | materiał: white | słoje: height</text>
+<text x="28" y="75" class="warn">PODGLĄD • NIE ZATWIERDZONO DO WYKONANIA • brakujące dane: ?</text>
+<text x="60" y="89" class="">Powierzchnia A</text>
+<rect class="board" x="60" y="104" width="263.028" height="340"/>
+<text x="60" y="460" class="small">0 → 557 mm</text>
+<line class="grain" x1="305.028" y1="122" x2="305.028" y2="147"/>
+<text x="265.028" y="117" class="small">słoje</text>
+<text x="600" y="89" class="">Powierzchnia B — widok odwrócony</text>
+<rect class="board" x="600" y="104" width="263.028" height="340"/>
+<text x="600" y="460" class="small">0 → 557 mm (0 po prawej)</text>
+<line class="grain" x1="845.028" y1="122" x2="845.028" y2="147"/>
+<text x="805.028" y="117" class="small">słoje</text>
+<text x="36" y="531" class="">Powierzchnia U0 — widok odwrócony</text>
+<rect class="board" x="36" y="546" width="220" height="5.5"/>
+<text x="36" y="567.5" class="small">0 → 720 mm (0 po prawej)</text>
+<text x="306" y="531" class="">Powierzchnia U1</text>
+<rect class="board" x="306" y="546" width="220" height="5.5"/>
+<text x="306" y="567.5" class="small">0 → 720 mm</text>
+<text x="576" y="531" class="">Powierzchnia V0</text>
+<rect class="board" x="576" y="546" width="220" height="7.11"/>
+<text x="576" y="569.11" class="small">0 → 557 mm</text>
+<text x="846" y="531" class="">Powierzchnia V1 — widok odwrócony</text>
+<rect class="board" x="846" y="546" width="220" height="7.11"/>
+<text x="846" y="569.11" class="small">0 → 557 mm (0 po prawej)</text>
+<text x="28" y="664" class="">Operacje: 3 | okleiny: U0=—, U1=ABS 1 mm, V0=—, V1=—</text>
+<text x="28" y="684" class="">Nr | ID operacji / okucia | strona | U, V [mm] | średnica / głębokość | status</text>
+<text x="28" y="706" class="small">1 | hardware-cabinet/hardware/drawer/left/pilot-0 | B | ?, ? | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="726" class="small">2 | hardware-cabinet/hardware/drawer/left/pilot-1 | B | ?, ? | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="746" class="small">3 | hardware-cabinet/hardware/drawer/left/pilot-2 | B | ?, ? | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="789" class="small">Okucie: hardware-cabinet/hardware/drawer/left | mocowania: unknown</text>
+<text x="28" y="826" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="843" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="860" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+</svg>

@@ -12,6 +12,7 @@ import {
 import { gtvLibrary } from "../src/hardware/gtv";
 import { hardwareFamilies } from "../src/hardware/catalog";
 import { hardwareExample, demoCabinetInput } from "../src/hardware/examples";
+import { catalogueArtifacts } from "./catalogue-artifacts";
 function facts(
   value: unknown,
   path = "",
@@ -102,7 +103,7 @@ export function hardwareArtifacts() {
     guide += `### ${name}\n\n\`\`\`json\n${result[`public/hardware/${name}`].trim()}\n\`\`\`\n\n`;
   result["public/hardware/AI_GUIDE.md"] = guide.trimEnd() + "\n";
   result["docs/hardware/MISSING_DATA.md"] = missing.trimEnd() + "\n";
-  return result;
+  return { ...result, ...catalogueArtifacts() };
 }
 export function generateHardwareArtifacts() {
   for (const [path, value] of Object.entries(hardwareArtifacts())) {

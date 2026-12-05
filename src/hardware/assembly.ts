@@ -64,6 +64,31 @@ export interface Assembly {
   diagnostics: Diagnostic[];
   productionReady: boolean;
 }
+const loadedLibraries = new WeakMap<
+  object,
+  ReturnType<typeof librarySchema.parse>
+>();
+const libraryModels = new WeakMap<
+  object,
+  Map<string, ReturnType<typeof generateFamily>>
+>();
+/** Immutable libraries are validated once. Mutable caller data never enters the cache. */
+const deeplyFrozen = (v: unknown): boolean =>
+  !v ||
+  typeof v !== "object" ||
+  (Object.isFrozen(v) && Object.values(v).every(deeplyFrozen));
+export function loadHardwareLibrary(input: unknown) {
+  const parsed = librarySchema.parse(input);
+  const freeze = (v: unknown) => {
+    if (v && typeof v === "object") {
+      Object.values(v).forEach(freeze);
+      Object.freeze(v);
+    }
+  };
+  freeze(parsed);
+  loadedLibraries.set(parsed, parsed);
+  return parsed;
+}
 const derived = <T>(value: T, sources: string[], note: string): Fact<T> => ({
   ...k(value, sources[0], note, "derived"),
   sources,
@@ -102,7 +127,13 @@ export function resolveHardware(
   input: unknown,
   library = gtvLibrary,
 ): Assembly {
-  library = librarySchema.parse(library);
+  const cached = loadedLibraries.get(library);
+  if (cached) library = cached;
+  else {
+    const parsed = loadHardwareLibrary(library);
+    if (deeplyFrozen(library)) loadedLibraries.set(library, parsed);
+    library = parsed;
+  }
   const plan = hardwarePlanSchema.parse(input);
   if (plan.cabinetId !== cabinet.id)
     throw new Error("Plan wskazuje inną szafkę.");
@@ -121,7 +152,11 @@ export function resolveHardware(
     message: string,
     severity: Diagnostic["severity"] = "unknown",
   ) => diagnostics.push({ code, id, message, severity });
-  const models = new Map<string, ReturnType<typeof generateFamily>>();
+  let models = libraryModels.get(library);
+  if (!models) {
+    models = new Map();
+    libraryModels.set(library, models);
+  }
   const family = (p: Product) => {
     const key = `${p.manufacturer}/${p.sku}@${p.version}`;
     if (!models.has(key)) models.set(key, generateFamily(p));

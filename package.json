@@ -26,7 +26,8 @@
     "test:ai:extended": "tsx scripts/testing.ts --suite EXTENDED --out test-results/ai-extended",
     "test:report": "tsx scripts/testing.ts report",
     "testing:images": "tsx scripts/testing-images.ts",
-    "test:hardware": "vitest run tests/hardware.test.ts"
+    "test:hardware": "vitest run tests/hardware.test.ts tests/technology.test.ts tests/catalogue.test.ts tests/technology-integration.test.ts",
+    "measure:hardware": "tsx scripts/hardware-measure.ts"
   },
   "dependencies": {
     "react": "19.3.1",

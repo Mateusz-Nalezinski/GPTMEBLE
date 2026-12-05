@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 931" role="img" aria-labelledby="title description"><title id="title">Front 1 — technologia</title><desc id="description">Lokalne współrzędne UVN w mm. Widok B jest lustrzanym widokiem fizycznej tylnej powierzchni. Dane produkcyjne nie są zatwierdzone.</desc><style>text{font-family:Arial,sans-serif;font-size:12px;fill:#173c35} .heading{font-size:20px;font-weight:bold}.small{font-size:10px}.dimension{stroke:#71857c;stroke-width:.7}.hole{stroke:#164e85;fill:none;stroke-width:1}.unknown{stroke:#b36d00;fill:none;stroke-dasharray:3 2}.board{stroke:#173c35;fill:#f4f3e8;stroke-width:1}.warn{fill:#934400}.grain{stroke:#557750;stroke-width:1}</style><rect width="100%" height="100%" fill="white"/>
+<text x="28" y="30" class="heading">Front 1 — hardware-cabinet/root/door/d-0</text>
+<text x="28" y="53" class="">W×L×T: 448×718×18 mm | materiał: cream | słoje: height</text>
+<text x="28" y="75" class="warn">PODGLĄD • NIE ZATWIERDZONO DO WYKONANIA • brakujące dane: ?</text>
+<text x="60" y="89" class="">Powierzchnia A</text>
+<rect class="board" x="60" y="104" width="212.145" height="340"/>
+<text x="60" y="460" class="small">0 → 448 mm</text>
+<line class="grain" x1="254.145" y1="122" x2="254.145" y2="147"/>
+<text x="214.145" y="117" class="small">słoje</text>
+<text x="600" y="89" class="">Powierzchnia B — widok odwrócony</text>
+<rect class="board" x="600" y="104" width="212.145" height="340"/>
+<text x="600" y="460" class="small">0 → 448 mm (0 po prawej)</text>
+<text x="600" y="474" class="small">Rozstawy: U=128; V=160</text>
+<line class="unknown" x1="671.766" y1="274" x2="679.766" y2="274"/>
+<line class="unknown" x1="675.766" y1="270" x2="675.766" y2="278"/>
+<text x="681.766" y="269" class="small">1: through Ø? /przelot</text>
+<line class="dimension" x1="675.766" y1="274" x2="675.766" y2="444"/>
+<line class="dimension" x1="675.766" y1="274" x2="812.145" y2="274"/>
+<text x="743.955" y="441" class="small">288</text>
+<text x="815.145" y="359" class="small">359</text>
+<line class="unknown" x1="732.379" y1="274" x2="740.379" y2="274"/>
+<line class="unknown" x1="736.379" y1="270" x2="736.379" y2="278"/>
+<text x="742.379" y="269" class="small">2: through Ø? /przelot</text>
+<line class="dimension" x1="736.379" y1="274" x2="736.379" y2="444"/>
+<line class="dimension" x1="736.379" y1="274" x2="812.145" y2="274"/>
+<text x="774.262" y="441" class="small">160</text>
+<text x="815.145" y="359" class="small">359</text>
+<line class="unknown" x1="614.942" y1="236.117" x2="622.942" y2="236.117"/>
+<line class="unknown" x1="618.942" y1="232.117" x2="618.942" y2="240.117"/>
+<text x="624.942" y="231.117" class="small">3: through Ø? /przelot</text>
+<line class="dimension" x1="618.942" y1="236.117" x2="618.942" y2="444"/>
+<line class="dimension" x1="618.942" y1="236.117" x2="812.145" y2="236.117"/>
+<text x="715.543" y="441" class="small">408</text>
+<text x="815.145" y="340.058" class="small">439</text>
+<line class="unknown" x1="614.942" y1="311.883" x2="622.942" y2="311.883"/>
+<line class="unknown" x1="618.942" y1="307.883" x2="618.942" y2="315.883"/>
+<text x="624.942" y="306.883" class="small">4: through Ø? /przelot</text>
+<line class="dimension" x1="618.942" y1="311.883" x2="618.942" y2="444"/>
+<line class="dimension" x1="618.942" y1="311.883" x2="812.145" y2="311.883"/>
+<text x="715.543" y="441" class="small">408</text>
+<text x="815.145" y="377.942" class="small">279</text>
+<line class="grain" x1="794.145" y1="122" x2="794.145" y2="147"/>
+<text x="754.145" y="117" class="small">słoje</text>
+<text x="36" y="531" class="">Powierzchnia U0 — widok odwrócony</text>
+<rect class="board" x="36" y="546" width="220" height="5.515"/>
+<text x="36" y="567.515" class="small">0 → 718 mm (0 po prawej)</text>
+<text x="306" y="531" class="">Powierzchnia U1</text>
+<rect class="board" x="306" y="546" width="220" height="5.515"/>
+<text x="306" y="567.515" class="small">0 → 718 mm</text>
+<text x="576" y="531" class="">Powierzchnia V0</text>
+<rect class="board" x="576" y="546" width="220" height="8.839"/>
+<text x="576" y="570.839" class="small">0 → 448 mm</text>
+<text x="846" y="531" class="">Powierzchnia V1 — widok odwrócony</text>
+<rect class="board" x="846" y="546" width="220" height="8.839"/>
+<text x="846" y="570.839" class="small">0 → 448 mm (0 po prawej)</text>
+<text x="28" y="664" class="">Operacje: 4 | okleiny: U0=ABS 1 mm, U1=ABS 1 mm, V0=ABS 1 mm, V1=ABS 1 mm</text>
+<text x="28" y="684" class="">Nr | ID operacji / okucia | strona | U, V [mm] | średnica / głębokość | status</text>
+<text x="28" y="706" class="small">1 | horizontal/hole-1 | B | 288, 359 | Ø? / przelot | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="726" class="small">2 | horizontal/hole-2 | B | 160, 359 | Ø? / przelot | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="746" class="small">3 | vertical/hole-1 | B | 408, 439 | Ø? / przelot | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="766" class="small">4 | vertical/hole-2 | B | 408, 279 | Ø? / przelot | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="809" class="small">Okucie: horizontal | mocowania: unknown</text>
+<text x="28" y="826" class="small">Okucie: vertical | mocowania: unknown</text>
+<text x="28" y="863" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="880" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="897" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="914" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+</svg>

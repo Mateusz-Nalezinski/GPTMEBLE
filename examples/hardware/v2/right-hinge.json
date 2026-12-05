@@ -1,0 +1,53 @@
+{
+  "exampleVersion": 1,
+  "cabinet": {
+    "id": "hardware-cabinet",
+    "instance": {
+      "modules": {
+        "dimensions": {
+          "width": 450,
+          "height": 720,
+          "depth": 560
+        },
+        "shelves": {
+          "count": 0
+        },
+        "fronts": {
+          "count": 1,
+          "gap": 1
+        }
+      }
+    }
+  },
+  "plan": {
+    "hardwareSchemaVersion": 2,
+    "cabinetId": "hardware-cabinet",
+    "legacyIntents": [
+      {
+        "id": "hinges",
+        "product": {
+          "manufacturer": "GTV",
+          "sku": "ZM-DCHCB09-3DBEO",
+          "version": 1
+        },
+        "sectionId": "root",
+        "kind": "hinge",
+        "doorId": "hardware-cabinet/root/door/d-0",
+        "sideId": "hardware-cabinet/root/side-right/main",
+        "hand": "right",
+        "mounts": [
+          {
+            "key": "lower",
+            "y": 100
+          },
+          {
+            "key": "upper",
+            "y": 620
+          }
+        ]
+      }
+    ],
+    "mounts": [],
+    "workshopOperations": []
+  }
+}
