@@ -12,6 +12,53 @@ const referenceFile = JSON.parse(
   ),
 );
 
+test("opens a natural-language benchmark answer through v1 and can undo the import", async ({
+  page,
+}) => {
+  await page.goto("/?aiLab=1");
+  const original = await page.evaluate(() =>
+    window.gptmeble.serializeProject(),
+  );
+  await page.getByRole("button", { name: "AI Lab", exact: true }).click();
+  await page
+    .getByRole("combobox", { name: "Przypadek benchmarku" })
+    .selectOption("user-books");
+  await expect(page.locator(".lab-task")).toContainText("zwykły otwarty regał");
+  await page
+    .getByRole("combobox", { name: "Źródło odpowiedzi" })
+    .selectOption("synthetic");
+  await page
+    .getByRole("textbox", { name: "Odpowiedź modelu" })
+    .fill(
+      referenceFile.responses.find(
+        (r: { caseId: string }) => r.caseId === "user-books",
+      ).rawResponse,
+    );
+  await page.getByRole("button", { name: "Oceń i zapisz próbę" }).click();
+  await expect(page.locator(".lab-result")).toContainText("Poprawnie");
+  expect(await page.evaluate(() => window.gptmeble.serializeProject())).toBe(
+    original,
+  );
+  await page
+    .getByRole("button", { name: "Otwórz oceniony JSON w pracowni" })
+    .click();
+  const result = await page.evaluate(() =>
+    window.gptmeble.query({ op: "get_parts" }),
+  );
+  expect(result.ok).toBe(true);
+  if (result.ok) {
+    expect(result.data).toHaveLength(10);
+    expect(result.data.map((part) => part.id)).toContain("cabinet-1/shelf/4");
+    expect(result.data.some((part) => part.role === "door")).toBe(false);
+  }
+  await page.evaluate(() =>
+    window.gptmeble.execute({ op: "undo", payload: {} }),
+  );
+  expect(await page.evaluate(() => window.gptmeble.serializeProject())).toBe(
+    original,
+  );
+});
+
 test("downloads one generated Markdown contract and loads AI Lab only on request", async ({
   page,
 }) => {

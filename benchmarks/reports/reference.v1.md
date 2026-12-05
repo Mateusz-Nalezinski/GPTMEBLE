@@ -1,18 +1,18 @@
 # GPTMEBLE — raport benchmarku AI
 
-Zestaw: cabinet-ai 1.0.0; przypadki: 50; zapisane odpowiedzi: 50.
-Kontrakt: fnv1a64:d75fbc1a9b0409f8; zestaw: fnv1a64:28ead52367fd880e.
-Utworzono: 2026-12-04T00:00:00.000Z; ponowne przeliczenie: nie.
+Zestaw: cabinet-ai 1.1.0; przypadki: 65; zapisane odpowiedzi: 65.
+Kontrakt: fnv1a64:d75fbc1a9b0409f8; zestaw: fnv1a64:c4b8b769f147c7b4.
+Utworzono: 2026-12-05T00:00:00.000Z; ponowne przeliczenie: nie.
 
 Źródło external oznacza ręcznie zadeklarowaną odpowiedź modelu. Reference/synthetic to kontrola narzędzi, nigdy dowód skuteczności zewnętrznego AI. Każda próba jest liczona, bez wybierania najlepszej odpowiedzi. Wynik procentowy obejmuje odpowiedzi poprawne, poprawne odrzucenia i poprawnie wykryte ograniczenia; błędy infrastruktury i nieaktualne odpowiedzi są liczone osobno.
 
 | Model / wersja | Seria | Źródło | Pokrycie | Próby | Poprawne | Błędy AI | Silnik | Schemat | Nieaktualne | Skuteczność | Ranking |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| local / Reference fixtures — NOT an AI model / 1 | reference-v1 | reference | 50/50 | 50 | 50 (w tym ograniczenia 8) | 0 | 0 | 0 | 0 | 100% | nie |
+| local / Reference fixtures — NOT an AI model / 1 | reference-v1 | reference | 65/65 | 65 | 65 (w tym ograniczenia 10) | 0 | 0 | 0 | 0 | 100% | nie |
 
 **Brak wyników zewnętrznych modeli kwalifikujących się do rankingu.**
 
-Grupa fnv1a64:42f0291de14bcb42: kontrakt odpowiedzi fnv1a64:d75fbc1a9b0409f8, zestaw odpowiedzi fnv1a64:28ead52367fd880e.
+Grupa fnv1a64:f3914d42affe9bdf: kontrakt odpowiedzi fnv1a64:d75fbc1a9b0409f8, zestaw odpowiedzi fnv1a64:c4b8b769f147c7b4.
 
 ## Wyniki przypadków
 
@@ -68,3 +68,18 @@ Grupa fnv1a64:42f0291de14bcb42: kontrakt odpowiedzi fnv1a64:d75fbc1a9b0409f8, ze
 | reference-unsupported-filler | unsupported-filler | unsupported | OK |
 | reference-invalid-part-limit | invalid-part-limit | pass | OK |
 | reference-invalid-object-limit | invalid-object-limit | pass | OK |
+| reference-user-kitchen | user-kitchen | pass | OK |
+| reference-user-wall | user-wall | pass | OK |
+| reference-user-books | user-books | pass | OK |
+| reference-user-dresser | user-dresser | pass | OK |
+| reference-user-narrow | user-narrow | pass | OK |
+| reference-user-no-back | user-no-back | pass | OK |
+| reference-user-thicker | user-thicker | pass | OK |
+| reference-user-no-shelves | user-no-shelves | pass | OK |
+| reference-user-open-square | user-open-square | pass | OK |
+| reference-user-white | user-white | pass | OK |
+| reference-user-edit-wider | user-edit-wider | pass | OK |
+| reference-user-edit-empty | user-edit-empty | pass | OK |
+| reference-user-drawers | user-drawers | unsupported | OK |
+| reference-user-divider | user-divider | unsupported | OK |
+| reference-user-too-narrow | user-too-narrow | pass | OK |

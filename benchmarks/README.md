@@ -4,7 +4,7 @@ System porównuje odpowiedzi zewnętrznych modeli na tych samych poleceniach i t
 
 ## Materiały
 
-- [Katalog 50 poleceń](CASES.md): simple, complex, boundary, invalid, modification, unsupported.
+- [Katalog 65 poleceń](CASES.md): simple, complex, boundary, invalid, modification, unsupported. Wersja 1.1.0 zachowuje pierwotne 50 przypadków bez zmian i dodaje 15 `user-*` w zwykłym języku (centymetry/metr, pominięte domyślne, względne modyfikacje i rozpoznawanie ograniczeń).
 - `cases.source.ts`: źródło definicji poleceń, projektów i niezależnych wartości oczekiwanych. Wynikowe `cases.v1.json` są używane przez CLI i AI Lab. Nie obliczaj wartości oczekiwanych za pomocą testowanego silnika.
 - `contract.v1.json`: identyfikatory bieżącego kontraktu i zestawu. `response.schema.json`: JSON Schema pliku odpowiedzi; walidator Zod dodatkowo pilnuje limitu UTF-8 i unikalnych ID.
 - `responses/reference.v1.json`: **syntetyczne referencje, nie odpowiedzi modelu AI**. `reports/reference.v1.*`: deterministyczna kontrola całego przepływu. Nie wlicza się do rankingu modeli.
@@ -78,3 +78,5 @@ Oczekiwania obejmują cały zestaw obiektów i materiałów, wymiary/parametry/t
 ## Odbiór tego etapu
 
 Repo zawiera kontrolne odpowiedzi reference i raport przepływu, ale **nie zawiera pomiaru rzeczywistych zewnętrznych modeli**. Taki pomiar wymaga ręcznego zebrania odpowiedzi przez użytkownika. Testy automatyczne używają jawnie oznaczonych fixtures/synthetic. Plan rozszerzania jednego generatora: [UNIVERSAL_CABINET.md](../docs/UNIVERSAL_CABINET.md).
+
+P1 dodatkowo sprawdza fingerprint każdego z pierwotnych 50 przypadków oraz pełne części i formatki 30 poprawnych projektów względem zamrożonego wyniku silnika z commitu `0e3997c`, sprzed refaktoryzacji. Kontrolny fixture `tests/fixtures/cabinet-v1.golden.json` nie jest generowany przez `npm run schema`. Zestaw 1.1.0 ma 17 simple, 8 complex, 7 boundary, 13 invalid, 10 modification i 10 unsupported. Referencje otrzymały nowy fingerprint zestawu; istniejących odpowiedzi external nie należy przepisywać na nową serię. [Osobny benchmark wizualny](VISUAL_PLAN.md) jest na razie planem.

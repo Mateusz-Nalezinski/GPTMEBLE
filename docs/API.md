@@ -108,6 +108,10 @@ Docelowe REST `/v1/types`, `/v1/schema`, `/v1/projects`, `/v1/projects/{id}/comm
 
 Obowiązujący plan rozwoju: [jeden uniwersalny cabinet](UNIVERSAL_CABINET.md). Nowe moduły są na tym etapie architekturą, nie polami akceptowanymi przez v1. Nie zmieniono znaczenia ani wymaganych pól `cabinet.basic` i `panel.rect`.
 
+### Wewnętrzny rdzeń P1
+
+`src/engine/cabinet` udostępnia `resolveCabinet`, `resolveCabinetV1`, `generateResolvedCabinet`, `listCabinetPresets` i `reconcileCabinetKeys`. To działający interfejs TypeScript silnika, nie rozszerzenie publicznych komend ani formatu projektu. Każda szafka alfa już korzysta z resolvera i tych samych modułów geometrii. Profile P1 mają odrębne wersje definicji; publiczny plik presetu v1 i UI pozostają zgodne. Dziedziczenie, pochodzenie, klucze, dozwolone nadpisania i przykłady: [CABINET_P1.md](CABINET_P1.md). Publiczne schematy v1 i dokumentacja AI pozostają bez zmian, ponieważ nowe wejście modułowe nie jest jeszcze formatem importu.
+
 ## Ocena AI — osobny kontrakt benchmarku
 
 `src/benchmarks` udostępnia katalog, `createBenchmarkPrompt`, `evaluateResponse`, `verifyCase`, `createBenchmarkReport`, `compareReports` i `parseResponseFile`. Wspólne funkcje działają w przeglądarce i CLI, nie wymagają DOM, Three ani backendu. Format próby i wyniki są osobnym wersjonowanym kontraktem benchmarku i nie dodają pól do projektu v1. JSON Schema pliku odpowiedzi: [benchmarks/response.schema.json](../benchmarks/response.schema.json).
