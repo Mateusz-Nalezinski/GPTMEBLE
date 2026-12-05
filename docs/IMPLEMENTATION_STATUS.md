@@ -8,7 +8,7 @@ Raport PR #6: 95 konfiguracji/15 rodzin, 74 bryły poglądowe, zero SKU zatwierd
 
 | Etap | Status | Dowód / następne zadanie |
 |---|---|---|
-| E0 | NOT_RUN | Audyt aktualnego kodu i macierz jakości istniejących okuć; uruchom regresję, wybierz pierwszy kompatybilny zestaw |
+| E0 | PARTIAL | Audyt i regresja wykonane; zestaw kontrolny NF=17 istnieje, brak zweryfikowanego wyboru NF=15 dla 18 mm / 3 mm |
 | E1 | NOT_RUN | Korpus + półka + drzwi + okucia + rysunek, główny edytor i krótki JSON |
 | E2 | NOT_RUN | Rzeczywista szuflada |
 | E3 | NOT_RUN | Podstawa, nóżki i cokół |
@@ -21,3 +21,17 @@ Niekompletne dane montażowe, kinematyka przybliżona, brak rzeczywistych płyt 
 
 ## Wzór kolejnego wpisu
 Data, etap, commit bazowy/wynikowy, status DONE/PARTIAL/BLOCKED/NOT_RUN, wykonane zmiany, wyniki poleceń, dowody, decyzje i ograniczenia, następny krok. Nie usuwaj historii ani nie oznaczaj całego etapu DONE bez bramki jakości.
+
+## 2026-12-05 — E0 PARTIAL
+
+Baza kodu `0640238`, plan/instrukcje `c464964`. Audyt:
+[E0_AUDIT.md](E0_AUDIT.md). Zachowano wszystkie 95 konfiguracji i macierz ich
+rzeczywistej kompletności. Lint, typecheck i build PASS; Vitest 307/307,
+E2E 25/25, initial JS 251,09 KiB gzip. Szczegóły pomiarów i odtwarzalne braki
+w raporcie. Nie wykonano rzeczywistego AI.
+
+Blokada bramki: brak potwierdzonej konfiguracji NF=15 dla boku 18 mm i szczeliny
+3 mm; nie zmieniamy szczeliny ani tabeli producenta. Nieznane mocowania pozostają
+unknown. Następny krok: wdrożenie zapisywanej intencji wyposażenia, resolvera
+wymagań i technologii w głównym edytorze przez jawny projekt v2. Commit tego
+wpisu identyfikuje historia Git; kolejny wpis poda jego hash.
