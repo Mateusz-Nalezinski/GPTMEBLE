@@ -190,6 +190,19 @@
                 "platePitch": {
                   "$ref": "#/$defs/__schema14"
                 },
+                "plateLayout": {
+                  "type": "string",
+                  "enum": [
+                    "inline",
+                    "cross"
+                  ]
+                },
+                "cupPilotDiameter": {
+                  "$ref": "#/$defs/__schema14"
+                },
+                "platePilotDiameter": {
+                  "$ref": "#/$defs/__schema14"
+                },
                 "overlayTable": {
                   "oneOf": [
                     {

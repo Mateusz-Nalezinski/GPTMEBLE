@@ -1092,6 +1092,13 @@
               "items": {
                 "$ref": "#/$defs/__schema7"
               }
+            },
+            "occupiedRows": {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema16"
+              }
             }
           },
           "required": [
@@ -1188,6 +1195,11 @@
           "additionalProperties": false
         }
       ]
+    },
+    "__schema16": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 99
     }
   }
 }

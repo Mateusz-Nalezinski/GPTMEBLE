@@ -1,4 +1,4 @@
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ProjectApi, validationMessages } from "../api";
 import {
   cabinetEquipmentSchema,
@@ -9,6 +9,7 @@ import {
   componentForPart,
   equipmentCatalogue,
   resolveProjectEquipment,
+  coreEquipmentCatalogue,
 } from "../engine/cabinet/equipment";
 import {
   buildSheetDrawing,
@@ -16,6 +17,7 @@ import {
 } from "../hardware/technology/drawing";
 import { inspectMotionRange } from "../hardware/motion";
 import { createEquipmentInstructions } from "../ai/equipment-contract";
+import { createQuickStart } from "../ai/equipment-contract";
 
 function download(text: string, filename: string, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -31,14 +33,24 @@ function Choice({
   family,
   onChange,
   inherited = false,
+  core = false,
 }: {
   label: string;
   value?: EquipmentChoice;
-  family: "hinge.cup" | "handle.bar";
+  family:
+    | "hinge.cup"
+    | "handle.bar"
+    | "support.shelf"
+    | "fastener.confirmat"
+    | "joint.dowel"
+    | "joint.cam";
   onChange: (choice?: EquipmentChoice) => void;
   inherited?: boolean;
+  core?: boolean;
 }) {
-  const candidates = equipmentCatalogue().search({ family });
+  const candidates = (
+    core ? coreEquipmentCatalogue() : equipmentCatalogue()
+  ).search({ family });
   return (
     <label className="field">
       <span>{label}</span>
@@ -128,9 +140,96 @@ export default function CabinetEquipment({
   selectedPart: string;
   onSelect: (id: string) => void;
 }) {
-  const { project } = useSyncExternalStore(api.subscribe, api.getSnapshot);
+  const { project, revision } = useSyncExternalStore(
+    api.subscribe,
+    api.getSnapshot,
+  );
   const [notice, setNotice] = useState("");
   const [motion, setMotion] = useState("");
+  const [preview, setPreview] =
+    useState<Awaited<ReturnType<ProjectApi["previewEquipment"]>>>();
+  const [busy, setBusy] = useState(false);
+  const previewRequest = useRef(0);
+  const run = (command: unknown) => {
+    const r = api.execute(command);
+    setNotice(validationMessages(r));
+    setMotion("");
+  };
+  const propose = async (next: unknown) => {
+    const request = ++previewRequest.current;
+    setPreview(undefined);
+    setBusy(true);
+    const result = await api.previewEquipment(next);
+    if (request !== previewRequest.current) return;
+    setPreview(result);
+    setBusy(false);
+  };
+  const previewPanel = preview && (
+    <section aria-label="Podgląd konsekwencji" className="equipment-preview">
+      <h4>Podgląd konsekwencji</h4>
+      {preview.ok ? (
+        <>
+          <p>
+            Formatki ze zmianą wymiarów: {preview.data.changedParts.length}.
+            Operacje: {preview.data.operationsBefore} →{" "}
+            {preview.data.operationsAfter}.
+          </p>
+          <p>
+            Poprzednie wyposażenie:{" "}
+            {preview.data.before
+              .map((h) => `${h.instances} × ${h.product.sku}`)
+              .join(", ") || "brak"}
+            .
+          </p>
+          <p>
+            Nowe wyposażenie:{" "}
+            {preview.data.after
+              .map((h) => `${h.instances} × ${h.product.sku}`)
+              .join(", ") || "brak"}
+            .
+          </p>
+          <ul>
+            {preview.data.requirements.map((r) => (
+              <li key={r.id}>{r.message}</li>
+            ))}
+          </ul>
+          {preview.revision !== revision && (
+            <p role="alert">Projekt zmienił się. Przygotuj podgląd ponownie.</p>
+          )}
+          <button
+            disabled={preview.revision !== revision}
+            onClick={() => {
+              run({
+                op: "batch",
+                payload: [
+                  { op: "upgrade_project_v2", payload: {} },
+                  {
+                    op: "set_cabinet_equipment",
+                    payload: preview.data.equipment,
+                  },
+                ],
+              });
+              setPreview(undefined);
+            }}
+          >
+            Zastosuj wyposażenie
+          </button>
+        </>
+      ) : (
+        <p role="alert">{validationMessages(preview)}</p>
+      )}
+      <button
+        className="outline"
+        onClick={() => {
+          previewRequest.current++;
+          setPreview(undefined);
+          setBusy(false);
+        }}
+      >
+        Anuluj zmianę wyposażenia
+      </button>
+    </section>
+  );
   const equipment =
     project.schemaVersion === 2
       ? project.equipment.find((e) => e.cabinetId === cabinetId)
@@ -146,11 +245,6 @@ export default function CabinetEquipment({
       return { error: e instanceof Error ? e.message : "Błąd resolvera." };
     }
   }, [project, cabinetId]);
-  const run = (command: unknown) => {
-    const r = api.execute(command);
-    setNotice(validationMessages(r));
-    setMotion("");
-  };
   if (!equipment)
     return (
       <section className="cabinet-equipment">
@@ -164,9 +258,9 @@ export default function CabinetEquipment({
           bezstratnie w v1.
         </p>
         <p>
-          Włączasz również poglądowy układ basic-door@1: 2 zawiasy na drzwi, bez
-          obliczenia nośności. Liczbę można zmienić; mocowania i piloty wymagają
-          weryfikacji.
+          Włączasz również poglądowy układ cabinet-core@1: 2 zawiasy na drzwi,
+          bez obliczenia nośności. Liczbę można zmienić; mocowania i piloty
+          wymagają weryfikacji.
         </p>
         <details>
           <summary>Podgląd przejścia na v2</summary>
@@ -177,18 +271,20 @@ export default function CabinetEquipment({
         </details>
         <button
           className="outline"
+          disabled={busy}
           onClick={() =>
-            run({
-              op: "batch",
-              payload: [
-                { op: "upgrade_project_v2", payload: {} },
-                { op: "set_cabinet_equipment", payload: { cabinetId } },
-              ],
+            void propose({
+              cabinetId,
+              policy: "cabinet-core@1",
+              catalogueVersion: "2.1.0",
+              shelves: { kind: "fixed" },
+              carcass: { system: "confirmat" },
             })
           }
         >
           Włącz wyposażenie (projekt v2)
         </button>
+        {previewPanel}
         {notice && <p role="alert">{notice}</p>}
       </section>
     );
@@ -206,8 +302,8 @@ export default function CabinetEquipment({
     result.technology.scene.world,
   );
   const svg = renderSheetSvg(drawing);
-  const update = (next: CabinetEquipment) =>
-    run({ op: "set_cabinet_equipment", payload: next });
+  const update = (next: CabinetEquipment) => void propose(next);
+  const core = equipment.policy === "cabinet-core@1";
   const override = equipment.doorOverrides.find((d) => d.partId === part.id);
   const updateDoor = (key: "hinges" | "handle", value?: EquipmentChoice) => {
     const next = structuredClone(equipment);
@@ -228,6 +324,36 @@ export default function CabinetEquipment({
       <h3>
         Wyposażenie i wiercenia <span>v2</span>
       </h3>
+      {previewPanel}
+      {busy && <p role="status">Obliczanie konsekwencji…</p>}
+      {!core && (
+        <button
+          className="outline"
+          onClick={() =>
+            void propose({
+              ...equipment,
+              policy: "cabinet-core@1",
+              catalogueVersion: "2.1.0",
+              shelves: { kind: "fixed" },
+              carcass: { system: "confirmat" },
+            })
+          }
+        >
+          Podgląd nowych reguł korpusu
+        </button>
+      )}
+      <button
+        className="outline"
+        onClick={() =>
+          download(
+            createQuickStart(),
+            "GPTMEBLE-Quick-Start.md",
+            "text/markdown",
+          )
+        }
+      >
+        Quick Start dla ChatGPT
+      </button>
       <button
         className="outline"
         onClick={() => {
@@ -291,6 +417,7 @@ export default function CabinetEquipment({
         <>
           <Choice
             label="Zawiasy tych drzwi"
+            core={core}
             family="hinge.cup"
             value={override?.hinges}
             inherited
@@ -298,11 +425,98 @@ export default function CabinetEquipment({
           />
           <Choice
             label="Uchwyt tych drzwi"
+            core={core}
             family="handle.bar"
             value={override?.handle}
             inherited
             onChange={(v) => updateDoor("handle", v)}
           />
+        </>
+      )}
+      {core && (
+        <>
+          <label className="field">
+            <span>Rodzaj półek</span>
+            <select
+              aria-label="Rodzaj półek"
+              value={equipment.shelves?.kind ?? "fixed"}
+              onChange={(e) =>
+                update({
+                  ...equipment,
+                  shelves: {
+                    kind: e.target.value as "fixed" | "adjustable",
+                    clearance: equipment.shelves?.clearance ?? 1,
+                    gridPitch: equipment.shelves?.gridPitch ?? 32,
+                    support: equipment.shelves?.support,
+                  },
+                })
+              }
+            >
+              <option value="fixed">Stałe — łączone z bokami</option>
+              <option value="adjustable">
+                Regulowane — dobierz podpórki i otwory
+              </option>
+            </select>
+          </label>
+          <label className="field">
+            <span>System łączenia korpusu</span>
+            <select
+              aria-label="System łączenia korpusu"
+              value={equipment.carcass?.system ?? "none"}
+              onChange={(e) =>
+                update({
+                  ...equipment,
+                  carcass: {
+                    ...equipment.carcass,
+                    system: e.target.value as
+                      "confirmat" | "dowel" | "cam" | "none",
+                  },
+                })
+              }
+            >
+              <option value="none">Brak — wymaga decyzji</option>
+              <option value="confirmat">Konfirmaty</option>
+              <option value="dowel">Kołki</option>
+              <option value="cam">Mimośrody — niepełne dane zestawu</option>
+            </select>
+          </label>
+          <details>
+            <summary>Zaawansowane podparcie i połączenia</summary>
+            {equipment.shelves?.kind === "adjustable" && (
+              <Choice
+                label="Podpórki półek"
+                core
+                family="support.shelf"
+                value={equipment.shelves.support ?? { mode: "auto" }}
+                onChange={(support) =>
+                  update({
+                    ...equipment,
+                    shelves: { ...equipment.shelves!, support },
+                  })
+                }
+              />
+            )}
+            {equipment.carcass && equipment.carcass.system !== "none" && (
+              <Choice
+                label="Łączniki korpusu"
+                core
+                family={
+                  equipment.carcass.system === "confirmat"
+                    ? "fastener.confirmat"
+                    : equipment.carcass.system === "dowel"
+                      ? "joint.dowel"
+                      : "joint.cam"
+                }
+                value={equipment.carcass.connector ?? { mode: "auto" }}
+                onChange={(connector) =>
+                  update({
+                    ...equipment,
+                    carcass: { ...equipment.carcass!, connector },
+                  })
+                }
+              />
+            )}
+          </details>
         </>
       )}
       <ul className="equipment-requirements">
@@ -329,6 +543,7 @@ export default function CabinetEquipment({
         <summary>Ustawienia wszystkich drzwi</summary>
         <Choice
           label="Domyślne zawiasy"
+          core={core}
           family="hinge.cup"
           value={equipment.doors.hinges ?? { mode: "auto" }}
           onChange={(v) =>
@@ -337,6 +552,7 @@ export default function CabinetEquipment({
         />
         <Choice
           label="Domyślny uchwyt"
+          core={core}
           family="handle.bar"
           value={equipment.doors.handle ?? { mode: "auto" }}
           onChange={(v) =>
@@ -406,6 +622,10 @@ export default function CabinetEquipment({
       </details>
       <details>
         <summary>Kontrola i ograniczenia</summary>
+        <details>
+          <summary>Dlaczego wybrano te okucia?</summary>
+          <pre>{JSON.stringify(result.selections, null, 2)}</pre>
+        </details>
         <p>
           {result.technology.operations.length} operacji;{" "}
           {
@@ -431,6 +651,11 @@ export default function CabinetEquipment({
         </button>
         {motion && <p role="status">{motion}</p>}
         <ul>
+          {result.constructionConflicts.map((c) => (
+            <li key={`${c.shelfOperationId}/${c.hingeOperationId}`}>
+              {c.message} ({c.partId}, {c.status})
+            </li>
+          ))}
           {result.technology.diagnostics.map((d, i) => (
             <li key={`${d.id}/${d.code}/${i}`}>{d.message}</li>
           ))}

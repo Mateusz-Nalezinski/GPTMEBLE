@@ -1,6 +1,6 @@
 # GPTMEBLE — projekt v2 i intencja wyposażenia
 
-Wygenerowano z definicji aplikacji. Kontrakt 2.0.0-alpha; fingerprint fnv1a64:e556ed58b3810460.
+Wygenerowano z definicji aplikacji. Kontrakt 2.1.0-alpha; fingerprint fnv1a64:6d680c676d39e15d.
 
 Zwróć sam JSON projektu (ewentualnie blok json). Wszystko działa lokalnie; nie potrzebujesz klucza API.
 
@@ -14,11 +14,177 @@ Dziedziczenie drzwi: basic-door@1 → equipment.doors → equipment.doorOverride
 
 Modyfikacja: pobierz aktualny JSON, zachowaj id szafki, wersje produktów i niezmieniane pola. Zmień tylko żądane params lub intencję. Drzwi mają ID <cabinetId>/door/0 i /door/1. Nadpisania nieaktywnych drzwi są zachowywane. To root i maksymalnie dwoje drzwi; pełne sekcje, szuflady i podstawy nie są jeszcze częścią tego kontraktu.
 
-Nie zmieniaj szczeliny ani grubości, aby ukryć brak zgodnego zawiasu. Dla boku18/szczeliny3 obecna biblioteka nie potwierdza NF15/K; program pokaże blokadę. Nie przenoś tabel lub pilotów pomiędzy SKU. Nieznane wymiary, nośność i śruby pozostają unknown w wyniku. Nie dodawaj pola productionReady do projektu.
+Nie zmieniaj szczeliny ani grubości, aby ukryć brak zgodnego zawiasu. basic-door@1/katalog2.0.0 nadal nie potwierdza NF15/K. Jawne cabinet-core@1/katalog2.1.0 dodaje FCHC090BEO H0 NF15/K4 (front16–18). To nie jest alias FCHC09BEO. Nie przenoś tabel lub pilotów pomiędzy SKU. Nieznane wymiary, nośność i śruby pozostają unknown. Nie dodawaj productionReady.
 
-Rozmieszczenie 2–6 zawiasów jest regułą poglądowego układu, nie obliczeniem nośności. Ruch wieloczłonowy jest przybliżony. Podparcie półek i połączenia korpusu są nierozwiązanymi wymaganiami. SVG może zawierać nieznane średnice/głębokości: nie jest zatwierdzonym plikiem CNC.
+cabinet-core@1 obsługuje shelves.kind fixed/adjustable, support auto/manual/generic/none, clearance domyślnie1 mm/stronę, gridPitch32 mm. carcass.system confirmat/dowel/cam/none i connector auto/manual/generic/none. Brak shelves oznacza półki stałe; brak carcass oznacza niewybrane połączenia. Reguła32/37/50 mm jest warsztatowa. Cam wymaga nadal potwierdzonego trzpienia i osadzenia. Formatki i operacje oblicza jeden silnik. Partycje nie istnieją — nie wymyślaj ich ID.
 
-## Minimalny poprawny projekt (szczelina domyślna 3 mm; zgodność okuć wymaga oceny)
+Rozmieszczenie 2–6 zawiasów jest regułą poglądową, nie obliczeniem nośności. Ruch wieloczłonowy jest przybliżony. SVG może zawierać nieznane średnice/głębokości: nie jest zatwierdzonym plikiem CNC. Krótka instrukcja: CHATGPT_QUICK_START.md.
+
+## Nowa intencja konstrukcyjna
+
+{
+  "policy": {
+    "id": "cabinet-core@1",
+    "sourceId": "workshop-cabinet-core-v1",
+    "authority": "workshop",
+    "shelfKind": "fixed",
+    "shelfClearanceMm": 1,
+    "gridPitchMm": 32,
+    "gridRadius": 2,
+    "depthInsetMm": 37,
+    "jointInsetMm": 50,
+    "selection": "requirements-rank@1",
+    "boreReviewRadiusMm": 8,
+    "scope": "Root; dwa boki YZ, wieńce i półki XZ. Bez kwalifikacji materiału, nośności i CNC."
+  },
+  "examples": [
+    {
+      "schemaVersion": 2,
+      "objects": [
+        {
+          "id": "cabinet",
+          "type": "cabinet.basic",
+          "params": {
+            "width": 600,
+            "height": 720,
+            "depth": 560,
+            "shelfCount": 1,
+            "doorCount": 1
+          }
+        }
+      ],
+      "equipment": [
+        {
+          "cabinetId": "cabinet",
+          "policy": "cabinet-core@1",
+          "catalogueVersion": "2.1.0",
+          "shelves": {
+            "kind": "adjustable"
+          },
+          "carcass": {
+            "system": "confirmat"
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "objects": [
+        {
+          "id": "cabinet",
+          "type": "cabinet.basic",
+          "params": {
+            "width": 600,
+            "height": 720,
+            "depth": 560,
+            "shelfCount": 1,
+            "doorCount": 1
+          }
+        }
+      ],
+      "equipment": [
+        {
+          "cabinetId": "cabinet",
+          "policy": "cabinet-core@1",
+          "catalogueVersion": "2.1.0",
+          "shelves": {
+            "kind": "fixed"
+          },
+          "carcass": {
+            "system": "confirmat"
+          }
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "manufacturer": "GTV",
+      "sku": "ZM-FCHC090BEO",
+      "version": 1,
+      "family": "hinge.cup",
+      "label": "FCHC090 H0 — nakładany, cichy domyk",
+      "mounting": "overlay",
+      "boardThickness": {
+        "min": 16,
+        "max": 18
+      },
+      "angle": 96,
+      "features": [
+        "soft-close",
+        "clip-on",
+        "3d-adjustment"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 38
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "MR-TDL011-01",
+      "version": 2,
+      "family": "support.shelf",
+      "label": "MR-TDL011-01",
+      "mounting": "pin",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 20
+    }
+  ]
+}
+
+## Projekt z aktualną intencją konstrukcyjną (domyślna szczelina3 mm)
+
+```json
+
+{
+  "schemaVersion": 2,
+  "objects": [
+    {
+      "id": "cabinet",
+      "type": "cabinet.basic",
+      "params": {
+        "width": 600,
+        "height": 720,
+        "depth": 560,
+        "shelfCount": 1,
+        "doorCount": 1
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "cabinetId": "cabinet",
+      "policy": "cabinet-core@1",
+      "catalogueVersion": "2.1.0",
+      "shelves": {
+        "kind": "adjustable"
+      },
+      "carcass": {
+        "system": "confirmat"
+      }
+    }
+  ]
+}
+
+```
+
+## Przykład zgodności z poprzednim basic-door@1 (NF15 pozostaje nierozwiązane)
 
 ```json
 
@@ -791,12 +957,290 @@ Rozmieszczenie 2–6 zawiasów jest regułą poglądowego układu, nie obliczeni
           "policy": {
             "default": "basic-door@1",
             "type": "string",
-            "const": "basic-door@1"
+            "enum": [
+              "basic-door@1",
+              "cabinet-core@1"
+            ]
           },
           "catalogueVersion": {
             "default": "2.0.0",
             "type": "string",
-            "const": "2.0.0"
+            "enum": [
+              "2.0.0",
+              "2.1.0"
+            ]
+          },
+          "shelves": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "fixed",
+                  "adjustable"
+                ]
+              },
+              "support": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "const": "auto"
+                      },
+                      "preferred": {
+                        "maxItems": 10,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "manufacturer": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "sku": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "version": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "manufacturer",
+                            "sku",
+                            "version"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "const": "manual"
+                      },
+                      "product": {
+                        "type": "object",
+                        "properties": {
+                          "manufacturer": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "sku": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "version": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "manufacturer",
+                          "sku",
+                          "version"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "mode",
+                      "product"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "const": "generic"
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "const": "none"
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "clearance": {
+                "default": 1,
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "gridPitch": {
+                "default": 32,
+                "type": "number",
+                "minimum": 16,
+                "maximum": 64
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "carcass": {
+            "type": "object",
+            "properties": {
+              "system": {
+                "type": "string",
+                "enum": [
+                  "confirmat",
+                  "dowel",
+                  "cam",
+                  "none"
+                ]
+              },
+              "connector": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "const": "auto"
+                      },
+                      "preferred": {
+                        "maxItems": 10,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "manufacturer": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "sku": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "version": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "manufacturer",
+                            "sku",
+                            "version"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "const": "manual"
+                      },
+                      "product": {
+                        "type": "object",
+                        "properties": {
+                          "manufacturer": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "sku": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "version": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "manufacturer",
+                          "sku",
+                          "version"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "mode",
+                      "product"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "const": "generic"
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "const": "none"
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "system"
+            ],
+            "additionalProperties": false
           },
           "doors": {
             "default": {},
@@ -810,6 +1254,36 @@ Rozmieszczenie 2–6 zawiasów jest regułą poglądowego układu, nie obliczeni
                       "mode": {
                         "type": "string",
                         "const": "auto"
+                      },
+                      "preferred": {
+                        "maxItems": 10,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "manufacturer": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "sku": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "version": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "manufacturer",
+                            "sku",
+                            "version"
+                          ],
+                          "additionalProperties": false
+                        }
                       }
                     },
                     "required": [
@@ -893,6 +1367,36 @@ Rozmieszczenie 2–6 zawiasów jest regułą poglądowego układu, nie obliczeni
                       "mode": {
                         "type": "string",
                         "const": "auto"
+                      },
+                      "preferred": {
+                        "maxItems": 10,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "manufacturer": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "sku": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "version": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "manufacturer",
+                            "sku",
+                            "version"
+                          ],
+                          "additionalProperties": false
+                        }
                       }
                     },
                     "required": [
@@ -996,6 +1500,36 @@ Rozmieszczenie 2–6 zawiasów jest regułą poglądowego układu, nie obliczeni
                         "mode": {
                           "type": "string",
                           "const": "auto"
+                        },
+                        "preferred": {
+                          "maxItems": 10,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "manufacturer": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "sku": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "version": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "manufacturer",
+                              "sku",
+                              "version"
+                            ],
+                            "additionalProperties": false
+                          }
                         }
                       },
                       "required": [
@@ -1079,6 +1613,36 @@ Rozmieszczenie 2–6 zawiasów jest regułą poglądowego układu, nie obliczeni
                         "mode": {
                           "type": "string",
                           "const": "auto"
+                        },
+                        "preferred": {
+                          "maxItems": 10,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "manufacturer": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "sku": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "version": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "manufacturer",
+                              "sku",
+                              "version"
+                            ],
+                            "additionalProperties": false
+                          }
                         }
                       },
                       "required": [

@@ -133,6 +133,9 @@ const hinge = z.strictObject({
     plateHeight: offsetFact,
     plateSetback: offsetFact,
     platePitch: numberFact,
+    plateLayout: z.enum(["inline", "cross"]).optional(),
+    cupPilotDiameter: numberFact.optional(),
+    platePilotDiameter: numberFact.optional(),
     overlayTable: fact(
       z
         .array(z.strictObject({ overlay: finite, k: offsetFact }))

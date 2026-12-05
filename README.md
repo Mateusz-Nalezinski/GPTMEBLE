@@ -7,8 +7,12 @@ Aktualny kierunek rozwoju: **jeden uniwersalny generator szafki**. Wdrożony rdz
 Rozwój według [MASTER_PLAN](docs/MASTER_PLAN.md): [stan realizacji](docs/IMPLEMENTATION_STATUS.md).
 Pierwsza integracja **E1 PARTIAL** dodaje w głównym edytorze wyposażenie drzwi,
 rysunki i jawny zapis projektu v2, zachowując v1. [Instrukcja i ograniczenia](docs/CABINET_E1.md),
-[generowany kontrakt AI v2](docs/AI_CONTRACT_V2.md). Domyślne18/3 wymaga nadal
-potwierdzenia zgodnego zestawu zawiasów; nie deklarujemy kompletnego montażu produkcyjnego.
+[generowany kontrakt AI v2](docs/AI_CONTRACT_V2.md).
+Kontynuacja E1 dodaje jawne `cabinet-core@1`/katalog2.1.0: zestaw FCHC090 H0
+dla18/3/NF15, półki stałe/regulowane, połączenia korpusu i podgląd konsekwencji.
+[Obsługa, dane i ograniczenia](docs/CABINET_E1_CONSTRUCTION.md),
+[krótki Quick Start ChatGPT](docs/CHATGPT_QUICK_START.md).
+Starsze wersje pozostają przypięte. Brak zatwierdzenia montażu produkcyjnego.
 
 ## Uruchomienie
 

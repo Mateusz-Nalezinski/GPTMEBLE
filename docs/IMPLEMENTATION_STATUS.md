@@ -8,9 +8,9 @@ Raport PR #6: 95 konfiguracji/15 rodzin, 74 bryły poglądowe, zero SKU zatwierd
 
 | Etap | Status | Dowód / następne zadanie |
 |---|---|---|
-| E0 | PARTIAL | Audyt i regresja wykonane; zestaw kontrolny NF=17 istnieje, brak zweryfikowanego wyboru NF=15 dla 18 mm / 3 mm |
-| E1 | PARTIAL | Działają projekt v2, intencje drzwi, dobór, główny edytor/3D, SVG, BOM i historia; brak pełnego montażu18/3, podparcia i połączeń |
-| E2 | NOT_RUN | Rzeczywista szuflada |
+| E0 | PARTIAL | NF15 dla18/3 potwierdzone kartą FCHC090 H0/K4; brak pełnych mocowań, pasowań i warunków nośności |
+| E1 | PARTIAL | cabinet-core@1: drzwi, półki stałe/regulowane, siatki, połączenia, deterministyczny dobór, podgląd, BOM i SVG; brak kwalifikacji produkcyjnej, sekcji i indywidualnych poziomów półek |
+| E2 | PARTIAL | Wewnętrzny resolver i5 rzeczywistych płyt skrzynki w jednym generatorze; brak publicznego JSON/UI, wierceń i ruchu skrzynki |
 | E3 | NOT_RUN | Podstawa, nóżki i cokół |
 | E4 | NOT_RUN | Sekcje i przegrody |
 | E5 | NOT_RUN | Finalizacja pozostałych obecnych rodzin |
@@ -137,3 +137,71 @@ Ostatni pomiar lokalny: initial JS253,47 KiB gzip, silnik1000 płyt8,310/15,355 
 formatki7,786/12,956 ms (mediana/p95). Zmienność pomiarów nie jest dowodem
 przyspieszenia; budżet rozmiaru nadal zachowany. Status E1 i punkt wznowienia
 pozostają PARTIAL; ta poprawka nie uzupełnia brakujących mocowań ani zestawu18/3.
+
+## 2026-12-05 — kontynuacja konstrukcyjna E0/E1 i przygotowanie E2
+
+Baza `93ec27b054e72b3d780411116aa39bd08469473a`, sprawdzona przez fetch przed
+zmianami i ponownie przed publikacją: brak nowszej pracy. Nowa gałąź
+`feat/cabinet-shelves-joints` oparta na `feat/cabinet-functional-core` (PR#8 nadal
+otwarty). Szczegóły kodu, źródła, braki i instrukcja:
+[CABINET_E1_CONSTRUCTION.md](CABINET_E1_CONSTRUCTION.md). Zakres zlecenia zapisano
+w [CABINET_CONSTRUCTION_REQUEST.md](CABINET_CONSTRUCTION_REQUEST.md).
+
+Wykonano:
+
+- E0: wizualnie sprawdzono oficjalne karty FCHC090 i BICN; FCHC090BEO H0 ma
+  udokumentowane NF15/K4/front16–18. Dla boku18/szczeliny3 działa bez zmiany mebla.
+  Osobny SKU usuwa istotną lukę, nie jest aliasem starego FCHC09. Wersjonowany
+  katalog2.1.0 zachowuje95 wpisów2.0.0 i dodaje tylko nowy zawias oraz@2 istniejącej
+  podpórki:97 definicji,96 SKU. Prowadnik krzyżowy ma prawidłowe pionowe otwory32.
+- E1: półki stałe przez ten sam system joint co wieńce; regulowane przez4 podpórki,
+  siatkę32 mm i wiercenia obu rzeczywistych boków. Liczba otworów nie jest liczbą
+  podpórek. Nominalny styk MR-TDL@2 jest derived z rysunku, nie pomiarem fizycznym.
+  Wspólny generator stosuje luz półki także w rendererze, eksporcie i cutliście.
+- Korpus: confirmat/dowel/cam/none i auto/manual/generic/none, skoordynowane operacje
+  dwóch płyt, stabilne ID, BOM i istniejące Drawing DTO/SVG. Mimośród ma nadal
+  unknownUV i nieznany zgodny trzpień, bez wymyślonego montażu.
+- Deterministyczny ranking requirements-rank@1: bramki kompatybilności, preferencje,
+  konflikty, kompletność danych i stabilny klucz. Czytelny ślad, brak cichej zmiany
+  ręcznego SKU. Dawny basic-door@1 nie zmienia doboru. Podgląd API/UI poprzedza
+  zapis i blokuje nieaktualną rewizję; historia cofa kompletną transakcję.
+- Generowane Quick Start, pełny kontrakt2.1.0-alpha, dwa przykłady v2 i raport
+  braków nowego katalogu; CI sprawdza ich obecność i odtwarzalność.
+- E2: wewnętrzny resolver i5 rzeczywistych płyt skrzynki w jednym Cabinet,
+  wspólne resolveBallSlideFit zamiast kopii obliczeń, stabilne klucze, kontrola
+  starych rozwiązań i przecięć z półkami. Bez publicznego JSON/UI/technologii/ruchu
+  skrzynki — to przygotowanie, nie działająca kompletna szuflada.
+
+Rzeczywiście wykonane kontrole lokalne:
+
+- lint, typecheck, build: PASS. Końcowy Vitest **348/348**: wszystkie wcześniejsze330
+  oraz18 nowych (14 konstrukcja/kontrakt/historia,4 przygotowanie Drawer/render).
+- Pełny Playwright **32/32** (4,9 min): wcześniejsze29 i3 nowe. Zachowano ich
+  sprawdzenia; test włączenia wyposażenia wymaga teraz akceptacji podglądu i
+  sprawdza rzeczywisty FCHC090, a edycja nadpisania drzwi potwierdza podgląd.
+  Nowe testy: anulowanie/undo/rysunek, blokada starego podglądu, zachowanie ręcznej
+  niezgodnej podpórki/pobranie Quick Start. Po kosmetycznej aktualizacji wersji
+  kontraktu i głównego przykładu ponowiono build i348 jednostkowych: PASS.
+- Benchmark65:55 PASS,10 oczekiwanych unsupported,0 błędów AI/silnika/schematu.
+  Testy referencyjne AI: SMOKE8 PASS; STANDARD60 PASS/10 NOT_RUN;
+  EXTENDED234 PASS/3 SKIP w237 próbach (69 scenariuszy PASS, H03 SKIP bez zdjęcia).
+  To kontrola referencji, **nie pomiar ChatGPT**. Nie uruchomiono płatnego API.
+- Złoty fixture v1, publiczne schematy v1 mebla, dawne prompty i archiwa benchmarku
+  mają pusty diff. Nie regenerowano złotych oczekiwań nowym silnikiem.
+- Pomiar lokalny i5-6300U/4 wątki/23,4GiB/Node24: initial JS **258,79 KiB gzip**,
+  limit500 zachowany;1000 części8,737/15,498 ms i cutlist8,212/16,107 ms mediana/p95.
+  Programowy SwiftShader w E2E:7,36 FPS; nie jest potwierdzeniem celu30 FPS na GPU.
+  Vite nadal ostrzega o dużym nieskompresowanym chunku; budżet gzip jest spełniony.
+
+**E0/E1 nadal PARTIAL.** Braki: dokładne wkręty i piloty FCHC090, pasowanie i
+głębokość otworów podpórek, tolerancje/nośność i zabezpieczenie półki, kompletne
+reguły konfirmatów/kołków oraz zgodna para mimośrodu. Ruch i kolizje są przybliżone;
+unknown nie dowodzi prześwitu. Brak sekcji/przegród i indywidualnych poziomów półek
+pozostaje zakresem następnych etapów. Dokładna lista danych/pomiarów jest w raporcie.
+
+Punkt wznowienia: uzyskać wskazane dane producenta lub protokół pomiaru, uzupełnić
+wersjonowane konfiguracje i kwalifikację połączeń; E2 następnie wiąże istniejące5
+płyt z pionowymi bazami prowadnic, zewnętrznym frontem, operacjami i mechaniką,
+dopiero potem publicznym zapisem/UI. Bez drugiego generatora i bez kolejnego labu.
+Nie scalać automatycznie. Hash implementacji i odsyłacz do nowego PR zostaną
+dopisane po utworzeniu commita; ten wpis nie twierdzi, że push już wykonano.

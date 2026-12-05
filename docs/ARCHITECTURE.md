@@ -45,3 +45,11 @@ Jawna intencja projektu v2 → `resolveCabinetV1` → jeden generator części �
 Dobór i montaż korzystają ze wspólnego `resolveHingeFit`. UI używa tych samych
 transakcji co import JSON; niemutowalne wyniki są leniwie obliczane i cache'owane.
 Pełna hierarchia, szuflady i podstawy pozostają kolejnymi etapami planu.
+
+Kontynuacja: [CABINET_E1_CONSTRUCTION.md](CABINET_E1_CONSTRUCTION.md).
+`equipment-construction` kompiluje intencje półek i połączeń do istniejących
+row/joint. Jeden `generateResolvedCabinet` uwzględnia luz półki w geometrii,
+rendererze i cutliście. `equipment-selection` wersjonuje ranking i jego ślad.
+Podgląd API poprzedza zapis UI. Wewnętrzny moduł Drawer generuje pięć płyt w tym
+samym pipeline, a `resolveBallSlideFit` współdzieli dotychczasowe obliczenia
+prowadnic; publiczna integracja szuflad nadal jest następnym etapem.

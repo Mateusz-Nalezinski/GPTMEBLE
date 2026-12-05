@@ -45,6 +45,10 @@ export const planV2Schema = z
             pitch: positive,
             count: z.number().int().min(1).max(100),
             columns: z.array(positive).min(1).max(4),
+            occupiedRows: z
+              .array(z.number().int().min(0).max(99))
+              .max(100)
+              .optional(),
           }),
           z.strictObject({
             ...common,
@@ -68,6 +72,17 @@ export const planV2Schema = z
   })
   .superRefine((p, ctx) => {
     const ids = [...p.legacyIntents, ...p.mounts].map((i) => i.id);
+    for (const mount of p.mounts)
+      if (
+        mount.kind === "row" &&
+        mount.occupiedRows &&
+        (new Set(mount.occupiedRows).size !== mount.occupiedRows.length ||
+          mount.occupiedRows.some((r) => r >= mount.count))
+      )
+        ctx.addIssue({
+          code: "custom",
+          message: "Nieprawidłowe obsadzenie rzędu podpórek.",
+        });
     if (new Set(ids).size !== ids.length)
       ctx.addIssue({ code: "custom", message: "Powtórzone ID intencji." });
     const old = hardwarePlanSchema.safeParse({

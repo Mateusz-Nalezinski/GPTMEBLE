@@ -475,6 +475,19 @@ Pełne zamknięte schematy:
             "platePitch": {
               "$ref": "#/$defs/__schema15"
             },
+            "plateLayout": {
+              "type": "string",
+              "enum": [
+                "inline",
+                "cross"
+              ]
+            },
+            "cupPilotDiameter": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "platePilotDiameter": {
+              "$ref": "#/$defs/__schema15"
+            },
             "overlayTable": {
               "oneOf": [
                 {
