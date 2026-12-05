@@ -143,12 +143,12 @@ export function generateFamily(product: Product): FamilyModel {
       travel: known(
         travel,
         product.profile.extensionLoss.sources[0],
-        "Nominalny pe?ny wysuw; dok?adny skok niepotwierdzony.",
+        "Nominalny pełny wysuw; dokładny skok niepotwierdzony.",
         "approximate",
       ),
       segments: product.profile.segments,
       synchronization: unknown(
-        "Brak udokumentowanej zale?no?ci wysuwu segment?w.",
+        "Brak udokumentowanej zależności wysuwu segmentów.",
       ),
       accuracy: "approximate",
     };

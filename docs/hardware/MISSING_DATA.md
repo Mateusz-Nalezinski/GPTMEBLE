@@ -37,7 +37,7 @@ Unknown blokuje gotowość odpowiedniej operacji. To przegląd dokumentacji, nie
 - dimensions.measured.height: Brak potwierdzenia w źródłach.
 - boardThickness: Brak potwierdzenia w źródłach.
 - minimumGap: Brak potwierdzenia w źródłach.
-- load.value.basis: Katalog podaje 35 kg bez pe?nej definicji jednostki obci??anej.
+- load.value.basis: Katalog podaje 35 kg bez pełnej definicji jednostki obciążanej.
 - load.value.conditions: Zakres warunków certyfikatu, rozkład obciążenia i mocowanie wymagają potwierdzenia.
 - fastenings.0.quantity: Liczba wymaganych wkrętów nie jest specyfikowana przez same zaznaczone otwory.
 - fastenings.0.diameter: Średnica niepotwierdzona dla tego produktu.

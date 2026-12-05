@@ -99,8 +99,8 @@ PRESTIGE H45 L450, rodzina slide.ball, generator 1.
 | dimensions.measured.height | unknown: Brak potwierdzenia w źródłach. |  |
 | boardThickness | unknown: Brak potwierdzenia w źródłach. |  |
 | minimumGap | unknown: Brak potwierdzenia w źródłach. |  |
-| load | {"kg":35,"basis":{"state":"unknown","reason":"Katalog podaje 35 kg bez pe?nej definicji jednostki obci??anej.","sources":[]},"conditions":{"state":"unknown","reason":"Zakres warunków certyfikatu, rozkład obciążenia i mocowanie wymagają potwierdzenia.","sources":["cat-slide","slides-folder"]}} (documented) | cat-slide |
-| load.value.basis | unknown: Katalog podaje 35 kg bez pe?nej definicji jednostki obci??anej. |  |
+| load | {"kg":35,"basis":{"state":"unknown","reason":"Katalog podaje 35 kg bez pełnej definicji jednostki obciążanej.","sources":[]},"conditions":{"state":"unknown","reason":"Zakres warunków certyfikatu, rozkład obciążenia i mocowanie wymagają potwierdzenia.","sources":["cat-slide","slides-folder"]}} (documented) | cat-slide |
+| load.value.basis | unknown: Katalog podaje 35 kg bez pełnej definicji jednostki obciążanej. |  |
 | load.value.conditions | unknown: Zakres warunków certyfikatu, rozkład obciążenia i mocowanie wymagają potwierdzenia. | cat-slide, slides-folder |
 | fastenings.0.quantity | unknown: Liczba wymaganych wkrętów nie jest specyfikowana przez same zaznaczone otwory. |  |
 | fastenings.0.diameter | unknown: Średnica niepotwierdzona dla tego produktu. | cat-slide |

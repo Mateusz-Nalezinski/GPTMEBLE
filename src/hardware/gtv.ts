@@ -140,7 +140,7 @@ const slide = {
     {
       kg: 35,
       basis: u(
-        "Katalog podaje 35 kg bez pe?nej definicji jednostki obci??anej.",
+        "Katalog podaje 35 kg bez pełnej definicji jednostki obciążanej.",
       ),
       conditions: u(
         "Zakres warunków certyfikatu, rozkład obciążenia i mocowanie wymagają potwierdzenia.",

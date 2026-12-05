@@ -462,7 +462,7 @@ export function resolveHardware(
         throw new Error("Brak wymaganego luzu z tyłu.");
       const mechanics = family(p).mechanics;
       if (mechanics.kind !== "telescopic")
-        throw new Error("Nieprawid?owa mechanika rodziny.");
+        throw new Error("Nieprawidłowa mechanika rodziny.");
       const travel = required(mechanics.travel, "travel");
       drawers.push({
         id: owner,

@@ -540,7 +540,7 @@
           "kg": 35,
           "basis": {
             "state": "unknown",
-            "reason": "Katalog podaje 35 kg bez pe?nej definicji jednostki obci??anej.",
+            "reason": "Katalog podaje 35 kg bez pełnej definicji jednostki obciążanej.",
             "sources": []
           },
           "conditions": {

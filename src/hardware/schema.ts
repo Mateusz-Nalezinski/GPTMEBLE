@@ -198,16 +198,16 @@ export const productSchema = z
     if (p.family === "hinge.cup") {
       const angle = valueOf(p.profile.maxAngle);
       if (angle !== undefined && angle > 180)
-        issue("K?t zawiasu poza zakresem generatora 0..180.");
+        issue("Kąt zawiasu poza zakresem generatora 0..180.");
       const rows = valueOf(p.profile.overlayTable);
       if (rows && new Set(rows.map((r) => r.overlay)).size !== rows.length)
-        issue("Powt?rzone na?o?enie w tabeli.");
+        issue("Powtórzone nałożenie w tabeli.");
     }
     if (p.family === "slide.ball") {
       const len = valueOf(p.dimensions.nominal.length),
         loss = valueOf(p.profile.extensionLoss);
       if (len !== undefined && loss !== undefined && loss >= len)
-        issue("Strata wysuwu nie mo?e przekracza? d?ugo?ci.");
+        issue("Strata wysuwu nie może przekraczać długości.");
       for (const f of [
         p.profile.fixedHoleOffsets,
         p.profile.movingHoleOffsets,
@@ -218,7 +218,7 @@ export const productSchema = z
           (new Set(xs).size !== xs.length ||
             (len !== undefined && xs.some((x) => x > len)))
         )
-          issue("Nieprawid?owe po?o?enia otwor?w prowadnicy.");
+          issue("Nieprawidłowe położenia otworów prowadnicy.");
       }
     }
     if (p.family === "handle.bar") {
