@@ -4,6 +4,9 @@ Data: 2026-12-06. Gałąź: `feat/studio-2d-carcass`. Zakres: pierwszy etap
 zlecony przez użytkownika, **bez przejścia do P2**. To działający konfigurator,
 nie makieta. Odbiór przez użytkownika i testy z osobami bez CAD pozostają do wykonania.
 
+Implementacja do odbioru: [PR#11](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/11),
+baza #9; [automatyczne kontrole](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/11/checks).
+
 ## Źródło decyzji i audyt gałęzi
 
 Strategia: [PRODUCT_UX_STRATEGY.md, rewizja1525819 z PR#10](https://github.com/Mateusz-Nalezinski/GPTMEBLE/blob/1525819/docs/PRODUCT_UX_STRATEGY.md).

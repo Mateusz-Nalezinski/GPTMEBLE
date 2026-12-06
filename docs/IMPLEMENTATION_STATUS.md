@@ -271,3 +271,11 @@ do P2 bez akceptacji.** Test5 osób, fizyczny dotyk, Firefox/Safari i pełny WCA
 pozostają NOT_RUN. Historyczne E0/E1 nadal PARTIAL; ten etap nie jest
 kwalifikacją produkcyjną. Strategia w Git PR#10 została przeczytana mimo blokady
 jej lokalnej kopii przez Windows; nie modyfikowano zabezpieczeń systemowych.
+
+Przekazanie: implementacja i raport w `b44a802dab83b11496d7e5340349d5c70aa3fab9`
+zostały wysłane na origin; sprawdzenie synchronizacji pokazało0/0 rozbieżnych
+commitów. Otwarty [PR#11](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/11)
+ma bazę `feat/cabinet-shelves-joints` (#9). Bieżący wynik pełnej zdalnej regresji:
+[Checks PR#11](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/11/checks).
+Dotyczy on każdorazowo rewizji widocznej w Checks; lokalne wyniki i ograniczenia
+opisano wyżej. Bez automatycznego scalenia i bez rozpoczęcia P2.
