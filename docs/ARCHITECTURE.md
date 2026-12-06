@@ -1,4 +1,7 @@
 # Produkt i architektura
+
+> Aktualizacja kierunku: [PRODUCT_UX_STRATEGY.md](PRODUCT_UX_STRATEGY.md) ma pierwszeństwo w zakresie wizji, UX i etapów. Wcześniejszy przepływ ze zwykłym ChatGPT jest celem późniejszym; centralny edytor to front 2D, a 3D jest zsynchronizowanym podglądem. Poniższe założenia techniczne pozostają do weryfikacji z istniejącymi gałęziami.
+
 ## Wizja
 Zwykły Kowalski wysyła wizualizację, zdjęcie, opis lub szkic do swojego ChatGPT, przekazuje mu specyfikację GPTMEBLE i otrzymuje deklaratywny JSON, który wkleja/importuje w aplikacji. Może poprawić wymiary, otworzyć drzwi, dodać półki i eksportować wynik. Nie potrzebuje API OpenAI. Docelowo także własne biblioteki, bezpośrednia integracja HTTP/MCP (zależna od możliwości klienta AI), projekty DIY, rysunki, montaż i rozkrój. Obraz bez wymiarów nie jest dokumentacją produkcyjną.
 ## Stack proponowany dla alfa
