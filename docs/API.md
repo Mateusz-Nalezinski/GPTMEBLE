@@ -1,5 +1,9 @@
 # API v1 · wdrożone w v0.1.0-alpha
 
+**Mocowania wnętrza:** [kontrakt layoutVersion2](INTERIOR_MOUNTING.md),
+`await api.resolveInteriorMounts(cabinetId)` zwraca powiązane z rewizją operacje,
+BOM, geometrię mocowań, diagnostykę i Drawing DTO, bez mutacji/historii.
+
 **Studio interior v3:** [kontrakt i użycie](STUDIO_INTERIOR.md). Nowe funkcje
 `getSchemaV3`, `validateProjectV3`, `resolveLayout` oraz komendy
 `upgrade_project_v3`/`set_cabinet_layout` są jawnym rozszerzeniem. Dotychczasowe

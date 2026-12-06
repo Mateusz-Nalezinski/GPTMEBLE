@@ -3,6 +3,8 @@
 **Aktualny kierunek od 2026-12-06: 2D-first, 3D-live, AI-ready.**
 Po [Studio P1](STUDIO_P1.md) użytkownik zlecił osobny widok korpusu oraz moduły
 półek i przegród. Aktualny przekrój P2 opisuje [STUDIO_INTERIOR.md](STUDIO_INTERIOR.md).
+Po jego akceptacji użytkownik zlecił [automatyczne mocowania półek stałych
+i przegród](INTERIOR_MOUNTING.md); ten mechanizm jest bieżącym zakresem.
 Zapisy E0/E1 i wcześniejsze punkty wznowienia poniżej są historyczne.
 Nie oznaczają kwalifikacji produkcyjnej ani zgody na kolejne moduły.
 Bieżący punkt wznowienia znajduje się na końcu rejestru.
@@ -352,3 +354,79 @@ Przekazanie: implementacja i raport `a293520` wysłane na origin; po commicie
 ma bazę `feat/studio-2d-carcass` (#11), bez automatycznego scalenia.
 Pełna bieżąca zdalna regresja: [Checks PR#12](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/12/checks).
 Wynik dotyczy rewizji widocznej w Checks; wyniki lokalne opisano oddzielnie.
+
+## 2026-12-06 — automatyczne mocowania wnętrza, mechanizm wdrożony
+
+Użytkownik zaakceptował widok korpusu i zlecił domknięcie połączeń półek stałych
+oraz przegród na konfirmaty i klasyczne kołki. Zatwierdzony kierunek: wspólny
+szablon montażu wyprowadza bryły mocowań, operacje i oznaczenia; nie zgadujemy
+wiercenia przez odejmowanie meshów. Specyfikacja, obsługa, dokładne reguły i braki:
+[INTERIOR_MOUNTING.md](INTERIOR_MOUNTING.md). Baza `b9e833c`; fetch potwierdził
+brak nowszych zmian na gałęzi. Implementacja: **`9574cb9`**.
+
+Wykonano: rozpoznawanie styków rzeczywistych płyt i połączenia półka–bok,
+półka–przegroda oraz przegroda–półka/wieniec; automatyczny dobór i uzasadnienie,
+manual/generic/none, system mieszany i nadpisania modułu; skoordynowane operacje
+obu płyt, osobne osadzenie łba, BOM, źródła i ślad wyboru; nominalne modele3D,
+tryb przezroczystych płyt, rysunki UVN/A/B/krawędzie z powiększeniem i eksportem
+SVG/DTO/pełnego wyniku. Zachowano historię, zapis, duplikowanie, ID oraz geometrię
+płyt. Eksport OBJ/GLB korzysta z tej samej warstwy mocowań.
+
+Wspólny paired-mount wykorzystuje istniejące familyTemplates/instantiateTemplate
+oraz obsługuje też dotychczasowy joint technology v2 bez zmiany jego operacji.
+Nowy resolver nie tworzy drugiego Cabinet. Wersjonowany fixed-joints@1 zachowuje
+nominalne odległości jako jawne reguły warsztatowe. Auto może wybrać kołek przy
+zasłoniętym wejściu konfirmatu albo zbyt małym zasięgu geometrycznym. Konflikt
+ręcznego wyboru pozostaje widoczny. Deterministyczne przesunięcie stacji w Z
+aktualizuje obie płyty bez zmiany mebla i identyfikatorów. Nominalne kontakty
+obejmują tylko wskazane pary; pozostałe kolizje i przebicia są raportowane.
+
+Jawny **layoutVersion2 w projekcie3**. Dawny layout1 pozostaje geometryczny
+przy odczycie; ma jawną migrację. Kontrakty projektu v1/v2, stare prompty,
+benchmarki, katalogi, przykłady v2 i złoty fixture mają pusty diff. Nowy przykład
+`cabinet-mounted-interior.v3.json` i schematy są w Git. Nie dodano zależności,
+SKU, backendu, płatnego API ani laboratorium.
+
+Rozdzielono głębokość otworu kołka od jego osadzenia (`dowelHostInsertion`).
+Nieznanego osadzenia nie wyliczamy z otworu; podgląd jest wówczas przybliżony.
+Jawne własne parametry procesu mają oddzielne źródło warsztatowe. Brak pilota,
+tolerancji lub głębokości oznacza unknown/„?”, nie wymyśloną wartość GTV.
+Wszystkie wyniki pozostają **productionReady:false**. Mechanizm działa;
+kwalifikacja produkcyjna i fizyczne próby połączeń pozostają nieukończone.
+
+Rzeczywiste kontrole lokalne Windows10/Node24.23.0/i5-6300U:
+
+- lint, typecheck, schema/build i `git diff --check`: PASS.
+- **407/407 Vitest**, wszystkie18 plików;26 nowych testów montażu.
+  Osobne `test:hardware`: **130/130 PASS**, w tym regresja dawnego joint.
+- Pełny lokalny Playwright **58/58 PASS**,8,7 min (52 poprzednie +6 nowych).
+  Po końcowym rozdzieleniu osadzenia, obsłudze małych świateł i powiększaniu
+  rysunków zbudowano aplikację ponownie: **6/6 końcowych PASS**,54,2 s.
+  Pełny wynik konkretnej końcowej rewizji publikuje Checks PR#12.
+- Benchmark65:55 PASS,10 oczekiwanych unsupported;0 błędów AI/silnika/schematu.
+  To referencje, nie rzeczywiste próby modelu AI. Bez zmian archiwalnych hashy.
+- Początkowy JS **124,57 KiB gzip**, graf z automatycznym live3D **266,11 KiB**,
+  limit500 zachowany. Sekwencyjnie1000 płyt: silnik9,552/19,392 ms,
+  cutlist10,413/18,389 ms mediana/p95. Dotychczasowy katalog95: load46,509/125,713,
+  resize0,712/1,913, index0,005/0,018, SVG0,180/0,847 ms.
+- SwiftShader:1000 płyt7,22 FPS;15 ruchów16,6/170,3 ms mediana/p95.
+  Nie kwalifikuje GPU,60 FPS, p95<100 ms ani ergonomii początkujących użytkowników.
+
+Testy wykryły błędną podwójną konwersję kąta rysunku oraz zamykanie panelu
+konfliktów po przeliczeniu; poprawiono kod i regresje. Dwa testy dodatkowego
+uruchomienia jednostkowego przekroczyły5 s podczas równoległego E2E; pełne
+ponowienie bez przeglądarki dało407/407, bez podnoszenia timeoutów. Zachowano
+rzeczywiste wyniki zamiast przedstawiania nieudanych przebiegów jako PASS.
+
+Końcowe zrzuty desktop/3D/rysunek/telefon obejrzano i zapisano w Git. Dłuższy
+inspektor przewija się niezależnie od live3D; rysunek ma osobne powiększenie.
+CI wymaga zapisu nowej dokumentacji i przykładu, odtwarza schematy oraz wykonuje
+pełną dotychczasową regresję. Bieżące wyniki:
+[Checks PR#12](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/12/checks).
+
+**Punkt wznowienia:** odbiór automatycznego montażu przez użytkownika;
+uzyskanie brakujących parametrów i protokołów prób z dokładnej listy w raporcie.
+E0/E1 i pełne P2 nadal PARTIAL. Nie rozszerzać teraz półek regulowanych,
+zawiasów, szuflad ani pozostałych rodzin bez kolejnego zlecenia. Wspólny wzorzec
+jest przygotowany do dalszych okuć, ale ich nowe mocowania nie są wdrożone.
+Bez automatycznego scalenia i wdrożenia.

@@ -7,6 +7,8 @@
 > obejmuje [Studio P1](STUDIO_P1.md) oraz zlecony przez użytkownika pierwszy przekrój
 > P2: [widok korpusu, półki i przegrody](STUDIO_INTERIOR.md). Pozostałe moduły
 > wymagają osobnego zlecenia; pełne P2 nie jest ukończone.
+> Po akceptacji wnętrza użytkownik zlecił [automatyczne mocowania półek stałych
+> i przegród](INTERIOR_MOUNTING.md). Kwalifikacja produkcyjna nadal wymaga danych i prób.
 
 Wersja planu 1.0 | 2026-12-05 | właściciel decyzji produktowych: użytkownik projektu.
 Baza planowania: feat/gtv-machining-library, 0640238fd92de60e821d924ef2d33667b0a6975d (PR #6). Przed pracą sprawdź nowsze zmiany. Ten dokument wyznacza priorytety; nie jest deklaracją wdrożenia ani zatwierdzenia produkcyjnego.

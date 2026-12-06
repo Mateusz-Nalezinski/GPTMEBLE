@@ -1,5 +1,9 @@
 # Studio — osobny widok korpusu, półki i przegrody
 
+**Kontynuacja zaakceptowana:** [automatyczne mocowania półek stałych i przegród](INTERIOR_MOUNTING.md)
+dodaje jawny layoutVersion2; poniższy raport zachowuje stan pierwszego przekroju
+layoutVersion1 i jego historyczne ograniczenia.
+
 2026-12-06. Gałąź `feat/studio-cabinet-workspace`, baza `bc0d356` z PR#11.
 Użytkownik zlecił kontynuację P1, wejście do korpusu po kliknięciu i wskazał
 pierwsze moduły: **półki i przegrody**. Jest to pierwszy działający przekrój P2,

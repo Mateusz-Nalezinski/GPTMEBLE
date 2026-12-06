@@ -1,5 +1,11 @@
 # Produkt i architektura
 
+Mocowania wnętrza: [INTERIOR_MOUNTING.md](INTERIOR_MOUNTING.md). Nowy resolver
+styku płyt zasila wspólny `technology/paired-mount`, używany także przez dawny
+joint. Operacje i nominalne bryły pochodzą z jednego montażu; SVG i Three są
+adapterami. Nie odejmujemy meshów w celu zgadywania technologii. Jawny layout2
+przypina politykę/katalog, bez zmiany layout1 lub kontraktów v1/v2 projektu.
+
 ## Obecny interfejs: 2D-first, 3D-live, AI-ready
 
 Kontynuacja: [Studio interior](STUDIO_INTERIOR.md) dodaje widok pojedynczego

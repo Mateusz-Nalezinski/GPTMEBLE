@@ -2,6 +2,16 @@
 
 ## Aktualny priorytet produktu (2026-12-06)
 
+Użytkownik zaakceptował działanie wnętrza i zlecił jego automatyczne mocowania:
+półki stałe/przegrody na konfirmaty i klasyczne kołki. Przed zmianami czytaj
+[docs/INTERIOR_MOUNTING.md](docs/INTERIOR_MOUNTING.md). Nowe layoutVersion2
+w projekcie3 używa fixed-joints@1 i katalogu2.1.0. Stare layoutVersion1 nie
+migrują przy odczycie. Szablon montażu jest wspólnym źródłem operacji i podglądu,
+a nie odcisk meshów. Nie uzupełniaj unknown nominalną średnicą lub długością.
+Dane własnego procesu mają oddzielne źródło warsztatowe. Ten zakres zastępuje
+wcześniejszy zakaz rozwijania mocowań tylko dla tych modułów; inne funkcje nadal
+pozostają poza bieżącym zleceniem. Nie deklaruj kwalifikacji produkcyjnej.
+
 Kontynuacja zaakceptowana przez użytkownika: kliknięcie korpusu otwiera jego
 odizolowany widok, a moduły pierwszego przekroju to **półki i przegrody**.
 Aktualny zakres i kontrakt opisuje [docs/STUDIO_INTERIOR.md](docs/STUDIO_INTERIOR.md).

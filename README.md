@@ -8,6 +8,9 @@ backendu, klucza OpenAI, telemetrii i sieciowych CDN.
 Aktualny etap: **projekt → korpus → półki i przegrody**. Kliknij korpus, aby
 wyświetlić tylko jego wnętrze, wybierz przestrzeń i dodaj moduł. „Cały projekt”
 wraca do wszystkich korpusów. [Instrukcja i kontrakt układu wnętrza](docs/STUDIO_INTERIOR.md).
+Nowe moduły mają [automatyczne mocowania na konfirmaty/kołki](docs/INTERIOR_MOUNTING.md),
+podgląd3D, zestawienie i rysunki obu łączonych płyt. Nieznane dane wiercenia
+pozostają oznaczone; brak kwalifikacji produkcyjnej.
 [Instrukcja, audyt ponownego użycia kodu,
 wyniki testów i ograniczenia Studio P1](docs/STUDIO_P1.md).
 Strategia produktu: [PR #10](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/10).
