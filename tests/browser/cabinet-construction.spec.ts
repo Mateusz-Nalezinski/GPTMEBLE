@@ -12,7 +12,10 @@ test("main editor previews shelf and connector consequences, cancellation and un
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await page.goto("/?legacy=1");
+  await expect(
+    page.getByRole("button", { name: "Importuj JSON", exact: true }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Importuj JSON" }).click();
   await page
     .getByRole("textbox", { name: "JSON projektu" })
@@ -77,7 +80,10 @@ test("main editor previews shelf and connector consequences, cancellation and un
 test("stale preview cannot replace a more recent project edit", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?legacy=1");
+  await expect(
+    page.getByRole("button", { name: "Importuj JSON", exact: true }),
+  ).toBeVisible();
   await page.evaluate((p) => {
     const r = window.gptmeble.importText(JSON.stringify(p));
     if (!r.ok) throw Error();
@@ -103,7 +109,10 @@ test("stale preview cannot replace a more recent project edit", async ({
 test("manual unsupported support is retained with a reason; consumer guide downloads without backend", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?legacy=1");
+  await expect(
+    page.getByRole("button", { name: "Importuj JSON", exact: true }),
+  ).toBeVisible();
   await page.evaluate((p) => {
     p.equipment[0].shelves.support = {
       mode: "manual",

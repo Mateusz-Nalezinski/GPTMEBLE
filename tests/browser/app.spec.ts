@@ -9,7 +9,7 @@ const example = JSON.parse(
 ) as Project;
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?legacy=1");
   await expect(
     page.getByRole("spinbutton", { name: "Szerokość", exact: true }),
   ).toHaveValue("900");

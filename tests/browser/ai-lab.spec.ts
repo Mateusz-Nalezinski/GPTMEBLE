@@ -64,7 +64,7 @@ test("downloads one generated Markdown contract and loads AI Lab only on request
 }) => {
   const requests: string[] = [];
   page.on("request", (r) => requests.push(r.url()));
-  await page.goto("/");
+  await page.goto("/?legacy=1");
   await expect(
     page.getByRole("button", { name: "AI Lab", exact: true }),
   ).toHaveCount(0);

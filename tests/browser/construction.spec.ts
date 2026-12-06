@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("edits thickness, front counts, materials, panel edges and canvas selection", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?legacy=1");
   await page
     .getByRole("spinbutton", { name: "Grubość płyty", exact: true })
     .fill("20");

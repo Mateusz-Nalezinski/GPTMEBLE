@@ -4,7 +4,7 @@ test("measures orbit interaction with 1000 visible production plates", async ({
   page,
 }) => {
   test.setTimeout(120000);
-  await page.goto("/");
+  await page.goto("/?legacy=1");
   await expect(page.getByTestId("part-count")).toHaveText("12");
   await page.evaluate(() => {
     const api = window.gptmeble;

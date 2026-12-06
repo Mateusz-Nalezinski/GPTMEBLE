@@ -7,12 +7,14 @@ export function Viewport({
   angles,
   onPick,
   onEquipmentReady,
+  compact = false,
 }: {
   project: Project;
   selected: string | null;
   angles: Record<string, number>;
   onPick: (id: string, part: string) => void;
   onEquipmentReady?: (project: Project, cabinetIds: string[]) => void;
+  compact?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null),
     controller = useRef<ViewportController | null>(null);
@@ -26,8 +28,10 @@ export function Viewport({
   const [view, setView] = useState<CameraView>("iso");
   useEffect(() => {
     try {
-      controller.current = new ViewportController(host.current!, (id, part) =>
-        pick.current(id, part),
+      controller.current = new ViewportController(
+        host.current!,
+        (id, part) => pick.current(id, part),
+        compact,
       );
     } catch {
       // WebGL availability is known only after attempting external renderer initialization.
@@ -38,7 +42,7 @@ export function Viewport({
       controller.current?.dispose();
       controller.current = null;
     };
-  }, []);
+  }, [compact]);
   useEffect(() => {
     let active = true;
     controller.current?.setProject(project);
@@ -62,7 +66,10 @@ export function Viewport({
     controller.current?.setDoorAngles(angles);
   }, [angles]);
   return (
-    <section className="viewport" aria-label="Widok projektu">
+    <section
+      className={`viewport${compact ? " viewport-compact" : ""}`}
+      aria-label={compact ? "Podgląd 3D" : "Widok projektu"}
+    >
       <div className="viewport-top">
         <span className="eyebrow">PRZESTRZEŃ PROJEKTOWA</span>
         <span className="unit-pill">
@@ -70,6 +77,15 @@ export function Viewport({
         </span>
       </div>
       <div className="canvas-host" ref={host} />
+      {compact && !error && (
+        <button
+          className="studio-3d-fit"
+          aria-label="Dopasuj podgląd 3D"
+          onClick={() => controller.current?.view("iso")}
+        >
+          ⛶
+        </button>
+      )}
       {error && (
         <div className="webgl-error" role="alert">
           <strong>Widok 3D jest niedostępny</strong>

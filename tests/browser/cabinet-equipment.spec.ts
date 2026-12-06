@@ -28,7 +28,10 @@ test("opts in from the main editor, preserves v1 geometry and undoes migration a
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await page.goto("/?legacy=1");
+  await expect(
+    page.getByRole("button", { name: "Importuj JSON", exact: true }),
+  ).toBeVisible();
   const before = await page.evaluate(() => ({
     json: window.gptmeble.serializeProject(),
     parts: window.gptmeble.query({ op: "get_parts" }),
@@ -71,7 +74,10 @@ test("imports sparse ChatGPT JSON, resolves actual mounting and drawings, saves 
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await page.goto("/?legacy=1");
+  await expect(
+    page.getByRole("button", { name: "Importuj JSON", exact: true }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Importuj JSON" }).click();
   await page
     .getByRole("textbox", { name: "JSON projektu" })
@@ -144,7 +150,10 @@ test("imports sparse ChatGPT JSON, resolves actual mounting and drawings, saves 
 test("edits one door override with history and checks the same motion range", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?legacy=1");
+  await expect(
+    page.getByRole("button", { name: "Importuj JSON", exact: true }),
+  ).toBeVisible();
   await page.evaluate((example) => {
     const p = structuredClone(example);
     Object.assign(p.objects[0].params, { gap: 1, doorCount: 2, width: 900 });
@@ -180,7 +189,10 @@ test("edits one door override with history and checks the same motion range", as
 test("exports equipped project v2 through JSON and GLB without losing intent or meter units", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?legacy=1");
+  await expect(
+    page.getByRole("button", { name: "Importuj JSON", exact: true }),
+  ).toBeVisible();
   await page.evaluate((example) => {
     example.objects[0].params.gap = 1;
     const r = window.gptmeble.importText(JSON.stringify(example));
