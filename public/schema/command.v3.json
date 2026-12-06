@@ -1340,110 +1340,197 @@
       "additionalProperties": false
     },
     "__schema48": {
-      "type": "object",
-      "properties": {
-        "layoutVersion": {
-          "type": "number",
-          "const": 1
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "layoutVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "cabinetId": {
+              "$ref": "#/$defs/__schema49"
+            },
+            "nextId": {
+              "$ref": "#/$defs/__schema50"
+            },
+            "modules": {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema51"
+              }
+            }
+          },
+          "required": [
+            "layoutVersion",
+            "cabinetId",
+            "modules"
+          ],
+          "additionalProperties": false
         },
-        "cabinetId": {
-          "$ref": "#/$defs/__schema49"
-        },
-        "nextId": {
-          "default": 1,
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 1000000
-        },
-        "modules": {
-          "maxItems": 100,
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/__schema50"
-          }
+        {
+          "type": "object",
+          "properties": {
+            "layoutVersion": {
+              "type": "number",
+              "const": 2
+            },
+            "cabinetId": {
+              "$ref": "#/$defs/__schema49"
+            },
+            "nextId": {
+              "$ref": "#/$defs/__schema50"
+            },
+            "modules": {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema57"
+              }
+            },
+            "mounting": {
+              "default": {
+                "policy": "fixed-joints@1",
+                "catalogueVersion": "2.1.0",
+                "system": "auto",
+                "confirmat": {
+                  "mode": "auto"
+                },
+                "dowel": {
+                  "mode": "auto"
+                },
+                "drilling": {}
+              },
+              "type": "object",
+              "properties": {
+                "policy": {
+                  "default": "fixed-joints@1",
+                  "type": "string",
+                  "const": "fixed-joints@1"
+                },
+                "catalogueVersion": {
+                  "default": "2.1.0",
+                  "type": "string",
+                  "const": "2.1.0"
+                },
+                "system": {
+                  "default": "auto",
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "confirmat",
+                    "dowel",
+                    "confirmat-dowel",
+                    "none"
+                  ]
+                },
+                "confirmat": {
+                  "default": {
+                    "mode": "auto"
+                  },
+                  "$ref": "#/$defs/__schema39"
+                },
+                "dowel": {
+                  "default": {
+                    "mode": "auto"
+                  },
+                  "$ref": "#/$defs/__schema39"
+                },
+                "drilling": {
+                  "default": {},
+                  "type": "object",
+                  "properties": {
+                    "confirmatClearance": {
+                      "$ref": "#/$defs/__schema58"
+                    },
+                    "confirmatPilotDiameter": {
+                      "$ref": "#/$defs/__schema58"
+                    },
+                    "confirmatPilotDepth": {
+                      "$ref": "#/$defs/__schema58"
+                    },
+                    "headSeatDepth": {
+                      "$ref": "#/$defs/__schema58"
+                    },
+                    "headSeatAngle": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 180
+                    },
+                    "dowelDiameter": {
+                      "$ref": "#/$defs/__schema58"
+                    },
+                    "dowelHostDepth": {
+                      "$ref": "#/$defs/__schema58"
+                    },
+                    "dowelHostInsertion": {
+                      "$ref": "#/$defs/__schema58"
+                    },
+                    "dowelEdgeDepth": {
+                      "$ref": "#/$defs/__schema58"
+                    },
+                    "tolerance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 5
+                    },
+                    "minimumEdge": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "minimumRemaining": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "layoutVersion",
+            "cabinetId",
+            "modules"
+          ],
+          "additionalProperties": false
         }
-      },
-      "required": [
-        "layoutVersion",
-        "cabinetId",
-        "modules"
-      ],
-      "additionalProperties": false
+      ]
     },
     "__schema49": {
       "type": "string",
       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
     },
     "__schema50": {
+      "default": 1,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "__schema51": {
       "type": "object",
       "properties": {
         "id": {
           "$ref": "#/$defs/__schema49"
         },
         "kind": {
-          "type": "string",
-          "enum": [
-            "shelf",
-            "partition"
-          ]
+          "$ref": "#/$defs/__schema52"
         },
         "target": {
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,85}$"
+          "$ref": "#/$defs/__schema53"
         },
         "position": {
-          "default": {
-            "mode": "ratio",
-            "value": 0.5
-          },
-          "oneOf": [
-            {
-              "type": "object",
-              "properties": {
-                "mode": {
-                  "type": "string",
-                  "const": "ratio"
-                },
-                "value": {
-                  "type": "number",
-                  "minimum": 0,
-                  "maximum": 1
-                }
-              },
-              "required": [
-                "mode",
-                "value"
-              ],
-              "additionalProperties": false
-            },
-            {
-              "type": "object",
-              "properties": {
-                "mode": {
-                  "type": "string",
-                  "const": "offset"
-                },
-                "value": {
-                  "type": "number",
-                  "minimum": 0,
-                  "maximum": 20000
-                }
-              },
-              "required": [
-                "mode",
-                "value"
-              ],
-              "additionalProperties": false
-            }
-          ]
+          "$ref": "#/$defs/__schema54"
         },
         "materialId": {
-          "$ref": "#/$defs/__schema49"
+          "$ref": "#/$defs/__schema55"
         },
         "legacyShelfIndex": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 99
+          "$ref": "#/$defs/__schema56"
         }
       },
       "required": [
@@ -1452,6 +1539,124 @@
         "target"
       ],
       "additionalProperties": false
+    },
+    "__schema52": {
+      "type": "string",
+      "enum": [
+        "shelf",
+        "partition"
+      ]
+    },
+    "__schema53": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,85}$"
+    },
+    "__schema54": {
+      "default": {
+        "mode": "ratio",
+        "value": 0.5
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "const": "ratio"
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "mode",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "const": "offset"
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20000
+            }
+          },
+          "required": [
+            "mode",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema55": {
+      "$ref": "#/$defs/__schema49"
+    },
+    "__schema56": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 99
+    },
+    "__schema57": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema49"
+        },
+        "kind": {
+          "$ref": "#/$defs/__schema52"
+        },
+        "target": {
+          "$ref": "#/$defs/__schema53"
+        },
+        "position": {
+          "$ref": "#/$defs/__schema54"
+        },
+        "materialId": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "legacyShelfIndex": {
+          "$ref": "#/$defs/__schema56"
+        },
+        "mounting": {
+          "type": "object",
+          "properties": {
+            "system": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "confirmat",
+                "dowel",
+                "confirmat-dowel",
+                "none"
+              ]
+            }
+          },
+          "required": [
+            "system"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "__schema58": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 200
     }
   }
 }

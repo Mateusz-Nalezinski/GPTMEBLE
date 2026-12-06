@@ -12,6 +12,10 @@ export class ViewportController {
   private equipment: ReturnType<
     typeof import("./equipment").createEquipmentLayer
   > | null = null;
+  private interiorMounts: ReturnType<
+    typeof import("./interior-mounts").createInteriorMountLayer
+  > | null = null;
+  private mountXray = false;
   private project: Project | null = null;
   private helper: THREE.BoxHelper | null = null;
   private grid = new THREE.GridHelper(20, 80, "#bac8c0", "#dce3dd");
@@ -127,6 +131,10 @@ export class ViewportController {
     this.project = project;
     this.equipment?.dispose();
     this.equipment = null;
+    this.interiorMounts?.dispose();
+    this.interiorMounts = null;
+    this.host.dataset.mountCount = "0";
+    this.host.dataset.mountXray = "false";
     if (this.studio && this.model?.updateProject(project)) {
       this.select(this.selectedId);
       this.publishBounds();
@@ -150,21 +158,59 @@ export class ViewportController {
     else this.draw();
   }
   async loadEquipment(project: Project) {
-    if (project.schemaVersion === 1 || !project.equipment.length) return;
-    const [{ resolveProjectEquipment }, { createEquipmentLayer }] =
-      await Promise.all([
-        import("../engine/cabinet/equipment"),
-        import("./equipment"),
-      ]);
+    const hasEquipment =
+      project.schemaVersion !== 1 && project.equipment.length > 0;
+    const hasMounts =
+      project.schemaVersion === 3 &&
+      project.layouts.some((l) => l.layoutVersion === 2);
+    if (!hasEquipment && !hasMounts) return;
+    const equipmentModules = hasEquipment
+      ? await Promise.all([
+          import("../engine/cabinet/equipment"),
+          import("./equipment"),
+        ])
+      : undefined;
+    const mountingModules = hasMounts
+      ? await Promise.all([
+          import("../engine/cabinet/interior-mounts"),
+          import("./interior-mounts"),
+        ])
+      : undefined;
     if (this.disposed || this.project !== project || !this.model) return;
     this.equipment?.dispose();
-    const results = resolveProjectEquipment(project);
-    this.equipment = createEquipmentLayer(this.model, results);
-    this.equipment.setAngles(this.currentAngles);
+    this.interiorMounts?.dispose();
+    const results = equipmentModules
+      ? equipmentModules[0].resolveProjectEquipment(project)
+      : [];
+    if (equipmentModules) {
+      this.equipment = equipmentModules[1].createEquipmentLayer(
+        this.model,
+        results,
+      );
+      this.equipment.setAngles(this.currentAngles);
+    }
+    if (mountingModules) {
+      const mounted = mountingModules[0].resolveProjectInteriorMounts(project);
+      this.interiorMounts = mountingModules[1].createInteriorMountLayer(
+        this.model,
+        mounted,
+        this.mountXray,
+      );
+      this.host.dataset.mountCount = String(this.interiorMounts.count);
+      this.host.dataset.mountXray = String(this.interiorMounts.xrayActive);
+    }
     this.draw();
     return results
       .filter((r) => r.technology.scene.motions.length > 0)
       .map((r) => r.cabinetId);
+  }
+  setMountXray(value: boolean) {
+    if (this.mountXray === value) return;
+    this.mountXray = value;
+    if (this.project)
+      void this.loadEquipment(this.project).catch(() => {
+        this.host.dataset.mountCount = "error";
+      });
   }
   select(id: string | null) {
     const group = id ? this.model?.objects.get(id) : null;
@@ -274,6 +320,7 @@ export class ViewportController {
     this.controls.removeEventListener("change", this.draw);
     this.controls.dispose();
     this.equipment?.dispose();
+    this.interiorMounts?.dispose();
     this.model?.dispose();
     this.helper?.geometry.dispose();
     if (this.helper) (this.helper.material as THREE.Material).dispose();

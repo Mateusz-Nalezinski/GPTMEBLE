@@ -9,6 +9,11 @@ export async function exportModel(
   let equipment:
     | ReturnType<typeof import("../render/equipment").createEquipmentLayer>
     | undefined;
+  let mounts:
+    | ReturnType<
+        typeof import("../render/interior-mounts").createInteriorMountLayer
+      >
+    | undefined;
   try {
     model.setAngles(angles);
     if (project.schemaVersion !== 1 && project.equipment.length) {
@@ -19,6 +24,21 @@ export async function exportModel(
         ]);
       equipment = createEquipmentLayer(model, resolveProjectEquipment(project));
       equipment.setAngles(angles);
+    }
+    if (
+      project.schemaVersion === 3 &&
+      project.layouts.some((l) => l.layoutVersion === 2)
+    ) {
+      const [{ resolveProjectInteriorMounts }, { createInteriorMountLayer }] =
+        await Promise.all([
+          import("../engine/cabinet/interior-mounts"),
+          import("../render/interior-mounts"),
+        ]);
+      mounts = createInteriorMountLayer(
+        model,
+        resolveProjectInteriorMounts(project),
+        false,
+      );
     }
     model.root.updateMatrixWorld(true);
     if (format === "obj") {
@@ -41,6 +61,7 @@ export async function exportModel(
       throw new Error("Eksporter nie zwrócił GLB.");
     return new Blob([output], { type: "model/gltf-binary" });
   } finally {
+    mounts?.dispose();
     equipment?.dispose();
     model.dispose();
   }

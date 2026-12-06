@@ -8,6 +8,7 @@ export function Viewport({
   onPick,
   onEquipmentReady,
   compact = false,
+  mountXray = false,
 }: {
   project: Project;
   selected: string | null;
@@ -15,6 +16,7 @@ export function Viewport({
   onPick: (id: string, part: string) => void;
   onEquipmentReady?: (project: Project, cabinetIds: string[]) => void;
   compact?: boolean;
+  mountXray?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null),
     controller = useRef<ViewportController | null>(null);
@@ -59,6 +61,9 @@ export function Viewport({
       active = false;
     };
   }, [project]);
+  useEffect(() => {
+    controller.current?.setMountXray(mountXray);
+  }, [mountXray]);
   useEffect(() => {
     controller.current?.select(selected);
   }, [selected, project]);

@@ -13,6 +13,7 @@ import { migrateOperationV1 } from "./migrate";
 import { inspectTechnologyCollisions } from "./validate";
 import { limits, type Face, type MachiningTemplate } from "./schema";
 import { poseAssembly } from "../motion";
+import { instantiatePairedMount } from "./paired-mount";
 export interface MountRequirement {
   hardwareId: string;
   role: string;
@@ -340,15 +341,22 @@ export function resolveTechnology(
           board.position[1] + board.thickness / 2,
           board.position[2] + z,
         ];
-        const sf = localPoint(sheetFrame(side), point),
-          bf = localPoint(sheetFrame(board), point);
+        const sf = localPoint(sheetFrame(side), point);
         const id = `${intent.id}/station-${index}`;
-        for (const original of templates) {
-          const t =
-            product.family === "joint.cam"
-              ? original
-              : { ...original, authority: "workshop" as const };
-          if (product.family === "joint.cam") {
+        if (product.family !== "joint.cam") {
+          operations.push(
+            ...instantiatePairedMount({
+              id,
+              entry,
+              host: side,
+              edge: board,
+              hostFace: face as "A" | "B",
+              edgeFace: edge,
+              contact: point,
+            }).operations,
+          );
+        } else
+          for (const t of templates) {
             const p = t.targetRole === "primary" ? side : board;
             addOp(
               t,
@@ -357,16 +365,7 @@ export function resolveTechnology(
               t.kind === "edge" ? edge : p === side ? face : "B",
               [0, 0],
             );
-          } else if (t.targetRole === "primary")
-            addOp(
-              t,
-              side,
-              id,
-              product.family === "fastener.confirmat" ? outer : face,
-              [sf[0], sf[1]],
-            );
-          else addOp(t, board, id, edge, [bf[1], bf[2]]);
-        }
+          }
         if (product.family !== "joint.cam")
           place(
             entry,

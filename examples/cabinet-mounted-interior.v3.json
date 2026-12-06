@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 3,
+  "name": "Korpus z automatycznymi mocowaniami",
+  "objects": [
+    {
+      "id": "cabinet",
+      "type": "cabinet.basic",
+      "params": {
+        "width": 800,
+        "height": 1800,
+        "depth": 550,
+        "shelfCount": 0,
+        "doorCount": 0
+      }
+    }
+  ],
+  "layouts": [
+    {
+      "layoutVersion": 2,
+      "cabinetId": "cabinet",
+      "modules": [
+        {
+          "id": "divider",
+          "kind": "partition",
+          "target": "root"
+        },
+        {
+          "id": "shelf-left",
+          "kind": "shelf",
+          "target": "divider.left"
+        },
+        {
+          "id": "shelf-right",
+          "kind": "shelf",
+          "target": "divider.right"
+        }
+      ],
+      "mounting": {
+        "policy": "fixed-joints@1",
+        "catalogueVersion": "2.1.0",
+        "system": "auto"
+      }
+    }
+  ]
+}

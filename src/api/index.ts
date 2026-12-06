@@ -346,6 +346,30 @@ export class ProjectApi {
       );
     }
   }
+  /** Snapshot-bound asynchronous query; does not mutate document/history or guess production data. */
+  async resolveInteriorMounts(cabinetId: string) {
+    const project = this.project,
+      revision = this.revision;
+    try {
+      const { resolveProjectInteriorMounts } =
+        await import("../engine/cabinet/interior-mounts");
+      const result = resolveProjectInteriorMounts(project).find(
+        (r) => r.cabinetId === cabinetId,
+      );
+      return result
+        ? {
+            ok: true as const,
+            revision,
+            data: structuredClone(result),
+            warnings: [],
+          }
+        : this.fail("Włącz automatyczne mocowania układu v2.");
+    } catch (e) {
+      return this.fail(
+        e instanceof Error ? e.message : "Błąd mocowania modułów.",
+      );
+    }
+  }
   previewUpgradeV2() {
     return {
       from: this.project.schemaVersion,

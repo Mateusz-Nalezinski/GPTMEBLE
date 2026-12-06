@@ -1,6 +1,10 @@
 import { z } from "zod";
 import type { CabinetParams } from "./schema";
 import { deriveCabinet } from "./cabinet";
+import {
+  interiorMountingSchema,
+  moduleMountingSchema,
+} from "./interior-mounting";
 
 const id = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/);
 export const interiorModuleSchema = z.strictObject({
@@ -23,13 +27,30 @@ export const interiorModuleSchema = z.strictObject({
   /** Explicit migration preserves old shelf plate identities; never assigned to new modules. */
   legacyShelfIndex: z.number().int().min(0).max(99).optional(),
 });
-export const cabinetLayoutSchema = z.strictObject({
+const layoutV1Schema = z.strictObject({
   layoutVersion: z.literal(1),
   cabinetId: id,
   nextId: z.number().int().min(1).max(1000000).default(1),
   modules: z.array(interiorModuleSchema).max(100),
 });
-export type InteriorModule = z.infer<typeof interiorModuleSchema>;
+const layoutV2Schema = layoutV1Schema.extend({
+  layoutVersion: z.literal(2),
+  mounting: interiorMountingSchema.default(() =>
+    interiorMountingSchema.parse({}),
+  ),
+  modules: z
+    .array(
+      interiorModuleSchema.extend({
+        mounting: moduleMountingSchema.optional(),
+      }),
+    )
+    .max(100),
+});
+export const cabinetLayoutSchema = z.discriminatedUnion("layoutVersion", [
+  layoutV1Schema,
+  layoutV2Schema,
+]);
+export type InteriorModule = z.infer<typeof layoutV2Schema>["modules"][number];
 export type CabinetLayout = z.infer<typeof cabinetLayoutSchema>;
 export interface InteriorSpace {
   id: string;

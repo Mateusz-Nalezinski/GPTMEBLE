@@ -39,6 +39,9 @@ import { resolveCabinetLayout } from "../../domain/layout";
 const LiveViewport = lazy(() =>
   import("../Viewport").then((m) => ({ default: m.Viewport })),
 );
+const MountingPanel = lazy(() =>
+  import("./InteriorMounting").then((m) => ({ default: m.InteriorMounting })),
+);
 const noAngles = {};
 const errorText = (r: ApiResult<unknown>) =>
   r.ok
@@ -111,6 +114,7 @@ export function Studio({
     [saveError, setSaveError] = useState("");
   const [modal, setModal] = useState<"new" | "open" | null>(null),
     [imported, setImported] = useState<Project | null>(null);
+  const [mountXray, setMountXray] = useState(false);
   const [expanded, setExpanded] = useState(false),
     [mobileView, setMobileView] = useState("2d"),
     [fitVersion, setFitVersion] = useState(0);
@@ -611,6 +615,7 @@ export function Studio({
               >
                 <LiveViewport
                   project={visibleProject}
+                  mountXray={Boolean(opened) && mountXray}
                   selected={selected?.id ?? null}
                   angles={noAngles}
                   onPick={(id, partId) => {
@@ -753,6 +758,18 @@ export function Studio({
                   </div>
                 )}
               </>
+            )}
+            {opened && workspace && !unavailable && (
+              <Suspense fallback={<p>Wczytywanie mocowań…</p>}>
+                <MountingPanel
+                  project={active}
+                  layout={workspace.layout}
+                  moduleId={selectedModule?.definition.id}
+                  onCommand={(command) => runInterior(() => command)}
+                  xray={mountXray}
+                  onXray={setMountXray}
+                />
+              </Suspense>
             )}
             {message && (
               <div className="studio-message" role="alert">

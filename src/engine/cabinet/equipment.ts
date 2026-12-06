@@ -439,7 +439,7 @@ export function resolveCabinetEquipment(
 }
 export type FunctionalCabinet = ReturnType<typeof resolveCabinetEquipment>;
 const cache = new WeakMap<object, FunctionalCabinet[]>();
-const deeplyFrozen = (value: unknown): boolean =>
+export const deeplyFrozen = (value: unknown): boolean =>
   !value ||
   typeof value !== "object" ||
   (Object.isFrozen(value) && Object.values(value).every(deeplyFrozen));

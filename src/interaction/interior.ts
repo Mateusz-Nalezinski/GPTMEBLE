@@ -7,6 +7,11 @@ export {
   workspaceForCabinet,
 } from "../engine/cabinet/layout";
 import type { Cabinet } from "./carcass";
+import {
+  interiorMountingSchema,
+  type InteriorMounting,
+  type JointSystem,
+} from "../domain/interior-mounting";
 
 export function cabinetIn(project: Project, cabinetId: string): Cabinet {
   const object = project.objects.find((o) => o.id === cabinetId);
@@ -69,7 +74,7 @@ export function addInteriorModule(
   target: string,
   kind: InteriorModule["kind"],
 ) {
-  const layout = structuredClone(layoutForCabinet(project, cabinetId));
+  const layout = withAutomaticMounting(layoutForCabinet(project, cabinetId));
   let id: string;
   do {
     id = `m-${layout.nextId++}`;
@@ -86,7 +91,7 @@ export function updateInteriorModule(
   project: Project,
   cabinetId: string,
   moduleId: string,
-  patch: Partial<Pick<InteriorModule, "position" | "materialId">>,
+  patch: Partial<Pick<InteriorModule, "position" | "materialId" | "mounting">>,
 ): Command {
   const layout = structuredClone(layoutForCabinet(project, cabinetId));
   const module = layout.modules.find((m) => m.id === moduleId);
@@ -113,5 +118,41 @@ export function removeInteriorModule(
       "Ten moduł podpiera kolejne elementy. Najpierw usuń moduły z jego przestrzeni, aby nie utracić układu.",
     );
   layout.modules = layout.modules.filter((m) => m.id !== moduleId);
+  return layoutCommand(project, layout);
+}
+
+export function withAutomaticMounting(
+  layout: CabinetLayout,
+): Extract<CabinetLayout, { layoutVersion: 2 }> {
+  return layout.layoutVersion === 2
+    ? structuredClone(layout)
+    : {
+        ...structuredClone(layout),
+        layoutVersion: 2,
+        mounting: interiorMountingSchema.parse({}),
+      };
+}
+export function setInteriorMounting(
+  project: Project,
+  cabinetId: string,
+  patch: Partial<InteriorMounting>,
+): Command {
+  const layout = withAutomaticMounting(layoutForCabinet(project, cabinetId));
+  layout.mounting = interiorMountingSchema.parse({
+    ...layout.mounting,
+    ...patch,
+  });
+  return layoutCommand(project, layout);
+}
+export function setModuleJointSystem(
+  project: Project,
+  cabinetId: string,
+  moduleId: string,
+  system?: JointSystem,
+): Command {
+  const layout = withAutomaticMounting(layoutForCabinet(project, cabinetId));
+  const module = layout.modules.find((m) => m.id === moduleId);
+  if (!module) throw Error("Nie znaleziono modułu.");
+  module.mounting = system ? { system } : undefined;
   return layoutCommand(project, layout);
 }

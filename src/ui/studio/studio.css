@@ -1409,3 +1409,155 @@
     font-size: 11px;
   }
 }
+
+/* Mounting is part of the selected cabinet/module inspector, not a separate lab. */
+.studio-mounting {
+  border-top: 1px solid var(--studio-border, #d7e0ec);
+  margin-top: 24px;
+  padding-top: 20px;
+  display: grid;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.studio-mounting h2 {
+  font-size: 17px;
+  margin: 0;
+}
+.studio-mounting p {
+  margin: 0;
+}
+.studio-mounting label {
+  display: grid;
+  gap: 6px;
+}
+.studio-mounting select,
+.studio-mounting input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid #aebdd0;
+  border-radius: 6px;
+  background: white;
+  padding: 7px;
+  color: #153356;
+  font: inherit;
+  box-sizing: border-box;
+}
+.studio-mounting button {
+  border: 1px solid #b2c3dd;
+  background: #fff;
+  color: #1643a0;
+  border-radius: 6px;
+  padding: 9px 10px;
+  cursor: pointer;
+  font: inherit;
+}
+.studio-mounting small,
+.studio-mount-status {
+  color: #53677f;
+}
+.studio-mount-summary {
+  font-weight: 600;
+}
+.studio-mount-bom {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.studio-mounting .studio-mount-xray {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.studio-mount-xray input {
+  width: 16px;
+  height: 16px;
+}
+.studio-mounting details {
+  min-width: 0;
+}
+.studio-mounting details > p,
+.studio-mounting details > label {
+  margin-top: 12px;
+}
+.studio-mounting ul {
+  padding-left: 17px;
+}
+.studio-mounting .studio-joint-svg {
+  overflow: auto;
+  max-height: 440px;
+  background: #fff;
+  border: 1px solid #d5deea;
+  margin: 12px 0;
+}
+.studio-joint-svg svg {
+  display: block;
+  min-width: 650px;
+  max-width: none;
+  width: 100%;
+}
+.studio-joint-drawings button {
+  margin: 4px 4px 4px 0;
+}
+.studio-drill-field {
+  margin: 10px 0;
+}
+.studio-mounting select:focus-visible,
+.studio-mounting input:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+/* Keep live3D visible while the longer mounting inspector scrolls independently. */
+@media (min-width: 721px) {
+  .studio-right {
+    overflow: hidden;
+  }
+  .studio-properties {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .studio-right-footer {
+    flex-shrink: 0;
+    margin-top: 0;
+  }
+}
+
+.studio-drawing-modal {
+  width: min(1200px, 94vw);
+  max-width: 94vw;
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid #c8d3e2;
+  border-radius: 10px;
+  box-shadow: 0 12px 70px #17212b55;
+  color: var(--studio-text);
+  background: white;
+}
+.studio-drawing-modal::backdrop {
+  background: #17212b66;
+}
+.studio-drawing-modal header {
+  position: sticky;
+  top: 0;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--studio-line);
+}
+.studio-drawing-sheet {
+  overflow: auto;
+  max-height: calc(90dvh - 70px);
+}
+.studio-drawing-sheet svg {
+  display: block;
+  width: 100%;
+  min-width: 800px;
+  height: auto;
+}
