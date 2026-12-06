@@ -8,7 +8,7 @@ Zmieniaj korpus bez znajomości CAD, wpisując wymiary lub przeciągając uchwyt
 Podgląd 3D korzysta z tych samych formatek i aktualizuje się na żywo. Bez konta,
 backendu, klucza OpenAI, telemetrii i sieciowych CDN.
 
-Aktualny etap: **projekt → korpus → półki i przegrody**. Kliknij korpus, aby
+Aktualny etap: **projekt → korpus → półki i przegrody → fronty**. Kliknij korpus, aby
 wyświetlić tylko jego wnętrze, wybierz przestrzeń i dodaj moduł. „Cały projekt”
 wraca do wszystkich korpusów. [Instrukcja i kontrakt układu wnętrza](docs/STUDIO_INTERIOR.md).
 Nowe moduły mają [automatyczne mocowania na konfirmaty/kołki](docs/INTERIOR_MOUNTING.md),
@@ -67,6 +67,12 @@ Katalog `dist/` jest gotowy do dowolnego statycznego hostingu przez HTTPS, równ
 8. Pierwszy moduł włącza jawny format zapisu v3. Dotychczasowe pliki v1/v2 nadal
    się otwierają; dawne równomierne półki zachowują formatki i ID podczas migracji.
    Brak automatycznego downgrade. [Przykład wnętrza](examples/cabinet-interior.v3.json).
+
+9. W korpusie przełącz **Fronty**, wybierz przestrzeń i dodaj pojedyncze lub
+   podwójne drzwi; „Drzwi na cały korpus” zakrywają całe wnętrze. Panel zmienia
+   kierunek, materiał, szczelinę i uchwyt, suwak otwiera3D. Rysunki i braki
+   montażu są w ustawieniach drzwi. Zapis używa jawnego layoutVersion3.
+   [Instrukcja i ograniczenia](docs/STUDIO_DOORS.md).
 
 ## Zachowany edytor klasyczny
 

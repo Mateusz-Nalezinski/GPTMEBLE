@@ -470,9 +470,13 @@ Osobny test:hardware130/130 PASS przed ostatnim dopracowaniem opisów; końcowe
 archiwa, katalogi, generowane SVG i golden mają pusty diff. Zależności i lockfile
 bez zmian. `git diff --check` PASS.
 
-Nowe6 testów przeglądarkowych przeszło przed ostatnim dopracowaniem auto-strony,
-opisów SVG i dodaniem regresji przeciągania pod frontami. Pełny końcowy zestaw
-64 testów jest w weryfikacji; nie przypisujemy wcześniejszego6/6 do nowej rewizji.
+**Pełny końcowy Playwright lokalnie:64/64 PASS,10,6 min**, w tym6 nowych,
+na kodzie3e40609. Zweryfikowano również rzeczywiste przeciąganie korpusu pod
+frontami z podglądem przed commit i dokładnie jednym krokiem undo, otwarty
+rysunek telefonu i duży dialog desktop. **CI tego samego commitu SUCCESS:**
+428/428 jednostkowych,103/103 geometrii,64/64 przeglądarkowych (2,7 min),
+wszystkie generatory, drift schematów, referencje AI, build i budżety PASS.
+[Run47708847932](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47708847932).
 Pierwsze próby ujawniły błędne selektory nowych testów (textbox zamiast
 spinbutton, dwa SVG i dwa alerty) oraz pojedynczy timeout zimnego lazy mount;
 nie są raportowane jako PASS. Oględziny obrazów wykryły zbyt mały dialog i
@@ -498,5 +502,13 @@ Brak migracji starych frontów/equipment do nowej nakładki, niezależnych kąt�
 skrzydeł, kombinacji jednoczesnych ruchów, push/gałek/wpustu i custom resize
 frontu. E0/E1/pełne P2/P3 nadal PARTIAL; productionReady:false.
 Instrukcja, kontrakt, przykład, źródła i decyzje: [STUDIO_DOORS.md](STUDIO_DOORS.md).
-Bez automatycznego scalenia i wdrożenia. Commit/PR i wynik pełnej regresji
-zostaną dopisane po zakończeniu bieżącej weryfikacji.
+Bez automatycznego scalenia i wdrożenia. Implementacja: **3e406095a838477cbce9753be088e87ab396f56c**,
+[PR#13](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/13), baza PR#12.
+Zrzuty źródłowe w `docs/screenshots/doors/`, obejrzane: desktop, otwarte3D,
+rysunek z poprawionymi opisami oraz telefon. Raport/zrzuty w kolejnym commicie
+dokumentacyjnym tej gałęzi; kod i schematy pozostają zgodne z wynikiem powyższego CI.
+
+Końcowy pomiar przeglądarkowy (ten sam SwiftShader, nie GPU):1000 płyt7,18 FPS,
+mediana133,3/p95283,3 ms.15 ruchów prostego korpusu do aktualizacji Three:
+mediana15,2/p95121,7 ms. Cel p95<100 ms i60 FPS **niepotwierdzony**;
+nie są to pomiary fizycznego paint, INP ani nowej pełnej sceny drzwi.

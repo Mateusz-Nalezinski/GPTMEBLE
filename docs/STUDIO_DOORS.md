@@ -151,3 +151,18 @@ Automatyczne kontrole, wyniki końcowe, commity i punkt wznowienia są w
 NF/K, lewe/prawe, wspólne płyty, resize, ID, rysunki, import/zapis, historię,
 kopię/usunięcie, żywy ruch frontów i telefon. Testy automatyczne nie są odbiorem
 użytkownika, fizyczną kwalifikacją montażu, pomiarem GPU ani rzeczywistą próbą AI.
+
+
+## Materiał odbiorowy
+
+Implementacja: `3e40609`, [PR#13](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/13),
+baza PR#12. [Pełny CI implementacji: SUCCESS,428/428 jednostkowych i64/64
+przeglądarkowych](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47708847932).
+Rzeczywiste zrzuty z lokalnego Playwright/Chromium159, commit implementacji,
+desktop1440×1000 i telefon390×844; nie są makietami.
+
+![Drzwi na całym korpusie — warstwa Fronty i żywy3D](screenshots/doors/desktop.png)
+
+[Otwarte drzwi w3D](screenshots/doors/open-3d.png) ·
+[Wspólny rysunek i rozdzielone opisy wierceń](screenshots/doors/drawing.png) ·
+[Telefon — ustawienia drzwi](screenshots/doors/mobile.png).
