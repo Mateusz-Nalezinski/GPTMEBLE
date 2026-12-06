@@ -2,6 +2,16 @@
 
 ## Obecny interfejs: 2D-first, 3D-live, AI-ready
 
+Kontynuacja: [Studio interior](STUDIO_INTERIOR.md) dodaje widok pojedynczego
+korpusu oraz półki/przegrody. `domain/layout.ts` rozwiązuje zamknięty układ
+przestrzeni i zależności; ten sam wynik służy walidacji, overlay SVG, inspektorowi
+i modułowi interior w istniejącym `generateResolvedCabinet`. Nie powstał drugi
+generator mebla. `engine/cabinet/layout.ts` adaptuje dawne półki z rzeczywistych
+części, zachowując ich ID przy jawnej migracji. Projekt v3 zawiera intencję,
+nie współrzędne wygenerowanych płyt. `isolateCabinet` filtruje jedynie adaptery
+widoku; komendy i zapis zawsze używają pełnego API. Współrzędne lokalne modułu
+są przeliczane do świata z transformacją właściciela, bez jego przesuwania.
+
 Strategia z [PR #10](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/10)
 zastępuje wcześniejszy priorytet AI-first w warstwie produktu. Domyślne wejście
 to Studio P1, opisane w [STUDIO_P1.md](STUDIO_P1.md). AI i technologia pozostają

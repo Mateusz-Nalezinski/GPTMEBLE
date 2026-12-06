@@ -2,6 +2,16 @@
 
 ## Aktualny priorytet produktu (2026-12-06)
 
+Kontynuacja zaakceptowana przez użytkownika: kliknięcie korpusu otwiera jego
+odizolowany widok, a moduły pierwszego przekroju to **półki i przegrody**.
+Aktualny zakres i kontrakt opisuje [docs/STUDIO_INTERIOR.md](docs/STUDIO_INTERIOR.md).
+Używaj jawnego projektu v3/layoutVersion1; schematy v1/v2 i stare prompty pozostają
+zamrożone. Przestrzenie są rozwiązywane w domain/layout, a płyty powstają w jednym
+generateResolvedCabinet. Filtr widoku nie jest dokumentem do zapisu/komend.
+Nie rozwijaj teraz drzwi, szuflad, okuć ani integracji AI. Nie ogłaszaj pełnego
+P2, technologii mocowań ani gotowości produkcyjnej jako ukończonych.
+Poniższy opis P1 i jego bramki pozostaje zapisem historycznego zakresu.
+
 **2D-first, 3D-live, AI-ready.** Strategia UX/UI jest w
 [PR #10, docs/PRODUCT_UX_STRATEGY.md](https://github.com/Mateusz-Nalezinski/GPTMEBLE/blob/1525819/docs/PRODUCT_UX_STRATEGY.md).
 Przed zmianami interfejsu przeczytaj [docs/STUDIO_P1.md](docs/STUDIO_P1.md).

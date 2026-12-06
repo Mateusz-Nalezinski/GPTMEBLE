@@ -1,5 +1,12 @@
 # API v1 · wdrożone w v0.1.0-alpha
 
+**Studio interior v3:** [kontrakt i użycie](STUDIO_INTERIOR.md). Nowe funkcje
+`getSchemaV3`, `validateProjectV3`, `resolveLayout` oraz komendy
+`upgrade_project_v3`/`set_cabinet_layout` są jawnym rozszerzeniem. Dotychczasowe
+schematy v1/v2 i generowane instrukcje AI pozostają bez zmian. `Project`/import
+Supported obsługuje także v3; strict `validateProject` nadal oznacza v1,
+a `validateProjectV2` akceptuje tylko dotychczasowe v1/v2.
+
 API jest publicznym kontraktem danych i funkcji TypeScript. Nie wymaga serwera. Wszystkie zmiany projektu z UI i importu przechodzą przez `ProjectApi.execute`. Wersja funkcji: `API_VERSION = '1.0.0'`; wersja danych projektu i typów: `1`.
 
 ## Fasada

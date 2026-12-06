@@ -5,10 +5,13 @@ Zmieniaj korpus bez znajomości CAD, wpisując wymiary lub przeciągając uchwyt
 Podgląd 3D korzysta z tych samych formatek i aktualizuje się na żywo. Bez konta,
 backendu, klucza OpenAI, telemetrii i sieciowych CDN.
 
-Aktualny etap to wyłącznie korpus. [Instrukcja, audyt ponownego użycia kodu,
+Aktualny etap: **projekt → korpus → półki i przegrody**. Kliknij korpus, aby
+wyświetlić tylko jego wnętrze, wybierz przestrzeń i dodaj moduł. „Cały projekt”
+wraca do wszystkich korpusów. [Instrukcja i kontrakt układu wnętrza](docs/STUDIO_INTERIOR.md).
+[Instrukcja, audyt ponownego użycia kodu,
 wyniki testów i ograniczenia Studio P1](docs/STUDIO_P1.md).
 Strategia produktu: [PR #10](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/10).
-Nie przechodzimy do wnętrza/frontów ani AI bez akceptacji tego etapu.
+Kontynuacja wnętrza została zlecona przez użytkownika. Nie rozwijamy teraz frontów ani AI.
 
 Aktualny kierunek rozwoju: **jeden uniwersalny generator szafki**. Wdrożony rdzeń P1 zawiera `ResolvedCabinet`, dziedziczenie, wersjonowane profile, stabilne klucze i adapter v1. Szafki podblatowe, wiszące, słupki, komody, regały i szafy są konfiguracjami tego samego generatora. Publiczny format projektów zachowuje zgodność z alfą; wcześniejszy interfejs pozostaje pod `?legacy=1`. Witryny i nowe moduły konstrukcyjne pozostają dalszym etapem. Stoły, krzesła, łóżka i inne kategorie nie są rozwijane.
 
@@ -48,6 +51,16 @@ Katalog `dist/` jest gotowy do dowolnego statycznego hostingu przez HTTPS, równ
 4. Zobacz zmianę w live 3D; przeciągnij podgląd, aby go obrócić. Możesz powiększyć podgląd i dopasować kamerę. Na telefonie przełączaj zakładki2D/3D i korzystaj z pól wymiarów.
 5. Cofnij/ponów przyciskami lub Ctrl/Cmd+Z / Ctrl/Cmd+Shift+Z. Jeden gest to jedna operacja historii. Nieprawidłowy rozmiar i anulowane przeciągnięcie nie zmieniają dokumentu.
 6. Projekt zapisuje się lokalnie po350 ms. „Pobierz projekt” tworzy przenośny plik JSON, „Otwórz projekt” waliduje plik przed potwierdzeniem zastąpienia. „Nowy projekt” również wymaga potwierdzenia; zmianę można cofnąć.
+
+7. Kliknij korpus bez przeciągania albo wybierz go z listy/„Otwórz korpus”.
+   W odizolowanym widoku wybierz wolną przestrzeń na rysunku lub z listy.
+   „Półka” dzieli ją w poziomie, „Przegroda” w pionie. Moduł przeciągasz lub
+   ustawiasz jego odległość w panelu. Nowe elementy zachowują proporcję po zmianie
+   rozmiaru korpusu; możesz wybrać stałą odległość. „Cały projekt” przywraca widok
+   pozostałych korpusów. Zapis pliku zawsze obejmuje cały projekt.
+8. Pierwszy moduł włącza jawny format zapisu v3. Dotychczasowe pliki v1/v2 nadal
+   się otwierają; dawne równomierne półki zachowują formatki i ID podczas migracji.
+   Brak automatycznego downgrade. [Przykład wnętrza](examples/cabinet-interior.v3.json).
 
 ## Zachowany edytor klasyczny
 

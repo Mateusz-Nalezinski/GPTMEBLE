@@ -1,9 +1,11 @@
 # Stan realizacji MASTER_PLAN
 
-**Aktualny kierunek od 2026-12-06: Studio P1 — 2D-first, 3D-live, AI-ready.**
-[Raport i granica etapu](STUDIO_P1.md). Zapisy E0/E1 poniżej są historyczne;
-nie oznaczają ukończenia technologii ani zgody na dalsze moduły. Bieżący punkt
-wznowienia jest na końcu rejestru. P2 dopiero po akceptacji użytkownika.
+**Aktualny kierunek od 2026-12-06: 2D-first, 3D-live, AI-ready.**
+Po [Studio P1](STUDIO_P1.md) użytkownik zlecił osobny widok korpusu oraz moduły
+półek i przegród. Aktualny przekrój P2 opisuje [STUDIO_INTERIOR.md](STUDIO_INTERIOR.md).
+Zapisy E0/E1 i wcześniejsze punkty wznowienia poniżej są historyczne.
+Nie oznaczają kwalifikacji produkcyjnej ani zgody na kolejne moduły.
+Bieżący punkt wznowienia znajduje się na końcu rejestru.
 
 2026-12-05 | Plan: [MASTER_PLAN.md](MASTER_PLAN.md)
 
@@ -286,3 +288,61 @@ wszystkie kroki pełnego workflow zakończone. Dodatkowy test wydajności bez
 wymuszenia SwiftShader:1/1 PASS,15 ruchów14,0/18,7 ms mediana/p95; renderer
 nadal SwiftShader, więc nie kwalifikuje GPU. Dokładna konfiguracja diagnostyki
 jest w STUDIO_P1; zachowano również wcześniejsze gorsze wyniki p95.
+
+## 2026-12-06 — Studio: widok korpusu, półki i przegrody (P2 PARTIAL)
+
+Zakres autoryzowany przez użytkownika: kliknięcie korpusu izoluje go, w jego
+wnętrzu dodaje się półki i przegrody. Baza `bc0d356`, oddzielna gałąź
+`feat/studio-cabinet-workspace`, zależna od PR#11. Fetch potwierdził brak nowszej
+pracy na bazie. Nie scalano ani nie zastępowano wcześniejszych implementacji.
+
+Commity implementacji: `1729d0d` — kontrakt i silnik; `04b2d5f` — Studio i E2E.
+Raport i zrzuty: [STUDIO_INTERIOR.md](STUDIO_INTERIOR.md).
+
+Wykonano: izolację właściciela w 2D/3D z powrotem do całości; wybór przestrzeni
+na rysunku i z listy; rzeczywiste zagnieżdżone półki/przegrody; przeciąganie,
+precyzyjny wpis, pozycję stałą/proporcjonalną, dziedziczenie/nadpisanie materiału;
+stabilne ID; ochronę zależnych dzieci; wspólny preview/commit, undo/redo i zapis
+całego projektu. Resolver przestrzeni jest wspólny dla walidacji, UI i jednego
+generatora Cabinet. Formatki, OBJ/GLB i live3D pochodzą z tych samych Part.
+
+Decyzja kontraktu: jawne v3/layoutVersion1, zamiast ukrytej zmiany v1/v2.
+Pierwsze dodanie modułu migruje transakcyjnie; adapter dawnych półek zachowuje
+ich geometrię i ID. v1/v2 nadal odczytywane, stare schematy, instrukcje AI,
+benchmarki i złoty fixture mają pusty diff. Nowe JSON Schema i przykład są w Git.
+Wyposażenie i układ tego samego korpusu są jawnie rozłączne; wyposażenie innych
+korpusów pozostaje działające w v3. Fronty/obroty blokują edycję wnętrza z powodem.
+Nie usuwamy danych ani nie udajemy poprawnie przeniesionych wierceń.
+
+Rzeczywiste kontrole lokalne Windows10/Node24.23.0/i5-6300U:
+
+- lint, typecheck, schema, build i `git diff --check`: PASS.
+- Vitest **381/381 PASS**, w tym18 nowych. Po końcowych poprawkach ponowiono
+  wszystkie18 testów wnętrza:18/18 PASS. Starych363 nie usunięto.
+- Pełny przebieg Playwright:50/51 PASS; wszystkie poprzednie44 PASS. Jedyny
+  błąd nowej asercji wynikał z porównania obwiedni o różnych grubościach linii.
+  Test zmieniono na współrzędne SVG. Końcowy zestaw **8/8 nowych PASS** obejmuje
+  przesuniętego właściciela, geometrię, drag/cancel/undo, materiał, import/eksport,
+  izolację, telefon i zachowanie starszego wyposażenia. To nie jest deklaracja
+  lokalnego pełnego52/52. Aktualny pełny wynik zdalny jest w Checks PR.
+- Oględziny zrzutów ujawniły błędny origin overlay przesuniętego korpusu mimo
+  wcześniejszych19/19 PASS. Poprawiono origin, dodano regresję rzeczywistych
+  współrzędnych i obejrzano ponowne zrzuty desktop/telefon zapisane w repo.
+- Benchmark65:55 PASS,10 oczekiwanych unsupported,0 błędów AI/silnika/schematu.
+  Są to referencje, nie rzeczywiste odpowiedzi modelu AI.
+- Początkowy JS **123,88 KiB gzip**, graf wraz z automatycznym live3D
+  **265,12 KiB gzip**; limit500 zachowany, bez nowych zależności.
+  1000 płyt: silnik8,132/20,486 ms, cutlist9,630/20,512 ms mediana/p95.
+  SwiftShader:15 ruchów20,9/157,4 ms;1000 płyt7,66 FPS. Nie kwalifikuje GPU,
+  60 FPS ani celu feedback p95<100 ms.
+
+CI rozszerzono o wymagany zapis nowych schematów/przykładu/raportu; pełny workflow
+nadal uruchamia stare i nowe testy, benchmarki, kontrolę odtwarzalności i budżetu.
+Dokładny wynik konkretnej rewizji podaje Checks, nie wyniki z wcześniejszego commitu.
+
+**Punkt wznowienia:** odbiór tego przepływu przez użytkownika i poprawki po
+obserwacjach. P2 pozostaje PARTIAL: brak drag/drop z biblioteki i kompletnego
+systemu modułów. Nowe płyty nie mają nowych podpórek, mocowań, wierceń ani
+kwalifikacji obciążeń. Pełny WCAG, fizyczny dotyk, test początkujących użytkowników
+i GPU pozostają NOT_RUN. Nie rozpoczynać frontów, szuflad, technologii ani AI bez
+kolejnego zlecenia. Nie scalać ani nie wdrażać automatycznie.

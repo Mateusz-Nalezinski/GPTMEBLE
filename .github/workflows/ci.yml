@@ -17,6 +17,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run schema
+      - run: git ls-files --error-unmatch public/schema/project.v3.json public/schema/command.v3.json examples/cabinet-interior.v3.json docs/STUDIO_INTERIOR.md
       - run: git ls-files --error-unmatch docs/CHATGPT_PROMPT.txt docs/AI_CONTRACT.md benchmarks/cases.v1.json benchmarks/contract.v1.json benchmarks/response.schema.json benchmarks/responses/reference.v1.json benchmarks/reports/reference.v1.json benchmarks/reports/reference.v1.md benchmarks/CASES.md
       - run: git ls-files --error-unmatch benchmarks/testing/cases.v1.json benchmarks/testing/manifest.json benchmarks/testing/history.schema.json public/testing-assets/sketch.png public/testing-assets/raster-sources.json docs/TEST_CASES.md
       - run: git ls-files --error-unmatch public/hardware/gtv.v1.json public/hardware/AI_GUIDE.md public/hardware/library.v1.schema.json public/hardware/model.v1.schema.json public/hardware/plan.v1.schema.json docs/hardware/MISSING_DATA.md docs/hardware/catalogue-audit.json examples/hardware/front.plan.v1.json

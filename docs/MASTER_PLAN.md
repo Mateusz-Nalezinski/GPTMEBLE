@@ -4,7 +4,9 @@
 > [strategia 2D-first z PR #10](https://github.com/Mateusz-Nalezinski/GPTMEBLE/blob/1525819/docs/PRODUCT_UX_STRATEGY.md).
 > Poniższe E0/E1/E2 pozostają planem zależności technicznych i rejestrem braków,
 > a nie zleceniem kontynuowania wyposażenia w bieżącym etapie. Aktualne zadanie
-> to [Studio P1](STUDIO_P1.md), wyłącznie konfigurator korpusu. P2 wymaga akceptacji.
+> obejmuje [Studio P1](STUDIO_P1.md) oraz zlecony przez użytkownika pierwszy przekrój
+> P2: [widok korpusu, półki i przegrody](STUDIO_INTERIOR.md). Pozostałe moduły
+> wymagają osobnego zlecenia; pełne P2 nie jest ukończone.
 
 Wersja planu 1.0 | 2026-12-05 | właściciel decyzji produktowych: użytkownik projektu.
 Baza planowania: feat/gtv-machining-library, 0640238fd92de60e821d924ef2d33667b0a6975d (PR #6). Przed pracą sprawdź nowsze zmiany. Ten dokument wyznacza priorytety; nie jest deklaracją wdrożenia ani zatwierdzenia produkcyjnego.
