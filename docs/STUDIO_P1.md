@@ -130,6 +130,32 @@ mediana klatki133,4 ms/p95150,1 ms; nie dowodzi celu30 FPS na GPU.
 Powtórzenie15 ruchów po ostatniej zmianie UI:19,3/195,8 ms mediana/p95.
 W obu przebiegach p95 przekracza cel100 ms; nie wybieramy tylko lepszego wyniku.
 
+Dodatkowy izolowany test bez `--use-angle=swiftshader` i
+`--enable-unsafe-swiftshader`: **1/1 PASS**,15 próbek,14,0/18,7 ms mediana/p95.
+Debug renderer nadal zwrócił ten sam SwiftShader, więc to **nie pomiar GPU**.
+Pojedyncza krótsza próba nie unieważnia wyższych p95 z pełnych przebiegów.
+Odtworzenie tej diagnostyki: utwórz ignorowany `.tools/playwright.native.config.ts`
+z poniższą zawartością i uruchom wskazany test przy działającym preview4173:
+
+```ts
+import { defineConfig } from "@playwright/test";
+export default defineConfig({
+  testDir: "../tests/browser",
+  outputDir: "../test-results/studio-native",
+  workers: 1,
+  timeout: 60000,
+  use: {
+    baseURL: "http://127.0.0.1:4173",
+    viewport: { width: 1440, height: 1000 },
+    headless: true,
+  },
+});
+```
+
+```sh
+npx playwright test --config .tools/playwright.native.config.ts studio.spec.ts -g "measures real mouse feedback"
+```
+
 Początkowy graf JS: **118,56 KiB gzip**; wraz z leniwym Viewport i jego statycznymi
 zależnościami, ładowanym automatycznie dla live3D: **259,77 KiB gzip**. Limit500 KiB
 spełniony również dla tego pełniejszego grafu. Dawny pomiar258,79 KiB dotyczył
@@ -160,6 +186,11 @@ Commity implementacji: `1cec319` (API/adaptery/testy), `752ec3b` (Studio/przepł
 Dokumentacja i zrzuty są w kolejnym commicie tej samej gałęzi. Wynik GitHub
 Actions jest niezależny od kontroli lokalnych; odnośnik PR/rejestr zawierają
 aktualny stan zdalnej weryfikacji.
+
+[GitHub Actions rewizji ae6078f](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47686001021)
+zakończyło się **SUCCESS**, obejmując pełny workflow: kontrakty, testy, benchmarki,
+build, budżety i E2E. Zdalny status kolejnych commitów dokumentacyjnych jest w
+Checks PR#11; nie utożsamiamy wyniku wcześniejszej rewizji z bieżącą bez kontroli.
 
 ## Ograniczenia i punkt wznowienia
 

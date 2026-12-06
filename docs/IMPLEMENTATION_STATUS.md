@@ -279,3 +279,10 @@ ma bazę `feat/cabinet-shelves-joints` (#9). Bieżący wynik pełnej zdalnej reg
 [Checks PR#11](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/11/checks).
 Dotyczy on każdorazowo rewizji widocznej w Checks; lokalne wyniki i ograniczenia
 opisano wyżej. Bez automatycznego scalenia i bez rozpoczęcia P2.
+
+Zdalna weryfikacja `ae6078f`:
+[GitHub Actions SUCCESS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47686001021),
+wszystkie kroki pełnego workflow zakończone. Dodatkowy test wydajności bez
+wymuszenia SwiftShader:1/1 PASS,15 ruchów14,0/18,7 ms mediana/p95; renderer
+nadal SwiftShader, więc nie kwalifikuje GPU. Dokładna konfiguracja diagnostyki
+jest w STUDIO_P1; zachowano również wcześniejsze gorsze wyniki p95.
