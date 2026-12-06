@@ -346,3 +346,9 @@ systemu modułów. Nowe płyty nie mają nowych podpórek, mocowań, wierceń an
 kwalifikacji obciążeń. Pełny WCAG, fizyczny dotyk, test początkujących użytkowników
 i GPU pozostają NOT_RUN. Nie rozpoczynać frontów, szuflad, technologii ani AI bez
 kolejnego zlecenia. Nie scalać ani nie wdrażać automatycznie.
+
+Przekazanie: implementacja i raport `a293520` wysłane na origin; po commicie
+`npm run schema` nie zmieniło żadnego pliku. Otwarty [PR#12](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/12)
+ma bazę `feat/studio-2d-carcass` (#11), bez automatycznego scalenia.
+Pełna bieżąca zdalna regresja: [Checks PR#12](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/12/checks).
+Wynik dotyczy rewizji widocznej w Checks; wyniki lokalne opisano oddzielnie.
