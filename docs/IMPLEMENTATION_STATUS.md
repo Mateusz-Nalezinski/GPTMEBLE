@@ -512,3 +512,56 @@ Końcowy pomiar przeglądarkowy (ten sam SwiftShader, nie GPU):1000 płyt7,18 FP
 mediana133,3/p95283,3 ms.15 ruchów prostego korpusu do aktualizacji Three:
 mediana15,2/p95121,7 ms. Cel p95<100 ms i60 FPS **niepotwierdzony**;
 nie są to pomiary fizycznego paint, INP ani nowej pełnej sceny drzwi.
+
+
+## 2026-12-06 — wspólne i niestandardowe fronty, wpust i klapy
+
+Baza `bd68e1c`/PR#13, gałąź `feat/studio-custom-fronts`. Fetch potwierdził czysty
+stan i brak nowszej pracy; CI bazy SUCCESS (run47710109649). Użytkownik zlecił
+front na kilka przestrzeni, wymiary przeciąganiem, wpust i otwieranie góra/dół.
+Specyfikacja z czatu, obsługa, kontrakt i decyzje zapisane w
+[STUDIO_CUSTOM_FRONTS.md](STUDIO_CUSTOM_FRONTS.md). Bez scalania i wdrożenia.
+
+**Implementacja:** wielokrotny wybór sąsiednich pól z listy; jeden prostokątny
+front bez usuwania podziałów. Osiem uchwytów resize, przesuwanie środkiem,
+dynamiczne wymiary, dokładny wpis na rysunku i w panelu, offset/reset i klawiatura.
+Wspólny preview/commit z expectedRevision, jeden gest = jeden krok historii.
+Wpust z rezerwą wnętrza, mieszane fronty nakładane/wpuszczane; klapy góra/dół,
+poziomy uchwyt, wspólny koncepcyjny Motion X dla3D/eksportu/kontroli kolizji.
+FrontVersion2 jest jawnym opt-in w projekcie3/layout3, stare fronty zachowują
+semantykę. Wersjonowane reguły section-fronts@2 i źródło warsztatowe.
+Nie powstał drugi generator, nowy SKU, zależność, backend ani laboratorium.
+
+Zawiasy nakładane nie są uznawane za rozwiązanie wpustu lub klapy. Wymagania
+pozostają incompatible/unknown/disabled zależnie od trybu; manual zachowany.
+Operacje uchwytu powstają na rzeczywistym froncie, bez zgadywania średnic śrub.
+Rysunki zawierają braki, a wynik pozostaje productionReady:false. Cofnięcie
+wszystkich modułów przy dowolnym wpuście jest jawną, konserwatywną regułą;
+brak lokalnej optymalizacji, niezależnych kątów frontów i dowolnych wieloboków.
+
+**Kontrole w toku:** pierwszy lint/build/typecheck PASS; pełny Vitest444/444
+(przed dodaniem testu nowego przykładu i końcowym oznaczeniem źródła v2).
+Pierwsze 12 E2E:8 PASS,4 FAIL — trzy zimne ładowania panelu przekroczyły5 s,
+jeden błędny warunek testu oczekiwał pionowego zamiast poziomego frontu przy90°.
+Trace potwierdził oczekujące requesty chunków, bez błędu JavaScript; helper czeka
+teraz do15 s na gotowy leniwy panel, bez zmiany asercji geometrycznych.
+Nie jest to potwierdzenie celu czasu reakcji UX. Końcowe kontrole będą poniżej.
+
+**Punkt wznowienia:** odbiór tego przekroju i potwierdzone zestawy do wpustu/klap
+(K/H, wiercenia, mocowania, zakres obciążenia i kinematyka). Fizyczne próby,
+nośność, GPU, pełny WCAG i test początkujących użytkowników nadal NOT_RUN.
+Nie oznaczać całego P3/E1 jako DONE i nie rozpoczynać szuflad bez zlecenia.
+
+
+Końcowy kod: lint, typecheck oraz schema/build PASS. Pełny **Vitest445/445**,
+20 plików,44,67 s (428 poprzednich +17 nowych, w tym walidacja przykładu przez
+AJV i API). Benchmark65:55 PASS +10 oczekiwanych unsupported,0 błędów; są to
+referencje, nie rzeczywiste próby modelu AI. Zestaw obu plików drzwi:
+**13/13 Playwright PASS,2,5 min** (7 nowych +6 wcześniejszych).
+Potwierdzono narożnik myszą694×1694, rzeczywiste bounds Three podczas preview,
+rewizję bez zmian przed up i pojedynczy commit, undo/redo/Escape/stale, wpis
+wymiaru, reset, wpust, up/down i ruch uchwytu, brak fikcyjnych puszek, zapis,
+telefon oraz klawiaturę niezależną od rozmiaru korpusu. Pełna regresja71 E2E
+została uruchomiona; jej końcowy wynik oraz zrzuty będą dopisane po zakończeniu.
+Stare schematy v1/v2, prompty, archiwa benchmarków, katalogi, golden i lockfile
+mają pusty diff. `git diff --check` PASS. Bez nowych zależności.

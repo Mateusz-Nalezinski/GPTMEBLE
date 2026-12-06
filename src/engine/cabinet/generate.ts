@@ -85,16 +85,12 @@ export function generateResolvedCabinet(
             id: panel.id,
             objectId: cabinet.id,
             role: "door",
-            name: `Drzwi ${front.definition.id} ${panel.hand === "left" ? "lewe" : "prawe"}`,
+            name: `Drzwi ${front.definition.id} ${panel.hand === "up" ? "do góry" : panel.hand === "down" ? "w dół" : panel.hand === "left" ? "lewe" : "prawe"}`,
             width: panel.width,
             height: panel.height,
             thickness: cabinet.effective.thickness,
             plane: "xy",
-            position: [
-              panel.x,
-              panel.y,
-              cabinet.effective.backThickness + layout.depth,
-            ],
+            position: [panel.x, panel.y, panel.z],
             materialId: panel.materialId,
             grainAxis: "height",
             edges: {
@@ -106,13 +102,14 @@ export function generateResolvedCabinet(
             // Preview only when no documented hinge can be placed; the equipment adapter supplies the surrogate otherwise.
             hinge: {
               pivot: [
-                panel.hand === "left" ? panel.x : panel.x + panel.width,
-                panel.y,
-                cabinet.effective.backThickness +
-                  layout.depth +
-                  cabinet.effective.thickness,
+                panel.hand === "right" ? panel.x + panel.width : panel.x,
+                panel.hand === "up" ? panel.y + panel.height : panel.y,
+                panel.z + cabinet.effective.thickness,
               ],
-              direction: panel.hand === "left" ? -1 : 1,
+              direction: panel.hand === "left" || panel.hand === "up" ? -1 : 1,
+              ...(["up", "down"].includes(panel.hand)
+                ? { axis: "x" as const }
+                : {}),
               maxAngleDeg: 90,
             },
           }),

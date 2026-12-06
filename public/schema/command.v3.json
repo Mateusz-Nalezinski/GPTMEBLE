@@ -1729,7 +1729,9 @@
           "enum": [
             "auto",
             "left",
-            "right"
+            "right",
+            "up",
+            "down"
           ]
         },
         "gap": {
@@ -1767,6 +1769,57 @@
           "type": "integer",
           "minimum": 2,
           "maximum": 6
+        },
+        "frontVersion": {
+          "type": "number",
+          "const": 2
+        },
+        "covers": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema62"
+          }
+        },
+        "fit": {
+          "type": "string",
+          "enum": [
+            "overlay",
+            "inset"
+          ]
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "offsetX": {
+              "type": "number",
+              "minimum": -20000,
+              "maximum": 20000
+            },
+            "offsetY": {
+              "type": "number",
+              "minimum": -20000,
+              "maximum": 20000
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 20000
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 20000
+            }
+          },
+          "required": [
+            "offsetX",
+            "offsetY",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -1774,6 +1827,10 @@
         "target"
       ],
       "additionalProperties": false
+    },
+    "__schema62": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,85}$"
     }
   }
 }

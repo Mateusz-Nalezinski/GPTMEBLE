@@ -199,15 +199,29 @@ export function resolveCabinetLayout(
   }
   const fronts =
     layout.layoutVersion === 3
-      ? resolveSectionFronts(p, layout.cabinetId, layout.fronts, regions)
+      ? resolveSectionFronts(
+          p,
+          layout.cabinetId,
+          layout.fronts,
+          regions,
+          [...spaces.values()],
+          p.backThickness + metrics.bodyDepth,
+        )
       : [];
+  const depth =
+    metrics.bodyDepth -
+    (layout.layoutVersion === 3 && layout.fronts.some((f) => f.fit === "inset")
+      ? t
+      : 0);
+  if (depth <= 0)
+    throw Error("Brak głębokości wnętrza za frontem wpuszczanym.");
   return {
     layout,
     modules,
     spaces: [...spaces.values()],
     regions,
     fronts,
-    depth: metrics.bodyDepth,
+    depth,
     z: p.backThickness,
     thickness: t,
   };
@@ -218,7 +232,8 @@ export function cabinetLayoutParams(
   p: CabinetParams,
   layout: CabinetLayout,
 ): CabinetParams {
-  return layout.layoutVersion === 3 && layout.fronts.length
+  return layout.layoutVersion === 3 &&
+    layout.fronts.some((f) => f.fit !== "inset")
     ? { ...p, doorCount: 1 }
     : p;
 }

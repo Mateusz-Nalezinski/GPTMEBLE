@@ -15,7 +15,12 @@ export interface Part {
   materialId: string;
   grainAxis: "width" | "height" | "none";
   edges: Edges;
-  hinge?: { pivot: Vector3; direction: 1 | -1; maxAngleDeg: number };
+  hinge?: {
+    pivot: Vector3;
+    direction: 1 | -1;
+    maxAngleDeg: number;
+    axis?: "x" | "y";
+  };
 }
 export type PartInput = Omit<Part, "size">;
 export function createPart(input: PartInput): Part {

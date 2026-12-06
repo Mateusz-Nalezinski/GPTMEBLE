@@ -1,5 +1,7 @@
 # GPTMEBLE — MASTER PLAN: prosty projektant, inteligentne podzespoły, poprawna technologia
 
+Aktualne rozszerzenie: [wspólne i niestandardowe fronty, wpust, klapy góra/dół](STUDIO_CUSTOM_FRONTS.md). Jawny frontVersion2, jeden Cabinet i wspólne komendy. Niepotwierdzone okucia pozostają wymaganiami.
+
 > Kolejne zlecenie użytkownika2026-12-06: [drzwi przestrzeni](STUDIO_DOORS.md), pierwszy przekrój niezależnej warstwy Fronty. Nie obejmuje szuflad/AI ani pełnego P3 lub kwalifikacji produkcyjnej.
 
 

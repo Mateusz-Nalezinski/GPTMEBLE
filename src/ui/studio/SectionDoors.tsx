@@ -13,6 +13,7 @@ import { coreEquipmentCatalogue } from "../../engine/cabinet/equipment";
 import { productKey } from "../../hardware/catalogue/library";
 import type { EquipmentChoice } from "../../domain/equipment";
 import { renderSheetSvg } from "../../hardware/technology/drawing";
+import { customFrontSize } from "../../interaction/section-doors";
 import { NumberField } from "./NumberField";
 import { formatMm } from "./labels";
 
@@ -134,6 +135,13 @@ export function SectionDoors({
       front?.panels.some((p) => p.id === d.partId),
     ) ??
     result?.drawings[0];
+  const angleLimit = Math.max(
+    ...(front?.panels.map(
+      (p) =>
+        result?.technology.scene.motions.find((m) => m.partIds.includes(p.id))
+          ?.max ?? 90,
+    ) ?? [90]),
+  );
   const svg =
     showDrawing && drawing && drawing.operations.length <= 500
       ? renderSheetSvg(drawing, { callouts: true })
@@ -149,7 +157,10 @@ export function SectionDoors({
           <div className="studio-section-heading">
             <span className="studio-eyebrow">FRONT PRZESTRZENI</span>
             <h1>Drzwi</h1>
-            <p>Wymiary wynikają z wybranej przestrzeni.</p>
+            <p>
+              Przeciągnij krawędź lub narożnik frontu. Wymiary możesz też wpisać
+              poniżej.
+            </p>
           </div>
           <label className="studio-module-policy">
             Rodzaj drzwi
@@ -157,7 +168,12 @@ export function SectionDoors({
               aria-label="Rodzaj drzwi"
               value={definition.kind}
               onChange={(e) =>
-                onUpdate({ kind: e.target.value as SectionFront["kind"] })
+                onUpdate({
+                  kind: e.target.value as SectionFront["kind"],
+                  ...(e.target.value === "double"
+                    ? { hand: "auto" as const }
+                    : {}),
+                })
               }
             >
               <option value="single">Pojedyncze</option>
@@ -166,7 +182,7 @@ export function SectionDoors({
           </label>
           {definition.kind === "single" && (
             <label className="studio-module-policy">
-              Zawiasy po stronie
+              Kierunek otwierania
               <select
                 aria-label="Kierunek otwierania"
                 value={definition.hand}
@@ -177,9 +193,93 @@ export function SectionDoors({
                 <option value="auto">Automatycznie</option>
                 <option value="left">Lewej</option>
                 <option value="right">Prawej</option>
+                <option value="up">Do góry — klapa</option>
+                <option value="down">W dół — klapa</option>
               </select>
             </label>
           )}
+          <label className="studio-module-policy">
+            Osadzenie frontu
+            <select
+              aria-label="Osadzenie frontu"
+              value={definition.fit ?? "overlay"}
+              onChange={(e) =>
+                onUpdate({
+                  fit: e.target.value as "overlay" | "inset",
+                  size: undefined,
+                })
+              }
+            >
+              <option value="overlay">Nakładany</option>
+              <option value="inset">Wpuszczany</option>
+            </select>
+          </label>
+          <p className="studio-module-hint">
+            Zmiana osadzenia przywraca wymiary z przestrzeni. Wpust cofa wnętrze
+            o grubość frontu; całkowita głębokość korpusu pozostaje stała.
+          </p>
+          {(definition.fit === "inset" ||
+            ["up", "down"].includes(definition.hand)) && (
+            <p className="studio-format-note" role="status">
+              Ruch koncepcyjny. Brak zweryfikowanego zestawu okuć dla wpustu lub
+              klapy; silnik nie generuje niepotwierdzonych wierceń zawiasów.
+            </p>
+          )}
+          <div className="studio-field-grid">
+            {(["width", "height"] as const).map((field) => (
+              <NumberField
+                key={`${definition.id}-${field}-${front.bounds[field]}`}
+                label={
+                  field === "width"
+                    ? "Szerokość zestawu frontów"
+                    : "Wysokość zestawu frontów"
+                }
+                value={+front.bounds[field].toFixed(3)}
+                onCommit={(value) =>
+                  onUpdate({
+                    size: {
+                      ...customFrontSize(front, "move", 0, 0),
+                      [field]: value,
+                    },
+                  })
+                }
+              />
+            ))}
+          </div>
+          <details className="studio-more">
+            <summary>Przesunięcie i dopasowanie frontu</summary>
+            {(["offsetX", "offsetY"] as const).map((field) => (
+              <NumberField
+                key={`${definition.id}-${field}-${definition.size?.[field] ?? 0}`}
+                label={
+                  field === "offsetX"
+                    ? "Przesunięcie frontu X"
+                    : "Przesunięcie frontu Y"
+                }
+                value={definition.size?.[field] ?? 0}
+                onCommit={(value) =>
+                  onUpdate({
+                    size: {
+                      ...customFrontSize(front, "move", 0, 0),
+                      [field]: value,
+                    },
+                  })
+                }
+              />
+            ))}
+            <button
+              disabled={!definition.size}
+              onClick={() => onUpdate({ size: undefined })}
+            >
+              Dopasuj front do przestrzeni
+            </button>
+            <p>
+              Własny rozmiar pozostaje w mm po zmianie korpusu, a przesunięcie
+              jest względem automatycznego narożnika. Dla dwóch skrzydeł
+              zmieniasz rozmiar całego zestawu. Przeciąganie środka przesuwa
+              front.
+            </p>
+          </details>
           <label className="studio-module-policy">
             Sposób otwierania
             <select
@@ -230,7 +330,16 @@ export function SectionDoors({
           <dl className="studio-module-dimensions">
             {front.panels.map((p) => (
               <div key={p.id}>
-                <dt>Front {p.hand === "left" ? "lewy" : "prawy"}</dt>
+                <dt>
+                  Front{" "}
+                  {p.hand === "up"
+                    ? "do góry"
+                    : p.hand === "down"
+                      ? "w dół"
+                      : p.hand === "left"
+                        ? "lewy"
+                        : "prawy"}
+                </dt>
                 <dd>
                   {formatMm(p.width)} × {formatMm(p.height)} mm
                 </dd>
@@ -281,21 +390,23 @@ export function SectionDoors({
         </>
       )}
       <label className="studio-door-angle">
-        Otwórz drzwi w 3D <output>{angle}°</output>
+        Otwórz drzwi w 3D <output>{Math.min(angle, angleLimit)}°</output>
         <input
           aria-label="Otwarcie drzwi"
           type="range"
           min="0"
-          max="96"
+          max={angleLimit}
           step="1"
-          value={angle}
+          value={Math.min(angle, angleLimit)}
           onChange={(e) => onAngle(Number(e.target.value))}
         />
       </label>
       <p className="studio-module-hint">
         Wszystkie drzwi tego korpusu. Ruch przybliżony; model bez dopasowanego
         zawiasu obraca się koncepcyjnie do90°. Dodanie frontów zachowuje
-        głębokość całkowitą i skraca płyty korpusu o ich grubość.
+        głębokość całkowitą. Nakładane skracają korpus, wpuszczane cofają
+        wnętrze; przy obu rodzajach wnętrze jest cofnięte dodatkowo o grubość
+        frontu.
       </p>
       {state?.project === project && state.error && (
         <p role="alert">{state.error}</p>

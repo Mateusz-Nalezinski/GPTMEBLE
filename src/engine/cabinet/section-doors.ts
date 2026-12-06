@@ -40,7 +40,12 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
   const parts = generateParts(project).filter((p) => p.objectId === cabinetId);
   const doors = new Map<
     string,
-    { hand: "left" | "right"; sideId?: string; key: string }
+    {
+      hand: "left" | "right" | "up" | "down";
+      sideId?: string;
+      key: string;
+      unsupportedHinge?: string;
+    }
   >();
   const overrides = resolved.fronts.flatMap((f) =>
     f.panels.map((panel) => {
@@ -59,6 +64,11 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
       );
       doors.set(panel.id, {
         hand: panel.hand,
+        unsupportedHinge: ["up", "down"].includes(panel.hand)
+          ? "Klapa góra/dół: brak zweryfikowanego zestawu zawiasów, podpór/podnośników i ich wierceń. Ruch jest koncepcyjny. Ręczny wybór pozostaje zapisany."
+          : f.definition.fit === "inset"
+            ? "Front wpuszczany: brak potwierdzonego zestawu K/H dla tego montażu. Nie stosujemy danych zawiasu nakładanego. Ręczny wybór pozostaje zapisany."
+            : undefined,
         sideId: sides.length === 1 ? sides[0].id : undefined,
         key: `front-${f.definition.id}-${panel.id.split("/").at(-1)}`,
       });
@@ -92,6 +102,65 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
     doors,
     settings,
   });
+  const extended = resolved.fronts.filter(
+    (f) => f.definition.frontVersion === 2,
+  );
+  for (const op of base.technology.operations) {
+    if (
+      !extended.some((f) =>
+        f.panels.some(
+          (p) =>
+            op.partId === p.id ||
+            op.hardwareId.includes(
+              `front-${f.definition.id}-${p.id.split("/").at(-1)}-`,
+            ),
+        ),
+      )
+    )
+      continue;
+    op.sources = [...new Set([...op.sources, "workshop-section-fronts-v2"])];
+    for (const fact of [op.uv, op.entry])
+      if (fact.state === "known") {
+        fact.sources = [
+          ...new Set([...fact.sources, "workshop-section-fronts-v2"]),
+        ];
+        fact.note += " Rozmieszczenie frontVersion2 według section-fronts@2.";
+      }
+  }
+  // New front intent can be viewed without inventing a physical hinge SKU.
+  // The same approximate motion drives boards, handles, export and collision inspection.
+  const hardwareScene = base.technology.scene;
+  for (const front of resolved.fronts.filter(
+    (f) => f.definition.frontVersion === 2,
+  ))
+    for (const panel of front.panels) {
+      if (hardwareScene.motions.some((m) => m.partIds.includes(panel.id)))
+        continue;
+      const part = parts.find((p) => p.id === panel.id)!;
+      const h = part.hinge!;
+      const motion = {
+        id: `${panel.id}/conceptual-motion`,
+        kind: "hinge" as const,
+        max: h.maxAngleDeg,
+        pivot: h.pivot,
+        direction: -h.direction as 1 | -1,
+        axis: h.axis,
+        partIds: [part.id],
+        approximate: true as const,
+        conceptual: true as const,
+      };
+      hardwareScene.motions.push(motion);
+      const handleOwners = hardwareScene.plan.intents.flatMap((i) =>
+        i.kind === "handle" && i.partId === part.id
+          ? [`${cabinetId}/hardware/${i.id}`]
+          : [],
+      );
+      for (const item of [...hardwareScene.visual, ...hardwareScene.colliders])
+        if (item.id === part.id || handleOwners.includes(item.ownerId)) {
+          item.motionId = motion.id;
+          item.stage = 1;
+        }
+    }
   const mounting = resolveInteriorMounts(project, cabinetId, library);
   const operations = [...base.technology.operations, ...mounting.operations];
   const scene = {
@@ -218,9 +287,20 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
     external,
     crossConflicts,
     proximity,
-    policy: layout.frontPolicy,
+    policy: extended.length ? "section-fronts@2" : layout.frontPolicy,
     sources: [
       ...mounting.sources,
+      ...(extended.length
+        ? [
+            {
+              id: "workshop-section-fronts-v2",
+              kind: "design",
+              title:
+                "GPTMEBLE section-fronts@2 — zakres, wpust, własne rozmiary i koncepcyjny ruch klapy",
+              url: "https://github.com/Mateusz-Nalezinski/GPTMEBLE/blob/feat/studio-custom-fronts/docs/STUDIO_CUSTOM_FRONTS.md",
+            },
+          ]
+        : []),
       {
         id: "workshop-section-doors-v1",
         kind: "design",

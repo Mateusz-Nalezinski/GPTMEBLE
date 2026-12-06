@@ -1,5 +1,7 @@
 # API v1 · wdrożone w v0.1.0-alpha
 
+Aktualne rozszerzenie: [wspólne i niestandardowe fronty, wpust, klapy góra/dół](STUDIO_CUSTOM_FRONTS.md). Jawny frontVersion2, jeden Cabinet i wspólne komendy. Niepotwierdzone okucia pozostają wymaganiami.
+
 **Drzwi przestrzeni:** [layoutVersion3](STUDIO_DOORS.md) w projekcie3 i `await api.resolveSectionDoors(cabinetId)`. Stabilne fronty, wspólne części, technologia i rysunki; v1/v2 bez zmian.
 
 

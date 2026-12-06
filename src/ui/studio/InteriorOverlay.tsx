@@ -20,6 +20,7 @@ export function InteriorOverlay({
   origin,
   frontLayer = false,
   materials,
+  onFrontDown,
 }: {
   workspace: ResolvedCabinetLayout;
   frontLayer?: boolean;
@@ -29,6 +30,10 @@ export function InteriorOverlay({
   selection: InteriorSelection;
   onSelect: (selection: InteriorSelection) => void;
   onModuleDown: (event: PointerEvent, module: ResolvedInteriorModule) => void;
+  onFrontDown?: (
+    event: PointerEvent,
+    front: ResolvedCabinetLayout["fronts"][number],
+  ) => void;
   onSpaceDown: (event: PointerEvent, id: string) => void;
 }) {
   return (
@@ -141,12 +146,13 @@ export function InteriorOverlay({
                 data-front-part={p.id}
                 role="button"
                 tabIndex={0}
-                aria-label={`Drzwi ${index + 1} ${p.hand === "left" ? "lewe" : "prawe"}`}
+                aria-label={`Drzwi ${index + 1} ${p.hand === "up" ? "do góry" : p.hand === "down" ? "w dół" : p.hand === "left" ? "lewe" : "prawe"}`}
                 aria-pressed={selected}
                 onFocus={select}
                 onPointerDown={(e) => {
                   e.stopPropagation();
-                  select();
+                  if (onFrontDown) onFrontDown(e, f);
+                  else select();
                 }}
                 onClick={(e) => e.stopPropagation()}
                 onKeyDown={(e) => {
@@ -173,9 +179,13 @@ export function InteriorOverlay({
                   <g pointerEvents="none" className="studio-front-label">
                     <path
                       d={
-                        p.hand === "left"
-                          ? `M${x},${y} L${x + w},${y + h / 2} L${x},${y + h}`
-                          : `M${x + w},${y} L${x},${y + h / 2} L${x + w},${y + h}`
+                        p.hand === "up"
+                          ? `M${x},${y} L${x + w / 2},${y + h} L${x + w},${y}`
+                          : p.hand === "down"
+                            ? `M${x},${y + h} L${x + w / 2},${y} L${x + w},${y + h}`
+                            : p.hand === "left"
+                              ? `M${x},${y} L${x + w},${y + h / 2} L${x},${y + h}`
+                              : `M${x + w},${y} L${x},${y + h / 2} L${x + w},${y + h}`
                       }
                       fill="none"
                       stroke="#64748b"

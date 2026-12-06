@@ -38,6 +38,7 @@ export function createModel(
     pivot: THREE.Group;
     direction: number;
     maxAngleDeg: number;
+    axis: "x" | "y";
   }[] = [];
   const meshes: THREE.Mesh[] = [];
   const partMeshes = new Map<string, THREE.Mesh>();
@@ -78,6 +79,7 @@ export function createModel(
         pivot,
         direction: part.hinge.direction,
         maxAngleDeg: part.hinge.maxAngleDeg,
+        axis: part.hinge.axis ?? "y",
       });
     } else {
       parent.add(mesh);
@@ -157,7 +159,7 @@ export function createModel(
     },
     setAngles(angles: Record<string, number>) {
       for (const hinge of hinges)
-        hinge.pivot.rotation.y =
+        hinge.pivot.rotation[hinge.axis] =
           THREE.MathUtils.degToRad(
             Math.min(
               hinge.maxAngleDeg,

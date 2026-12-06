@@ -64,7 +64,12 @@ export function resolveCabinetEquipment(
     parts: Part[];
     doors: Map<
       string,
-      { hand: "left" | "right"; sideId?: string; key: string }
+      {
+        hand: "left" | "right" | "up" | "down";
+        sideId?: string;
+        key: string;
+        unsupportedHinge?: string;
+      }
     >;
     settings?: Map<string, ReturnType<typeof resolveDoorSettings>>;
   },
@@ -201,7 +206,15 @@ export function resolveCabinetEquipment(
       settings,
     });
     const binding = prepared?.doors.get(door.id);
-    const hand = binding?.hand ?? (index === 0 ? "left" : "right");
+    const hand =
+      binding?.hand === "right"
+        ? "right"
+        : binding
+          ? "left"
+          : index === 0
+            ? "left"
+            : "right";
+    const vertical = binding?.hand === "up" || binding?.hand === "down";
     const intentKey = binding?.key ?? `door-${index}`;
     const side = binding
       ? parts.find((p) => p.id === binding.sideId)
@@ -229,6 +242,7 @@ export function resolveCabinetEquipment(
       settings.hinges,
       "hinge.cup",
       (p) => {
+        if (binding?.unsupportedHinge) throw Error(binding.unsupportedHinge);
         if (!side)
           throw Error(
             "Nie znaleziono jednej ciągłej płyty pod zawiasy tych drzwi.",
@@ -274,14 +288,13 @@ export function resolveCabinetEquipment(
           pitch === undefined ||
           length === undefined ||
           width === undefined ||
-          length > door.height ||
+          length > (vertical ? door.width : door.height) ||
           width / 2 > BASIC_DOOR_POLICY.handleEdgeInsetMm ||
-          pitch >= door.height ||
-          door.width < 2 * BASIC_DOOR_POLICY.handleEdgeInsetMm
+          pitch >= (vertical ? door.width : door.height) ||
+          (vertical ? door.height : door.width) <
+            2 * BASIC_DOOR_POLICY.handleEdgeInsetMm
         )
-          throw new Error(
-            "Brak miejsca na pionowy uchwyt o potwierdzonym rozstawie.",
-          );
+          throw new Error("Brak miejsca na uchwyt o potwierdzonym rozstawie.");
       },
     );
     if (handle)
@@ -291,13 +304,20 @@ export function resolveCabinetEquipment(
         product: ref(handle),
         sectionId: "root",
         partId: door.id,
-        center: [
-          hand === "left"
-            ? door.width - BASIC_DOOR_POLICY.handleEdgeInsetMm
-            : BASIC_DOOR_POLICY.handleEdgeInsetMm,
-          door.height / 2,
-        ],
-        orientation: "vertical",
+        center: vertical
+          ? [
+              door.width / 2,
+              binding?.hand === "up"
+                ? BASIC_DOOR_POLICY.handleEdgeInsetMm
+                : door.height - BASIC_DOOR_POLICY.handleEdgeInsetMm,
+            ]
+          : [
+              hand === "left"
+                ? door.width - BASIC_DOOR_POLICY.handleEdgeInsetMm
+                : BASIC_DOOR_POLICY.handleEdgeInsetMm,
+              door.height / 2,
+            ],
+        orientation: vertical ? "horizontal" : "vertical",
       });
     if (hinge || handle)
       need(

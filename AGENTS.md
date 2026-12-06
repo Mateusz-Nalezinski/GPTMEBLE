@@ -1,5 +1,9 @@
 # Instrukcje dla Codexa
 
+## Rozszerzenie frontów (2026-12-06)
+Użytkownik zlecił wspólny front na kilka pól, własne rozmiary/przeciąganie, wpust i klapy góra/dół. Czytaj docs/STUDIO_CUSTOM_FRONTS.md. Jawne frontVersion2 w projekcie3/layout3; stare fronty oraz v1/v2 zachowują znaczenie. Nie przypisuj zawiasów nakładanych do wpustu lub klap; brak zweryfikowanego zestawu pozostaje wymaganiem. Ruch koncepcyjny nie jest rzeczywistą kinematyką. Nie rozszerza to zlecenia na szuflady lub AI.
+
+
 ## Zlecenie drzwi przestrzeni (2026-12-06)
 
 Użytkownik zaakceptował następny krok: drzwi pojedyncze/podwójne przypisane do

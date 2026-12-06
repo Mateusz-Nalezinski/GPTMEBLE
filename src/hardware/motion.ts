@@ -31,9 +31,22 @@ export function motionFrame(m: Motion, progress: number, stage = 1): Frame {
     throw new Error("Postęp ruchu musi należeć do 0..1.");
   if (m.kind === "slide")
     return { ...identityFrame, origin: [0, 0, m.max * progress * stage] };
-  const angle = m.max * progress,
-    rotation = rotateY([0, 0, 0], -m.direction * angle),
-    translation: Vec = [0, 0, 3 * Math.sin((angle * Math.PI) / 180)];
+  const angle = m.max * progress;
+  const a = (-m.direction * angle * Math.PI) / 180;
+  const rotation: Frame =
+    m.axis === "x"
+      ? {
+          origin: [0, 0, 0],
+          x: [1, 0, 0],
+          y: [0, Math.cos(a), Math.sin(a)],
+          z: [0, -Math.sin(a), Math.cos(a)],
+        }
+      : rotateY([0, 0, 0], -m.direction * angle);
+  const translation: Vec = [
+    0,
+    0,
+    m.conceptual ? 0 : 3 * Math.sin((angle * Math.PI) / 180),
+  ];
   return {
     ...rotation,
     origin: add(add(m.pivot, translation), scale(point(rotation, m.pivot), -1)),

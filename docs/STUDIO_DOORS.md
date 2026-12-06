@@ -1,5 +1,9 @@
 # Studio — drzwi przestrzeni
 
+> Kontynuacja: [niestandardowe fronty, wpust i klapy](STUDIO_CUSTOM_FRONTS.md).
+> Poniższe ograniczenia custom resize/wpustu opisują stan PR#13 przed rozszerzeniem.
+
+
 2026-12-06. Zlecenie użytkownika „w takim razie opracuj” przyjmuje zaproponowany
 następny przekrój: drzwi pojedyncze/podwójne, kierunek, materiał, istniejące
 zawiasy/uchwyt, mocowania jako wymagania, ruch i rysunki. Baza7535ccf z PR#12,

@@ -24,11 +24,16 @@ import { studioPl as t, formatMm, isTextEntry } from "./labels";
 import { NumberField } from "./NumberField";
 import { InteriorOverlay, type InteriorSelection } from "./InteriorOverlay";
 import type { ResolvedCabinetLayout } from "../../domain/layout";
+import {
+  updateSectionDoors,
+  customFrontSize,
+} from "../../interaction/section-doors";
+import type { ResolvedSectionFront } from "../../domain/section-fronts";
 import { updateInteriorModule } from "../../interaction/interior";
 
 interface Gesture {
   pointer: number;
-  action: Handle | "move" | "pan" | "module";
+  action: Handle | "move" | "pan" | "module" | "front";
   start: { x: number; y: number };
   view: View;
   object?: Cabinet;
@@ -36,6 +41,7 @@ interface Gesture {
   command?: Command;
   valid: boolean;
   moved: boolean;
+  front?: { resolved: ResolvedSectionFront; handle: Handle | "move" };
   module?: {
     id: string;
     kind: "shelf" | "partition";
@@ -201,6 +207,7 @@ export function FrontCanvas({
     object?: Cabinet,
     action: Gesture["action"] = "move",
     module?: Gesture["module"],
+    front?: Gesture["front"],
   ) => {
     if (!viewReady) return;
     if (e.button !== 0 && e.button !== 1 && e.button !== 2) return;
@@ -212,7 +219,7 @@ export function FrontCanvas({
       return;
     }
     if (object && !pan) onSelect(object.id);
-    if (object && !pan && !module) onInteriorSelect?.(null);
+    if (object && !pan && !module && !front) onInteriorSelect?.(null);
     svg.current!.focus();
     svg.current!.setPointerCapture(e.pointerId);
     gesture.current = {
@@ -225,6 +232,7 @@ export function FrontCanvas({
       valid: true,
       moved: false,
       module,
+      front,
     };
     setDimension(null);
     onMessage("");
@@ -251,6 +259,31 @@ export function FrontCanvas({
       r = cabinetRect(object);
     let dx = dxScreen / g.view.scale,
       dy = -dyScreen / g.view.scale;
+    if (g.action === "front") {
+      if (!g.front) return;
+      dx = snapCoordinate(dx, [], g.view.scale, snap && !e.altKey).value;
+      dy = snapCoordinate(dy, [], g.view.scale, snap && !e.altKey).value;
+      try {
+        g.command = updateSectionDoors(
+          api.getSnapshot().project,
+          object.id,
+          g.front.resolved.definition.id,
+          { size: customFrontSize(g.front.resolved, g.front.handle, dx, dy) },
+        );
+        const preview = api.preview(g.command);
+        g.valid = preview.ok;
+        setInvalid(!preview.ok);
+        if (preview.ok) {
+          onPreview(preview.data);
+          onMessage("");
+        } else onMessage(preview.errors[0]?.message ?? t.invalid);
+      } catch (error) {
+        g.valid = false;
+        setInvalid(true);
+        onMessage(error instanceof Error ? error.message : t.invalid);
+      }
+      return;
+    }
     if (g.action === "module") {
       if (!g.module) return;
       const offset = snapCoordinate(
@@ -335,7 +368,19 @@ export function FrontCanvas({
     if (g.action === "move" && !g.moved && g.object) onOpen?.(g.object.id);
   };
   const object = project.objects.find((o) => o.id === selected);
-  const rect = object ? cabinetRect(object) : null;
+  const selectedFront =
+    frontLayer && interiorSelection?.kind === "front"
+      ? workspace?.fronts.find((f) => f.definition.id === interiorSelection.id)
+      : undefined;
+  const rect = object
+    ? selectedFront
+      ? {
+          ...selectedFront.bounds,
+          x: selectedFront.bounds.x + object.position[0],
+          y: selectedFront.bounds.y + object.position[1],
+        }
+      : cabinetRect(object)
+    : null;
   const screenRect = rect
     ? {
         x: view.x + rect.x * view.scale,
@@ -346,10 +391,29 @@ export function FrontCanvas({
     : null;
   const editDimension = (field: "width" | "height", value: number) => {
     if (!object) return false;
-    const result = api.execute({
-      op: "update_params",
-      payload: { id: object.id, params: { [field]: value } },
-    });
+    let command: Command;
+    try {
+      command = selectedFront
+        ? updateSectionDoors(
+            api.getSnapshot().project,
+            object.id,
+            selectedFront.definition.id,
+            {
+              size: {
+                ...customFrontSize(selectedFront, "move", 0, 0),
+                [field]: value,
+              },
+            },
+          )
+        : {
+            op: "update_params",
+            payload: { id: object.id, params: { [field]: value } },
+          };
+    } catch (error) {
+      onMessage(error instanceof Error ? error.message : t.invalid);
+      return false;
+    }
+    const result = api.execute(command);
     if (!result.ok)
       onMessage(
         result.errors.find((e) => /[ąćęłńóśźż]/i.test(e.message))?.message ??
@@ -401,6 +465,48 @@ export function FrontCanvas({
           if (isTextEntry(e.target) || !object || !frontEditable(object))
             return;
           if (gesture.current) return;
+          if (selectedFront) {
+            if (e.key === "Delete" || e.key === "Backspace") {
+              e.preventDefault();
+              onInteriorKey?.(e.key, e.shiftKey);
+            } else if (e.key.startsWith("Arrow")) {
+              e.preventDefault();
+              const step = e.shiftKey ? 10 : 1;
+              const handle = (e.target as Element)
+                .closest("[data-front-handle]")
+                ?.getAttribute("data-front-handle") as Handle | null;
+              try {
+                const result = api.execute(
+                  updateSectionDoors(
+                    api.getSnapshot().project,
+                    object.id,
+                    selectedFront.definition.id,
+                    {
+                      size: customFrontSize(
+                        selectedFront,
+                        handle ?? "move",
+                        e.key === "ArrowLeft"
+                          ? -step
+                          : e.key === "ArrowRight"
+                            ? step
+                            : 0,
+                        e.key === "ArrowUp"
+                          ? step
+                          : e.key === "ArrowDown"
+                            ? -step
+                            : 0,
+                      ),
+                    },
+                  ),
+                );
+                if (!result.ok)
+                  onMessage(result.errors[0]?.message ?? t.invalid);
+              } catch (error) {
+                onMessage(error instanceof Error ? error.message : t.invalid);
+              }
+            }
+            return;
+          }
           if (workspace && !(e.target as Element).closest("[data-handle]")) {
             if (
               e.key.startsWith("Arrow") ||
@@ -543,6 +649,17 @@ export function FrontCanvas({
                     : m.space.width,
               });
             }}
+            onFrontDown={(e, front) => {
+              if (hand || space.current || e.button !== 0) {
+                begin(e);
+                return;
+              }
+              onInteriorSelect({ kind: "front", id: front.definition.id });
+              begin(e, object, "front", undefined, {
+                resolved: front,
+                handle: "move",
+              });
+            }}
             onSpaceDown={(e, id) => {
               if (hand || space.current || e.button !== 0) {
                 begin(e);
@@ -614,13 +731,21 @@ export function FrontCanvas({
                 >
                   {dimension === field ? (
                     <NumberField
-                      key={`${object.id}-${field}`}
+                      key={`${object.id}-${selectedFront?.definition.id ?? "body"}-${field}`}
                       label={
                         field === "width"
-                          ? "Dokładna szerokość"
-                          : "Dokładna wysokość"
+                          ? selectedFront
+                            ? "Dokładna szerokość frontu"
+                            : "Dokładna szerokość"
+                          : selectedFront
+                            ? "Dokładna wysokość frontu"
+                            : "Dokładna wysokość"
                       }
-                      value={object.params[field]}
+                      value={
+                        selectedFront
+                          ? selectedFront.bounds[field]
+                          : object.params[field]
+                      }
                       autoFocus
                       onCommit={(n) => editDimension(field, n)}
                       onClose={() => setDimension(null)}
@@ -628,10 +753,14 @@ export function FrontCanvas({
                   ) : (
                     <button
                       className="studio-dimension"
-                      aria-label={`Edytuj ${field === "width" ? "szerokość" : "wysokość"} na rysunku`}
+                      aria-label={`Edytuj ${field === "width" ? "szerokość" : "wysokość"} ${selectedFront ? "frontu " : ""}na rysunku`}
                       onClick={() => setDimension(field)}
                     >
-                      {formatMm(object.params[field])}
+                      {formatMm(
+                        selectedFront
+                          ? selectedFront.bounds[field]
+                          : object.params[field],
+                      )}
                       <span>mm</span>
                       <span className="studio-edit-mark">✎</span>
                     </button>
@@ -644,10 +773,22 @@ export function FrontCanvas({
                 key={handle}
                 role="button"
                 tabIndex={0}
-                aria-label={t.handles[handle]}
+                aria-label={
+                  selectedFront
+                    ? `Front: ${t.handles[handle]}`
+                    : t.handles[handle]
+                }
+                data-front-handle={selectedFront ? handle : undefined}
                 data-handle={handle}
                 style={{ cursor: `${handle}-resize` }}
-                onPointerDown={(e) => begin(e, object, handle)}
+                onPointerDown={(e) =>
+                  selectedFront
+                    ? begin(e, object, "front", undefined, {
+                        resolved: selectedFront,
+                        handle,
+                      })
+                    : begin(e, object, handle)
+                }
               >
                 <rect
                   className="studio-handle-hit"

@@ -31,6 +31,8 @@ export interface Motion {
   direction: 1 | -1;
   partIds: string[];
   approximate: true;
+  axis?: "x" | "y";
+  conceptual?: true;
 }
 export interface MountedPrimitive extends Primitive {
   motionId?: string;

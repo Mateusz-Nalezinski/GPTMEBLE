@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type {
   InteriorModule,
   ResolvedCabinetLayout,
@@ -27,14 +28,23 @@ export function CabinetModules({
   onAdd: (kind: InteriorModule["kind"]) => void;
   onSelect: (s: InteriorSelection) => void;
   onBack: () => void;
-  onAddFront: (target: string, kind: "single" | "double") => void;
+  onAddFront: (target: string | string[], kind: "single" | "double") => void;
   frontLayer: boolean;
   onLayer: (front: boolean) => void;
 }) {
+  const [picked, setPicked] = useState<{ cabinetId: string; ids: string[] }>({
+    cabinetId: "",
+    ids: [],
+  });
+  const ids =
+    picked.cabinetId === workspace.layout.cabinetId
+      ? picked.ids.filter((id) => workspace.spaces.some((s) => s.id === id))
+      : [];
   const space =
     selection?.kind === "space"
       ? workspace.spaces.find((s) => s.id === selection.id)
       : undefined;
+  const targets = ids.length ? ids : space ? [space.id] : [];
   return (
     <>
       <button className="studio-back" onClick={onBack}>
@@ -57,8 +67,8 @@ export function CabinetModules({
         {frontLayer ? (
           <>
             <button
-              onClick={() => space && onAddFront(space.id, "single")}
-              disabled={!space || Boolean(unavailable)}
+              onClick={() => targets.length && onAddFront(targets, "single")}
+              disabled={!targets.length || Boolean(unavailable)}
               aria-label="Dodaj drzwi pojedyncze"
             >
               <span>▯</span>
@@ -66,8 +76,8 @@ export function CabinetModules({
               <b>+</b>
             </button>
             <button
-              onClick={() => space && onAddFront(space.id, "double")}
-              disabled={!space || Boolean(unavailable)}
+              onClick={() => targets.length && onAddFront(targets, "double")}
+              disabled={!targets.length || Boolean(unavailable)}
               aria-label="Dodaj drzwi podwójne"
             >
               <span>▯▯</span>
@@ -130,6 +140,40 @@ export function CabinetModules({
           ))}
         </select>
       </label>
+      {frontLayer && !unavailable && (
+        <details className="studio-more studio-front-coverage">
+          <summary>Jeden front na kilka pól ({ids.length})</summary>
+          <p>
+            Wskaż pola tworzące prostokąt. Półki i przegrody pozostaną pod
+            wspólnym frontem.
+          </p>
+          {workspace.spaces.map((s, i) => (
+            <label key={s.id}>
+              <input
+                type="checkbox"
+                aria-label={`Zakryj przestrzeń ${i + 1}`}
+                checked={ids.includes(s.id)}
+                onChange={(e) =>
+                  setPicked({
+                    cabinetId: workspace.layout.cabinetId,
+                    ids: e.target.checked
+                      ? [...ids, s.id]
+                      : ids.filter((id) => id !== s.id),
+                  })
+                }
+              />
+              Przestrzeń {i + 1} · {formatMm(s.width)} × {formatMm(s.height)} mm
+            </label>
+          ))}
+          <button
+            onClick={() =>
+              setPicked({ cabinetId: workspace.layout.cabinetId, ids: [] })
+            }
+          >
+            Wyczyść wybór pól
+          </button>
+        </details>
+      )}
       <p className="studio-module-hint" role="status">
         {unavailable ||
           (space

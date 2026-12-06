@@ -1,5 +1,7 @@
 # GPTMEBLE · v0.1.0-alpha
 
+Aktualne rozszerzenie: [wspólne i niestandardowe fronty, wpust, klapy góra/dół](docs/STUDIO_CUSTOM_FRONTS.md). Jawny frontVersion2, jeden Cabinet i wspólne komendy. Niepotwierdzone okucia pozostają wymaganiami.
+
 Aktualna kontynuacja: [drzwi przestrzeni w Studio](docs/STUDIO_DOORS.md). Zakładki Wnętrze/Fronty, pojedyncze/podwójne drzwi, kierunek, materiał, istniejące zawiasy i uchwyt, ruch oraz wspólne rysunki. Nieznane mocowania pozostają jawne.
 
 

@@ -20,7 +20,10 @@ async function add(page: Page, whole = false) {
       exact: true,
     })
     .click();
-  await expect(panel(page)).toHaveAttribute("data-door-ready", "true");
+  // Lazy catalogue chunks can take more than5 s on Windows/SwiftShader cold starts.
+  await expect(panel(page)).toHaveAttribute("data-door-ready", "true", {
+    timeout: 15000,
+  });
 }
 async function result(page: Page) {
   return page.evaluate(async () => {
@@ -308,7 +311,10 @@ test("phone offers doors and material editing without horizontal overflow", asyn
   await page
     .getByRole("combobox", { name: "Materiał frontów", exact: true })
     .selectOption("white");
-  await expect(panel(page)).toHaveAttribute("data-door-ready", "true");
+  // Lazy catalogue chunks can take more than5 s on Windows/SwiftShader cold starts.
+  await expect(panel(page)).toHaveAttribute("data-door-ready", "true", {
+    timeout: 15000,
+  });
   expect(
     (await result(page)).parts.find((p) => p.role === "door")?.materialId,
   ).toBe("white");

@@ -1,5 +1,7 @@
 # Produkt i architektura
 
+Aktualne rozszerzenie: [wspólne i niestandardowe fronty, wpust, klapy góra/dół](STUDIO_CUSTOM_FRONTS.md). Jawny frontVersion2, jeden Cabinet i wspólne komendy. Niepotwierdzone okucia pozostają wymaganiami.
+
 Drzwi przestrzeni: [STUDIO_DOORS.md](STUDIO_DOORS.md). Jawny layout3 dodaje niezależną nakładkę frontów. Adapter części/podpór/ustawień wykorzystuje dotychczasowy resolver zawiasów, technologię i jeden generator Cabinet; rysunki łączą operacje frontów i mocowań wnętrza.
 
 
