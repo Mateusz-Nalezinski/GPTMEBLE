@@ -101,7 +101,40 @@ export class ProjectApi {
     };
   }
 
-  execute(input: unknown): ApiResult<Project | null> {
+  /** Shared prepare path: previews never publish a snapshot or touch history/storage. */
+  private prepare(mutations: Mutation[]): Validation<Project> {
+    let draft = structuredClone(this.project);
+    try {
+      for (const mutation of mutations) draft = this.apply(draft, mutation);
+    } catch (error) {
+      return this.fail(
+        error instanceof Error ? error.message : "Błąd komendy.",
+      );
+    }
+    return validateSupportedProject(draft);
+  }
+  preview(input: unknown): ApiResult<Project> {
+    const parsed = commandSchema.safeParse(input);
+    if (!parsed.success)
+      return {
+        ok: false,
+        errors: schemaDiagnostics(parsed.error),
+        warnings: [],
+      };
+    const cmd = parsed.data;
+    if (cmd.op === "undo" || cmd.op === "redo" || cmd.op === "set_door_angle")
+      return this.fail("Ta operacja nie tworzy podglądu projektu.");
+    const result = this.prepare(cmd.op === "batch" ? cmd.payload : [cmd]);
+    return result.ok
+      ? this.success(freeze(result.data), result.warnings)
+      : result;
+  }
+  execute(
+    input: unknown,
+    options?: { expectedRevision: number },
+  ): ApiResult<Project | null> {
+    if (options && options.expectedRevision !== this.revision)
+      return this.fail("Projekt zmienił się podczas edycji. Spróbuj ponownie.");
     const parsed = commandSchema.safeParse(input);
     if (!parsed.success)
       return {
@@ -130,16 +163,7 @@ export class ProjectApi {
       this.notify();
       return this.success(structuredClone(this.project));
     }
-    let draft = structuredClone(this.project);
-    try {
-      for (const mutation of cmd.op === "batch" ? cmd.payload : [cmd])
-        draft = this.apply(draft, mutation);
-    } catch (error) {
-      return this.fail(
-        error instanceof Error ? error.message : "Błąd komendy.",
-      );
-    }
-    const result = validateSupportedProject(draft);
+    const result = this.prepare(cmd.op === "batch" ? cmd.payload : [cmd]);
     if (!result.ok) return result;
     this.past.push(this.project);
     if (this.past.length > 100) this.past.shift();

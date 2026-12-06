@@ -118,6 +118,43 @@ export function createModel(
     hinges,
     meshes,
     partMeshes,
+    /** Fast path for the simple carcass studio: retain meshes, geometry and materials. */
+    updateProject(next: Project) {
+      const nextParts = generateParts(next);
+      if (
+        useInstances ||
+        hinges.length ||
+        nextParts.some((p) => p.hinge) ||
+        nextParts.length !== partMeshes.size ||
+        next.objects.length !== objects.size ||
+        next.materials.length !== materials.size ||
+        next.objects.some((o) => !objects.has(o.id)) ||
+        next.materials.some((m) => !materials.has(m.id)) ||
+        nextParts.some(
+          (p) => !partMeshes.has(p.id) || !materials.has(p.materialId),
+        )
+      )
+        return false;
+      next.materials.forEach((m) => materials.get(m.id)!.color.set(m.color));
+      next.objects.forEach((o) => {
+        const group = objects.get(o.id)!;
+        group.position.fromArray(o.position);
+        group.rotation.y = THREE.MathUtils.degToRad(o.rotationYDeg);
+      });
+      nextParts.forEach((p) => {
+        const mesh = partMeshes.get(p.id)!;
+        mesh.scale.fromArray(p.size);
+        mesh.position.set(
+          p.position[0] + p.size[0] / 2,
+          p.position[1] + p.size[1] / 2,
+          p.position[2] + p.size[2] / 2,
+        );
+        mesh.material = materials.get(p.materialId)!;
+      });
+      root.name = next.name;
+      root.updateMatrixWorld(true);
+      return true;
+    },
     setAngles(angles: Record<string, number>) {
       for (const hinge of hinges)
         hinge.pivot.rotation.y =

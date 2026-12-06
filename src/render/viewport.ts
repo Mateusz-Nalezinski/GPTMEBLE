@@ -18,6 +18,7 @@ export class ViewportController {
   private axes = new THREE.AxesHelper(0.5);
   private resizeObserver: ResizeObserver;
   private selectedId: string | null = null;
+  private selectedObject: THREE.Object3D | null = null;
   private sceneIdentity = "";
   private targetAngles: Record<string, number> = {};
   private currentAngles: Record<string, number> = {};
@@ -28,6 +29,7 @@ export class ViewportController {
   constructor(
     private host: HTMLElement,
     onPick: (id: string, partId: string) => void,
+    private studio = false,
   ) {
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -35,7 +37,7 @@ export class ViewportController {
       powerPreference: "low-power",
     });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.renderer.setClearColor("#edf1ea");
+    this.renderer.setClearColor(studio ? "#f5f7fa" : "#edf1ea");
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.domElement.setAttribute(
       "aria-label",
@@ -47,6 +49,8 @@ export class ViewportController {
     light.position.set(3, 5, 6);
     this.scene.add(light);
     this.scene.add(this.grid, this.axes);
+    this.axes.visible = !studio;
+    if (studio) this.grid.visible = false;
     this.camera.position.set(3.2, 2.5, 4);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = false;
@@ -93,7 +97,18 @@ export class ViewportController {
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    if (this.studio && this.model) this.view();
     this.draw();
+  }
+  private publishBounds() {
+    if (this.studio && this.model) {
+      const size = new THREE.Box3()
+        .setFromObject(this.model.root)
+        .getSize(new THREE.Vector3());
+      this.host.dataset.modelSize = JSON.stringify(
+        size.toArray().map((n) => Math.round(n * 1e6) / 1000),
+      );
+    }
   }
   draw = () => {
     if (!this.disposed) {
@@ -105,6 +120,12 @@ export class ViewportController {
     this.project = project;
     this.equipment?.dispose();
     this.equipment = null;
+    if (this.studio && this.model?.updateProject(project)) {
+      this.select(this.selectedId);
+      this.publishBounds();
+      this.draw();
+      return;
+    }
     const first = !this.model;
     const identity = `${project.id}:${project.objects.map((o) => o.id).join("|")}`;
     const refit = !this.model || identity !== this.sceneIdentity;
@@ -117,6 +138,7 @@ export class ViewportController {
     this.scene.add(this.model.root);
     this.model.setAngles(this.currentAngles);
     this.select(this.selectedId);
+    this.publishBounds();
     if (refit) this.view(first ? "iso" : undefined);
     else this.draw();
   }
@@ -138,16 +160,29 @@ export class ViewportController {
       .map((r) => r.cabinetId);
   }
   select(id: string | null) {
+    const group = id ? this.model?.objects.get(id) : null;
+    if (
+      this.helper &&
+      id === this.selectedId &&
+      group === this.selectedObject
+    ) {
+      this.helper.update();
+      this.draw();
+      return;
+    }
     this.selectedId = id;
+    this.selectedObject = group ?? null;
     if (this.helper) {
       this.scene.remove(this.helper);
       this.helper.geometry.dispose();
       (this.helper.material as THREE.Material).dispose();
       this.helper = null;
     }
-    const group = id ? this.model?.objects.get(id) : null;
     if (group) {
-      this.helper = new THREE.BoxHelper(group, "#288271");
+      this.helper = new THREE.BoxHelper(
+        group,
+        this.studio ? "#1d4ed8" : "#288271",
+      );
       (this.helper.material as THREE.Material).depthTest = false;
       this.helper.renderOrder = 2;
       this.scene.add(this.helper);
