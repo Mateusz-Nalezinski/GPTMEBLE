@@ -1383,113 +1383,50 @@
               "$ref": "#/$defs/__schema50"
             },
             "modules": {
-              "maxItems": 100,
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/__schema57"
-              }
+              "$ref": "#/$defs/__schema57"
             },
             "mounting": {
-              "default": {
-                "policy": "fixed-joints@1",
-                "catalogueVersion": "2.1.0",
-                "system": "auto",
-                "confirmat": {
-                  "mode": "auto"
-                },
-                "dowel": {
-                  "mode": "auto"
-                },
-                "drilling": {}
-              },
-              "type": "object",
-              "properties": {
-                "policy": {
-                  "default": "fixed-joints@1",
-                  "type": "string",
-                  "const": "fixed-joints@1"
-                },
-                "catalogueVersion": {
-                  "default": "2.1.0",
-                  "type": "string",
-                  "const": "2.1.0"
-                },
-                "system": {
-                  "default": "auto",
-                  "type": "string",
-                  "enum": [
-                    "auto",
-                    "confirmat",
-                    "dowel",
-                    "confirmat-dowel",
-                    "none"
-                  ]
-                },
-                "confirmat": {
-                  "default": {
-                    "mode": "auto"
-                  },
-                  "$ref": "#/$defs/__schema39"
-                },
-                "dowel": {
-                  "default": {
-                    "mode": "auto"
-                  },
-                  "$ref": "#/$defs/__schema39"
-                },
-                "drilling": {
-                  "default": {},
-                  "type": "object",
-                  "properties": {
-                    "confirmatClearance": {
-                      "$ref": "#/$defs/__schema58"
-                    },
-                    "confirmatPilotDiameter": {
-                      "$ref": "#/$defs/__schema58"
-                    },
-                    "confirmatPilotDepth": {
-                      "$ref": "#/$defs/__schema58"
-                    },
-                    "headSeatDepth": {
-                      "$ref": "#/$defs/__schema58"
-                    },
-                    "headSeatAngle": {
-                      "type": "number",
-                      "exclusiveMinimum": 0,
-                      "maximum": 180
-                    },
-                    "dowelDiameter": {
-                      "$ref": "#/$defs/__schema58"
-                    },
-                    "dowelHostDepth": {
-                      "$ref": "#/$defs/__schema58"
-                    },
-                    "dowelHostInsertion": {
-                      "$ref": "#/$defs/__schema58"
-                    },
-                    "dowelEdgeDepth": {
-                      "$ref": "#/$defs/__schema58"
-                    },
-                    "tolerance": {
-                      "type": "number",
-                      "minimum": 0,
-                      "maximum": 5
-                    },
-                    "minimumEdge": {
-                      "type": "number",
-                      "minimum": 0,
-                      "maximum": 100
-                    },
-                    "minimumRemaining": {
-                      "type": "number",
-                      "minimum": 0,
-                      "maximum": 100
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              },
-              "additionalProperties": false
+              "$ref": "#/$defs/__schema59"
+            }
+          },
+          "required": [
+            "layoutVersion",
+            "cabinetId",
+            "modules"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "layoutVersion": {
+              "type": "number",
+              "const": 3
+            },
+            "cabinetId": {
+              "$ref": "#/$defs/__schema49"
+            },
+            "nextId": {
+              "$ref": "#/$defs/__schema50"
+            },
+            "modules": {
+              "$ref": "#/$defs/__schema57"
+            },
+            "mounting": {
+              "$ref": "#/$defs/__schema59"
+            },
+            "frontPolicy": {
+              "default": "section-doors@1",
+              "type": "string",
+              "const": "section-doors@1"
+            },
+            "fronts": {
+              "default": [],
+              "maxItems": 25,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema61"
+              }
             }
           },
           "required": [
@@ -1606,6 +1543,13 @@
       "maximum": 99
     },
     "__schema57": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema58"
+      }
+    },
+    "__schema58": {
       "type": "object",
       "properties": {
         "id": {
@@ -1653,10 +1597,183 @@
       ],
       "additionalProperties": false
     },
-    "__schema58": {
+    "__schema59": {
+      "default": {
+        "policy": "fixed-joints@1",
+        "catalogueVersion": "2.1.0",
+        "system": "auto",
+        "confirmat": {
+          "mode": "auto"
+        },
+        "dowel": {
+          "mode": "auto"
+        },
+        "drilling": {}
+      },
+      "type": "object",
+      "properties": {
+        "policy": {
+          "default": "fixed-joints@1",
+          "type": "string",
+          "const": "fixed-joints@1"
+        },
+        "catalogueVersion": {
+          "default": "2.1.0",
+          "type": "string",
+          "const": "2.1.0"
+        },
+        "system": {
+          "default": "auto",
+          "type": "string",
+          "enum": [
+            "auto",
+            "confirmat",
+            "dowel",
+            "confirmat-dowel",
+            "none"
+          ]
+        },
+        "confirmat": {
+          "default": {
+            "mode": "auto"
+          },
+          "$ref": "#/$defs/__schema39"
+        },
+        "dowel": {
+          "default": {
+            "mode": "auto"
+          },
+          "$ref": "#/$defs/__schema39"
+        },
+        "drilling": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "confirmatClearance": {
+              "$ref": "#/$defs/__schema60"
+            },
+            "confirmatPilotDiameter": {
+              "$ref": "#/$defs/__schema60"
+            },
+            "confirmatPilotDepth": {
+              "$ref": "#/$defs/__schema60"
+            },
+            "headSeatDepth": {
+              "$ref": "#/$defs/__schema60"
+            },
+            "headSeatAngle": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 180
+            },
+            "dowelDiameter": {
+              "$ref": "#/$defs/__schema60"
+            },
+            "dowelHostDepth": {
+              "$ref": "#/$defs/__schema60"
+            },
+            "dowelHostInsertion": {
+              "$ref": "#/$defs/__schema60"
+            },
+            "dowelEdgeDepth": {
+              "$ref": "#/$defs/__schema60"
+            },
+            "tolerance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "minimumEdge": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "minimumRemaining": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema60": {
       "type": "number",
       "exclusiveMinimum": 0,
       "maximum": 200
+    },
+    "__schema61": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,85}$"
+        },
+        "kind": {
+          "default": "single",
+          "type": "string",
+          "enum": [
+            "single",
+            "double"
+          ]
+        },
+        "hand": {
+          "default": "auto",
+          "type": "string",
+          "enum": [
+            "auto",
+            "left",
+            "right"
+          ]
+        },
+        "gap": {
+          "default": 3,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "materialId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+        },
+        "opening": {
+          "default": "handle",
+          "type": "string",
+          "enum": [
+            "handle",
+            "edge"
+          ]
+        },
+        "hinges": {
+          "default": {
+            "mode": "auto"
+          },
+          "$ref": "#/$defs/__schema39"
+        },
+        "handle": {
+          "default": {
+            "mode": "auto"
+          },
+          "$ref": "#/$defs/__schema39"
+        },
+        "hingeCount": {
+          "default": 2,
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6
+        }
+      },
+      "required": [
+        "id",
+        "target"
+      ],
+      "additionalProperties": false
     }
   }
 }

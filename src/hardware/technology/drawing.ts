@@ -190,7 +190,10 @@ export function drawingViewPoint(
   return [view.mirrorU ? view.span[0] - uv[0] : uv[0], uv[1]];
 }
 /** Own code-generated SVG. Escapes every external string; never embeds HTML/assets/scripts. */
-export function renderSheetSvg(input: SheetDrawing): string {
+export function renderSheetSvg(
+  input: SheetDrawing,
+  options: { callouts?: boolean } = {},
+): string {
   const d = drawingSchema.parse(input);
   if (d.operations.length > limits.svgOperations)
     throw new Error(
@@ -241,7 +244,7 @@ export function renderSheetSvg(input: SheetDrawing): string {
       col = main ? index : index - 2,
       x = main ? 60 + index * 540 : 36 + col * 270,
       y = main ? top : top + viewHeight + 62;
-    const maxW = main ? 430 : 220,
+    const maxW = main ? (options.callouts ? 260 : 430) : 220,
       maxH = main ? viewHeight - 40 : 72,
       scale = Math.min(maxW / view.span[0], maxH / view.span[1]),
       w = view.span[0] * scale,
@@ -278,6 +281,13 @@ export function renderSheetSvg(input: SheetDrawing): string {
             .join("; "),
         "small",
       );
+    const callouts: {
+      x: number;
+      y: number;
+      number: number;
+      uv: [number, number];
+      operation: SheetDrawing["operations"][number];
+    }[] = [];
     for (const [i, o] of d.operations.entries()) {
       if (o.face !== view.face) continue;
       const uv = valueOf(o.uv);
@@ -313,19 +323,49 @@ export function renderSheetSvg(input: SheetDrawing): string {
         line(px - 4, py, px + 4, py, "unknown");
         line(px, py - 4, px, py + 4, "unknown");
       }
-      text(
-        px + 6,
-        py - 5,
-        `${i + 1}: ${o.kind} Ø${factLabel(o.diameter)} /${o.through ? "przelot" : factLabel(o.depth)}`,
-        "small",
-      );
-      if (main) {
+      if (main && options.callouts) {
+        callouts.push({ x: px, y: py, number: i + 1, uv, operation: o });
+      } else
+        text(
+          px + 6,
+          py - 5,
+          `${i + 1}: ${o.kind} Ø${factLabel(o.diameter)} /${o.through ? "przelot" : factLabel(o.depth)}`,
+          "small",
+        );
+      if (main && !options.callouts) {
         const zero = pos([0, 0]);
         line(px, py, px, zero[1]);
         line(px, py, zero[0], py);
         text((px + zero[0]) / 2, zero[1] - 3, fmt(uv[0]), "small");
         text(zero[0] + 3, (py + zero[1]) / 2, fmt(uv[1]), "small");
       }
+    }
+    if (callouts.length) {
+      const sorted = callouts.sort((a, b) => a.y - b.y || a.number - b.number);
+      sorted.slice(0, 12).forEach((c, i) => {
+        const labelX = x + maxW + 12,
+          labelY = y + 10 + i * 26;
+        line(c.x, c.y, labelX - 4, labelY - 4);
+        text(
+          labelX,
+          labelY,
+          `${c.number}: U=${fmt(c.uv[0])}; V=${fmt(c.uv[1])} mm`,
+          "small",
+        );
+        text(
+          labelX,
+          labelY + 11,
+          `${c.operation.kind} Ø${factLabel(c.operation.diameter)} /${c.operation.through ? "przelot" : factLabel(c.operation.depth)}`,
+          "small",
+        );
+      });
+      if (sorted.length > 12)
+        text(
+          x + maxW + 12,
+          y + 330,
+          "Dalsze oznaczenia: tabela operacji",
+          "small",
+        );
     }
     if (main && d.grainAxis !== "none") {
       const gx = x + w - 18,

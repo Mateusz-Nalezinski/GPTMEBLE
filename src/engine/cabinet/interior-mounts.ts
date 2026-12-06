@@ -69,7 +69,7 @@ export function resolveInteriorMounts(
     project.schemaVersion === 3
       ? project.layouts.find((l) => l.cabinetId === cabinetId)
       : undefined;
-  if (!layout || layout.layoutVersion !== 2)
+  if (!layout || layout.layoutVersion === 1)
     throw Error("Włącz automatyczne mocowania układu v2.");
   const object = project.objects.find((o) => o.id === cabinetId);
   if (!object || object.type !== "cabinet.basic")
@@ -525,6 +525,8 @@ export function resolveInteriorMounts(
     mounts,
     operations: technology.check.operations,
     visual,
+    controls,
+    contacts,
     selections,
     billOfMaterials: [...bill.values()],
     diagnostics,
@@ -592,7 +594,7 @@ export function resolveProjectInteriorMounts(project: Project) {
     results =
       project.schemaVersion === 3
         ? project.layouts
-            .filter((l) => l.layoutVersion === 2)
+            .filter((l) => l.layoutVersion !== 1)
             .map((l) => resolveInteriorMounts(project, l.cabinetId))
         : [];
     if (deeplyFrozen(project)) {

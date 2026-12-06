@@ -123,8 +123,8 @@ export function removeInteriorModule(
 
 export function withAutomaticMounting(
   layout: CabinetLayout,
-): Extract<CabinetLayout, { layoutVersion: 2 }> {
-  return layout.layoutVersion === 2
+): Exclude<CabinetLayout, { layoutVersion: 1 }> {
+  return layout.layoutVersion !== 1
     ? structuredClone(layout)
     : {
         ...structuredClone(layout),

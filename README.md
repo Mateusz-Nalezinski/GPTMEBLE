@@ -1,5 +1,8 @@
 # GPTMEBLE · v0.1.0-alpha
 
+Aktualna kontynuacja: [drzwi przestrzeni w Studio](docs/STUDIO_DOORS.md). Zakładki Wnętrze/Fronty, pojedyncze/podwójne drzwi, kierunek, materiał, istniejące zawiasy i uchwyt, ruch oraz wspólne rysunki. Nieznane mocowania pozostają jawne.
+
+
 Lekki, lokalny konfigurator mebli parametrycznych: **2D-first, 3D-live, AI-ready**.
 Zmieniaj korpus bez znajomości CAD, wpisując wymiary lub przeciągając uchwyty.
 Podgląd 3D korzysta z tych samych formatek i aktualizuje się na żywo. Bez konta,
@@ -14,7 +17,7 @@ pozostają oznaczone; brak kwalifikacji produkcyjnej.
 [Instrukcja, audyt ponownego użycia kodu,
 wyniki testów i ograniczenia Studio P1](docs/STUDIO_P1.md).
 Strategia produktu: [PR #10](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/10).
-Kontynuacja wnętrza została zlecona przez użytkownika. Nie rozwijamy teraz frontów ani AI.
+Kontynuacja wnętrza została zlecona przez użytkownika. Obecne zlecenie obejmuje także drzwi przestrzeni; nie rozwijamy teraz szuflad ani AI.
 
 Aktualny kierunek rozwoju: **jeden uniwersalny generator szafki**. Wdrożony rdzeń P1 zawiera `ResolvedCabinet`, dziedziczenie, wersjonowane profile, stabilne klucze i adapter v1. Szafki podblatowe, wiszące, słupki, komody, regały i szafy są konfiguracjami tego samego generatora. Publiczny format projektów zachowuje zgodność z alfą; wcześniejszy interfejs pozostaje pod `?legacy=1`. Witryny i nowe moduły konstrukcyjne pozostają dalszym etapem. Stoły, krzesła, łóżka i inne kategorie nie są rozwijane.
 

@@ -346,6 +346,24 @@ export class ProjectApi {
       );
     }
   }
+  async resolveSectionDoors(cabinetId: string) {
+    const project = this.project,
+      revision = this.revision;
+    try {
+      const { resolveSectionDoors } =
+        await import("../engine/cabinet/section-doors");
+      return {
+        ok: true as const,
+        revision,
+        data: structuredClone(resolveSectionDoors(project, cabinetId)),
+        warnings: [],
+      };
+    } catch (e) {
+      return this.fail(
+        e instanceof Error ? e.message : "Nie można rozwiązać drzwi.",
+      );
+    }
+  }
   /** Snapshot-bound asynchronous query; does not mutate document/history or guess production data. */
   async resolveInteriorMounts(cabinetId: string) {
     const project = this.project,

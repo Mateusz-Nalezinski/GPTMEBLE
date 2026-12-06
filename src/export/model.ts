@@ -16,18 +16,30 @@ export async function exportModel(
     | undefined;
   try {
     model.setAngles(angles);
-    if (project.schemaVersion !== 1 && project.equipment.length) {
+    if (
+      project.schemaVersion !== 1 &&
+      (project.equipment.length ||
+        (project.schemaVersion === 3 &&
+          project.layouts.some(
+            (l) => l.layoutVersion === 3 && l.fronts.length,
+          )))
+    ) {
       const [{ resolveProjectEquipment }, { createEquipmentLayer }] =
         await Promise.all([
           import("../engine/cabinet/equipment"),
           import("../render/equipment"),
         ]);
-      equipment = createEquipmentLayer(model, resolveProjectEquipment(project));
+      const { resolveProjectSectionDoors } =
+        await import("../engine/cabinet/section-doors");
+      equipment = createEquipmentLayer(model, [
+        ...resolveProjectEquipment(project),
+        ...resolveProjectSectionDoors(project),
+      ]);
       equipment.setAngles(angles);
     }
     if (
       project.schemaVersion === 3 &&
-      project.layouts.some((l) => l.layoutVersion === 2)
+      project.layouts.some((l) => l.layoutVersion !== 1)
     ) {
       const [{ resolveProjectInteriorMounts }, { createInteriorMountLayer }] =
         await Promise.all([

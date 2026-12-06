@@ -158,11 +158,14 @@ export class ViewportController {
     else this.draw();
   }
   async loadEquipment(project: Project) {
+    const hasDoors =
+      project.schemaVersion === 3 &&
+      project.layouts.some((l) => l.layoutVersion === 3 && l.fronts.length);
     const hasEquipment =
-      project.schemaVersion !== 1 && project.equipment.length > 0;
+      (project.schemaVersion !== 1 && project.equipment.length > 0) || hasDoors;
     const hasMounts =
       project.schemaVersion === 3 &&
-      project.layouts.some((l) => l.layoutVersion === 2);
+      project.layouts.some((l) => l.layoutVersion !== 1);
     if (!hasEquipment && !hasMounts) return;
     const equipmentModules = hasEquipment
       ? await Promise.all([
@@ -176,12 +179,16 @@ export class ViewportController {
           import("./interior-mounts"),
         ])
       : undefined;
+    const doorModule = hasDoors
+      ? await import("../engine/cabinet/section-doors")
+      : undefined;
     if (this.disposed || this.project !== project || !this.model) return;
     this.equipment?.dispose();
     this.interiorMounts?.dispose();
     const results = equipmentModules
-      ? equipmentModules[0].resolveProjectEquipment(project)
+      ? [...equipmentModules[0].resolveProjectEquipment(project)]
       : [];
+    results.push(...(doorModule?.resolveProjectSectionDoors(project) ?? []));
     if (equipmentModules) {
       this.equipment = equipmentModules[1].createEquipmentLayer(
         this.model,
@@ -199,6 +206,7 @@ export class ViewportController {
       this.host.dataset.mountCount = String(this.interiorMounts.count);
       this.host.dataset.mountXray = String(this.interiorMounts.xrayActive);
     }
+    this.publishDoorBounds();
     this.draw();
     return results
       .filter((r) => r.technology.scene.motions.length > 0)
@@ -289,6 +297,22 @@ export class ViewportController {
       this.frame = requestAnimationFrame(this.animate);
     }
   }
+  private publishDoorBounds() {
+    if (!this.studio || !this.model) return;
+    this.host.dataset.doorBounds = JSON.stringify(
+      Object.fromEntries(
+        [...this.model.partMeshes]
+          .filter(([, m]) => m.name.includes("/fronts/"))
+          .map(([id, mesh]) => {
+            const bounds = new THREE.Box3().setFromObject(mesh);
+            return [
+              id,
+              { min: bounds.min.toArray(), max: bounds.max.toArray() },
+            ];
+          }),
+      ),
+    );
+  }
   private animate = (time: number) => {
     this.frame = 0;
     if (this.disposed) return;
@@ -310,6 +334,7 @@ export class ViewportController {
     }
     this.model?.setAngles(this.currentAngles);
     this.equipment?.setAngles(this.currentAngles);
+    this.publishDoorBounds();
     this.draw();
     if (moving) this.frame = requestAnimationFrame(this.animate);
   };

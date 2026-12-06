@@ -35,6 +35,11 @@ import {
 import { CabinetModules, ModuleProperties } from "./CabinetModules";
 import type { InteriorSelection } from "./InteriorOverlay";
 import { resolveCabinetLayout } from "../../domain/layout";
+import {
+  addSectionDoors,
+  updateSectionDoors,
+  removeSectionDoors,
+} from "../../interaction/section-doors";
 
 const LiveViewport = lazy(() =>
   import("../Viewport").then((m) => ({ default: m.Viewport })),
@@ -42,7 +47,9 @@ const LiveViewport = lazy(() =>
 const MountingPanel = lazy(() =>
   import("./InteriorMounting").then((m) => ({ default: m.InteriorMounting })),
 );
-const noAngles = {};
+const DoorsPanel = lazy(() =>
+  import("./SectionDoors").then((m) => ({ default: m.SectionDoors })),
+);
 const errorText = (r: ApiResult<unknown>) =>
   r.ok
     ? ""
@@ -115,6 +122,7 @@ export function Studio({
   const [modal, setModal] = useState<"new" | "open" | null>(null),
     [imported, setImported] = useState<Project | null>(null);
   const [mountXray, setMountXray] = useState(false);
+  const [frontLayer, setFrontLayer] = useState(false);
   const [expanded, setExpanded] = useState(false),
     [mobileView, setMobileView] = useState("2d"),
     [fitVersion, setFitVersion] = useState(0);
@@ -148,6 +156,10 @@ export function Studio({
   const selectedModule =
     interiorSelection?.kind === "module"
       ? workspace?.modules.find((m) => m.definition.id === interiorSelection.id)
+      : undefined;
+  const selectedFront =
+    interiorSelection?.kind === "front"
+      ? workspace?.fronts.find((f) => f.definition.id === interiorSelection.id)
       : undefined;
   const openCabinet = (id: string) => {
     if (
@@ -412,7 +424,33 @@ export function Studio({
                 !project.layouts.some((l) => l.cabinetId === opened)
               }
               onBack={backToProject}
-              onSelect={setInteriorSelection}
+              frontLayer={frontLayer}
+              onLayer={(front) => {
+                setFrontLayer(front);
+                if (
+                  (front && interiorSelection?.kind === "module") ||
+                  (!front && interiorSelection?.kind === "front")
+                )
+                  setInteriorSelection(null);
+              }}
+              onAddFront={(target, kind) => {
+                try {
+                  const added = addSectionDoors(
+                    api.getSnapshot().project,
+                    opened,
+                    target,
+                    kind,
+                  );
+                  if (run(added.command))
+                    setInteriorSelection({ kind: "front", id: added.frontId });
+                } catch (e) {
+                  setMessage(e instanceof Error ? e.message : t.invalid);
+                }
+              }}
+              onSelect={(s) => {
+                setInteriorSelection(s);
+                if (s?.kind === "module") setFrontLayer(false);
+              }}
               onAdd={(kind) => {
                 if (interiorSelection?.kind !== "space") return;
                 try {
@@ -542,9 +580,27 @@ export function Studio({
             fitVersion={fitVersion}
             onOpen={openCabinet}
             workspace={!unavailable ? workspace : undefined}
+            frontLayer={frontLayer}
             interiorSelection={interiorSelection}
             onInteriorSelect={setInteriorSelection}
             onInteriorKey={(key, shift) => {
+              if (
+                opened &&
+                selectedFront &&
+                (key === "Delete" || key === "Backspace")
+              ) {
+                if (
+                  runInterior(() =>
+                    removeSectionDoors(
+                      api.getSnapshot().project,
+                      opened,
+                      selectedFront.definition.id,
+                    ),
+                  )
+                )
+                  setInteriorSelection(null);
+                return;
+              }
               if (!opened || !selectedModule) return;
               if (key === "Delete" || key === "Backspace") {
                 removeModule();
@@ -582,7 +638,9 @@ export function Studio({
             <span>↖</span>
             <p>
               {opened
-                ? "Kliknij przestrzeń i dodaj półkę lub przegrodę. Przeciągnij moduł, aby zmienić jego położenie."
+                ? frontLayer
+                  ? "Wybierz przestrzeń i dodaj drzwi. Kreskowane linie wskazują stronę zawiasów."
+                  : "Kliknij przestrzeń i dodaj półkę lub przegrodę. Przeciągnij moduł, aby zmienić jego położenie."
                 : t.hint}
             </p>
             <span className="studio-mm-badge">mm</span>
@@ -617,17 +675,23 @@ export function Studio({
                   project={visibleProject}
                   mountXray={Boolean(opened) && mountXray}
                   selected={selected?.id ?? null}
-                  angles={noAngles}
+                  angles={snapshot.doorAngles}
                   onPick={(id, partId) => {
                     if (opened && workspace) {
+                      const front = workspace.fronts.find((f) =>
+                        f.panels.some((p) => p.id === partId),
+                      );
                       const module = workspace.modules.find(
                         (m) => m.partId === partId,
                       );
                       setInteriorSelection(
-                        module
-                          ? { kind: "module", id: module.definition.id }
-                          : null,
+                        front
+                          ? { kind: "front", id: front.definition.id }
+                          : module
+                            ? { kind: "module", id: module.definition.id }
+                            : null,
                       );
+                      if (front) setFrontLayer(true);
                     } else openCabinet(id);
                     setSelection(id);
                   }}
@@ -638,7 +702,45 @@ export function Studio({
             <p>{t.previewHint}</p>
           </section>
           <section className="studio-properties" aria-label={t.properties}>
-            {selectedModule && workspace ? (
+            {selectedFront && opened ? (
+              <Suspense fallback={<p>Wczytywanie drzwi…</p>}>
+                <DoorsPanel
+                  key={`${opened}/${selectedFront.definition.id}`}
+                  project={active}
+                  cabinetId={opened}
+                  front={selectedFront}
+                  angle={snapshot.doorAngles[opened] ?? 0}
+                  onAngle={(angle) =>
+                    run({
+                      op: "set_door_angle",
+                      payload: { id: opened, angle },
+                    })
+                  }
+                  onUpdate={(patch) =>
+                    runInterior(() =>
+                      updateSectionDoors(
+                        api.getSnapshot().project,
+                        opened,
+                        selectedFront.definition.id,
+                        patch,
+                      ),
+                    )
+                  }
+                  onRemove={() => {
+                    if (
+                      runInterior(() =>
+                        removeSectionDoors(
+                          api.getSnapshot().project,
+                          opened,
+                          selectedFront.definition.id,
+                        ),
+                      )
+                    )
+                      setInteriorSelection(null);
+                  }}
+                />
+              </Suspense>
+            ) : selectedModule && workspace ? (
               <ModuleProperties
                 module={selectedModule}
                 workspace={workspace}

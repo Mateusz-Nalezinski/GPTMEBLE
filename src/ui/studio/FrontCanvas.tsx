@@ -63,6 +63,7 @@ export function FrontCanvas({
   fitVersion = 0,
   onOpen,
   workspace,
+  frontLayer = false,
   interiorSelection = null,
   onInteriorSelect,
   onInteriorKey,
@@ -76,6 +77,7 @@ export function FrontCanvas({
   fitVersion?: number;
   onOpen?: (id: string) => void;
   workspace?: ResolvedCabinetLayout;
+  frontLayer?: boolean;
   interiorSelection?: InteriorSelection;
   onInteriorSelect?: (selection: InteriorSelection) => void;
   onInteriorKey?: (key: string, shift: boolean) => void;
@@ -498,7 +500,9 @@ export function FrontCanvas({
               />
             )}
             {projection.parts
-              .filter((p) => p.objectId === o.id)
+              .filter(
+                (p) => p.objectId === o.id && (!workspace || p.role !== "door"),
+              )
               .map((p) => (
                 <rect
                   key={p.id}
@@ -521,6 +525,8 @@ export function FrontCanvas({
         {workspace && object && frontEditable(object) && onInteriorSelect && (
           <InteriorOverlay
             workspace={workspace}
+            frontLayer={frontLayer}
+            materials={project.materials}
             origin={object.position}
             view={view}
             selection={interiorSelection}

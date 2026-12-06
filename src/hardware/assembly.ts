@@ -235,10 +235,15 @@ export function resolveHardware(
       if (p.family !== "hinge.cup")
         throw new Error("Intencja zawiasu wymaga rodziny hinge.cup.");
       const door = part(intent.doorId, "door"),
-        side = part(
-          intent.sideId,
+        side = part(intent.sideId);
+      if (
+        side.plane !== "yz" ||
+        ![
           intent.hand === "left" ? "side-left" : "side-right",
-        );
+          "partition",
+        ].includes(side.role)
+      )
+        throw Error("Zawias wymaga właściwego boku lub pionowej przegrody.");
       if (motions.some((m) => m.partIds.includes(door.id)))
         throw new Error("Front ma już przypisaną mechanikę.");
       const {

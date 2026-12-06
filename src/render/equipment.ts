@@ -43,7 +43,11 @@ export function createEquipmentLayer(
       return { v, mesh };
     });
     const fronts = result.parts
-      .filter((p) => p.role === "door")
+      .filter(
+        (p) =>
+          p.role === "door" &&
+          scene.motions.some((m) => m.partIds.includes(p.id)),
+      )
       .map((part) => {
         const mesh = model.partMeshes.get(part.id)!;
         // Remove the v1 display pivot; resolved multi-link surrogate supplies the whole frame.

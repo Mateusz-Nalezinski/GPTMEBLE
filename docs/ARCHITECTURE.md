@@ -1,5 +1,8 @@
 # Produkt i architektura
 
+Drzwi przestrzeni: [STUDIO_DOORS.md](STUDIO_DOORS.md). Jawny layout3 dodaje niezależną nakładkę frontów. Adapter części/podpór/ustawień wykorzystuje dotychczasowy resolver zawiasów, technologię i jeden generator Cabinet; rysunki łączą operacje frontów i mocowań wnętrza.
+
+
 Mocowania wnętrza: [INTERIOR_MOUNTING.md](INTERIOR_MOUNTING.md). Nowy resolver
 styku płyt zasila wspólny `technology/paired-mount`, używany także przez dawny
 joint. Operacje i nominalne bryły pochodzą z jednego montażu; SVG i Three są

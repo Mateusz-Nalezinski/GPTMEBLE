@@ -1,0 +1,292 @@
+import type { Project } from "../../domain/schema";
+import { resolveCabinetLayout } from "../../domain/layout";
+import {
+  resolveDoorSettings,
+  cabinetEquipmentSchema,
+} from "../../domain/equipment";
+import { generateParts, transformPoint } from "../index";
+import {
+  resolveCabinetEquipment,
+  coreEquipmentCatalogue,
+  deeplyFrozen,
+} from "./equipment";
+import { resolveInteriorMounts } from "./interior-mounts";
+import { freezeDeep } from "./model";
+import { buildSheetDrawing } from "../../hardware/technology/drawing";
+import { inspectTechnologyCollisions } from "../../hardware/technology/validate";
+import { inspectMotionRange, poseAssembly } from "../../hardware/motion";
+import { rotateY, boxBounds, type Bounds } from "../../hardware/math";
+import type { Collider } from "../../hardware/collision";
+import { valueOf } from "../../hardware/schema";
+import { CABINET_CORE_POLICY } from "../../domain/construction-policy";
+import { technologyBounds } from "../../hardware/technology/validate";
+
+/** Adapter of compartment intent into the existing hinge/handle resolver and technology.
+ * Parts come from the single Cabinet generator. No catalogue values are invented here. */
+export function resolveSectionDoors(project: Project, cabinetId: string) {
+  const layout =
+    project.schemaVersion === 3
+      ? project.layouts.find((l) => l.cabinetId === cabinetId)
+      : undefined;
+  const object = project.objects.find((o) => o.id === cabinetId);
+  if (
+    !layout ||
+    layout.layoutVersion !== 3 ||
+    !object ||
+    object.type !== "cabinet.basic"
+  )
+    throw Error("Korpus nie ma jawnego układu drzwi przestrzeni.");
+  const resolved = resolveCabinetLayout(object.params, layout);
+  const parts = generateParts(project).filter((p) => p.objectId === cabinetId);
+  const doors = new Map<
+    string,
+    { hand: "left" | "right"; sideId?: string; key: string }
+  >();
+  const overrides = resolved.fronts.flatMap((f) =>
+    f.panels.map((panel) => {
+      const edge =
+        panel.hand === "left" ? f.space.x : f.space.x + f.space.width;
+      const sides = parts.filter(
+        (p) =>
+          p.plane === "yz" &&
+          Math.abs(
+            (panel.hand === "left"
+              ? p.position[0] + p.thickness
+              : p.position[0]) - edge,
+          ) < 1e-6 &&
+          p.position[1] <= f.space.y + 1e-6 &&
+          p.position[1] + p.height >= f.space.y + f.space.height - 1e-6,
+      );
+      doors.set(panel.id, {
+        hand: panel.hand,
+        sideId: sides.length === 1 ? sides[0].id : undefined,
+        key: `front-${f.definition.id}-${panel.id.split("/").at(-1)}`,
+      });
+      return {
+        partId: panel.id,
+        hinges: f.definition.hinges,
+        handle:
+          f.definition.opening === "edge"
+            ? { mode: "none" as const }
+            : f.definition.handle,
+        hingeCount: f.definition.hingeCount,
+      };
+    }),
+  );
+  // The old max2 public override schema is unchanged. The internal adapter binds
+  // validated section settings to actual plates, then invokes the shared resolver once.
+  const library = coreEquipmentCatalogue();
+  const equipment = cabinetEquipmentSchema.parse({
+    cabinetId,
+    policy: "cabinet-core@1",
+    catalogueVersion: "2.1.0",
+  });
+  const settings = new Map(
+    overrides.map((o) => [
+      o.partId,
+      resolveDoorSettings({ ...equipment, doorOverrides: [o] }, o.partId),
+    ]),
+  );
+  const base = resolveCabinetEquipment(object, equipment, library, {
+    parts,
+    doors,
+    settings,
+  });
+  const mounting = resolveInteriorMounts(project, cabinetId, library);
+  const operations = [...base.technology.operations, ...mounting.operations];
+  const scene = {
+    ...base.technology.scene,
+    colliders: [...base.technology.scene.colliders, ...mounting.controls],
+    contacts: [...base.technology.scene.contacts, ...mounting.contacts],
+  };
+  const screws = scene.colliders.filter((c) => c.kind === "screw");
+  const ownBoreContacts = operations.flatMap((o) => {
+    const part = parts.find((p) => p.id === o.partId);
+    const hole = part && technologyBounds(part, o);
+    if (!hole) return [];
+    return screws
+      .filter((c) => c.ownerId === o.hardwareId)
+      .flatMap((c) => {
+        const bounds = boxBounds(c.frame, c.size);
+        const region: Bounds = {
+          min: hole.min.map((v, i) =>
+            Math.max(v, bounds.min[i]),
+          ) as Bounds["min"],
+          max: hole.max.map((v, i) =>
+            Math.min(v, bounds.max[i]),
+          ) as Bounds["max"],
+        };
+        return region.min.every((v, i) => v < region.max[i])
+          ? [
+              {
+                a: o.id,
+                b: c.id,
+                region,
+                reason:
+                  "Własny łącznik w przypisanym otworze; nominalny kontakt, bez kwalifikacji pasowania.",
+              },
+            ]
+          : [];
+      });
+  });
+  const process = inspectTechnologyCollisions(
+    parts,
+    operations,
+    screws,
+    ownBoreContacts,
+  );
+  // A connector's own through bore and head seat intentionally share an axis.
+  process.collision.collisions = process.collision.collisions.filter((c) => {
+    const a = operations.find((o) => o.id === c.a),
+      b = operations.find((o) => o.id === c.b);
+    return (
+      !a ||
+      !b ||
+      a.hardwareId !== b.hardwareId ||
+      ![a.kind, b.kind].includes("countersink")
+    );
+  });
+  const staticCollision = poseAssembly(scene, {}).collision;
+  const world = rotateY(object.position, object.rotationYDeg);
+  const external: Collider[] = generateParts(project)
+    .filter((p) => p.objectId !== cabinetId)
+    .map((p) => {
+      const owner = project.objects.find((o) => o.id === p.objectId)!;
+      return {
+        id: p.id,
+        ownerId: p.objectId,
+        kind: "plate",
+        frame: {
+          ...rotateY(transformPoint(p.position, owner), owner.rotationYDeg),
+        },
+        size: p.size,
+        confidence: "exact-box",
+      };
+    });
+  const requirements = base.requirements.filter((r) =>
+    ["hinges", "handle", "fastenings"].includes(r.role),
+  );
+  const diagnostics = [
+    ...base.technology.diagnostics,
+    ...mounting.diagnostics,
+    ...process.check.diagnostics,
+  ];
+  const jointIds = new Set(mounting.operations.map((o) => o.id));
+  const proximity = base.technology.operations.flatMap((doorOp) => {
+    const a = valueOf(doorOp.entry);
+    if (!a) return [];
+    return mounting.operations
+      .filter((o) => o.partId === doorOp.partId)
+      .flatMap((jointOp) => {
+        const b = valueOf(jointOp.entry);
+        if (
+          !b ||
+          Math.hypot(...a.map((v, i) => v - b[i])) >
+            CABINET_CORE_POLICY.boreReviewRadiusMm
+        )
+          return [];
+        return [
+          {
+            id: `${doorOp.id}/${jointOp.id}`,
+            code: "DOOR_JOINT_PROXIMITY",
+            severity: "unknown" as const,
+            message:
+              "Mocowanie drzwi blisko połączenia wnętrza. Promień przeglądu8 mm jest regułą warsztatową; nieznane głębokości i tolerancje nie potwierdzają prześwitu.",
+          },
+        ];
+      });
+  });
+  diagnostics.push(...proximity);
+  const crossConflicts = process.collision.collisions.filter(
+    (c) => c.status !== "intended" && jointIds.has(c.a) !== jointIds.has(c.b),
+  );
+  const combined = {
+    ...base,
+    parts,
+    components: base.components.filter((c) => c.kind === "door"),
+    requirements,
+    technology: {
+      ...base.technology,
+      scene,
+      operations,
+      diagnostics,
+      staticCollision,
+      productionReady: false as const,
+    },
+    mounting,
+    process,
+    external,
+    crossConflicts,
+    proximity,
+    policy: layout.frontPolicy,
+    sources: [
+      ...mounting.sources,
+      {
+        id: "workshop-section-doors-v1",
+        kind: "design",
+        title:
+          "GPTMEBLE section-doors@1 — fronty przestrzeni i rozmieszczenie warsztatowe",
+        url: "https://github.com/Mateusz-Nalezinski/GPTMEBLE/blob/feat/studio-compartment-doors/docs/STUDIO_DOORS.md",
+      },
+    ],
+    drawings: parts.map((p) => {
+      const d = buildSheetDrawing(p, operations, world);
+      const unresolved = requirements.filter(
+        (r) => r.status === "incompatible" || r.status === "unknown",
+      );
+      d.diagnostics.push(
+        ...unresolved.map((r) => ({
+          id: r.id,
+          code: "DOOR_REQUIREMENT",
+          severity: "unknown" as const,
+          message: r.message,
+        })),
+      );
+      const assemblyDiagnostics = [
+        ...mounting.diagnostics.filter((d) => d.severity === "error"),
+        ...proximity,
+      ];
+      d.diagnostics.push(...assemblyDiagnostics);
+      if (unresolved.length || assemblyDiagnostics.length)
+        d.machiningReady = false;
+      return d;
+    }),
+    productionReady: false as const,
+  };
+  freezeDeep(combined);
+  return combined;
+}
+export type SectionDoorResult = ReturnType<typeof resolveSectionDoors>;
+const cache = new WeakMap<Project, SectionDoorResult[]>();
+export function resolveProjectSectionDoors(project: Project) {
+  const cached = cache.get(project);
+  if (cached) return cached;
+  const result =
+    project.schemaVersion === 3
+      ? project.layouts
+          .filter((l) => l.layoutVersion === 3 && l.fronts.length)
+          .map((l) => resolveSectionDoors(project, l.cabinetId))
+      : [];
+  if (deeplyFrozen(project)) {
+    freezeDeep(result);
+    cache.set(project, result);
+  }
+  return result;
+}
+export function inspectSectionDoorMotion(
+  result: SectionDoorResult,
+  doorId: string,
+) {
+  const motion = result.technology.scene.motions.find((m) =>
+    m.partIds.includes(doorId),
+  );
+  if (!motion)
+    throw Error(
+      "Brak dopasowanego zawiasu; ruch koncepcyjny nie jest analizą mechanizmu.",
+    );
+  return inspectMotionRange(
+    result.technology.scene,
+    motion.id,
+    result.external,
+  );
+}

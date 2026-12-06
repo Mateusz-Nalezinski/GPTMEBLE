@@ -1,5 +1,14 @@
 # Instrukcje dla Codexa
 
+## Zlecenie drzwi przestrzeni (2026-12-06)
+
+Użytkownik zaakceptował następny krok: drzwi pojedyncze/podwójne przypisane do
+przestrzeni, kierunek, materiał, istniejący dobór zawiasów/uchwytu i technologia.
+Czytaj docs/STUDIO_DOORS.md. Ten zakres zastępuje wcześniejszy zakaz rozwijania
+drzwi, zachowując zakaz szuflad/AI i brak deklaracji produkcyjnej. Jeden generator,
+jawny layoutVersion3 w projekcie3; układy1/2 i kontrakty v1/v2 bez zmiany semantyki.
+
+
 ## Aktualny priorytet produktu (2026-12-06)
 
 Użytkownik zaakceptował działanie wnętrza i zlecił jego automatyczne mocowania:

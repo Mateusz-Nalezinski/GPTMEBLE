@@ -121,7 +121,7 @@ export function InteriorMounting({
   const [showDiagnostics, setShowDiagnostics] = useState(false);
   useEffect(() => {
     let active = true;
-    if (layout.layoutVersion !== 2) return;
+    if (layout.layoutVersion === 1) return;
     Promise.resolve()
       .then(() =>
         resolveProjectInteriorMounts(project).find(
@@ -163,7 +163,7 @@ export function InteriorMounting({
   );
   const svg =
     drawing && showDrawing && !drawingTooLarge ? renderSheetSvg(drawing) : "";
-  if (layout.layoutVersion !== 2)
+  if (layout.layoutVersion === 1)
     return (
       <section className="studio-mounting" aria-label="Mocowania modułów">
         <h2>Mocowania</h2>

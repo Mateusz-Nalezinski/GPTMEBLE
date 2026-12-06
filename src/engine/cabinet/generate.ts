@@ -64,7 +64,11 @@ export function generateResolvedCabinet(
     generateBack,
     generateFronts,
   ])
-    if (module !== generateShelves || !layout) module(context);
+    if (
+      (module !== generateShelves || !layout) &&
+      (module !== generateFronts || layout?.layout.layoutVersion !== 3)
+    )
+      module(context);
   if (layout)
     parts.push(
       ...generateInterior(
@@ -73,6 +77,46 @@ export function generateResolvedCabinet(
           "ABS 1 mm",
       ),
     );
+  if (layout?.layout.layoutVersion === 3)
+    for (const front of layout.fronts)
+      for (const panel of front.panels)
+        parts.push(
+          createPart({
+            id: panel.id,
+            objectId: cabinet.id,
+            role: "door",
+            name: `Drzwi ${front.definition.id} ${panel.hand === "left" ? "lewe" : "prawe"}`,
+            width: panel.width,
+            height: panel.height,
+            thickness: cabinet.effective.thickness,
+            plane: "xy",
+            position: [
+              panel.x,
+              panel.y,
+              cabinet.effective.backThickness + layout.depth,
+            ],
+            materialId: panel.materialId,
+            grainAxis: "height",
+            edges: {
+              top: "ABS 1 mm",
+              bottom: "ABS 1 mm",
+              left: "ABS 1 mm",
+              right: "ABS 1 mm",
+            },
+            // Preview only when no documented hinge can be placed; the equipment adapter supplies the surrogate otherwise.
+            hinge: {
+              pivot: [
+                panel.hand === "left" ? panel.x : panel.x + panel.width,
+                panel.y,
+                cabinet.effective.backThickness +
+                  layout.depth +
+                  cabinet.effective.thickness,
+              ],
+              direction: panel.hand === "left" ? -1 : 1,
+              maxAngleDeg: 90,
+            },
+          }),
+        );
   if (new Set(drawers.map((d) => d.key)).size !== drawers.length)
     throw new Error("Powtórzony klucz szuflady.");
   for (const drawer of drawers) {

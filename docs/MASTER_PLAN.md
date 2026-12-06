@@ -1,5 +1,8 @@
 # GPTMEBLE — MASTER PLAN: prosty projektant, inteligentne podzespoły, poprawna technologia
 
+> Kolejne zlecenie użytkownika2026-12-06: [drzwi przestrzeni](STUDIO_DOORS.md), pierwszy przekrój niezależnej warstwy Fronty. Nie obejmuje szuflad/AI ani pełnego P3 lub kwalifikacji produkcyjnej.
+
+
 > Aktualizacja produktu 2026-12-06: kolejność rozwoju interfejsu wyznacza teraz
 > [strategia 2D-first z PR #10](https://github.com/Mateusz-Nalezinski/GPTMEBLE/blob/1525819/docs/PRODUCT_UX_STRATEGY.md).
 > Poniższe E0/E1/E2 pozostają planem zależności technicznych i rejestrem braków,

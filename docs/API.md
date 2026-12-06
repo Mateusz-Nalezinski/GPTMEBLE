@@ -1,5 +1,8 @@
 # API v1 · wdrożone w v0.1.0-alpha
 
+**Drzwi przestrzeni:** [layoutVersion3](STUDIO_DOORS.md) w projekcie3 i `await api.resolveSectionDoors(cabinetId)`. Stabilne fronty, wspólne części, technologia i rysunki; v1/v2 bez zmian.
+
+
 **Mocowania wnętrza:** [kontrakt layoutVersion2](INTERIOR_MOUNTING.md),
 `await api.resolveInteriorMounts(cabinetId)` zwraca powiązane z rewizją operacje,
 BOM, geometrię mocowań, diagnostykę i Drawing DTO, bez mutacji/historii.

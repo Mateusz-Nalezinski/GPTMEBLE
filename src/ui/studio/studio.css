@@ -1484,7 +1484,7 @@
 .studio-mounting ul {
   padding-left: 17px;
 }
-.studio-mounting .studio-joint-svg {
+.studio-joint-svg {
   overflow: auto;
   max-height: 440px;
   background: #fff;
@@ -1560,4 +1560,65 @@
   width: 100%;
   min-width: 800px;
   height: auto;
+}
+
+/* Fronts are an independent editing layer; the document and live3D stay shared. */
+.studio-layer-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #edf0f4;
+  border-radius: 8px;
+  margin: 0 16px 16px;
+}
+.studio-layer-tabs button {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #526273;
+  font: inherit;
+  cursor: pointer;
+}
+.studio-layer-tabs button[aria-pressed="true"] {
+  background: white;
+  color: #1d4ed8;
+  box-shadow: 0 1px 3px #17212b18;
+}
+.studio-door-properties {
+  min-width: 0;
+}
+.studio-door-angle {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin: 20px 0 8px;
+  font-size: 14px;
+  color: #17212b;
+}
+.studio-door-angle input {
+  grid-column: 1/-1;
+  width: 100%;
+  min-height: 32px;
+  accent-color: #1d4ed8;
+}
+.studio-front-label text {
+  fill: #17212b;
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.studio-door-properties .studio-more p,
+.studio-door-properties li {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.studio-door-properties button {
+  min-height: 36px;
+  max-width: 100%;
+  white-space: normal;
 }

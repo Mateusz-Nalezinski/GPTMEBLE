@@ -2,6 +2,11 @@ import { z } from "zod";
 import type { CabinetParams } from "./schema";
 import { deriveCabinet } from "./cabinet";
 import {
+  sectionFrontSchema,
+  resolveSectionFronts,
+  type ResolvedSectionFront,
+} from "./section-fronts";
+import {
   interiorMountingSchema,
   moduleMountingSchema,
 } from "./interior-mounting";
@@ -46,9 +51,15 @@ const layoutV2Schema = layoutV1Schema.extend({
     )
     .max(100),
 });
+const layoutV3Schema = layoutV2Schema.extend({
+  layoutVersion: z.literal(3),
+  frontPolicy: z.literal("section-doors@1").default("section-doors@1"),
+  fronts: z.array(sectionFrontSchema).max(25).default([]),
+});
 export const cabinetLayoutSchema = z.discriminatedUnion("layoutVersion", [
   layoutV1Schema,
   layoutV2Schema,
+  layoutV3Schema,
 ]);
 export type InteriorModule = z.infer<typeof layoutV2Schema>["modules"][number];
 export type CabinetLayout = z.infer<typeof cabinetLayoutSchema>;
@@ -75,6 +86,8 @@ export interface ResolvedCabinetLayout {
   layout: CabinetLayout;
   modules: ResolvedInteriorModule[];
   spaces: InteriorSpace[];
+  regions: InteriorSpace[];
+  fronts: ResolvedSectionFront[];
   depth: number;
   z: number;
   thickness: number;
@@ -85,8 +98,12 @@ export function resolveCabinetLayout(
   p: CabinetParams,
   layout: CabinetLayout,
 ): ResolvedCabinetLayout {
-  const metrics = deriveCabinet(p),
+  const metrics = deriveCabinet(cabinetLayoutParams(p, layout)),
     t = p.thickness;
+  if (metrics.bodyDepth <= 0)
+    throw Error(
+      "Brak dodatniej głębokości korpusu po uwzględnieniu frontów i pleców.",
+    );
   const spaces = new Map<string, InteriorSpace>([
     [
       "root",
@@ -100,6 +117,7 @@ export function resolveCabinetLayout(
     ],
   ]);
   const modules: ResolvedInteriorModule[] = [];
+  const regions = [...spaces.values()];
   const ids = new Set<string>(),
     partIds = new Set<string>();
   for (const definition of layout.modules) {
@@ -175,13 +193,32 @@ export function resolveCabinetLayout(
         width: span - offset - t,
       });
     }
+    regions.push(
+      ...[...spaces.values()].filter((s) => s.parentModuleId === definition.id),
+    );
   }
+  const fronts =
+    layout.layoutVersion === 3
+      ? resolveSectionFronts(p, layout.cabinetId, layout.fronts, regions)
+      : [];
   return {
     layout,
     modules,
     spaces: [...spaces.values()],
+    regions,
+    fronts,
     depth: metrics.bodyDepth,
     z: p.backThickness,
     thickness: t,
   };
+}
+
+/** Total depth includes fronts, as in v1. Only the explicit layout3 opts into this rule. */
+export function cabinetLayoutParams(
+  p: CabinetParams,
+  layout: CabinetLayout,
+): CabinetParams {
+  return layout.layoutVersion === 3 && layout.fronts.length
+    ? { ...p, doorCount: 1 }
+    : p;
 }

@@ -1,5 +1,8 @@
 # Studio — osobny widok korpusu, półki i przegrody
 
+> Kontynuacja: [drzwi przestrzeni](STUDIO_DOORS.md) dodaje layout3, niezależną nakładkę frontów i współpracę z nowymi mocowaniami wnętrza. Poniższe zakazy/ograniczenia pierwszego przekroju pozostają historyczne.
+
+
 **Kontynuacja zaakceptowana:** [automatyczne mocowania półek stałych i przegród](INTERIOR_MOUNTING.md)
 dodaje jawny layoutVersion2; poniższy raport zachowuje stan pierwszego przekroju
 layoutVersion1 i jego historyczne ograniczenia.

@@ -16,6 +16,9 @@ export function CabinetModules({
   onAdd,
   onSelect,
   onBack,
+  onAddFront,
+  frontLayer,
+  onLayer,
 }: {
   workspace: ResolvedCabinetLayout;
   selection: InteriorSelection;
@@ -24,6 +27,9 @@ export function CabinetModules({
   onAdd: (kind: InteriorModule["kind"]) => void;
   onSelect: (s: InteriorSelection) => void;
   onBack: () => void;
+  onAddFront: (target: string, kind: "single" | "double") => void;
+  frontLayer: boolean;
+  onLayer: (front: boolean) => void;
 }) {
   const space =
     selection?.kind === "space"
@@ -39,31 +45,72 @@ export function CabinetModules({
         <h2>Moduły</h2>
         <p>Wybierz przestrzeń na rysunku i dodaj element.</p>
       </div>
+      <div className="studio-layer-tabs" aria-label="Warstwa edycji">
+        <button aria-pressed={!frontLayer} onClick={() => onLayer(false)}>
+          Wnętrze
+        </button>
+        <button aria-pressed={frontLayer} onClick={() => onLayer(true)}>
+          Fronty
+        </button>
+      </div>
       <div className="studio-module-library">
-        <button
-          onClick={() => onAdd("shelf")}
-          disabled={!space || Boolean(unavailable)}
-          aria-label="Dodaj półkę"
-        >
-          <span className="studio-module-icon horizontal" />
-          <span>
-            <strong>Półka</strong>
-            <small>Podziel w poziomie</small>
-          </span>
-          <b>+</b>
-        </button>
-        <button
-          onClick={() => onAdd("partition")}
-          disabled={!space || Boolean(unavailable)}
-          aria-label="Dodaj przegrodę"
-        >
-          <span className="studio-module-icon vertical" />
-          <span>
-            <strong>Przegroda</strong>
-            <small>Podziel w pionie</small>
-          </span>
-          <b>+</b>
-        </button>
+        {frontLayer ? (
+          <>
+            <button
+              onClick={() => space && onAddFront(space.id, "single")}
+              disabled={!space || Boolean(unavailable)}
+              aria-label="Dodaj drzwi pojedyncze"
+            >
+              <span>▯</span>
+              <strong>Drzwi pojedyncze</strong>
+              <b>+</b>
+            </button>
+            <button
+              onClick={() => space && onAddFront(space.id, "double")}
+              disabled={!space || Boolean(unavailable)}
+              aria-label="Dodaj drzwi podwójne"
+            >
+              <span>▯▯</span>
+              <strong>Drzwi podwójne</strong>
+              <b>+</b>
+            </button>
+            <button
+              onClick={() => onAddFront("root", "double")}
+              disabled={Boolean(unavailable) || workspace.fronts.length > 0}
+              aria-label="Drzwi na cały korpus"
+            >
+              <strong>Drzwi na cały korpus</strong>
+              <b>+</b>
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              onClick={() => onAdd("shelf")}
+              disabled={!space || Boolean(unavailable)}
+              aria-label="Dodaj półkę"
+            >
+              <span className="studio-module-icon horizontal" />
+              <span>
+                <strong>Półka</strong>
+                <small>Podziel w poziomie</small>
+              </span>
+              <b>+</b>
+            </button>
+            <button
+              onClick={() => onAdd("partition")}
+              disabled={!space || Boolean(unavailable)}
+              aria-label="Dodaj przegrodę"
+            >
+              <span className="studio-module-icon vertical" />
+              <span>
+                <strong>Przegroda</strong>
+                <small>Podziel w pionie</small>
+              </span>
+              <b>+</b>
+            </button>
+          </>
+        )}
       </div>
       <label className="studio-space-picker">
         Przestrzeń do edycji
@@ -119,6 +166,21 @@ export function CabinetModules({
                   mm
                 </small>
               </span>
+            </button>
+          ))}
+          {workspace.fronts.map((f, i) => (
+            <button
+              key={f.definition.id}
+              aria-pressed={
+                selection?.kind === "front" && selection.id === f.definition.id
+              }
+              onClick={() => {
+                onLayer(true);
+                onSelect({ kind: "front", id: f.definition.id });
+              }}
+            >
+              ▯ Drzwi {i + 1} ·{" "}
+              {f.definition.kind === "double" ? "podwójne" : "pojedyncze"}
             </button>
           ))}
         </div>

@@ -60,6 +60,14 @@ export function resolveCabinetEquipment(
   library = rawEquipment.catalogueVersion === "2.1.0"
     ? coreEquipmentCatalogue()
     : equipmentCatalogue(),
+  prepared?: {
+    parts: Part[];
+    doors: Map<
+      string,
+      { hand: "left" | "right"; sideId?: string; key: string }
+    >;
+    settings?: Map<string, ReturnType<typeof resolveDoorSettings>>;
+  },
 ) {
   const equipment = cabinetEquipmentSchema.parse(rawEquipment);
   if (equipment.cabinetId !== object.id)
@@ -76,13 +84,15 @@ export function resolveCabinetEquipment(
       "Reguła cabinet-core@1 wymaga przypiętego katalogu2.1.0; basic-door@1 zachowuje2.0.0.",
     );
   const cabinet = resolveCabinetV1(object);
-  const parts = generateResolvedCabinet(
-    cabinet,
-    equipment.policy === "cabinet-core@1" &&
-      equipment.shelves?.kind === "adjustable"
-      ? equipment.shelves.clearance
-      : 0,
-  );
+  const parts =
+    prepared?.parts ??
+    generateResolvedCabinet(
+      cabinet,
+      equipment.policy === "cabinet-core@1" &&
+        equipment.shelves?.kind === "adjustable"
+        ? equipment.shelves.clearance
+        : 0,
+    );
   const requirements: EquipmentRequirement[] = [];
   const selections: SelectionTrace[] = [];
   const components: CabinetComponent[] = [];
@@ -180,7 +190,9 @@ export function resolveCabinetEquipment(
   const doors = parts.filter((p) => p.role === "door");
   for (const [index, door] of doors.entries()) {
     const componentId = `${door.id}/component`;
-    const settings = resolveDoorSettings(equipment, door.id);
+    const settings =
+      prepared?.settings?.get(door.id) ??
+      resolveDoorSettings(equipment, door.id);
     components.push({
       id: componentId,
       parentId: cabinet.id,
@@ -188,8 +200,12 @@ export function resolveCabinetEquipment(
       partIds: [door.id],
       settings,
     });
-    const hand = index === 0 ? "left" : "right";
-    const side = parts.find((p) => p.role === `side-${hand}`)!;
+    const binding = prepared?.doors.get(door.id);
+    const hand = binding?.hand ?? (index === 0 ? "left" : "right");
+    const intentKey = binding?.key ?? `door-${index}`;
+    const side = binding
+      ? parts.find((p) => p.id === binding.sideId)
+      : parts.find((p) => p.role === `side-${hand}`);
     // Workshop positioning policy, not manufacturer capacity certification.
     const margin = Math.min(
       BASIC_DOOR_POLICY.hingeEndInsetMm,
@@ -213,14 +229,28 @@ export function resolveCabinetEquipment(
       settings.hinges,
       "hinge.cup",
       (p) => {
+        if (!side)
+          throw Error(
+            "Nie znaleziono jednej ciągłej płyty pod zawiasy tych drzwi.",
+          );
         const fit = resolveHingeFit(p, door, side, hand);
         if (margin < fit.mountHalfSpan || mounts[1].y - mounts[0].y < fit.d)
           throw new Error("Puszki zawiasów nie mieszczą się na froncie.");
+        if (
+          mounts.some(
+            (m) =>
+              m.y - fit.mountHalfSpan < side.position[1] ||
+              m.y + fit.mountHalfSpan > side.position[1] + side.height,
+          )
+        )
+          throw Error(
+            "Punkty mocowania zawiasów wychodzą poza podporę frontu.",
+          );
       },
     );
-    if (hinge)
+    if (hinge && side)
       plan.legacyIntents.push({
-        id: `door-${index}-hinges`,
+        id: `${intentKey}-hinges`,
         kind: "hinge",
         product: ref(hinge),
         sectionId: "root",
@@ -256,7 +286,7 @@ export function resolveCabinetEquipment(
     );
     if (handle)
       plan.legacyIntents.push({
-        id: `door-${index}-handle`,
+        id: `${intentKey}-handle`,
         kind: "handle",
         product: ref(handle),
         sectionId: "root",
@@ -274,7 +304,7 @@ export function resolveCabinetEquipment(
         componentId,
         "fastenings",
         "unknown",
-        "Długości śrub, piloty i nośność wymagają potwierdzonych danych. Liczba i pozycje zawiasów to reguła układu basic-door@1, bez potwierdzenia obciążenia.",
+        "Długości śrub, piloty i nośność wymagają potwierdzonych danych. Liczba i pozycje zawiasów to jawna reguła rozmieszczenia warsztatowego, bez potwierdzenia obciążenia.",
       );
   }
   for (const part of parts.filter((p) => p.role === "shelf")) {
@@ -356,8 +386,13 @@ export function resolveCabinetEquipment(
             : [];
         });
     });
-  const layout =
-    equipment.policy === "cabinet-core@1"
+  const layout = prepared
+    ? {
+        ...CABINET_CORE_POLICY,
+        id: "section-doors@1",
+        sourceId: "workshop-section-doors-v1",
+      }
+    : equipment.policy === "cabinet-core@1"
       ? CABINET_CORE_POLICY
       : BASIC_DOOR_POLICY;
   // The chosen layout is a workshop design decision, not a manufacturer hole position.

@@ -6,7 +6,10 @@ import type {
 import type { View } from "../../interaction/carcass";
 import { formatMm } from "./labels";
 
-export type InteriorSelection = { kind: "space" | "module"; id: string } | null;
+export type InteriorSelection = {
+  kind: "space" | "module" | "front";
+  id: string;
+} | null;
 export function InteriorOverlay({
   workspace,
   view,
@@ -15,8 +18,12 @@ export function InteriorOverlay({
   onModuleDown,
   onSpaceDown,
   origin,
+  frontLayer = false,
+  materials,
 }: {
   workspace: ResolvedCabinetLayout;
+  frontLayer?: boolean;
+  materials?: { id: string; color: string }[];
   view: View;
   origin: readonly [number, number, number];
   selection: InteriorSelection;
@@ -59,7 +66,7 @@ export function InteriorOverlay({
               rx={2}
               className={selected ? "studio-space is-selected" : "studio-space"}
             />
-            {w > 100 && h > 70 && (
+            {w > 100 && h > 70 && !frontLayer && (
               <g pointerEvents="none" className="studio-space-label">
                 <text x={x + w / 2} y={y + h / 2 - 5} textAnchor="middle">
                   {selected ? "Wybrana przestrzeń" : "Wybierz przestrzeń"}
@@ -72,49 +79,117 @@ export function InteriorOverlay({
           </g>
         );
       })}
-      {workspace.modules.map((m, i) => {
-        const selected =
-          selection?.kind === "module" && selection.id === m.definition.id;
-        const shelf = m.definition.kind === "shelf";
-        const x = view.x + (origin[0] + m.x) * view.scale,
-          y = view.y - (origin[1] + m.y + m.height) * view.scale;
-        const w = m.width * view.scale,
-          h = m.height * view.scale;
-        return (
-          <g
-            key={m.definition.id}
-            role="button"
-            tabIndex={0}
-            data-interior-module={m.definition.id}
-            aria-label={`${shelf ? "Półka" : "Przegroda"} ${i + 1}`}
-            aria-pressed={selected}
-            style={{ cursor: shelf ? "ns-resize" : "ew-resize" }}
-            onFocus={() => onSelect({ kind: "module", id: m.definition.id })}
-            onPointerDown={(e) => onModuleDown(e, m)}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <rect
-              x={shelf ? x : x + w / 2 - 14}
-              y={shelf ? y + h / 2 - 14 : y}
-              width={shelf ? w : 28}
-              height={shelf ? 28 : h}
-              fill="transparent"
-            />
-            <rect
-              x={x}
-              y={y}
-              width={w}
-              height={h}
-              className={
-                selected
-                  ? "studio-module-outline is-selected"
-                  : "studio-module-outline"
-              }
-              pointerEvents="none"
-            />
-          </g>
-        );
-      })}
+      {!frontLayer &&
+        workspace.modules.map((m, i) => {
+          const selected =
+            selection?.kind === "module" && selection.id === m.definition.id;
+          const shelf = m.definition.kind === "shelf";
+          const x = view.x + (origin[0] + m.x) * view.scale,
+            y = view.y - (origin[1] + m.y + m.height) * view.scale;
+          const w = m.width * view.scale,
+            h = m.height * view.scale;
+          return (
+            <g
+              key={m.definition.id}
+              role="button"
+              tabIndex={0}
+              data-interior-module={m.definition.id}
+              aria-label={`${shelf ? "Półka" : "Przegroda"} ${i + 1}`}
+              aria-pressed={selected}
+              style={{ cursor: shelf ? "ns-resize" : "ew-resize" }}
+              onFocus={() => onSelect({ kind: "module", id: m.definition.id })}
+              onPointerDown={(e) => onModuleDown(e, m)}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <rect
+                x={shelf ? x : x + w / 2 - 14}
+                y={shelf ? y + h / 2 - 14 : y}
+                width={shelf ? w : 28}
+                height={shelf ? 28 : h}
+                fill="transparent"
+              />
+              <rect
+                x={x}
+                y={y}
+                width={w}
+                height={h}
+                className={
+                  selected
+                    ? "studio-module-outline is-selected"
+                    : "studio-module-outline"
+                }
+                pointerEvents="none"
+              />
+            </g>
+          );
+        })}
+      {frontLayer &&
+        workspace.fronts.flatMap((f, index) =>
+          f.panels.map((p) => {
+            const x = view.x + (origin[0] + p.x) * view.scale;
+            const y = view.y - (origin[1] + p.y + p.height) * view.scale;
+            const w = p.width * view.scale,
+              h = p.height * view.scale;
+            const selected =
+              selection?.kind === "front" && selection.id === f.definition.id;
+            const select = () =>
+              onSelect({ kind: "front", id: f.definition.id });
+            return (
+              <g
+                key={p.id}
+                data-front-id={f.definition.id}
+                data-front-part={p.id}
+                role="button"
+                tabIndex={0}
+                aria-label={`Drzwi ${index + 1} ${p.hand === "left" ? "lewe" : "prawe"}`}
+                aria-pressed={selected}
+                onFocus={select}
+                onPointerDown={(e) => {
+                  e.stopPropagation();
+                  select();
+                }}
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    select();
+                  }
+                }}
+              >
+                <rect
+                  x={x}
+                  y={y}
+                  width={w}
+                  height={h}
+                  fill={
+                    materials?.find((m) => m.id === p.materialId)?.color ??
+                    "#e5d9c4"
+                  }
+                  stroke={selected ? "#1d4ed8" : "#64748b"}
+                  strokeWidth={selected ? 2.5 : 1}
+                />
+                {w > 65 && h > 65 && (
+                  <g pointerEvents="none" className="studio-front-label">
+                    <path
+                      d={
+                        p.hand === "left"
+                          ? `M${x},${y} L${x + w},${y + h / 2} L${x},${y + h}`
+                          : `M${x + w},${y} L${x},${y + h / 2} L${x + w},${y + h}`
+                      }
+                      fill="none"
+                      stroke="#64748b"
+                      strokeDasharray="5 5"
+                    />
+                    <text x={x + w / 2} y={y + h / 2 - 12} textAnchor="middle">
+                      {formatMm(p.width)} × {formatMm(p.height)}
+                    </text>
+                  </g>
+                )}
+              </g>
+            );
+          }),
+        )}
     </g>
   );
 }

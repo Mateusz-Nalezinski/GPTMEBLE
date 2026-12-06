@@ -262,6 +262,20 @@ function validateWithSchema(
       for (const module of layout.modules)
         if (module.materialId && !materialIds.has(module.materialId))
           add(path, "Materiał modułu nie istnieje w projekcie.");
+      if (layout.layoutVersion === 3) {
+        if (object.params.doorCount !== 0)
+          add(
+            path,
+            "Drzwi przestrzeni wymagają doorCount równego zero; stare fronty nie są migrowane automatycznie.",
+          );
+        for (const front of layout.fronts)
+          if (front.materialId && !materialIds.has(front.materialId))
+            add(path, "Materiał frontu nie istnieje w projekcie.");
+        partCount += layout.fronts.reduce(
+          (sum, f) => sum + (f.kind === "double" ? 2 : 1),
+          0,
+        );
+      }
       try {
         resolveCabinetLayout(object.params, layout);
       } catch (e) {

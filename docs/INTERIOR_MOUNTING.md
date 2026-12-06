@@ -1,5 +1,8 @@
 # Automatyczne mocowanie półek stałych i przegród
 
+> Następna kontynuacja: [drzwi przestrzeni](STUDIO_DOORS.md). Layout3 zachowuje fixed-joints@1 i dołącza istniejącą technologię drzwi; nie oznacza nowych, potwierdzonych wkrętów do zawiasów.
+
+
 2026-12-06. Kontynuacja zaakceptowanego widoku korpusu z PR#12. Użytkownik
 zlecił zamknięcie mechanizmu połączeń na konfirmaty i klasyczne kołki oraz
 wspólny wzór: okucie → mocowania → operacje na płytach → oznaczenia i rysunki.

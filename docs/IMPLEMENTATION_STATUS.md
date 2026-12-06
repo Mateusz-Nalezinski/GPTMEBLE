@@ -430,3 +430,73 @@ E0/E1 i pełne P2 nadal PARTIAL. Nie rozszerzać teraz półek regulowanych,
 zawiasów, szuflad ani pozostałych rodzin bez kolejnego zlecenia. Wspólny wzorzec
 jest przygotowany do dalszych okuć, ale ich nowe mocowania nie są wdrożone.
 Bez automatycznego scalenia i wdrożenia.
+
+
+## 2026-12-06 — Studio: drzwi przestrzeni, odbiór przekroju P3
+
+Baza7535ccf, gałąź `feat/studio-compartment-doors`, osobna nakładka na PR#12.
+Fetch potwierdził czysty stan i zgodność bazy. Użytkownik zlecił zaproponowane
+pojedyncze/podwójne drzwi przestrzeni. Nie scalano ani nie resetowano cudzej pracy.
+
+**Wdrożone:** niezależna warstwa Fronty, drzwi na liściu/przodku/całym korpusie,
+automatyczna strona przy skraju albo ręczne lewe/prawe, materiał/szczelina,
+uchwyt/chwyt krawędziowy, stabilne ID, generowane formatki w jednym Cabinet.
+Jawny layout3 w projekcie3, bez zmiany layout1/2 i publicznych v1/v2. Dodanie
+frontów zachowuje całkowite D, przelicza głębokości korpusu/modułów/mocowań.
+
+Wykorzystano istniejący resolveCabinetEquipment, resolveHingeFit, generatory
+rodzin, technologię i motion. Adapter przekazuje rzeczywiste podpory, ustawienia
+oraz klucze i uruchamia resolver całego zestawu raz. Typowy18/3 rozwiązuje
+FCHC090 H0/K4/NF15; prawa skrajna przestrzeń wybiera automatycznie prawy bok.
+Wspólna przegroda daje7,5 mm nałożenia — brak udokumentowanego K nie jest
+uzupełniany. Manual/generic/none zachowane. Piloty/mocowania bez danych pozostają
+unknown; nie dodano fikcyjnych wkrętów16 mm ani nowych produktów.
+
+Live3D i OBJ/GLB korzystają z tych samych płyt/proxy. Front/uchwyt/puszka mają
+wspólny ruch zastępczy, prowadnik nieruchomy. Komendy import/zapis, undo/redo,
+resize, kopia/usunięcie zachowują intencję. Query resolveSectionDoors jest
+powiązane z przechwyconą rewizją; mutable wejście nie używa cache.
+Wspólne rysunki łączą operacje drzwi i wnętrza, UVN/A/B/krawędzie, źródła i braki.
+Opcjonalne rozdzielone opisy SVG nie zmieniają starych generowanych rysunków.
+Analiza zakresu25 pozycji/konserwatywna obwiednia uwzględnia mocowania wnętrza
+i inne korpusy przy pozostałych frontach zamkniętych. Kolizje/proximity są
+konserwatywne, nie certyfikacją. Unknown wierceń pozostaje nierozstrzygnięte.
+
+**Kontrole kodu końcowego:** lint, typecheck (także tsc w build), schema/build
+PASS; **428/428 jednostkowych**,19 plików,55,55 s (407 poprzednich +21 nowych).
+Osobny test:hardware130/130 PASS przed ostatnim dopracowaniem opisów; końcowe
+428 zawierają ten komplet. Benchmark65:55 PASS +10 oczekiwanych unsupported,
+0 błędów; to referencje, **nie pomiar AI**. Stare schematy v1/v2, prompty,
+archiwa, katalogi, generowane SVG i golden mają pusty diff. Zależności i lockfile
+bez zmian. `git diff --check` PASS.
+
+Nowe6 testów przeglądarkowych przeszło przed ostatnim dopracowaniem auto-strony,
+opisów SVG i dodaniem regresji przeciągania pod frontami. Pełny końcowy zestaw
+64 testów jest w weryfikacji; nie przypisujemy wcześniejszego6/6 do nowej rewizji.
+Pierwsze próby ujawniły błędne selektory nowych testów (textbox zamiast
+spinbutton, dwa SVG i dwa alerty) oraz pojedynczy timeout zimnego lazy mount;
+nie są raportowane jako PASS. Oględziny obrazów wykryły zbyt mały dialog i
+nakładanie opisów skupionych otworów — poprawiono, dodano kontrolę rozmiaru
+okna i przepełnienia telefonu z otwartym rysunkiem. Tolerancja porównania
+transformacji90° wynosi1e-6 mm ze względu na sin/cos (72,00000000000003).
+
+Pomiar Windows10/i5-6300U/Node24: początkowy graf JS **126,77 KiB gzip**,
+z automatycznym live3D **268,49**, konserwatywny graf z wyposażeniem drzwi,
+inspektorami i ich importami **339,79**; limit500 zachowany. Suma unikalnych
+plików JS manifestu z `gzipSync`: statyczne importy entry, następnie Viewport,
+następnie klucze section-doors/SectionDoors/interior-mounts/InteriorMounting/equipment.
+Node1000 płyt: silnik8,680/20,835 ms, cutlist8,371/15,336 median/p95.
+Osobny pomiar starszego katalogu2.0.0 (95 konfiguracji): load52,522/112,021,
+resize0,701/1,849, indeks0,005/0,017, SVG0,242/0,691 ms. Nie jest to pomiar
+GPU, nowej całej sceny drzwi, fizycznego paint ani60 FPS. Test użytkowników,
+pełny WCAG, fizyczny montaż, GPU i realne AI pozostają NOT_RUN.
+
+**Ograniczenia / punkt wznowienia:** odbiór drzwi przez użytkownika. Nie
+rozpoczynać szuflad bez akceptacji. Potwierdzić K/H dla wspólnego nałożenia7,5,
+śruby/piloty/zakotwienie/nośność i rzeczywistą kinematykę dokładnych SKU.
+Brak migracji starych frontów/equipment do nowej nakładki, niezależnych kątów
+skrzydeł, kombinacji jednoczesnych ruchów, push/gałek/wpustu i custom resize
+frontu. E0/E1/pełne P2/P3 nadal PARTIAL; productionReady:false.
+Instrukcja, kontrakt, przykład, źródła i decyzje: [STUDIO_DOORS.md](STUDIO_DOORS.md).
+Bez automatycznego scalenia i wdrożenia. Commit/PR i wynik pełnej regresji
+zostaną dopisane po zakończeniu bieżącej weryfikacji.
