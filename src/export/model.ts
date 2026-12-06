@@ -11,7 +11,7 @@ export async function exportModel(
     | undefined;
   try {
     model.setAngles(angles);
-    if (project.schemaVersion === 2 && project.equipment.length) {
+    if (project.schemaVersion !== 1 && project.equipment.length) {
       const [{ resolveProjectEquipment }, { createEquipmentLayer }] =
         await Promise.all([
           import("../engine/cabinet/equipment"),

@@ -1,0 +1,166 @@
+import { z } from "zod";
+import type { CabinetParams } from "./schema";
+import { deriveCabinet } from "./cabinet";
+
+const id = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/);
+export const interiorModuleSchema = z.strictObject({
+  id,
+  kind: z.enum(["shelf", "partition"]),
+  target: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,85}$/),
+  position: z
+    .discriminatedUnion("mode", [
+      z.strictObject({
+        mode: z.literal("ratio"),
+        value: z.number().min(0).max(1),
+      }),
+      z.strictObject({
+        mode: z.literal("offset"),
+        value: z.number().min(0).max(20000),
+      }),
+    ])
+    .default({ mode: "ratio", value: 0.5 }),
+  materialId: id.optional(),
+  /** Explicit migration preserves old shelf plate identities; never assigned to new modules. */
+  legacyShelfIndex: z.number().int().min(0).max(99).optional(),
+});
+export const cabinetLayoutSchema = z.strictObject({
+  layoutVersion: z.literal(1),
+  cabinetId: id,
+  nextId: z.number().int().min(1).max(1000000).default(1),
+  modules: z.array(interiorModuleSchema).max(100),
+});
+export type InteriorModule = z.infer<typeof interiorModuleSchema>;
+export type CabinetLayout = z.infer<typeof cabinetLayoutSchema>;
+export interface InteriorSpace {
+  id: string;
+  parentModuleId?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+export interface ResolvedInteriorModule {
+  definition: InteriorModule;
+  partId: string;
+  space: InteriorSpace;
+  offset: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  materialId: string;
+}
+export interface ResolvedCabinetLayout {
+  layout: CabinetLayout;
+  modules: ResolvedInteriorModule[];
+  spaces: InteriorSpace[];
+  depth: number;
+  z: number;
+  thickness: number;
+}
+
+/** One constructive calculation used by validation, geometry, SVG, inspector and gestures. */
+export function resolveCabinetLayout(
+  p: CabinetParams,
+  layout: CabinetLayout,
+): ResolvedCabinetLayout {
+  const metrics = deriveCabinet(p),
+    t = p.thickness;
+  const spaces = new Map<string, InteriorSpace>([
+    [
+      "root",
+      {
+        id: "root",
+        x: t,
+        y: t,
+        width: metrics.innerWidth,
+        height: p.height - 2 * t,
+      },
+    ],
+  ]);
+  const modules: ResolvedInteriorModule[] = [];
+  const ids = new Set<string>(),
+    partIds = new Set<string>();
+  for (const definition of layout.modules) {
+    if (ids.has(definition.id))
+      throw new Error("Moduły muszą mieć unikalne identyfikatory.");
+    ids.add(definition.id);
+    const space = spaces.get(definition.target);
+    if (!space)
+      throw new Error(
+        "Moduł wskazuje nieistniejącą lub już podzieloną przestrzeń. Sprawdź kolejność i zależności modułów.",
+      );
+    const horizontal = definition.kind === "shelf";
+    if (definition.legacyShelfIndex !== undefined && !horizontal)
+      throw new Error(
+        "Identyfikator dawnej półki nie może należeć do przegrody.",
+      );
+    const span = horizontal ? space.height : space.width;
+    const offset =
+      definition.position.mode === "ratio"
+        ? definition.position.value * (span - t)
+        : definition.position.value;
+    if (!Number.isFinite(offset) || offset <= 0 || offset + t >= span)
+      throw new Error(
+        horizontal
+          ? "Półka nie mieści się w wybranej przestrzeni. Zmień jej wysokość lub zwiększ korpus."
+          : "Przegroda nie mieści się w wybranej przestrzeni. Zmień jej położenie lub zwiększ korpus.",
+      );
+    const partId =
+      definition.legacyShelfIndex === undefined
+        ? `${layout.cabinetId}/interior/${definition.id}`
+        : `${layout.cabinetId}/shelf/${definition.legacyShelfIndex}`;
+    if (partIds.has(partId))
+      throw new Error("Powtórzony identyfikator formatki modułu.");
+    partIds.add(partId);
+    modules.push({
+      definition,
+      partId,
+      space,
+      offset,
+      x: space.x + (horizontal ? 0 : offset),
+      y: space.y + (horizontal ? offset : 0),
+      width: horizontal ? space.width : t,
+      height: horizontal ? t : space.height,
+      materialId: definition.materialId ?? p.materialId,
+    });
+    spaces.delete(space.id);
+    if (horizontal) {
+      spaces.set(`${definition.id}.below`, {
+        ...space,
+        id: `${definition.id}.below`,
+        parentModuleId: definition.id,
+        height: offset,
+      });
+      spaces.set(`${definition.id}.above`, {
+        ...space,
+        id: `${definition.id}.above`,
+        parentModuleId: definition.id,
+        y: space.y + offset + t,
+        height: span - offset - t,
+      });
+    } else {
+      spaces.set(`${definition.id}.left`, {
+        ...space,
+        id: `${definition.id}.left`,
+        parentModuleId: definition.id,
+        width: offset,
+      });
+      spaces.set(`${definition.id}.right`, {
+        ...space,
+        id: `${definition.id}.right`,
+        parentModuleId: definition.id,
+        x: space.x + offset + t,
+        width: span - offset - t,
+      });
+    }
+  }
+  return {
+    layout,
+    modules,
+    spaces: [...spaces.values()],
+    depth: metrics.bodyDepth,
+    z: p.backThickness,
+    thickness: t,
+  };
+}

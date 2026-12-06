@@ -7,12 +7,15 @@ import { generateShelves } from "./modules/shelves";
 import { generateBack } from "./modules/back";
 import { generateFronts } from "./modules/fronts";
 import { generateDrawerParts, type ResolvedDrawer } from "./modules/drawers";
+import { generateInterior } from "./modules/interior";
+import type { ResolvedCabinetLayout } from "../../domain/layout";
 
 /** One pipeline for every cabinet profile and the v1 adapter; no rendering dependencies. */
 export function generateResolvedCabinet(
   cabinet: ResolvedCabinet,
   shelfClearance = 0,
   drawers: readonly ResolvedDrawer[] = [],
+  layout?: ResolvedCabinetLayout,
 ): Part[] {
   if (
     !Number.isFinite(shelfClearance) ||
@@ -61,7 +64,15 @@ export function generateResolvedCabinet(
     generateBack,
     generateFronts,
   ])
-    module(context);
+    if (module !== generateShelves || !layout) module(context);
+  if (layout)
+    parts.push(
+      ...generateInterior(
+        layout,
+        cabinet.bindings.find((b) => b.role === "side-left")?.edges.right ??
+          "ABS 1 mm",
+      ),
+    );
   if (new Set(drawers.map((d) => d.key)).size !== drawers.length)
     throw new Error("Powtórzony klucz szuflady.");
   for (const drawer of drawers) {

@@ -15,9 +15,18 @@ import {
 } from "../src/ai/equipment-contract";
 import { gtvCoreCatalogueInput } from "../src/hardware/catalogue/gtv-core";
 import { coreEquipmentCatalogue } from "../src/engine/cabinet/equipment";
-import { projectV2Schema } from "../src/domain/schema";
-import { getCommandSchemaV2 } from "../src/api/commands";
+import { projectV2Schema, projectV3Schema } from "../src/domain/schema";
+import { getCommandSchemaV2, getCommandSchemaV3 } from "../src/api/commands";
 mkdirSync("public/schema", { recursive: true });
+writeFileSync(
+  "public/schema/project.v3.json",
+  JSON.stringify(z.toJSONSchema(projectV3Schema, { io: "input" }), null, 2) +
+    "\n",
+);
+writeFileSync(
+  "public/schema/command.v3.json",
+  JSON.stringify(getCommandSchemaV3(), null, 2) + "\n",
+);
 writeFileSync(
   "public/schema/project.v1.json",
   JSON.stringify(getProjectSchema(), null, 2) + "\n",

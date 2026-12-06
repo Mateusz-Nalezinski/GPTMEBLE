@@ -2,6 +2,7 @@ import type { FurnitureObject, Project, Vector3 } from "../domain/schema";
 import { createPart, type Part } from "./parts";
 import { resolveCabinetV1 } from "./cabinet/adapter-v1";
 import { generateResolvedCabinet } from "./cabinet/generate";
+import { resolveCabinetLayout } from "../domain/layout";
 export type { Part } from "./parts";
 
 export interface CutRow extends Omit<
@@ -34,8 +35,19 @@ export function generateObject(object: FurnitureObject): Part[] {
 }
 export function generateParts(project: Project): Part[] {
   return project.objects.flatMap((object) => {
+    const layout =
+      project.schemaVersion === 3
+        ? project.layouts.find((l) => l.cabinetId === object.id)
+        : undefined;
+    if (layout && object.type === "cabinet.basic")
+      return generateResolvedCabinet(
+        resolveCabinetV1(object),
+        0,
+        [],
+        resolveCabinetLayout(object.params, layout),
+      );
     const equipment =
-      project.schemaVersion === 2
+      project.schemaVersion !== 1
         ? project.equipment.find((e) => e.cabinetId === object.id)
         : undefined;
     return object.type === "cabinet.basic" &&

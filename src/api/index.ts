@@ -2,11 +2,14 @@ import {
   commandSchema,
   getCommandSchema,
   getCommandSchemaV2,
+  getCommandSchemaV3,
   type Mutation,
 } from "./commands";
 import {
   getProjectSchema,
   projectV2Schema,
+  projectV3Schema,
+  supportedProjectV2Schema,
   parseSupportedProject,
   schemaDiagnostics,
   validateProject,
@@ -26,6 +29,7 @@ import {
   listTypes,
   type TypeId,
 } from "../library";
+import { workspaceForCabinet } from "../engine/cabinet/layout";
 
 export const API_VERSION = "1.0.0";
 export type ApiResult<T> =
@@ -179,12 +183,31 @@ export class ProjectApi {
     return this.success(structuredClone(this.project), result.warnings);
   }
   private apply(project: Project, cmd: Mutation): Project {
+    if (cmd.op === "upgrade_project_v3")
+      return project.schemaVersion === 3
+        ? project
+        : {
+            ...project,
+            schemaVersion: 3,
+            equipment: project.schemaVersion === 2 ? project.equipment : [],
+            layouts: [],
+          };
+    if (cmd.op === "set_cabinet_layout") {
+      if (project.schemaVersion !== 3)
+        throw new Error("Najpierw jawnie przejdź na projekt v3.");
+      const index = project.layouts.findIndex(
+        (l) => l.cabinetId === cmd.payload.cabinetId,
+      );
+      if (index < 0) project.layouts.push(structuredClone(cmd.payload));
+      else project.layouts[index] = structuredClone(cmd.payload);
+      return project;
+    }
     if (cmd.op === "upgrade_project_v2")
-      return project.schemaVersion === 2
+      return project.schemaVersion !== 1
         ? project
         : { ...project, schemaVersion: 2, equipment: [] };
     if (cmd.op === "set_cabinet_equipment") {
-      if (project.schemaVersion !== 2)
+      if (project.schemaVersion === 1)
         throw new Error("Najpierw jawnie przejdź na projekt v2.");
       const index = project.equipment.findIndex(
         (e) => e.cabinetId === cmd.payload.cabinetId,
@@ -231,9 +254,13 @@ export class ProjectApi {
         break;
       case "remove_object":
         project.objects.splice(index, 1);
-        if (project.schemaVersion === 2)
+        if (project.schemaVersion !== 1)
           project.equipment = project.equipment.filter(
             (e) => e.cabinetId !== object.id,
+          );
+        if (project.schemaVersion === 3)
+          project.layouts = project.layouts.filter(
+            (l) => l.cabinetId !== object.id,
           );
         break;
       case "duplicate_object":
@@ -246,7 +273,7 @@ export class ProjectApi {
             object.position[2],
           ],
         });
-        if (project.schemaVersion === 2) {
+        if (project.schemaVersion !== 1) {
           const equipment = project.equipment.find(
             (e) => e.cabinetId === object.id,
           );
@@ -260,12 +287,30 @@ export class ProjectApi {
               })),
             });
         }
+        if (project.schemaVersion === 3) {
+          const layout = project.layouts.find((l) => l.cabinetId === object.id);
+          if (layout)
+            project.layouts.push({
+              ...structuredClone(layout),
+              cabinetId: cmd.payload.newId,
+            });
+        }
         break;
     }
     return project;
   }
   validateProject = validateProject;
-  validateProjectV2 = validateSupportedProject;
+  validateProjectV2 = (input: unknown) => {
+    const parsed = supportedProjectV2Schema.safeParse(input);
+    return parsed.success
+      ? validateSupportedProject(parsed.data)
+      : {
+          ok: false as const,
+          errors: schemaDiagnostics(parsed.error),
+          warnings: [],
+        };
+  };
+  validateProjectV3 = validateSupportedProject;
   getSchema() {
     return {
       apiVersion: API_VERSION,
@@ -280,10 +325,31 @@ export class ProjectApi {
       command: getCommandSchemaV2(),
     };
   }
+  getSchemaV3() {
+    return {
+      apiVersion: "3.0.0-alpha",
+      project: z.toJSONSchema(projectV3Schema, { io: "input" }),
+      command: getCommandSchemaV3(),
+    };
+  }
+  resolveLayout(cabinetId: string) {
+    const object = this.project.objects.find((o) => o.id === cabinetId);
+    if (!object || object.type !== "cabinet.basic")
+      return this.fail("Nie znaleziono korpusu.");
+    try {
+      return this.success(
+        structuredClone(workspaceForCabinet(this.project, cabinetId)),
+      );
+    } catch (e) {
+      return this.fail(
+        e instanceof Error ? e.message : "Nie można rozwiązać układu wnętrza.",
+      );
+    }
+  }
   previewUpgradeV2() {
     return {
       from: this.project.schemaVersion,
-      to: 2 as const,
+      to: this.project.schemaVersion === 3 ? (3 as const) : (2 as const),
       geometryChanged: false,
       materialChanged: false,
       partIdMapping: generateParts(this.project).map((p) => ({
@@ -322,7 +388,7 @@ export class ProjectApi {
     try {
       const equipment = cabinetEquipmentSchema.parse(input);
       const candidate = structuredClone(
-        project.schemaVersion === 2
+        project.schemaVersion !== 1
           ? project
           : { ...project, schemaVersion: 2 as const, equipment: [] },
       );

@@ -3,6 +3,7 @@ import { cabinetConstraints, deriveCabinet } from "./cabinet";
 import { cabinetEquipmentSchema } from "./equipment";
 import { CABINET_V1_DEFAULTS } from "./cabinet-defaults";
 import { DEFAULT_MATERIALS } from "./material-defaults";
+import { cabinetLayoutSchema, resolveCabinetLayout } from "./layout";
 
 export const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
 export const MAX_PARTS = 5000;
@@ -114,9 +115,19 @@ export const projectV2Schema = projectSchema.extend({
   objects: z.array(objectIntentSchema).max(200),
   equipment: z.array(cabinetEquipmentSchema).max(200).default([]),
 });
+export const supportedProjectV2Schema = z.discriminatedUnion("schemaVersion", [
+  projectSchema,
+  projectV2Schema,
+]);
+/** Explicit Studio interior contract; v1/v2 keep their closed original shapes. */
+export const projectV3Schema = projectV2Schema.extend({
+  schemaVersion: z.literal(3),
+  layouts: z.array(cabinetLayoutSchema).max(200).default([]),
+});
 export const supportedProjectSchema = z.discriminatedUnion("schemaVersion", [
   projectSchema,
   projectV2Schema,
+  projectV3Schema,
 ]);
 export const presetSchema = z.discriminatedUnion("type", [
   z.strictObject({
@@ -200,7 +211,7 @@ function validateWithSchema(
     });
   }
   const materialIds = new Set(project.materials.map((m) => m.id));
-  if (project.schemaVersion === 2) {
+  if (project.schemaVersion !== 1) {
     const seen = new Set<string>();
     project.equipment.forEach((equipment, index) => {
       const object = project.objects.find((o) => o.id === equipment.cabinetId);
@@ -226,6 +237,42 @@ function validateWithSchema(
     });
   }
   let partCount = 0;
+  if (project.schemaVersion === 3) {
+    const seen = new Set<string>();
+    project.layouts.forEach((layout, index) => {
+      const path = `layouts.${index}`;
+      const object = project.objects.find((o) => o.id === layout.cabinetId);
+      if (!object || object.type !== "cabinet.basic") {
+        add(path, "Układ wnętrza wymaga istniejącego korpusu.");
+        return;
+      }
+      if (seen.has(layout.cabinetId))
+        add(path, "Powtórzony układ wnętrza korpusu.");
+      seen.add(layout.cabinetId);
+      if (object.params.shelfCount !== 0)
+        add(
+          path,
+          "Układ modułowy wymaga jawnego przeniesienia dawnych półek i shelfCount równego zero.",
+        );
+      if (project.equipment.some((e) => e.cabinetId === layout.cabinetId))
+        add(
+          path,
+          "Montaż wyposażenia nie obsługuje jeszcze indywidualnych modułów tego korpusu. Zachowaj wyposażony korpus w dotychczasowym trybie.",
+        );
+      for (const module of layout.modules)
+        if (module.materialId && !materialIds.has(module.materialId))
+          add(path, "Materiał modułu nie istnieje w projekcie.");
+      try {
+        resolveCabinetLayout(object.params, layout);
+      } catch (e) {
+        add(
+          path,
+          e instanceof Error ? e.message : "Nieprawidłowy układ wnętrza.",
+        );
+      }
+      partCount += layout.modules.length;
+    });
+  }
   project.objects.forEach((object, index) => {
     const path = `objects.${index}.params`;
     const p = object.params;

@@ -445,7 +445,7 @@ const deeplyFrozen = (value: unknown): boolean =>
   (Object.isFrozen(value) && Object.values(value).every(deeplyFrozen));
 /** Frozen API snapshots may be cached; mutable caller input is recalculated. */
 export function resolveProjectEquipment(project: Project): FunctionalCabinet[] {
-  if (project.schemaVersion !== 2) return [];
+  if (project.schemaVersion === 1) return [];
   const cached = cache.get(project);
   if (cached) return cached;
   const results = project.equipment.map((equipment) => {
