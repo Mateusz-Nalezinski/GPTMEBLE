@@ -1,4 +1,21 @@
 # Instrukcje dla Codexa
+
+## Aktualny priorytet produktu (2026-12-06)
+
+**2D-first, 3D-live, AI-ready.** Strategia UX/UI jest w
+[PR #10, docs/PRODUCT_UX_STRATEGY.md](https://github.com/Mateusz-Nalezinski/GPTMEBLE/blob/1525819/docs/PRODUCT_UX_STRATEGY.md).
+Przed zmianami interfejsu przeczytaj [docs/STUDIO_P1.md](docs/STUDIO_P1.md).
+Aktualny zakres to wyłącznie prosty konfigurator korpusu: front 2D, manipulacja,
+wymiary, materiał, live 3D, historia i zapis. Nie przechodź do P2 bez akceptacji
+użytkownika. Dawny MASTER_PLAN nadal opisuje zależności techniczne i braki,
+ale jego kolejność nie zastępuje nowej strategii produktu. Zachowuj istniejące
+moduły oraz edytor klasyczny `?legacy=1`; nie rozwijaj teraz wyposażenia ani AI.
+Nie zmieniaj domyślnych parametrów kontraktu v1 dla nowego startowego projektu UI.
+SVG i Three mają korzystać z części wspólnego silnika; preview nie mutuje historii,
+zatwierdzenie gestu jest jedną komendą z kontrolą rewizji. Kamera i zaznaczenie
+nie należą do dokumentu. Testy starego UI uruchamiaj na jego jawnym adresie;
+nowy główny przepływ ma własne testy pod `/`.
+
 Przeczytaj README.md, docs/ARCHITECTURE.md, docs/API.md, docs/ALPHA.md oraz examples/cabinet.json przed zmianami. Dokumenty stanowią specyfikację; wersja v0.1.0-alpha ma już działającą implementację. Instrukcja użytkownika dotycząca ChatGPT jest w docs/CHATGPT.md, a pełny prompt w docs/CHATGPT_PROMPT.txt.
 Priorytety: prostota obsługi, API-first, deterministyczne parametryczne modele, mała liczba zależności, szybkość, lokalne działanie. UI i renderer są adapterami, nie źródłem prawdy. Jedno źródło geometrii i BOM: czysty silnik TypeScript. Każda operacja UI przechodzi przez tę samą warstwę komend co import AI. Nie wykonuj kodu pochodzącego z importu (eval, dynamiczne skrypty). Nie dodawaj backendu, płatnej integracji AI, kont, telemetrii, ciężkiego CAD/WASM bez uzasadnienia i zgody.
 Aktualny kierunek: dopracowujemy jeden uniwersalny generator szafki; warianty szafek są profilami/presetami tego samego generatora. Nie rozwijaj stołów, krzeseł, łóżek ani innych kategorii. panel.rect utrzymujemy dla zgodności alfa. Przyszłe moduły, dziedziczenie i migrację opisuje docs/UNIVERSAL_CABINET.md; nie przedstawiaj planowanych modułów jako wdrożonych. Kontrakt v1 pozostaje obsługiwany, nowy kontrakt i migracje muszą być jawne.

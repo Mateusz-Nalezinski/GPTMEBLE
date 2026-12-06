@@ -1,11 +1,19 @@
 # GPTMEBLE · v0.1.0-alpha
 
-Lekki, lokalny projektant mebli parametrycznych. Od opisu, szkicu lub zdjęcia przekazanego własnemu ChatGPT do JSON, edytowalnego modelu 3D i listy formatek. Aplikacja nie wymaga konta, backendu, klucza OpenAI ani sieciowych CDN. Zdjęcia analizujesz w swoim ChatGPT; aplikacja importuje wyłącznie deklaratywne dane.
+Lekki, lokalny konfigurator mebli parametrycznych: **2D-first, 3D-live, AI-ready**.
+Zmieniaj korpus bez znajomości CAD, wpisując wymiary lub przeciągając uchwyty.
+Podgląd 3D korzysta z tych samych formatek i aktualizuje się na żywo. Bez konta,
+backendu, klucza OpenAI, telemetrii i sieciowych CDN.
 
-Aktualny kierunek rozwoju: **jeden uniwersalny generator szafki**. Wdrożony rdzeń P1 zawiera `ResolvedCabinet`, dziedziczenie, wersjonowane profile, stabilne klucze i adapter v1. Szafki podblatowe, wiszące, słupki, komody, regały i szafy są konfiguracjami tego samego generatora. UI i publiczny format projektów zachowują zgodność z alfą. Witryny i nowe moduły konstrukcyjne pozostają dalszym etapem. Stoły, krzesła, łóżka i inne kategorie nie są rozwijane.
+Aktualny etap to wyłącznie korpus. [Instrukcja, audyt ponownego użycia kodu,
+wyniki testów i ograniczenia Studio P1](docs/STUDIO_P1.md).
+Strategia produktu: [PR #10](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/10).
+Nie przechodzimy do wnętrza/frontów ani AI bez akceptacji tego etapu.
+
+Aktualny kierunek rozwoju: **jeden uniwersalny generator szafki**. Wdrożony rdzeń P1 zawiera `ResolvedCabinet`, dziedziczenie, wersjonowane profile, stabilne klucze i adapter v1. Szafki podblatowe, wiszące, słupki, komody, regały i szafy są konfiguracjami tego samego generatora. Publiczny format projektów zachowuje zgodność z alfą; wcześniejszy interfejs pozostaje pod `?legacy=1`. Witryny i nowe moduły konstrukcyjne pozostają dalszym etapem. Stoły, krzesła, łóżka i inne kategorie nie są rozwijane.
 
 Rozwój według [MASTER_PLAN](docs/MASTER_PLAN.md): [stan realizacji](docs/IMPLEMENTATION_STATUS.md).
-Pierwsza integracja **E1 PARTIAL** dodaje w głównym edytorze wyposażenie drzwi,
+Wcześniejsza integracja **E1 PARTIAL**, zachowana w edytorze klasycznym, obejmuje wyposażenie drzwi,
 rysunki i jawny zapis projektu v2, zachowując v1. [Instrukcja i ograniczenia](docs/CABINET_E1.md),
 [generowany kontrakt AI v2](docs/AI_CONTRACT_V2.md).
 Kontynuacja E1 dodaje jawne `cabinet-core@1`/katalog2.1.0: zestaw FCHC090 H0
@@ -23,7 +31,7 @@ npm ci
 npm run dev
 ```
 
-Otwórz adres wyświetlony przez Vite, domyślnie `http://127.0.0.1:5173`. Startowy projekt to [szafka referencyjna](examples/cabinet.json) 900 × 2100 × 400 mm. Wszystkie wymiary projektu są w milimetrach.
+Otwórz adres wyświetlony przez Vite, domyślnie `http://127.0.0.1:5173`. Studio uruchamia [korpus 800 × 1800 × 550 mm](examples/studio-carcass.v1.json), płyta18 mm, bez półek/frontów, z plecami3 mm. Istniejący zapis lokalny ma pierwszeństwo. Referencyjna szafka API/edytora klasycznego 900 × 2100 × 400 mm pozostaje bez zmian. Wszystkie wymiary projektu są w milimetrach.
 
 ```sh
 npm run build
@@ -32,7 +40,20 @@ npm run preview
 
 Katalog `dist/` jest gotowy do dowolnego statycznego hostingu przez HTTPS, również w podkatalogu (`base: './'`). Nie uruchamiaj przez `file://`. Nie ma automatycznego publicznego wdrożenia. Po pobraniu zasobów aplikacja nie wysyła żądań do zewnętrznych usług; ponowne otwarcie bez sieci wymaga lokalnego serwera lub wcześniejszego dostarczenia zasobów (alfa nie instaluje service workera).
 
-## Pierwszy projekt
+## Pierwszy projekt w Studio
+
+1. Zaznacz korpus na rysunku lub liście. Przeciągnij krawędź/narożnik, aby zmienić wymiar; przeciwległa krawędź zostaje na miejscu. Przeciągnięcie środka przesuwa korpus. „Dodaj korpus” wstawia kolejny po prawej.
+2. Kliknij niebieską liczbę na rysunku i wpisz wartość w mm. Enter zatwierdza, Escape anuluje. Panel po prawej zmienia szerokość, wysokość, głębokość, grubość płyty i materiał korpusu; plecy zachowują własny materiał.
+3. Kółko powiększa wokół kursora, Spacja + przeciągnięcie lub środkowy przycisk przesuwa widok. „Dopasuj” obejmuje cały projekt. Przyciąganie ma krok5 mm i linie sąsiednich korpusów; Alt wyłącza je. Strzałki przesuwają o1 mm (Shift10 mm), Delete usuwa zaznaczenie.
+4. Zobacz zmianę w live 3D; przeciągnij podgląd, aby go obrócić. Możesz powiększyć podgląd i dopasować kamerę. Na telefonie przełączaj zakładki2D/3D i korzystaj z pól wymiarów.
+5. Cofnij/ponów przyciskami lub Ctrl/Cmd+Z / Ctrl/Cmd+Shift+Z. Jeden gest to jedna operacja historii. Nieprawidłowy rozmiar i anulowane przeciągnięcie nie zmieniają dokumentu.
+6. Projekt zapisuje się lokalnie po350 ms. „Pobierz projekt” tworzy przenośny plik JSON, „Otwórz projekt” waliduje plik przed potwierdzeniem zastąpienia. „Nowy projekt” również wymaga potwierdzenia; zmianę można cofnąć.
+
+## Zachowany edytor klasyczny
+
+Wejście: odnośnik „Edytor klasyczny” lub `?legacy=1`. Współdzieli dokument
+LocalStorage ze Studio. Poniższe wcześniejsze funkcje są tam nadal dostępne;
+nie są nowymi modułami Studio P1.
 
 1. Wybierz szafkę w scenie lub na liście. Zmieniaj wymiary, grubość, półki, fronty i materiały w prawym panelu. Wartość zatwierdza Enter lub opuszczenie pola; błędna zmiana nie modyfikuje projektu.
 2. Przeciągnij scenę, aby ją obrócić. Kółko przybliża, prawy przycisk przesuwa. Przyciski Przód/Bok/Góra/3D i Dopasuj ustawiają kamerę. „Otwórz fronty” oraz suwak pokazują wnętrze bez zmiany formatek.

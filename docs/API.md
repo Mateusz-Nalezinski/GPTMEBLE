@@ -8,6 +8,11 @@ API jest publicznym kontraktem danych i funkcji TypeScript. Nie wymaga serwera. 
 import { createApi } from '../src/api';
 const api = createApi(); // albo createApi(validatedProject)
 
+// Podgląd bez mutacji snapshotu, historii, subskrypcji ani zapisu:
+const command = { op: 'update_params', payload: { id: 'cabinet-1', params: { width: 1000 } } };
+const preview = api.preview(command);
+if (preview.ok) api.execute(command, { expectedRevision: preview.revision });
+
 api.execute({ op: 'update_params', payload: { id: 'cabinet-1', params: { width: 1000 } } });
 api.query({ op: 'get_parts' });
 api.query({ op: 'generate_cutlist' });
@@ -26,6 +31,17 @@ const glb = await api.query({ op: 'export_model', payload: { format: 'glb' } });
 W przeglądarce `window.gptmeble` udostępnia bieżącą instancję. `getSnapshot()` zwraca zamrożony snapshot dla `useSyncExternalStore`: `{project, revision, canUndo, canRedo, doorAngles}`. Zapytania projektu i wyniki komend zwracają niezależne kopie. Klienci nie modyfikują snapshotu.
 
 Komendy i zapytania zwracają `{ok:true, revision, data, warnings}` lub `{ok:false, errors:[{code,path,message}], warnings}`. `validateProject` i `parseProject` zwracają taki sam wynik walidacji bez `revision`. `export_model` i `exportModel(format, opened?)` są asynchroniczne i zwracają `ApiResult<Blob>`; pozostałe zapytania są synchroniczne. Niepoprawny stan początkowy konstruktora zgłasza wyjątek. Jest to kod źródłowy w repo, bez osobnego pakietu npm w alfa.
+
+`preview(input)` jest synchronicznym, addytywnym rozszerzeniem fasady. Przyjmuje
+te same komendy mutacji i atomowy `batch` co `execute`, przez ten sam prywatny
+etap `prepare` i `validateSupportedProject`. Zwraca niezależny zamrożony projekt
+oraz bieżącą rewizję; odrzuca `undo`, `redo` i stan widoku `set_door_angle`.
+Nie publikuje snapshotu ani nie zmienia historii. `execute(input,
+{expectedRevision})` odrzuca przestarzały wynik przed mutacją. Opcjonalny argument
+nie jest polem JSON ani nową wersją schematu komendy. Starzy klienci mogą nadal
+wywoływać `execute(input)`. JSON v1/v2 i domyślne `createApi()` pozostają zgodne.
+Studio tworzy osobny dokument startowy przez `studioProject()`; nie zmienia
+domyślnych wartości rejestru dla innych klientów.
 
 ## Dane i walidacja
 

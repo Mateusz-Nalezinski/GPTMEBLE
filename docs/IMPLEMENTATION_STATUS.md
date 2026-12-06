@@ -1,5 +1,10 @@
 # Stan realizacji MASTER_PLAN
 
+**Aktualny kierunek od 2026-12-06: Studio P1 — 2D-first, 3D-live, AI-ready.**
+[Raport i granica etapu](STUDIO_P1.md). Zapisy E0/E1 poniżej są historyczne;
+nie oznaczają ukończenia technologii ani zgody na dalsze moduły. Bieżący punkt
+wznowienia jest na końcu rejestru. P2 dopiero po akceptacji użytkownika.
+
 2026-12-05 | Plan: [MASTER_PLAN.md](MASTER_PLAN.md)
 
 Baza: PR #6, feat/gtv-machining-library, 0640238fd92de60e821d924ef2d33667b0a6975d. Plan zapisany w b95cc9f26bd4c66f295875611b50307453e9e636. Przed implementacją sprawdź nowsze commity.
@@ -219,3 +224,50 @@ nie porównywalna kwalifikacja GPU lub danych produkcyjnych.
 uruchomiono; wynik zdalny jest niezależny od powyższych kontroli lokalnych.
 Aktualny wynik każdej rewizji znajduje się w
 [Checks PR#9](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/9/checks).
+
+## 2026-12-06 — Studio P1, zmiana priorytetu produktu
+
+Zlecenie użytkownika i strategia UX z PR#10 (`1525819`) zastępują wcześniejszą
+kolejność produktową. Nie kontynuowano E2 ani rozbudowy katalogu. Z origin
+pobrano aktualne gałęzie; najnowsza implementacja #9 pozostała `2387561`.
+Nowa gałąź `feat/studio-2d-carcass` bazuje na niej, bez resetu i scalania.
+Starsze moduły, JSON v1/v2 i ograniczenia produkcyjne pozostają zachowane.
+
+Wykonano rzeczywistą implementację: front SVG z części wspólnego silnika,
+klik/dodawanie/wybór/przesuwanie korpusu, osiem uchwytów resize z kotwicą,
+wymiary live i edycja liczb, pięć podstawowych właściwości, snap/Alt,
+zoom/pan/fit, zsynchronizowany istniejący Three, undo/redo i odczyt/zapis pliku.
+Preview ma wspólną walidację z commit, jedną operację historii na gest,
+anulowanie i ochronę nowszej rewizji API. UI startuje od800×1800×550/T18,
+bez zmiany defaults v1. Edytor wcześniejszy ma wejście `?legacy=1`.
+
+Kontrole lokalne: lint/typecheck/schema/build PASS; **363/363 Vitest**;
+**44/44 Playwright** (32 wcześniejsze +12 nowych,7,5 min). Po ostatniej
+zmianie wyświetlania wymiaru listy ponowiono lint/typecheck/build i wszystkie
+testy Studio: **12/12 PASS**,2,2 min. Benchmark65:55 PASS,10 oczekiwanych
+unsupported,0 błędów; to referencje, nie pomiar modelu AI. Generowane schematy,
+prompty, dawne odpowiedzi i złoty wzorzec v1 mają pusty diff.
+
+Oglądnięte rzeczywiste zrzuty desktop/live/telefon2D/telefon3D zapisano w Git.
+Poprawiono nachodzenie narzędzi na uchwyty, wyścig początkowej skali i testową
+synchronizację lazy klasycznego UI przed importem. Nie ukrywano pierwszych
+nieudanych/przerwanych przebiegów jako pozytywnych wyników.
+
+Pomiar i5-6300U/Windows10/Node24: początkowy JS118,56 KiB gzip, wraz z grafem
+automatycznego live3D259,77 KiB; limit500 zachowany. Sekwencyjnie1000 płyt:
+silnik9,085/20,208 ms, cutlist8,959/13,597 ms mediana/p95. SwiftShader/Chrome159:
+15 ruchów18,5/227,8 ms, powtórzenie19,3/195,8 ms do aktualizacji modelu3D.
+**Cel feedback p95<100 ms niepotwierdzony**;60 FPS/GPU/INP nie kwalifikowano.
+Zachowany test1000 płyt7,58 FPS w software. Pełny audyt, metodologia, reuse,
+reguły interakcji i ograniczenia: [STUDIO_P1.md](STUDIO_P1.md).
+
+Commity: `1cec3196cf5a300ec0cd85435d4532d62f3916e7` — wspólny preview/adaptery;
+`752ec3b` — główne Studio i testy przeglądarkowe. Raport/zrzuty w kolejnym
+commicie tej gałęzi. PR jest osobną nakładką na #9, bez automatycznego scalenia.
+
+**Punkt wznowienia: odbiór Studio P1 przez użytkownika, testy z początkującymi
+osobami i pomiar GPU; poprawki tego etapu według obserwacji. Nie przechodzić
+do P2 bez akceptacji.** Test5 osób, fizyczny dotyk, Firefox/Safari i pełny WCAG
+pozostają NOT_RUN. Historyczne E0/E1 nadal PARTIAL; ten etap nie jest
+kwalifikacją produkcyjną. Strategia w Git PR#10 została przeczytana mimo blokady
+jej lokalnej kopii przez Windows; nie modyfikowano zabezpieczeń systemowych.

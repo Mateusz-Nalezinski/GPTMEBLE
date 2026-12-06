@@ -1,4 +1,28 @@
 # Produkt i architektura
+
+## Obecny interfejs: 2D-first, 3D-live, AI-ready
+
+Strategia z [PR #10](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/10)
+zastępuje wcześniejszy priorytet AI-first w warstwie produktu. Domyślne wejście
+to Studio P1, opisane w [STUDIO_P1.md](STUDIO_P1.md). AI i technologia pozostają
+zachowane w kodzie i edytorze klasycznym, bez rozwijania ich w tym etapie.
+
+`src/interaction/carcass.ts` zawiera wyłącznie matematykę widoku, snap i budowę
+istniejących komend. `frontProjection` rzutuje osiem narożników rzeczywistych
+`Part` z `generateParts`/`transformPoint`; nie generuje drugiego korpusu.
+React/SVG są adapterem frontu, istniejący Three.js jest adapterem live 3D.
+`ProjectApi.prepare` współdzieli wykonanie i walidację dla preview/commit.
+W czasie gestu lokalny projekt podglądu zasila oba adaptery, a dokument API,
+LocalStorage i historia pozostają bez zmian. Pointer-up zatwierdza jedną
+transakcję z rewizją; Escape/cancel odrzuca projekt podglądu.
+
+Start UI to osobny projekt 800×1800×550 mm, T18, bez półek/frontów, z plecami3 mm.
+Nie zmienia domyślnego v1 ani istniejących projektów. `/` ładuje Studio,
+`?legacy=1` dawny App; wcześniejsze flagi laboratoriów zachowują wejścia.
+Three i klasyczny App są ładowane leniwie. Dla niezmienionej topologii prostego
+korpusu `createModel.updateProject` ponownie używa siatek, geometrii i materiałów;
+przy instancjach/frontach/zmianie ID stosowany jest dawny pełny przebieg.
+
 ## Obowiązujący kierunek — jeden cabinet
 Rozwijamy jeden uniwersalny generator szafki. Szafki podblatowe, wiszące, słupki, komody, szafy ubraniowe, regały i witryny są docelowymi konfiguracjami tego generatora. Nie rozwijamy stołów, krzeseł, łóżek ani innych kategorii. Istniejący `panel.rect` pozostaje pomocniczym typem zgodności alfa. Szczegółowe moduły, resolver, dziedziczenie, stabilne ID, graf zależności i jawne przejście z v1: [UNIVERSAL_CABINET.md](UNIVERSAL_CABINET.md).
 
@@ -21,7 +45,7 @@ Vite + React + TypeScript strict, Three.js bezpośrednio przez adapter (OrbitCon
 ## Model
 Project -> instances (typ + wersja + parametry + transformacja) -> deterministyczne części (płyty, okucia itd.) -> renderer/BOM. Źródłem prawdy jest projekt, nie mesh. Stabilne ID części (instanceId/role/index). Wymiary zewnętrzne, grubość, szczeliny, HDF, obrzeża, kierunek słojów, cokoły, półki, fronty, materiały. Oś zawiasu i zakres ruchu jako dane; otwarcie widoku nie zmienia formatek. W przyszłości podzespoły, złącza, wiercenia, relacje, zależności bez cykli. Nie wykonuj obcych skryptów w bibliotece; własne presety JSON, nowe generatory jako zaufane moduły kodu.
 ## UX i wydajność
-Polski interfejs: centralny widok 3D, biblioteka po lewej, parametry po prawej, góra import/zapis/eksport/undo. Domyślna szafka od razu; edycja na żywo, zaznaczenie elementu, widok przód/bok/góra/izometria, fit, orbit/pan/zoom, otwórz/zamknij fronty. Bez wymogu znajomości CAD. Jedna akcja importu JSON (wklej lub plik), podgląd błędów i założeń przed zatwierdzeniem. Render na żądanie z wyjątkiem animacji, cache/reuse geometrii i materiałów, dispose zasobów, limit DPR, brak ciężkich tekstur i efektów. Cel pomiarowy alfa: 1000 prostych płyt, interakcja >=30 FPS na typowym komputerze z akceleracją; pomiar opisać wraz ze sprzętem, nie obiecywać bez testu. Cel JS <=500 KiB gzip początkowego ładowania, eksportery lazy.
+Polski interfejs Studio: centralny front 2D, korpusy po lewej, live 3D i pięć podstawowych właściwości po prawej, góra otwieranie/zapis/undo. Dawny centralny widok 3D, import AI, wyposażenie i eksporty pozostają w edytorze klasycznym. Render na żądanie z wyjątkiem animacji, cache/reuse geometrii i materiałów, dispose zasobów, limit DPR, brak ciężkich tekstur i efektów. Cel pomiarowy alfa: 1000 prostych płyt, interakcja >=30 FPS na typowym komputerze z akceleracją; pomiar opisać wraz ze sprzętem, nie obiecywać bez testu. Cel JS <=500 KiB gzip początkowego ładowania, eksportery lazy.
 ## Produkcja i dalszy rozwój
 Lista formatek: ID, nazwa, ilość, długość/szerokość/grubość, materiał, kierunek słojów, okleiny czterech krawędzi. Alfa wymiary nominalne bez korekty pod grubość obrzeża, wyraźnie oznaczone; brak certyfikacji konstrukcji i wierceń. GLB zachowuje wygląd, OBJ alfa geometria bez MTL (ograniczenie standardowego eksportera), JSON zachowuje parametry. STEP, DXF, nesting, CNC, zaawansowane okucia, instrukcje montażu i własne typy parametryczne później. Docelowe HTTP/MCP tylko cienkie adaptery wspólnego API, z autoryzacją i zgodą na zmiany. Nie wymagać dostępu do MCP w zwykłym ChatGPT.
 ## Implementacja alfa

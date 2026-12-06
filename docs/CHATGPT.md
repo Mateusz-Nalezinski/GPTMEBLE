@@ -1,5 +1,10 @@
 # Od ChatGPT do edytowalnego mebla
 
+Od Studio P1 domyślny ekran to konfigurator korpusu 2D. Opisane tu przyciski AI,
+wklejanie JSON i eksporty są zachowane w **Edytorze klasycznym** (`?legacy=1`,
+odnośnik na dole lewego panelu). Główne Studio otwiera/pobiera lokalne projekty
+v1/v2 jako pliki; nie rozwijamy integracji AI w tym etapie.
+
 GPTMEBLE przyjmuje kompletny projekt JSON. Zdjęcie lub szkic przekazujesz do własnego ChatGPT wraz z instrukcją formatu; otrzymany JSON importujesz do aplikacji. Nie potrzebujesz klucza OpenAI ani płatnej integracji z API.
 
 ## Gotowy prompt
