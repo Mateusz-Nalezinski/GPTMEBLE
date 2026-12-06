@@ -22,10 +22,13 @@ import {
 } from "../../interaction/carcass";
 import { studioPl as t, formatMm, isTextEntry } from "./labels";
 import { NumberField } from "./NumberField";
+import { InteriorOverlay, type InteriorSelection } from "./InteriorOverlay";
+import type { ResolvedCabinetLayout } from "../../domain/layout";
+import { updateInteriorModule } from "../../interaction/interior";
 
 interface Gesture {
   pointer: number;
-  action: Handle | "move" | "pan";
+  action: Handle | "move" | "pan" | "module";
   start: { x: number; y: number };
   view: View;
   object?: Cabinet;
@@ -33,6 +36,12 @@ interface Gesture {
   command?: Command;
   valid: boolean;
   moved: boolean;
+  module?: {
+    id: string;
+    kind: "shelf" | "partition";
+    offset: number;
+    span: number;
+  };
 }
 const handlePoints: Array<[Handle, number, number]> = [
   ["nw", 0, 0],
@@ -52,6 +61,11 @@ export function FrontCanvas({
   onPreview,
   onMessage,
   fitVersion = 0,
+  onOpen,
+  workspace,
+  interiorSelection = null,
+  onInteriorSelect,
+  onInteriorKey,
 }: {
   api: ProjectApi;
   project: Project;
@@ -60,6 +74,11 @@ export function FrontCanvas({
   onPreview: (project: Project | null) => void;
   onMessage: (message: string) => void;
   fitVersion?: number;
+  onOpen?: (id: string) => void;
+  workspace?: ResolvedCabinetLayout;
+  interiorSelection?: InteriorSelection;
+  onInteriorSelect?: (selection: InteriorSelection) => void;
+  onInteriorKey?: (key: string, shift: boolean) => void;
 }) {
   const svg = useRef<SVGSVGElement>(null),
     host = useRef<HTMLDivElement>(null);
@@ -179,6 +198,7 @@ export function FrontCanvas({
     e: ReactPointerEvent,
     object?: Cabinet,
     action: Gesture["action"] = "move",
+    module?: Gesture["module"],
   ) => {
     if (!viewReady) return;
     if (e.button !== 0 && e.button !== 1 && e.button !== 2) return;
@@ -190,6 +210,7 @@ export function FrontCanvas({
       return;
     }
     if (object && !pan) onSelect(object.id);
+    if (object && !pan && !module) onInteriorSelect?.(null);
     svg.current!.focus();
     svg.current!.setPointerCapture(e.pointerId);
     gesture.current = {
@@ -201,6 +222,7 @@ export function FrontCanvas({
       revision: api.getSnapshot().revision,
       valid: true,
       moved: false,
+      module,
     };
     setDimension(null);
     onMessage("");
@@ -227,6 +249,29 @@ export function FrontCanvas({
       r = cabinetRect(object);
     let dx = dxScreen / g.view.scale,
       dy = -dyScreen / g.view.scale;
+    if (g.action === "module") {
+      if (!g.module) return;
+      const offset = snapCoordinate(
+        g.module.offset + (g.module.kind === "shelf" ? dy : dx),
+        [(g.module.span - object.params.thickness) / 2],
+        g.view.scale,
+        snap && !e.altKey,
+      );
+      g.command = updateInteriorModule(
+        api.getSnapshot().project,
+        object.id,
+        g.module.id,
+        { position: { mode: "offset", value: offset.value } },
+      );
+      const preview = api.preview(g.command);
+      g.valid = preview.ok;
+      setInvalid(!preview.ok);
+      if (preview.ok) {
+        onPreview(preview.data);
+        onMessage("");
+      } else onMessage(preview.errors[0]?.message ?? t.invalid);
+      return;
+    }
     const others = api
       .getSnapshot()
       .project.objects.filter((o) => o.id !== object.id && frontEditable(o))
@@ -285,6 +330,7 @@ export function FrontCanvas({
       }
     }
     cancel();
+    if (g.action === "move" && !g.moved && g.object) onOpen?.(g.object.id);
   };
   const object = project.objects.find((o) => o.id === selected);
   const rect = object ? cabinetRect(object) : null;
@@ -352,6 +398,19 @@ export function FrontCanvas({
         onKeyDown={(e) => {
           if (isTextEntry(e.target) || !object || !frontEditable(object))
             return;
+          if (gesture.current) return;
+          if (workspace && !(e.target as Element).closest("[data-handle]")) {
+            if (
+              e.key.startsWith("Arrow") ||
+              e.key === "Delete" ||
+              e.key === "Backspace"
+            ) {
+              e.preventDefault();
+              if (interiorSelection?.kind === "module")
+                onInteriorKey?.(e.key, e.shiftKey);
+            }
+            return;
+          }
           if (e.key === "Delete" || e.key === "Backspace") {
             e.preventDefault();
             const result = api.execute({
@@ -417,7 +476,16 @@ export function FrontCanvas({
                 onSelect(o.id);
               }
             }}
-            onClick={() => onSelect(o.id)}
+            onClick={() => {
+              onSelect(o.id);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                e.stopPropagation();
+                onOpen?.(o.id);
+              }
+            }}
           >
             {frontEditable(o) && (
               <rect
@@ -450,6 +518,36 @@ export function FrontCanvas({
               ))}
           </g>
         ))}
+        {workspace && object && frontEditable(object) && onInteriorSelect && (
+          <InteriorOverlay
+            workspace={workspace}
+            origin={object.position}
+            view={view}
+            selection={interiorSelection}
+            onSelect={onInteriorSelect}
+            onModuleDown={(e, m) => {
+              onInteriorSelect({ kind: "module", id: m.definition.id });
+              begin(e, object, "module", {
+                id: m.definition.id,
+                kind: m.definition.kind,
+                offset: m.offset,
+                span:
+                  m.definition.kind === "shelf"
+                    ? m.space.height
+                    : m.space.width,
+              });
+            }}
+            onSpaceDown={(e, id) => {
+              if (hand || space.current || e.button !== 0) {
+                begin(e);
+                return;
+              }
+              e.stopPropagation();
+              e.preventDefault();
+              onInteriorSelect({ kind: "space", id });
+            }}
+          />
+        )}
         {guides.x !== undefined && (
           <line
             className="studio-guide"

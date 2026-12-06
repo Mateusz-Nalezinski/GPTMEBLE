@@ -231,7 +231,7 @@ export default function CabinetEquipment({
     </section>
   );
   const equipment =
-    project.schemaVersion === 2
+    project.schemaVersion !== 1
       ? project.equipment.find((e) => e.cabinetId === cabinetId)
       : undefined;
   const resolved = useMemo(() => {

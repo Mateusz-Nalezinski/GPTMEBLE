@@ -108,6 +108,13 @@ export class ViewportController {
       this.host.dataset.modelSize = JSON.stringify(
         size.toArray().map((n) => Math.round(n * 1e6) / 1000),
       );
+      this.host.dataset.partCount = String(
+        this.model.meshes.reduce(
+          (count, mesh) =>
+            count + (mesh instanceof THREE.InstancedMesh ? mesh.count : 1),
+          0,
+        ),
+      );
     }
   }
   draw = () => {
@@ -143,7 +150,7 @@ export class ViewportController {
     else this.draw();
   }
   async loadEquipment(project: Project) {
-    if (project.schemaVersion !== 2 || !project.equipment.length) return;
+    if (project.schemaVersion === 1 || !project.equipment.length) return;
     const [{ resolveProjectEquipment }, { createEquipmentLayer }] =
       await Promise.all([
         import("../engine/cabinet/equipment"),

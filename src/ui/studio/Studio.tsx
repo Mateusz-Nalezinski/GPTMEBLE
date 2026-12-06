@@ -2,6 +2,7 @@ import {
   lazy,
   Suspense,
   useEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -22,6 +23,18 @@ import { FrontCanvas } from "./FrontCanvas";
 import { NumberField } from "./NumberField";
 import { studioPl as t, formatMm, isTextEntry } from "./labels";
 import "./studio.css";
+import type { Command } from "../../api/commands";
+import {
+  addInteriorModule,
+  interiorUnavailable,
+  isolateCabinet,
+  removeInteriorModule,
+  updateInteriorModule,
+  workspaceForCabinet,
+} from "../../interaction/interior";
+import { CabinetModules, ModuleProperties } from "./CabinetModules";
+import type { InteriorSelection } from "./InteriorOverlay";
+import { resolveCabinetLayout } from "../../domain/layout";
 
 const LiveViewport = lazy(() =>
   import("../Viewport").then((m) => ({ default: m.Viewport })),
@@ -87,6 +100,9 @@ export function Studio({
   const snapshot = useSyncExternalStore(api.subscribe, api.getSnapshot),
     { project, revision } = snapshot;
   const [preview, setPreview] = useState<Project | null>(null);
+  const [openedCabinet, setOpenedCabinet] = useState<string | null>(null);
+  const [interiorSelection, setInteriorSelection] =
+    useState<InteriorSelection>(null);
   const [selection, setSelection] = useState<string | null>(
     project.objects[0]?.id ?? null,
   );
@@ -102,7 +118,56 @@ export function Studio({
     file = useRef<HTMLInputElement>(null),
     firstDialogButton = useRef<HTMLButtonElement>(null);
   const active = preview ?? project;
-  const selected = active.objects.find((o) => o.id === selection) ?? null;
+  const opened =
+    active.objects.find(
+      (o) => o.id === openedCabinet && o.type === "cabinet.basic",
+    )?.id ?? null;
+  const visibleProject = useMemo(
+    () => (opened ? isolateCabinet(active, opened) : active),
+    [active, opened],
+  );
+  const unavailable = opened ? interiorUnavailable(active, opened) : "";
+  const workspace = useMemo(() => {
+    if (!opened) return undefined;
+    if (!unavailable) return workspaceForCabinet(active, opened);
+    const owner = active.objects.find((o) => o.id === opened)!;
+    if (owner.type !== "cabinet.basic") return undefined;
+    return resolveCabinetLayout(owner.params, {
+      layoutVersion: 1,
+      cabinetId: opened,
+      nextId: 1,
+      modules: [],
+    });
+  }, [active, opened, unavailable]);
+  const selected =
+    active.objects.find((o) => o.id === (opened ?? selection)) ?? null;
+  const selectedModule =
+    interiorSelection?.kind === "module"
+      ? workspace?.modules.find((m) => m.definition.id === interiorSelection.id)
+      : undefined;
+  const openCabinet = (id: string) => {
+    if (
+      opened === id ||
+      !active.objects.some((o) => o.id === id && o.type === "cabinet.basic")
+    )
+      return;
+    const next = interiorUnavailable(active, id)
+      ? undefined
+      : workspaceForCabinet(active, id);
+    setPreview(null);
+    setSelection(id);
+    setOpenedCabinet(id);
+    setInteriorSelection(
+      next?.spaces[0] ? { kind: "space", id: next.spaces[0].id } : null,
+    );
+    setFitVersion((n) => n + 1);
+  };
+  const backToProject = () => {
+    setOpenedCabinet(null);
+    setInteriorSelection(null);
+    setPreview(null);
+    setFitVersion((n) => n + 1);
+  };
   const run = (command: unknown) => {
     setPreview(null);
     const result = api.execute(command);
@@ -110,6 +175,30 @@ export function Studio({
     return result.ok;
   };
   const runRef = useRef(run);
+  const runInterior = (build: () => Command) => {
+    try {
+      return run(build());
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : t.invalid);
+      return false;
+    }
+  };
+  const removeModule = () => {
+    if (!opened || !selectedModule) return;
+    if (
+      runInterior(() =>
+        removeInteriorModule(
+          api.getSnapshot().project,
+          opened,
+          selectedModule.definition.id,
+        ),
+      )
+    )
+      setInteriorSelection({
+        kind: "space",
+        id: selectedModule.definition.target,
+      });
+  };
   useEffect(() => {
     runRef.current = run;
   });
@@ -189,6 +278,8 @@ export function Studio({
     const next = modal === "new" ? studioProject() : imported;
     if (next && run({ op: "import_project", payload: next })) {
       setSelection(next.objects[0]?.id ?? null);
+      setOpenedCabinet(null);
+      setInteriorSelection(null);
       setFitVersion((n) => n + 1);
       setModal(null);
       setImported(null);
@@ -199,11 +290,9 @@ export function Studio({
       (o) =>
         o.type !== "cabinet.basic" ||
         (o.type === "cabinet.basic" &&
-          (o.params.shelfCount > 0 ||
-            o.params.doorCount > 0 ||
-            o.rotationYDeg !== 0)),
+          (o.params.doorCount > 0 || o.rotationYDeg !== 0)),
     ) ||
-    (project.schemaVersion === 2 && project.equipment.length > 0);
+    (project.schemaVersion !== 1 && project.equipment.length > 0);
   return (
     <div
       className={`studio-shell mobile-${mobileView}${expanded ? " has-expanded-preview" : ""}`}
@@ -309,58 +398,97 @@ export function Studio({
       </div>
       <div className="studio-workspace">
         <aside className="studio-library" aria-label={t.library}>
-          <div className="studio-library-top">
-            <span className="studio-eyebrow">PROJEKTUJ PO SWOJEMU</span>
-            <h2>{t.library}</h2>
-            <p>
-              Zacznij od prostej bryły.
-              <br />
-              Wymiary dopasujesz za chwilę.
-            </p>
-          </div>
-          <button
-            className="studio-library-item"
-            onClick={add}
-            aria-label={t.add}
-          >
-            <span className="studio-carcass-icon">
-              <svg viewBox="0 0 64 64" fill="none">
-                <path
-                  d="M15 13h31v39H15zM20 18h21v29H20zM46 13l7-5v39l-7 5M15 13l7-5h31M46 13l7-5"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                />
-              </svg>
-            </span>
-            <span>
-              <strong>Korpus</strong>
-              <small>Twój punkt wyjścia</small>
-            </span>
-            <span className="studio-plus">+</span>
-          </button>
-          <div className="studio-object-list">
-            <h3>
-              {t.objects}
-              <span>{project.objects.length}</span>
-            </h3>
-            {active.objects.map((o, i) => (
+          {opened && workspace ? (
+            <CabinetModules
+              workspace={workspace}
+              selection={interiorSelection}
+              unavailable={unavailable}
+              needsMigration={
+                project.schemaVersion !== 3 ||
+                !project.layouts.some((l) => l.cabinetId === opened)
+              }
+              onBack={backToProject}
+              onSelect={setInteriorSelection}
+              onAdd={(kind) => {
+                if (interiorSelection?.kind !== "space") return;
+                try {
+                  const added = addInteriorModule(
+                    api.getSnapshot().project,
+                    opened,
+                    interiorSelection.id,
+                    kind,
+                  );
+                  if (run(added.command))
+                    setInteriorSelection({
+                      kind: "module",
+                      id: added.moduleId,
+                    });
+                } catch (e) {
+                  setMessage(e instanceof Error ? e.message : t.invalid);
+                }
+              }}
+            />
+          ) : (
+            <>
+              <div className="studio-library-top">
+                <span className="studio-eyebrow">PROJEKTUJ PO SWOJEMU</span>
+                <h2>{t.library}</h2>
+                <p>
+                  Zacznij od prostej bryły.
+                  <br />
+                  Wymiary dopasujesz za chwilę.
+                </p>
+              </div>
               <button
-                key={o.id}
-                aria-pressed={selection === o.id}
-                onClick={() => setSelection(o.id)}
+                className="studio-library-item"
+                onClick={add}
+                aria-label={t.add}
               >
-                <span className="studio-list-icon">▯</span>
-                <span>
-                  <strong>
-                    {o.type === "cabinet.basic" ? "Korpus" : "Element"} {i + 1}
-                  </strong>
-                  <small>
-                    {formatMm(o.params.width)} × {formatMm(o.params.height)} mm
-                  </small>
+                <span className="studio-carcass-icon">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <path
+                      d="M15 13h31v39H15zM20 18h21v29H20zM46 13l7-5v39l-7 5M15 13l7-5h31M46 13l7-5"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    />
+                  </svg>
                 </span>
+                <span>
+                  <strong>Korpus</strong>
+                  <small>Twój punkt wyjścia</small>
+                </span>
+                <span className="studio-plus">+</span>
               </button>
-            ))}
-          </div>
+              <div className="studio-object-list">
+                <h3>
+                  {t.objects}
+                  <span>{project.objects.length}</span>
+                </h3>
+                {active.objects.map((o, i) => (
+                  <button
+                    key={o.id}
+                    aria-pressed={selection === o.id}
+                    onClick={() => {
+                      setSelection(o.id);
+                      openCabinet(o.id);
+                    }}
+                  >
+                    <span className="studio-list-icon">▯</span>
+                    <span>
+                      <strong>
+                        {o.type === "cabinet.basic" ? "Korpus" : "Element"}{" "}
+                        {i + 1}
+                      </strong>
+                      <small>
+                        {formatMm(o.params.width)} × {formatMm(o.params.height)}{" "}
+                        mm
+                      </small>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
           <div className="studio-library-bottom">
             <button onClick={() => setModal("new")}>+ {t.new}</button>
             <a
@@ -383,18 +511,76 @@ export function Studio({
           </div>
         </aside>
         <main className="studio-design-area">
+          <nav className="studio-breadcrumb" aria-label="Miejsce edycji">
+            {opened ? (
+              <>
+                <button onClick={backToProject}>← Cały projekt</button>
+                <span> / </span>
+                <strong>
+                  Korpus {project.objects.findIndex((o) => o.id === opened) + 1}
+                </strong>
+                <span className="studio-focus-badge">Edytujesz wnętrze</span>
+              </>
+            ) : (
+              <span>
+                Cały projekt{" "}
+                <small>Kliknij korpus, aby dodać moduły do środka.</small>
+              </span>
+            )}
+          </nav>
           <FrontCanvas
             api={api}
-            project={active}
+            project={visibleProject}
             selected={selected?.id ?? null}
             onSelect={setSelection}
             onPreview={setPreview}
             onMessage={setMessage}
             fitVersion={fitVersion}
+            onOpen={openCabinet}
+            workspace={!unavailable ? workspace : undefined}
+            interiorSelection={interiorSelection}
+            onInteriorSelect={setInteriorSelection}
+            onInteriorKey={(key, shift) => {
+              if (!opened || !selectedModule) return;
+              if (key === "Delete" || key === "Backspace") {
+                removeModule();
+                return;
+              }
+              const shelf = selectedModule.definition.kind === "shelf";
+              const sign = shelf
+                ? key === "ArrowUp"
+                  ? 1
+                  : key === "ArrowDown"
+                    ? -1
+                    : 0
+                : key === "ArrowRight"
+                  ? 1
+                  : key === "ArrowLeft"
+                    ? -1
+                    : 0;
+              if (sign)
+                runInterior(() =>
+                  updateInteriorModule(
+                    api.getSnapshot().project,
+                    opened,
+                    selectedModule.definition.id,
+                    {
+                      position: {
+                        mode: "offset",
+                        value: selectedModule.offset + sign * (shift ? 10 : 1),
+                      },
+                    },
+                  ),
+                );
+            }}
           />
           <div className="studio-design-note">
             <span>↖</span>
-            <p>{t.hint}</p>
+            <p>
+              {opened
+                ? "Kliknij przestrzeń i dodaj półkę lub przegrodę. Przeciągnij moduł, aby zmienić jego położenie."
+                : t.hint}
+            </p>
             <span className="studio-mm-badge">mm</span>
           </div>
         </main>
@@ -424,10 +610,22 @@ export function Studio({
                 }
               >
                 <LiveViewport
-                  project={active}
+                  project={visibleProject}
                   selected={selected?.id ?? null}
                   angles={noAngles}
-                  onPick={(id) => setSelection(id)}
+                  onPick={(id, partId) => {
+                    if (opened && workspace) {
+                      const module = workspace.modules.find(
+                        (m) => m.partId === partId,
+                      );
+                      setInteriorSelection(
+                        module
+                          ? { kind: "module", id: module.definition.id }
+                          : null,
+                      );
+                    } else openCabinet(id);
+                    setSelection(id);
+                  }}
                   compact
                 />
               </Suspense>
@@ -435,93 +633,126 @@ export function Studio({
             <p>{t.previewHint}</p>
           </section>
           <section className="studio-properties" aria-label={t.properties}>
-            <div className="studio-section-heading">
-              <span className="studio-eyebrow">{t.stage}</span>
-              <h1>
-                {selected
-                  ? `${t.step} ${project.objects.findIndex((o) => o.id === selected.id) + 1}`
-                  : "Twój korpus"}
-              </h1>
-              <p>Dopasuj do swojego miejsca.</p>
-            </div>
-            {selected && selected.type === "cabinet.basic" ? (
-              <>
-                <div className="studio-field-grid">
-                  {(["width", "height", "depth", "thickness"] as const).map(
-                    (key) => (
-                      <NumberField
-                        key={`${selected.id}-${key}-${selected.params[key]}`}
-                        label={t[key]}
-                        value={selected.params[key]}
-                        onCommit={(n) => update(key, n)}
-                      />
+            {selectedModule && workspace ? (
+              <ModuleProperties
+                module={selectedModule}
+                workspace={workspace}
+                materials={project.materials}
+                unavailable={unavailable}
+                onUpdate={(patch) =>
+                  runInterior(() =>
+                    updateInteriorModule(
+                      api.getSnapshot().project,
+                      opened!,
+                      selectedModule.definition.id,
+                      patch,
                     ),
-                  )}
-                </div>
-                <fieldset className="studio-materials">
-                  <legend>{t.material}</legend>
-                  <div className="studio-material-options">
-                    {project.materials.map((m) => (
-                      <button
-                        key={m.id}
-                        aria-label={`Materiał: ${m.name}`}
-                        aria-pressed={selected.params.materialId === m.id}
-                        title={m.name}
-                        onClick={() => update("materialId", m.id)}
-                      >
-                        <span style={{ backgroundColor: m.color }} />
-                        {selected.params.materialId === m.id && <i>✓</i>}
-                      </button>
-                    ))}
-                  </div>
-                  <span className="studio-material-name">
-                    {
-                      project.materials.find(
-                        (m) => m.id === selected.params.materialId,
-                      )?.name
-                    }
-                  </span>
-                </fieldset>
-                <details className="studio-more">
-                  <summary>{t.position}</summary>
-                  <div className="studio-field-grid">
-                    <NumberField
-                      key={`${selected.id}-x-${selected.position[0]}`}
-                      label={t.left}
-                      value={selected.position[0]}
-                      onCommit={(n) => setPosition(0, n)}
-                    />
-                    <NumberField
-                      key={`${selected.id}-y-${selected.position[1]}`}
-                      label={t.bottom}
-                      value={selected.position[1]}
-                      onCommit={(n) => setPosition(1, n)}
-                    />
-                  </div>
-                </details>
-                {!frontEditable(selected) && (
-                  <p className="studio-compatibility">
-                    Obrócony element zachowuje położenie. Zmień jego wymiary w
-                    polach; obrót ustawisz w edytorze klasycznym.
-                  </p>
-                )}
-                <button
-                  className="studio-delete"
-                  onClick={() => {
-                    if (
-                      run({ op: "remove_object", payload: { id: selected.id } })
-                    )
-                      setSelection(null);
-                  }}
-                >
-                  {t.remove}
-                </button>
-              </>
+                  )
+                }
+                onRemove={removeModule}
+              />
             ) : (
-              <div className="studio-no-selection">
-                <p>{t.noSelection}</p>
-                <button onClick={add}>{t.add} +</button>
-              </div>
+              <>
+                <div className="studio-section-heading">
+                  <span className="studio-eyebrow">{t.stage}</span>
+                  <h1>
+                    {selected
+                      ? `${t.step} ${project.objects.findIndex((o) => o.id === selected.id) + 1}`
+                      : "Twój korpus"}
+                  </h1>
+                  <p>Dopasuj do swojego miejsca.</p>
+                </div>
+                {selected && selected.type === "cabinet.basic" ? (
+                  <>
+                    {!opened && (
+                      <button
+                        className="studio-enter-cabinet"
+                        onClick={() => openCabinet(selected.id)}
+                      >
+                        Otwórz korpus →
+                      </button>
+                    )}
+                    <div className="studio-field-grid">
+                      {(["width", "height", "depth", "thickness"] as const).map(
+                        (key) => (
+                          <NumberField
+                            key={`${selected.id}-${key}-${selected.params[key]}`}
+                            label={t[key]}
+                            value={selected.params[key]}
+                            onCommit={(n) => update(key, n)}
+                          />
+                        ),
+                      )}
+                    </div>
+                    <fieldset className="studio-materials">
+                      <legend>{t.material}</legend>
+                      <div className="studio-material-options">
+                        {project.materials.map((m) => (
+                          <button
+                            key={m.id}
+                            aria-label={`Materiał: ${m.name}`}
+                            aria-pressed={selected.params.materialId === m.id}
+                            title={m.name}
+                            onClick={() => update("materialId", m.id)}
+                          >
+                            <span style={{ backgroundColor: m.color }} />
+                            {selected.params.materialId === m.id && <i>✓</i>}
+                          </button>
+                        ))}
+                      </div>
+                      <span className="studio-material-name">
+                        {
+                          project.materials.find(
+                            (m) => m.id === selected.params.materialId,
+                          )?.name
+                        }
+                      </span>
+                    </fieldset>
+                    <details className="studio-more">
+                      <summary>{t.position}</summary>
+                      <div className="studio-field-grid">
+                        <NumberField
+                          key={`${selected.id}-x-${selected.position[0]}`}
+                          label={t.left}
+                          value={selected.position[0]}
+                          onCommit={(n) => setPosition(0, n)}
+                        />
+                        <NumberField
+                          key={`${selected.id}-y-${selected.position[1]}`}
+                          label={t.bottom}
+                          value={selected.position[1]}
+                          onCommit={(n) => setPosition(1, n)}
+                        />
+                      </div>
+                    </details>
+                    {!frontEditable(selected) && (
+                      <p className="studio-compatibility">
+                        Obrócony element zachowuje położenie. Zmień jego wymiary
+                        w polach; obrót ustawisz w edytorze klasycznym.
+                      </p>
+                    )}
+                    <button
+                      className="studio-delete"
+                      onClick={() => {
+                        if (
+                          run({
+                            op: "remove_object",
+                            payload: { id: selected.id },
+                          })
+                        )
+                          setSelection(null);
+                      }}
+                    >
+                      {t.remove}
+                    </button>
+                  </>
+                ) : (
+                  <div className="studio-no-selection">
+                    <p>{t.noSelection}</p>
+                    <button onClick={add}>{t.add} +</button>
+                  </div>
+                )}
+              </>
             )}
             {message && (
               <div className="studio-message" role="alert">

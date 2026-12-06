@@ -213,7 +213,7 @@ export function App({
   );
   const [selectedPart, setSelectedPart] = useState("");
   const [equipmentOpen, setEquipmentOpen] = useState(
-    project.schemaVersion === 2,
+    project.schemaVersion !== 1,
   );
   const [notice, setNotice] = useState(initialNotice);
   const [equipmentMotion, setEquipmentMotion] = useState<{
@@ -238,7 +238,7 @@ export function App({
   const object =
     project.objects.find((o) => o.id === selected) ?? project.objects[0];
   const movementBlocked =
-    project.schemaVersion === 2 &&
+    project.schemaVersion !== 1 &&
     project.equipment.some((e) => e.cabinetId === object?.id) &&
     (equipmentMotion?.project !== project ||
       !equipmentMotion.cabinetIds.includes(object?.id ?? ""));
