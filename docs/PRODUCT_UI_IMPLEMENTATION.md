@@ -101,7 +101,9 @@ wymiary przyjmują przecinek lub kropkę, a silnik nadal otrzymuje liczby w mm.
 Nazwy projektu, materiałów, presetów użytkownika, SKU i ID pozostają danymi.
 
 `validation.ts` mapuje publiczne kody i ścieżki diagnostyczne na komunikaty UI;
-oryginalny błąd nie jest mutowany. `technology.tsx` tłumaczy prezentację
+oryginalny błąd nie jest mutowany. Część historycznych błędów ma ogólny
+`code: command` i tekst bez osobnych parametrów; adapter zachowuje ich źródło
+oraz znane tłumaczenia/szablony, nie zmienia formatu publicznej diagnostyki. `technology.tsx` tłumaczy prezentację
 technologii i teksty SVG po bezpiecznym rendererze. JSON technologiczny,
 źródła producenta i surowa diagnostyka pozostają oryginalne. Angielski widok
 udostępnia oryginalne komunikaty w zwiniętych szczegółach. Nieznana nowa
@@ -148,6 +150,11 @@ Zrzuty po implementacji: [desktop PL](screenshots/product-ui/desktop-pl.png),
 [tablet](screenshots/product-ui/tablet-pl.png),
 [telefon EN](screenshots/product-ui/phone-en.png).
 Są to obrazy aplikacji z Playwright, a nie render wzorca SVG.
+Porównywalny front694×1694 w [3,103,532]: [nowy PL](screenshots/product-ui/front-pl.png),
+[nowy EN](screenshots/product-ui/front-en.png), [poprzedni UI](screenshots/custom-fronts/custom-size.png).
+[Film z rzeczywistych operacji](screenshots/product-ui/walkthrough.webm) obejmuje drag/drop,
+edytowanie, undo, język i ustawienie tego frontu.
+[Telefon3D](screenshots/product-ui/phone-3d.png), [parametry modułu EN](screenshots/product-ui/module-en.png).
 Przed zmianą: [rzeczywisty widok frontu z PR #14](screenshots/custom-fronts/custom-size.png),
 [wnętrze wcześniejszego UI](screenshots/interior/desktop.png). Zachowujemy historyczne zrzuty,
 nie udajemy ponownego pomiaru wcześniejszej wersji.
@@ -161,3 +168,26 @@ Nie deklarujemy na tej podstawie gotowości komercyjnej, 60 FPS na dowolnym GPU,
 kwalifikacji produkcyjnej ani ukończenia technicznych etapów E1/P3.
 Braki danych okuć, rzeczywistej kinematyki, obciążeń i procesu produkcyjnego
 pozostają zgodne z wcześniejszą dokumentacją.
+
+## Wynik dostarczonego etapu
+
+Kod: `aca0df6` + **`1eda00c6188baadec3accb8c960ac81206021da8`**.
+PR: [#16](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/16).
+Rewizja `aca0df6` przeszła pełne82 lokalne E2E i CI. Po domknięciu obsługi
+dotyku, locale i anulowania gestów wykonano ponownie458 unit,11 E2E Studio,
+osobny rozszerzony test gestów i nagrania; wszystkie zakończyły się PASS.
+Bieżący pełny przebieg automatyczny jest dostępny w zakładce Checks PR#16.
+Szczegóły rewizji, czasu i urządzenia są w rejestrze realizacji.
+
+| Kryterium | Stan i dowód |
+|---|---|
+| Konteksty, kafelki, jeden panel, brak drzewa/prawego inspektora | PASS — testy przejść i oględziny rzeczywistych PNG |
+| 2D/3D, resize, wymiary, historia i zapis | PASS — zachowane scenariusze Studio i wspólny API/engine |
+| Drag, invalid drop, cancel, rewizje, usuwanie | PASS — także Escape przed ruchem, krótki ruch nad kafelkiem i następna aktywacja klawiaturą |
+| PL/EN, parytet, Intl, fallback, długie etykiety | PASS — unit i browser; geometria, wiercenia i historia bez zmian po języku |
+| Telefon/tablet | PASS w zakresie emulowanych kliknięć/tapnięć, przewijania i formularzy; fizyczne urządzenia NOT_RUN |
+| Kontrast i fokus | PASS dla sprawdzonych kafelków/separatora; nie jest to pełny audyt WCAG |
+| Budżet500 KiB gzip początkowego JS | PASS —165,08 KiB |
+| Materiały wizualne | PNG PL/EN,4 rozdzielczości, front przed/po i film23,48 s,1280×720; film zdekodowany w Chromium |
+| Runda5 początkujących użytkowników | NOT_RUN — brak rzeczywistej rundy z ludźmi |
+| Akceptacja kolejnego etapu | Oczekuje odbioru użytkownika; bez automatycznego scalenia/wdrożenia |

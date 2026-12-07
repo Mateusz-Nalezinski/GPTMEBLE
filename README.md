@@ -57,28 +57,34 @@ Katalog `dist/` jest gotowy do dowolnego statycznego hostingu przez HTTPS, równ
 
 ## Pierwszy projekt w Studio
 
-1. Zaznacz korpus na rysunku lub liście. Przeciągnij krawędź/narożnik, aby zmienić wymiar; przeciwległa krawędź zostaje na miejscu. Przeciągnięcie środka przesuwa korpus. „Dodaj korpus” wstawia kolejny po prawej.
-2. Kliknij niebieską liczbę na rysunku i wpisz wartość w mm. Enter zatwierdza, Escape anuluje. Panel po prawej zmienia szerokość, wysokość, głębokość, grubość płyty i materiał korpusu; plecy zachowują własny materiał.
-3. Kółko powiększa wokół kursora, Spacja + przeciągnięcie lub środkowy przycisk przesuwa widok. „Dopasuj” obejmuje cały projekt. Przyciąganie ma krok5 mm i linie sąsiednich korpusów; Alt wyłącza je. Strzałki przesuwają o1 mm (Shift10 mm), Delete usuwa zaznaczenie.
+1. Zaznacz korpus na rysunku lub liście. Przeciągnij krawędź/narożnik, aby zmienić wymiar; przeciwległa krawędź zostaje na miejscu. Przeciągnięcie środka przesuwa korpus. Kliknij tło, aby zobaczyć kafelek „Dodaj korpus”; nowy korpus pojawi się obok istniejących.
+2. Kliknij niebieską liczbę na rysunku i wpisz wartość w mm. Enter zatwierdza, Escape anuluje. Po lewej wybierz „Wymiary”, „Materiał” lub „Plecy”. Wymiary zmieniasz w tym samym panelu. Escape i opuszczenie pola porzucają szkic; Enter go zatwierdza.
+3. Kółko powiększa wokół kursora, Spacja + przeciągnięcie lub środkowy przycisk przesuwa widok. „Dopasuj” obejmuje cały projekt. Przyciąganie ma krok5 mm i linie sąsiednich korpusów; Alt wyłącza je. Strzałki przesuwają o1 mm (Shift10 mm), Delete wyświetla skutki usunięcia i prosi o potwierdzenie.
 4. Zobacz zmianę w live 3D; przeciągnij podgląd, aby go obrócić. Możesz powiększyć podgląd i dopasować kamerę. Na telefonie przełączaj zakładki2D/3D i korzystaj z pól wymiarów.
 5. Cofnij/ponów przyciskami lub Ctrl/Cmd+Z / Ctrl/Cmd+Shift+Z. Jeden gest to jedna operacja historii. Nieprawidłowy rozmiar i anulowane przeciągnięcie nie zmieniają dokumentu.
-6. Projekt zapisuje się lokalnie po350 ms. „Pobierz projekt” tworzy przenośny plik JSON, „Otwórz projekt” waliduje plik przed potwierdzeniem zastąpienia. „Nowy projekt” również wymaga potwierdzenia; zmianę można cofnąć.
+6. Projekt zapisuje się lokalnie po350 ms. „Pobierz projekt” tworzy przenośny plik JSON, „Otwórz projekt” waliduje plik przed potwierdzeniem zastąpienia. „Nowy projekt” również wymaga potwierdzenia; zmianę można cofnąć. Na telefonie Nowy/Otwórz są w „Ustawieniach”.
 
 7. Kliknij korpus bez przeciągania albo wybierz go z listy/„Otwórz korpus”.
    W odizolowanym widoku wybierz wolną przestrzeń na rysunku lub z listy.
-   „Półka” dzieli ją w poziomie, „Przegroda” w pionie. Moduł przeciągasz lub
-   ustawiasz jego odległość w panelu. Nowe elementy zachowują proporcję po zmianie
+   Kafelek „Półka” dzieli ją w poziomie, „Przegroda” w pionie. Możesz też
+   przeciągnąć kafelek myszą do przestrzeni; na ekranie dotykowym dotknij kafelka.
+   Zaznacz moduł i wybierz „Przesuń”, „Wymiary”, „Materiał” lub „Mocowania”. Nowe elementy zachowują proporcję po zmianie
    rozmiaru korpusu; możesz wybrać stałą odległość. „Cały projekt” przywraca widok
    pozostałych korpusów. Zapis pliku zawsze obejmuje cały projekt.
 8. Pierwszy moduł włącza jawny format zapisu v3. Dotychczasowe pliki v1/v2 nadal
    się otwierają; dawne równomierne półki zachowują formatki i ID podczas migracji.
    Brak automatycznego downgrade. [Przykład wnętrza](examples/cabinet-interior.v3.json).
 
-9. W korpusie przełącz **Fronty**, wybierz przestrzeń i dodaj pojedyncze lub
+9. W korpusie przełącz **Fronty**, wybierz przestrzeń, kafelek „Drzwi” i pojedyncze lub
    podwójne drzwi; „Drzwi na cały korpus” zakrywają całe wnętrze. Panel zmienia
-   kierunek, materiał, szczelinę i uchwyt, suwak otwiera3D. Rysunki i braki
-   montażu są w ustawieniach drzwi. Zapis używa jawnego layoutVersion3.
+   kierunek, materiał, szczelinę i uchwyt. „Otwórz / zamknij” oraz suwak w
+   „Sposób otwierania” sterują podglądem wszystkich frontów korpusu. Rysunki i braki
+   montażu są w „Więcej”. Zapis używa jawnego layoutVersion3.
    [Instrukcja i ograniczenia](docs/STUDIO_DOORS.md).
+
+Język zmienisz w nagłówku: Polski / English. Projekt, historia i zaznaczenie
+pozostają zachowane; nazwy i identyfikatory danych nie są tłumaczone.
+[Raport, film i ograniczenia PRODUCT UI](docs/PRODUCT_UI_IMPLEMENTATION.md).
 
 ## Zachowany edytor klasyczny
 

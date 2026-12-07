@@ -693,3 +693,14 @@ i rozszerzone nagranie ze zweryfikowanym frontem694×1694 w [3,103,532]
 cutlist7,710/11,684 ms (mediana/p95), początkowy JS **165,08 KiB gzip**.
 Publiczne schematy, katalogi, przykłady, benchmarki, golden i zależności nadal
 bez zmian. Bieżące poprawki otrzymają pełny automatyczny przebieg CI po push.
+
+Kod domknięcia: **1eda00c6188baadec3accb8c960ac81206021da8**, wypchnięty do
+`origin/feat/product-ui-1-0`. Osobne końcowe1/1 testy gestu oraz nagrania mają
+jawny `CLI_EXIT=0`. Obejrzano desktop, PL/EN frontu i telefon; nagranie23,48 s
+1280×720 zostało odczytane i przewinięte do klatki w Chromium (readyState4).
+Końcowy commit dokumentacyjny dodaje12 rzeczywistych PNG, film, poprawioną
+instrukcję pierwszego projektu i raport. Nie zmienia kodu silnika/UI ani kontraktów.
+Pełny CI bieżącej rewizji jest publikowany w [Checks PR#16](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/16/checks).
+Stan: IMPLEMENTED / ODBIÓR UŻYTKOWNIKA OCZEKUJE; runda5 osób i pełny WCAG
+nadal NOT_RUN. Punkt wznowienia: odbiór tego interfejsu i zgłoszone uwagi,
+bez rozpoczynania następnego etapu lub nowych modułów.
