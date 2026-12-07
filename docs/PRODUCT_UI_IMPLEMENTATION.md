@@ -173,13 +173,14 @@ pozostają zgodne z wcześniejszą dokumentacją.
 ## Wynik dostarczonego etapu
 
 Kod bazowy: `aca0df6` + **`1eda00c6188baadec3accb8c960ac81206021da8`**.
-Końcowa poprawka kontekstu po undo i jej regresja są zapisane w osobnym
-commicie tego PR; aktualny SHA wskazuje zakładka Commits.
+Końcowa poprawka kontekstu po undo i jej regresja: **`99cb9b98a2631371f1092e1233d08ac0dea36c67`**.
 PR: [#16](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/16).
 Rewizja `aca0df6` przeszła pełne82 lokalne E2E i CI. Po domknięciu obsługi
 dotyku, locale i anulowania gestów wykonano ponownie458 unit,11 E2E Studio,
 osobny rozszerzony test gestów i nagrania; wszystkie zakończyły się PASS.
-Bieżący pełny przebieg automatyczny jest dostępny w zakładce Checks PR#16.
+Pełne CI końcowego kodu `99cb9b9`: **SUCCESS**,458/458 unit i82/82 E2E (3,4 min),
+[run47886292215](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47886292215).
+Przeszły także lint/typecheck/schema/build, benchmarki i budżety wydajności.
 Końcowy test nagrania po poprawce undo: 1/1 PASS,36,5 s; lint/typecheck/schema/build PASS.
 Pozostałe10 scenariuszy UI przeszło przed ponownym nagraniem tej samej poprawki.
 Szczegóły rewizji, czasu i urządzenia są w rejestrze realizacji.

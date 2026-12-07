@@ -728,3 +728,15 @@ readyState4 PASS; oględziny klatki PASS. Końcowy pomiar Node: engine
 początkowy JS **165,10 KiB gzip**, limit500 PASS. Sprzęt jak wyżej.
 Kolejny krok: odbiór PR#16 przez użytkownika; runda5 osób/fizyczne urządzenia/
 pełny WCAG nadal NOT_RUN. Bez scalenia i rozpoczęcia następnego etapu.
+
+
+Końcowy kod: **99cb9b98a2631371f1092e1233d08ac0dea36c67**, push i synchronizacja
+z origin0/0 potwierdzone. Pełne GitHub Actions **SUCCESS**:
+[run47886292215](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47886292215).
+**458/458 unit,82/82 E2E (3,4 min)**; osobny test:geometry103/103 PASS
+(to podzbiór testów, nie dodatkowe103 do sumy458). Lint/typecheck/schema/build,
+benchmark65, referencyjne/syntetyczne testy AI, measure i measure:hardware PASS.
+Reference70:60 PASS/10 NOT_RUN; extended69 PASS,0 FAIL — nadal nie pomiar modelu AI.
+Budżet początkowego JS165,10 KiB gzip potwierdzony również w CI.
+Ostatni commit dokumentacyjny zapisuje ten wynik bez zmian zachowania.
+PR#16 pozostaje do odbioru; nie scalono ani nie wdrożono aplikacji.
