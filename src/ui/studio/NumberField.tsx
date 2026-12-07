@@ -1,3 +1,4 @@
+import { parseDimension } from "../i18n";
 import { useCallback, useRef, useState } from "react";
 import { studioPl as t } from "./labels";
 export function NumberField({
@@ -6,7 +7,9 @@ export function NumberField({
   onCommit,
   autoFocus = false,
   onClose,
+  group,
 }: {
+  group?: string;
   label: string;
   value: number;
   onCommit: (value: number) => boolean;
@@ -27,7 +30,7 @@ export function NumberField({
   );
   const commit = () => {
     if (handled.current) return true;
-    const n = Number(text.trim().replace(",", "."));
+    const n = parseDimension(text);
     if (text.trim() && n === value) {
       handled.current = true;
       return true;
@@ -41,7 +44,10 @@ export function NumberField({
     return true;
   };
   return (
-    <label className={`studio-number ${error ? "has-error" : ""}`}>
+    <label
+      data-ui-group={group}
+      className={`studio-number ${error ? "has-error" : ""}`}
+    >
       <span>{label}</span>
       <div>
         <input
@@ -76,13 +82,16 @@ export function NumberField({
             }
           }}
           onBlur={() => {
-            if (text !== String(value) && !handled.current) commit();
+            if (!handled.current) {
+              setText(String(value));
+              setError("");
+            }
             onClose?.();
           }}
         />
         <span className="studio-unit">mm</span>
       </div>
-      {error && <small role="alert">{error}</small>}
+      {error && <small role="alert">{t.invalid}</small>}
     </label>
   );
 }

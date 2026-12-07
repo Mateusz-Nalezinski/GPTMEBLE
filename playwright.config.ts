@@ -7,6 +7,7 @@ export default defineConfig({
   timeout: 60000,
   retries: process.env.CI ? 1 : 0,
   use: {
+    locale: "pl-PL",
     baseURL: "http://127.0.0.1:4173",
     viewport: { width: 1440, height: 1000 },
     trace: "retain-on-failure",

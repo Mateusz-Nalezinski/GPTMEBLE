@@ -100,19 +100,22 @@ export function unionRects(rects: Rect[]): Rect {
 export function fitFront(
   bounds: Rect,
   size: { width: number; height: number },
+  padding = { horizontal: 210, vertical: 260, bottom: 80 },
 ): View {
   const scale = Math.max(
     0.001,
     Math.min(
       4,
-      Math.max(40, size.width - 210) / Math.max(1, bounds.width),
-      Math.max(40, size.height - 260) / Math.max(1, bounds.height),
+      Math.max(40, size.width - padding.horizontal) / Math.max(1, bounds.width),
+      Math.max(40, size.height - padding.vertical) / Math.max(1, bounds.height),
     ),
   );
   return {
     scale,
     x: size.width / 2 - (bounds.x + bounds.width / 2) * scale - 18,
-    y: (size.height - 80) / 2 + (bounds.y + bounds.height / 2) * scale,
+    y:
+      (size.height - padding.bottom) / 2 +
+      (bounds.y + bounds.height / 2) * scale,
   };
 }
 export const screenToWorld = (point: { x: number; y: number }, view: View) => ({

@@ -1,4 +1,5 @@
 /** Keep user-facing vocabulary in a dictionary to allow another locale without changing domain data. */
+export * from "./i18n/index";
 export const pl = {
   app: "GPTMEBLE",
   tagline: "Od pomysłu do formatek",

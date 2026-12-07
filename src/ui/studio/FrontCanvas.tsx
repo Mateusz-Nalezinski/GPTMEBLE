@@ -1,3 +1,4 @@
+import { translate as ui } from "../i18n";
 import {
   useEffect,
   useMemo,
@@ -30,18 +31,23 @@ import {
 } from "../../interaction/section-doors";
 import type { ResolvedSectionFront } from "../../domain/section-fronts";
 import { updateInteriorModule } from "../../interaction/interior";
-
 interface Gesture {
   pointer: number;
   action: Handle | "move" | "pan" | "module" | "front";
-  start: { x: number; y: number };
+  start: {
+    x: number;
+    y: number;
+  };
   view: View;
   object?: Cabinet;
   revision: number;
   command?: Command;
   valid: boolean;
   moved: boolean;
-  front?: { resolved: ResolvedSectionFront; handle: Handle | "move" };
+  front?: {
+    resolved: ResolvedSectionFront;
+    handle: Handle | "move";
+  };
   module?: {
     id: string;
     kind: "shelf" | "partition";
@@ -73,7 +79,11 @@ export function FrontCanvas({
   interiorSelection = null,
   onInteriorSelect,
   onInteriorKey,
+  dropRegion,
+  onRemove,
 }: {
+  onRemove?: (id: string) => void;
+  dropRegion?: import("../../domain/layout").InteriorSpace;
   api: ProjectApi;
   project: Project;
   selected: string | null;
@@ -95,7 +105,10 @@ export function FrontCanvas({
   const [view, setView] = useState<View>({ x: 200, y: 600, scale: 0.3 });
   const [snap, setSnap] = useState(true),
     [hand, setHand] = useState(false);
-  const [guides, setGuides] = useState<{ x?: number; y?: number }>({});
+  const [guides, setGuides] = useState<{
+    x?: number;
+    y?: number;
+  }>({});
   const [invalid, setInvalid] = useState(false),
     [moving, setMoving] = useState(false);
   const [dimension, setDimension] = useState<"width" | "height" | null>(null);
@@ -103,6 +116,10 @@ export function FrontCanvas({
     frame = useRef(0),
     space = useRef(false);
   const projection = useMemo(() => frontProjection(project), [project]);
+  const selectedPlate =
+    interiorSelection?.kind === "part"
+      ? projection.parts.find((p) => p.id === interiorSelection.id)
+      : undefined;
   const frontRef = useRef(projection);
   useEffect(() => {
     frontRef.current = projection;
@@ -139,7 +156,15 @@ export function FrontCanvas({
     if (!size.width || !size.height) return;
     const raf = requestAnimationFrame(() => {
       cancelRef.current();
-      setView(fitFront(frontRef.current.bounds, size));
+      setView(
+        fitFront(
+          frontRef.current.bounds,
+          size,
+          size.height < 500
+            ? { horizontal: 140, vertical: 140, bottom: 40 }
+            : undefined,
+        ),
+      );
       setFittedKey(fitKey);
     });
     return () => cancelAnimationFrame(raf);
@@ -320,7 +345,10 @@ export function FrontCanvas({
       ...others.flatMap((o) => [o.y, o.y + o.height / 2, o.y + o.height]),
     ];
     const enabled = snap && !e.altKey;
-    const nextGuides: { x?: number; y?: number } = {};
+    const nextGuides: {
+      x?: number;
+      y?: number;
+    } = {};
     if (g.action === "move" || /[ew]/.test(g.action)) {
       const edge =
         g.action.includes("e") && g.action !== "move" ? r.x + r.width : r.x;
@@ -367,7 +395,9 @@ export function FrontCanvas({
     cancel();
     if (g.action === "move" && !g.moved && g.object) onOpen?.(g.object.id);
   };
-  const object = project.objects.find((o) => o.id === selected);
+  const object = project.objects.find(
+    (o) => o.id === (selected ?? workspace?.layout.cabinetId),
+  );
   const selectedFront =
     frontLayer && interiorSelection?.kind === "front"
       ? workspace?.fronts.find((f) => f.definition.id === interiorSelection.id)
@@ -438,6 +468,8 @@ export function FrontCanvas({
         tabIndex={0}
         aria-label={t.canvas}
         data-view-scale={view.scale}
+        data-view-x={view.x}
+        data-view-y={view.y}
         data-view-ready={viewReady}
         viewBox={`0 0 ${Math.max(1, size.width)} ${Math.max(1, size.height)}`}
         onContextMenu={(e) => e.preventDefault()}
@@ -521,12 +553,7 @@ export function FrontCanvas({
           }
           if (e.key === "Delete" || e.key === "Backspace") {
             e.preventDefault();
-            const result = api.execute({
-              op: "remove_object",
-              payload: { id: object.id },
-            });
-            if (result.ok) onSelect(null);
-            else onMessage(t.invalid);
+            onRemove?.(object.id);
             return;
           }
           if (e.key.startsWith("Arrow")) {
@@ -560,7 +587,12 @@ export function FrontCanvas({
             x={view.x % grid}
             y={view.y % grid}
           >
-            <circle cx="1" cy="1" r=".8" fill="#cbd5e1" />
+            <path
+              d={`M ${grid} 0 L 0 0 0 ${grid}`}
+              fill="none"
+              stroke="#d8e0e8"
+              strokeWidth=".6"
+            />
           </pattern>
         </defs>
         <rect
@@ -573,7 +605,11 @@ export function FrontCanvas({
             key={o.id}
             role="button"
             tabIndex={0}
-            aria-label={`Korpus ${index + 1}`}
+            aria-label={
+              o.type === "panel.rect"
+                ? ui("panel.part", { number: index + 1 })
+                : ui("copy.608aa1a2053e", { p0: index + 1 })
+            }
             aria-pressed={selected === o.id}
             data-cabinet-id={o.id}
             onFocus={() => onSelect(o.id)}
@@ -623,7 +659,15 @@ export function FrontCanvas({
                   }
                   stroke="#64748b"
                   strokeWidth="1"
-                  pointerEvents="none"
+                  pointerEvents={workspace ? "auto" : "none"}
+                  onPointerDown={(e) => {
+                    if (workspace) {
+                      e.stopPropagation();
+                      e.preventDefault();
+                      onSelect(o.id);
+                      onInteriorSelect?.({ kind: "part", id: p.id });
+                    }
+                  }}
                 />
               ))}
           </g>
@@ -669,6 +713,33 @@ export function FrontCanvas({
               e.preventDefault();
               onInteriorSelect({ kind: "space", id });
             }}
+          />
+        )}
+        {selectedPlate && (
+          <rect
+            className="product-selected-part"
+            pointerEvents="none"
+            x={view.x + selectedPlate.rect.x * view.scale}
+            y={
+              view.y -
+              (selectedPlate.rect.y + selectedPlate.rect.height) * view.scale
+            }
+            width={selectedPlate.rect.width * view.scale}
+            height={selectedPlate.rect.height * view.scale}
+          />
+        )}
+        {dropRegion && object && (
+          <rect
+            className="product-drop-region"
+            pointerEvents="none"
+            x={view.x + (object.position[0] + dropRegion.x) * view.scale}
+            y={
+              view.y -
+              (object.position[1] + dropRegion.y + dropRegion.height) *
+                view.scale
+            }
+            width={dropRegion.width * view.scale}
+            height={dropRegion.height * view.scale}
           />
         )}
         {guides.x !== undefined && (
@@ -735,11 +806,11 @@ export function FrontCanvas({
                       label={
                         field === "width"
                           ? selectedFront
-                            ? "Dokładna szerokość frontu"
-                            : "Dokładna szerokość"
+                            ? ui("copy.4ebbaa309508")
+                            : ui("copy.12754ea4f809")
                           : selectedFront
-                            ? "Dokładna wysokość frontu"
-                            : "Dokładna wysokość"
+                            ? ui("copy.385f27301888")
+                            : ui("copy.2f56f9917343")
                       }
                       value={
                         selectedFront
@@ -753,7 +824,15 @@ export function FrontCanvas({
                   ) : (
                     <button
                       className="studio-dimension"
-                      aria-label={`Edytuj ${field === "width" ? "szerokość" : "wysokość"} ${selectedFront ? "frontu " : ""}na rysunku`}
+                      aria-label={ui(
+                        selectedFront
+                          ? field === "width"
+                            ? "product.frontWidthEdit"
+                            : "product.frontHeightEdit"
+                          : field === "width"
+                            ? "product.widthEdit"
+                            : "product.heightEdit",
+                      )}
                       onClick={() => setDimension(field)}
                     >
                       {formatMm(
@@ -775,7 +854,7 @@ export function FrontCanvas({
                 tabIndex={0}
                 aria-label={
                   selectedFront
-                    ? `Front: ${t.handles[handle]}`
+                    ? ui("copy.c96d8a69fbcf", { p0: t.handles[handle] })
                     : t.handles[handle]
                 }
                 data-front-handle={selectedFront ? handle : undefined}
@@ -818,7 +897,7 @@ export function FrontCanvas({
           <p>{t.emptyHint}</p>
         </div>
       )}
-      <div className="studio-canvas-tools" aria-label="Narzędzia widoku 2D">
+      <div className="studio-canvas-tools" aria-label={ui("copy.f5eac70cc07f")}>
         <button
           aria-label={t.select}
           aria-pressed={!hand}
@@ -844,7 +923,7 @@ export function FrontCanvas({
         >
           −
         </button>
-        <output aria-label="Powiększenie">
+        <output aria-label={ui("copy.9618af238c00")}>
           {Math.round(view.scale * 100)}%
         </output>
         <button
@@ -860,9 +939,19 @@ export function FrontCanvas({
         <span />
         <button
           aria-label={t.fit}
-          onClick={() => setView(fitFront(projection.bounds, size))}
+          onClick={() =>
+            setView(
+              fitFront(
+                projection.bounds,
+                size,
+                size.height < 500
+                  ? { horizontal: 140, vertical: 140, bottom: 40 }
+                  : undefined,
+              ),
+            )
+          }
         >
-          ⛶<span className="studio-tool-name">Dopasuj</span>
+          ⛶<span className="studio-tool-name">{ui("copy.10c79152695e")}</span>
         </button>
       </div>
       <label className="studio-snap">
@@ -872,12 +961,10 @@ export function FrontCanvas({
           onChange={(e) => setSnap(e.target.checked)}
         />
         {t.snap}
-        <span>5 mm</span>
+        <span>{ui("copy.92b755863f91")}</span>
       </label>
       <div className="studio-canvas-help">
-        {moving
-          ? "Puść, aby zatwierdzić · Esc, aby anulować"
-          : "Kółko: powiększ · Spacja + przeciągnij: przesuń · Alt: bez przyciągania"}
+        {moving ? ui("copy.3b8e8782a682") : ui("copy.02caf2e179ac")}
       </div>
     </div>
   );

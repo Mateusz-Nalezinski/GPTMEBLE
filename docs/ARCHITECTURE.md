@@ -98,3 +98,14 @@ rendererze i cutliście. `equipment-selection` wersjonuje ranking i jego ślad.
 Podgląd API poprzedza zapis UI. Wewnętrzny moduł Drawer generuje pięć płyt w tym
 samym pipeline, a `resolveBallSlideFit` współdzieli dotychczasowe obliczenia
 prowadnic; publiczna integracja szuflad nadal jest następnym etapem.
+
+
+## PRODUCT UI 1.0
+
+[Implementacja UI](PRODUCT_UI_IMPLEMENTATION.md) zachowuje jeden silnik i publiczne
+kontrakty. Rejestr `ui/studio/context-registry.ts` jest adapterem prezentacji
+istniejących komend. `useTileDrag` i kliknięcia używają tych samych builderów,
+preview i rewizji. Technologia pozostaje w opcjach kontekstowych lewego panelu;
+prawy panel zawiera wyłącznie 3D. Typed i18n w `ui/i18n` tłumaczy prezentację,
+nie dokumenty projektu ani oryginalne diagnostyki/DTO. Wersje v1/v2/v3 pozostają
+obsługiwane. Nowa kompozycja UI nie dodaje wersji JSON.

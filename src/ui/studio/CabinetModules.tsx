@@ -1,238 +1,12 @@
-import { useState } from "react";
+import { translate as ui } from "../i18n";
 import type {
   InteriorModule,
   ResolvedCabinetLayout,
   ResolvedInteriorModule,
 } from "../../domain/layout";
 import type { Material } from "../../domain/schema";
-import type { InteriorSelection } from "./InteriorOverlay";
 import { NumberField } from "./NumberField";
 import { formatMm } from "./labels";
-
-export function CabinetModules({
-  workspace,
-  selection,
-  unavailable,
-  needsMigration,
-  onAdd,
-  onSelect,
-  onBack,
-  onAddFront,
-  frontLayer,
-  onLayer,
-}: {
-  workspace: ResolvedCabinetLayout;
-  selection: InteriorSelection;
-  unavailable: string;
-  needsMigration: boolean;
-  onAdd: (kind: InteriorModule["kind"]) => void;
-  onSelect: (s: InteriorSelection) => void;
-  onBack: () => void;
-  onAddFront: (target: string | string[], kind: "single" | "double") => void;
-  frontLayer: boolean;
-  onLayer: (front: boolean) => void;
-}) {
-  const [picked, setPicked] = useState<{ cabinetId: string; ids: string[] }>({
-    cabinetId: "",
-    ids: [],
-  });
-  const ids =
-    picked.cabinetId === workspace.layout.cabinetId
-      ? picked.ids.filter((id) => workspace.spaces.some((s) => s.id === id))
-      : [];
-  const space =
-    selection?.kind === "space"
-      ? workspace.spaces.find((s) => s.id === selection.id)
-      : undefined;
-  const targets = ids.length ? ids : space ? [space.id] : [];
-  return (
-    <>
-      <button className="studio-back" onClick={onBack}>
-        ← Cały projekt
-      </button>
-      <div className="studio-library-top">
-        <span className="studio-eyebrow">WEWNĄTRZ KORPUSU</span>
-        <h2>Moduły</h2>
-        <p>Wybierz przestrzeń na rysunku i dodaj element.</p>
-      </div>
-      <div className="studio-layer-tabs" aria-label="Warstwa edycji">
-        <button aria-pressed={!frontLayer} onClick={() => onLayer(false)}>
-          Wnętrze
-        </button>
-        <button aria-pressed={frontLayer} onClick={() => onLayer(true)}>
-          Fronty
-        </button>
-      </div>
-      <div className="studio-module-library">
-        {frontLayer ? (
-          <>
-            <button
-              onClick={() => targets.length && onAddFront(targets, "single")}
-              disabled={!targets.length || Boolean(unavailable)}
-              aria-label="Dodaj drzwi pojedyncze"
-            >
-              <span>▯</span>
-              <strong>Drzwi pojedyncze</strong>
-              <b>+</b>
-            </button>
-            <button
-              onClick={() => targets.length && onAddFront(targets, "double")}
-              disabled={!targets.length || Boolean(unavailable)}
-              aria-label="Dodaj drzwi podwójne"
-            >
-              <span>▯▯</span>
-              <strong>Drzwi podwójne</strong>
-              <b>+</b>
-            </button>
-            <button
-              onClick={() => onAddFront("root", "double")}
-              disabled={Boolean(unavailable) || workspace.fronts.length > 0}
-              aria-label="Drzwi na cały korpus"
-            >
-              <strong>Drzwi na cały korpus</strong>
-              <b>+</b>
-            </button>
-          </>
-        ) : (
-          <>
-            <button
-              onClick={() => onAdd("shelf")}
-              disabled={!space || Boolean(unavailable)}
-              aria-label="Dodaj półkę"
-            >
-              <span className="studio-module-icon horizontal" />
-              <span>
-                <strong>Półka</strong>
-                <small>Podziel w poziomie</small>
-              </span>
-              <b>+</b>
-            </button>
-            <button
-              onClick={() => onAdd("partition")}
-              disabled={!space || Boolean(unavailable)}
-              aria-label="Dodaj przegrodę"
-            >
-              <span className="studio-module-icon vertical" />
-              <span>
-                <strong>Przegroda</strong>
-                <small>Podziel w pionie</small>
-              </span>
-              <b>+</b>
-            </button>
-          </>
-        )}
-      </div>
-      <label className="studio-space-picker">
-        Przestrzeń do edycji
-        <select
-          aria-label="Wybierz przestrzeń"
-          disabled={Boolean(unavailable)}
-          value={space?.id ?? ""}
-          onChange={(e) => onSelect({ kind: "space", id: e.target.value })}
-        >
-          <option value="" disabled>
-            Wybierz na rysunku lub z listy
-          </option>
-          {workspace.spaces.map((s, i) => (
-            <option key={s.id} value={s.id}>
-              Przestrzeń {i + 1} · {formatMm(s.width)} × {formatMm(s.height)} mm
-            </option>
-          ))}
-        </select>
-      </label>
-      {frontLayer && !unavailable && (
-        <details className="studio-more studio-front-coverage">
-          <summary>Jeden front na kilka pól ({ids.length})</summary>
-          <p>
-            Wskaż pola tworzące prostokąt. Półki i przegrody pozostaną pod
-            wspólnym frontem.
-          </p>
-          {workspace.spaces.map((s, i) => (
-            <label key={s.id}>
-              <input
-                type="checkbox"
-                aria-label={`Zakryj przestrzeń ${i + 1}`}
-                checked={ids.includes(s.id)}
-                onChange={(e) =>
-                  setPicked({
-                    cabinetId: workspace.layout.cabinetId,
-                    ids: e.target.checked
-                      ? [...ids, s.id]
-                      : ids.filter((id) => id !== s.id),
-                  })
-                }
-              />
-              Przestrzeń {i + 1} · {formatMm(s.width)} × {formatMm(s.height)} mm
-            </label>
-          ))}
-          <button
-            onClick={() =>
-              setPicked({ cabinetId: workspace.layout.cabinetId, ids: [] })
-            }
-          >
-            Wyczyść wybór pól
-          </button>
-        </details>
-      )}
-      <p className="studio-module-hint" role="status">
-        {unavailable ||
-          (space
-            ? `Wybrana przestrzeń: ${formatMm(space.width)} × ${formatMm(space.height)} mm.`
-            : "Kliknij wolną przestrzeń, aby dodać kolejny moduł.")}
-      </p>
-      {needsMigration && !unavailable && (
-        <p className="studio-format-note">
-          Dodanie modułu zapisze układ wnętrza w nowym formacie projektu (v3).
-          Plik pozostaje lokalny.
-        </p>
-      )}
-      {!unavailable && (
-        <div className="studio-module-tree">
-          <h3>
-            W tym korpusie <span>{workspace.modules.length}</span>
-          </h3>
-          <button aria-pressed={!selection} onClick={() => onSelect(null)}>
-            ▯ Wymiary korpusu
-          </button>
-          {workspace.modules.map((m, i) => (
-            <button
-              key={m.definition.id}
-              onClick={() => onSelect({ kind: "module", id: m.definition.id })}
-              aria-pressed={
-                selection?.kind === "module" && selection.id === m.definition.id
-              }
-            >
-              <span>{m.definition.kind === "shelf" ? "━" : "┃"}</span>
-              <span>
-                {m.definition.kind === "shelf" ? "Półka" : "Przegroda"} {i + 1}
-                <small>
-                  {formatMm(m.definition.kind === "shelf" ? m.width : m.height)}{" "}
-                  mm
-                </small>
-              </span>
-            </button>
-          ))}
-          {workspace.fronts.map((f, i) => (
-            <button
-              key={f.definition.id}
-              aria-pressed={
-                selection?.kind === "front" && selection.id === f.definition.id
-              }
-              onClick={() => {
-                onLayer(true);
-                onSelect({ kind: "front", id: f.definition.id });
-              }}
-            >
-              ▯ Drzwi {i + 1} ·{" "}
-              {f.definition.kind === "double" ? "podwójne" : "pojedyncze"}
-            </button>
-          ))}
-        </div>
-      )}
-    </>
-  );
-}
-
 export function ModuleProperties({
   module,
   workspace,
@@ -261,34 +35,30 @@ export function ModuleProperties({
     ),
   );
   return (
-    <div className="studio-module-properties" aria-label="Właściwości modułu">
+    <div
+      className="studio-module-properties"
+      aria-label={ui("copy.e51e7436a416")}
+    >
       <div className="studio-section-heading">
-        <span className="studio-eyebrow">MODUŁ W KORPUSIE</span>
+        <span className="studio-eyebrow">{ui("copy.6e1eed1ffde4")}</span>
         <h1>
-          {shelf ? "Półka" : "Przegroda"} {index}
+          {shelf ? ui("copy.a56929973cab") : ui("copy.19d20e12b29a")} {index}
         </h1>
-        <p>
-          {shelf
-            ? "Przeciągnij w górę lub w dół."
-            : "Przeciągnij w lewo lub w prawo."}
-        </p>
+        <p>{shelf ? ui("copy.efa2ce0d9142") : ui("copy.a58cd053af86")}</p>
       </div>
       <NumberField
         key={`${module.definition.id}-${module.offset}`}
-        label={shelf ? "Od dołu przestrzeni" : "Od lewej przestrzeni"}
+        label={shelf ? ui("copy.a4883f9d8ab1") : ui("copy.8547047e789c")}
         value={+module.offset.toFixed(3)}
         onCommit={(value) => onUpdate({ position: { mode: "offset", value } })}
       />
       <p className="studio-module-hint">
-        Wymiar do{" "}
-        {shelf ? "dolnej powierzchni półki" : "lewej powierzchni przegrody"}.{" "}
-        {shelf ? "Wysokość" : "Położenie"} jest liczone od wybranej przestrzeni
-        wewnętrznej.
+        {ui(shelf ? "module.shelfOffset" : "module.partitionOffset")}
       </p>
       <label className="studio-module-policy">
-        Po zmianie rozmiaru korpusu
+        {ui("copy.7297aa0adee8")}
         <select
-          aria-label="Zachowanie po zmianie korpusu"
+          aria-label={ui("copy.5a301d13f700")}
           disabled={Boolean(unavailable)}
           value={module.definition.position.mode}
           onChange={(e) =>
@@ -306,37 +76,37 @@ export function ModuleProperties({
             })
           }
         >
-          <option value="ratio">Zachowaj proporcję</option>
-          <option value="offset">Zachowaj odległość</option>
+          <option value="ratio">{ui("copy.cba68eeebf0b")}</option>
+          <option value="offset">{ui("copy.1bdb9c7b7fa0")}</option>
         </select>
       </label>
       <dl className="studio-module-dimensions">
         <div>
-          <dt>{shelf ? "Szerokość" : "Wysokość"}</dt>
+          <dt>{shelf ? ui("copy.8e15e9e06eb7") : ui("copy.a90645be2af3")}</dt>
           <dd>{formatMm(shelf ? module.width : module.height)} mm</dd>
         </div>
         <div>
-          <dt>Głębokość</dt>
+          <dt>{ui("copy.4d9842656264")}</dt>
           <dd>{formatMm(workspace.depth)} mm</dd>
         </div>
         <div>
-          <dt>Grubość płyty</dt>
+          <dt>{ui("copy.6c2c0af259a5")}</dt>
           <dd>{formatMm(workspace.thickness)} mm</dd>
         </div>
       </dl>
       <details className="studio-more">
-        <summary>Materiał modułu</summary>
+        <summary>{ui("copy.920a8fae074c")}</summary>
         <label className="studio-module-policy">
-          Materiał
+          {ui("copy.3489ae8fc1bf")}
           <select
-            aria-label="Materiał modułu"
+            aria-label={ui("copy.920a8fae074c")}
             disabled={Boolean(unavailable)}
             value={module.definition.materialId ?? ""}
             onChange={(e) =>
               onUpdate({ materialId: e.target.value || undefined })
             }
           >
-            <option value="">Taki jak korpus</option>
+            <option value="">{ui("copy.a990ed3a4d20")}</option>
             {materials.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.name}
@@ -350,13 +120,10 @@ export function ModuleProperties({
         disabled={children || Boolean(unavailable)}
         onClick={onRemove}
       >
-        Usuń moduł
+        {ui("copy.6baf988f3eb4")}
       </button>
       {children && (
-        <p className="studio-module-hint">
-          Najpierw usuń elementy z przestrzeni tego modułu. Dzięki temu nie
-          stracisz pozostałego układu.
-        </p>
+        <p className="studio-module-hint">{ui("copy.89e107ece602")}</p>
       )}
     </div>
   );

@@ -1,3 +1,4 @@
+import { translate as ui } from "../i18n";
 import type { PointerEvent } from "react";
 import type {
   ResolvedCabinetLayout,
@@ -5,9 +6,8 @@ import type {
 } from "../../domain/layout";
 import type { View } from "../../interaction/carcass";
 import { formatMm } from "./labels";
-
 export type InteriorSelection = {
-  kind: "space" | "module" | "front";
+  kind: "space" | "module" | "front" | "part";
   id: string;
 } | null;
 export function InteriorOverlay({
@@ -24,7 +24,10 @@ export function InteriorOverlay({
 }: {
   workspace: ResolvedCabinetLayout;
   frontLayer?: boolean;
-  materials?: { id: string; color: string }[];
+  materials?: {
+    id: string;
+    color: string;
+  }[];
   view: View;
   origin: readonly [number, number, number];
   selection: InteriorSelection;
@@ -50,7 +53,11 @@ export function InteriorOverlay({
             role="button"
             tabIndex={0}
             data-space-id={s.id}
-            aria-label={`Przestrzeń ${i + 1}: ${formatMm(s.width)} na ${formatMm(s.height)} mm`}
+            aria-label={ui("copy.5cc284d69d48", {
+              p0: i + 1,
+              p1: formatMm(s.width),
+              p2: formatMm(s.height),
+            })}
             aria-pressed={selected}
             onFocus={() => onSelect({ kind: "space", id: s.id })}
             onPointerDown={(e) => onSpaceDown(e, s.id)}
@@ -74,7 +81,7 @@ export function InteriorOverlay({
             {w > 100 && h > 70 && !frontLayer && (
               <g pointerEvents="none" className="studio-space-label">
                 <text x={x + w / 2} y={y + h / 2 - 5} textAnchor="middle">
-                  {selected ? "Wybrana przestrzeń" : "Wybierz przestrzeń"}
+                  {selected ? ui("copy.e8ce09563688") : ui("copy.c2214f4ae46c")}
                 </text>
                 <text x={x + w / 2} y={y + h / 2 + 16} textAnchor="middle">
                   {formatMm(s.width)} × {formatMm(s.height)} mm
@@ -99,7 +106,7 @@ export function InteriorOverlay({
               role="button"
               tabIndex={0}
               data-interior-module={m.definition.id}
-              aria-label={`${shelf ? "Półka" : "Przegroda"} ${i + 1}`}
+              aria-label={`${shelf ? ui("copy.a56929973cab") : ui("copy.19d20e12b29a")} ${i + 1}`}
               aria-pressed={selected}
               style={{ cursor: shelf ? "ns-resize" : "ew-resize" }}
               onFocus={() => onSelect({ kind: "module", id: m.definition.id })}
@@ -146,7 +153,17 @@ export function InteriorOverlay({
                 data-front-part={p.id}
                 role="button"
                 tabIndex={0}
-                aria-label={`Drzwi ${index + 1} ${p.hand === "up" ? "do góry" : p.hand === "down" ? "w dół" : p.hand === "left" ? "lewe" : "prawe"}`}
+                aria-label={ui("copy.1b0f819664ce", {
+                  p0: index + 1,
+                  p1:
+                    p.hand === "up"
+                      ? ui("copy.f6fd5c36057d")
+                      : p.hand === "down"
+                        ? ui("copy.8376dbd39ade")
+                        : p.hand === "left"
+                          ? ui("copy.94ca71c985bf")
+                          : ui("copy.b7a7323b2795"),
+                })}
                 aria-pressed={selected}
                 onFocus={select}
                 onPointerDown={(e) => {

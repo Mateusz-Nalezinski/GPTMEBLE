@@ -101,3 +101,16 @@ wariantów Supported. Instrukcję docs/AI_CONTRACT_V2.md i schematy v2 generuje
 zmiana tych definicji wymaga nowej wersji. Reguła poglądowa nie kwalifikuje nośności
 ani mocowań. Nie deklaruj E1 DONE przed zamknięciem opisanych braków18/3,
 podparcia półek i połączeń korpusu. Właściwe wznowienie jest w rejestrze realizacji.
+
+
+## Implementacja PRODUCT UI 1.0
+
+Przed kolejnymi zmianami Studio przeczytaj docs/PRODUCT_UI_IMPLEMENTATION.md.
+Rejestr prezentacji i kontekstowe kafelki zastępują drzewo/prawy inspektor.
+Enter zatwierdza szkic pola; blur i Escape anulują. Zmiana zaznaczenia resetuje
+podkategorię również przy powrocie do wcześniejszego elementu. Zapis i JSON
+pozostają niezależne od panelu, języka i kamer. PL/EN są w ui/i18n; nie dodawaj
+hardcoded tekstów nowych komponentów ani nie tłumacz danych użytkownika.
+Zachowuj raw diagnostyki i produkcyjne DTO. Nowe testy: product-ui.test.ts oraz
+browser/product-ui.spec.ts. Human usability i pełny WCAG nie są wykonane przez
+same testy automatyczne; nie oznaczaj ich jako PASS bez rzeczywistej weryfikacji.

@@ -1,3 +1,8 @@
+import {
+  confirmRemoval,
+  details,
+  projectBackground,
+} from "./product-ui-helpers";
 import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 const canvas = (page: Page) =>
@@ -33,6 +38,7 @@ async function startDrag(page: Page, label: string, dx: number, dy: number) {
 }
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
+  await details(page, "dimensions");
   await expect(width(page)).toHaveValue("800");
   await expect(canvas(page)).toHaveAttribute("data-view-ready", "true");
 });
@@ -56,6 +62,8 @@ test("starts with a real carcass, shared 2D/3D geometry and a clean desktop", as
   await canvas(page).click({ position: { x: 25, y: 80 } });
   await expect(width(page)).toHaveCount(0);
   await page.locator(".studio-live-host canvas").click();
+  await page.getByRole("button", { name: "Korpus", exact: true }).click();
+  await details(page, "dimensions");
   await expect(width(page)).toHaveValue("800");
   await expect(page.locator('[data-cabinet-id="corpus-1"]')).toHaveAttribute(
     "aria-pressed",
@@ -78,9 +86,7 @@ test("right-edge resize previews real geometry live and commits exactly one undo
 }) => {
   await startDrag(page, "Rozciągnij prawą krawędź", 100, 0);
   await expect(width(page)).toHaveValue("900");
-  await expect(page.locator(".studio-object-list")).toContainText(
-    "900 × 1800 mm",
-  );
+  await expect(canvas(page)).toContainText("900mm");
   expect((await project(page)).objects[0].params.width).toBe(800);
   expect(await page.evaluate(() => window.gptmeble.getSnapshot().canUndo)).toBe(
     false,
@@ -176,7 +182,9 @@ test("clickable dimensions and basic properties update the same engine with nume
   });
   await thickness.fill("21");
   await thickness.press("Enter");
+  await details(page, "material");
   await page.getByRole("button", { name: /Materiał:.*dąb/i }).click();
+  await details(page, "dimensions");
   expect((await project(page)).objects[0].params).toMatchObject({
     width: 1001,
     depth: 600,
@@ -200,10 +208,11 @@ test("clickable dimensions and basic properties update the same engine with nume
 test("adding, selecting and moving a carcass supports screen-space snapping and Alt", async ({
   page,
 }) => {
+  await projectBackground(page);
   await page.getByRole("button", { name: "Dodaj korpus", exact: true }).click();
   expect((await project(page)).objects).toHaveLength(2);
   await expect(
-    page.getByRole("heading", { name: "Korpus 2", exact: true }),
+    page.getByRole("heading", { name: "Korpus", exact: true }),
   ).toBeVisible();
   const move = async (alt: boolean) => {
     await expect(canvas(page)).toHaveAttribute("data-view-ready", "true");
@@ -238,9 +247,9 @@ test("adding, selecting and moving a carcass supports screen-space snapping and 
   await page.getByRole("button", { name: "Cofnij", exact: true }).click();
   await move(true);
   expect((await project(page)).objects[1].position[0]).toBe(804);
-  await page.locator(".studio-object-list button").first().click();
+  await page.locator('[data-cabinet-id="corpus-1"]').focus();
   await expect(
-    page.getByRole("heading", { name: "Korpus 1", exact: true }),
+    page.getByRole("heading", { name: "Korpus", exact: true }),
   ).toBeVisible();
 });
 
@@ -278,6 +287,7 @@ test("zoom, pan, fit and keyboard movement keep view state separate from the pro
   await page.keyboard.press("Control+z");
   expect((await project(page)).objects[0].position).toEqual([1, 0, 0]);
   await page.keyboard.press("Delete");
+  await confirmRemoval(page);
   expect((await project(page)).objects).toHaveLength(0);
   await page.keyboard.press("Control+z");
   expect((await project(page)).objects).toHaveLength(1);
@@ -295,10 +305,9 @@ test("save, reload, open file and new project retain the real document and histo
   const text = await readFile((await (await download).path())!, "utf8");
   expect(JSON.parse(text).objects[0].params.width).toBe(1200);
   await page.reload();
+  await details(page, "dimensions");
   await expect(width(page)).toHaveValue("1200");
-  await page
-    .getByRole("button", { name: "+ Nowy projekt", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Nowy projekt", exact: true }).click();
   await page
     .getByRole("button", { name: "Utwórz nowy projekt", exact: true })
     .click();

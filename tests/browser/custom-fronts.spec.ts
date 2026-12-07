@@ -1,3 +1,4 @@
+import { confirmRemoval, details, selectSpace } from "./product-ui-helpers";
 import { test, expect, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 const canvas = (p: Page) =>
@@ -11,9 +12,11 @@ async function open(page: Page) {
 }
 async function add(page: Page) {
   await page.getByRole("button", { name: "Fronty", exact: true }).click();
+  await details(page, "doors");
   await page
     .getByRole("button", { name: "Dodaj drzwi pojedyncze", exact: true })
     .click();
+  await details(page, "more");
   await expect(panel(page)).toHaveAttribute("data-door-ready", "true", {
     timeout: 15000,
   });
@@ -46,11 +49,10 @@ test("one front covers selected adjacent spaces while keeping the other field op
 }, info) => {
   await open(page);
   await page.getByRole("button", { name: "Dodaj półkę", exact: true }).click();
-  await page
-    .getByRole("combobox", { name: "Wybierz przestrzeń", exact: true })
-    .selectOption("m-1.above");
+  await selectSpace(page, "m-1.above");
   await page.getByRole("button", { name: "Dodaj półkę", exact: true }).click();
   await page.getByRole("button", { name: "Fronty", exact: true }).click();
+  await details(page, "doors");
   await page.getByText("Jeden front na kilka pól (0)", { exact: true }).click();
   await page
     .getByRole("checkbox", { name: "Zakryj przestrzeń 2", exact: true })
@@ -61,6 +63,7 @@ test("one front covers selected adjacent spaces while keeping the other field op
   await page
     .getByRole("button", { name: "Dodaj drzwi pojedyncze", exact: true })
     .click();
+  await details(page, "more");
   await expect(panel(page)).toHaveAttribute("data-door-ready", "true", {
     timeout: 15000,
   });
@@ -313,6 +316,7 @@ test("keyboard editing targets the selected front and never resizes the cabinet"
   );
   expect(project.objects[0].params.width).toBe(800);
   await page.keyboard.press("Delete");
+  await confirmRemoval(page);
   await expect(page.locator("[data-front-part]")).toHaveCount(0);
   expect(
     (await page.evaluate(() => window.gptmeble.getSnapshot().project)).objects,

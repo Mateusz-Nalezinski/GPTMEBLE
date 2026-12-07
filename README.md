@@ -1,5 +1,9 @@
 # GPTMEBLE · v0.1.0-alpha
 
+Główny interfejs: **[PRODUCT UI 1.0 — kontekstowe kafelki, PL/EN i live 3D](docs/PRODUCT_UI_IMPLEMENTATION.md)**.
+Kliknij korpus lub przestrzeń, a następnie wybierz czynność w lewym panelu.
+Klasyczny edytor pozostaje pod `?legacy=1`.
+
 Aktualne rozszerzenie: [wspólne i niestandardowe fronty, wpust, klapy góra/dół](docs/STUDIO_CUSTOM_FRONTS.md). Jawny frontVersion2, jeden Cabinet i wspólne komendy. Niepotwierdzone okucia pozostają wymaganiami.
 
 Aktualna kontynuacja: [drzwi przestrzeni w Studio](docs/STUDIO_DOORS.md). Zakładki Wnętrze/Fronty, pojedyncze/podwójne drzwi, kierunek, materiał, istniejące zawiasy i uchwyt, ruch oraz wspólne rysunki. Nieznane mocowania pozostają jawne.

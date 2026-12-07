@@ -621,3 +621,46 @@ Doprecyzowanie gotowości i test bez SKU: **3f84b775e1318bdcb808c45bbc68430679aa
 Końcowy raport i5 zrzutów są następnym commitem dokumentacyjnym tej gałęzi.
 Kod gotowy do odbioru tego zakresu; P3/E1 nadal PARTIAL, brak zatwierdzenia
 produkcyjnego. PR#14 pozostaje osobny, bez scalenia lub wdrożenia.
+
+## 2026-12-07 — PRODUCT UI 1.0, implementacja / weryfikacja
+
+Baza po ponownym fetch: `origin/docs/product-ui-context-tiles` = `0b945ac7`,
+zawiera PR#14 (`2c530cb`); brak nowszej implementacji na jego gałęzi.
+Robocza gałąź `feat/product-ui-1-0`. Specyfikacja PR#15 zachowana.
+Raport i instrukcja: [PRODUCT_UI_IMPLEMENTATION.md](PRODUCT_UI_IMPLEMENTATION.md).
+
+Wdrożono stały panel kontekstowy, wspólny rejestr i własne SVG kafelków, parametry
+po lewej, osobny live3D, regulację/zwijanie paneli, telefon/tablet, wybór płyt,
+drag/drop istniejących modułów, podgląd skutków usuwania z kontrolą rewizji,
+anulowanie szkiców i reset kontekstu. Zachowano wszystkie istniejące generatory,
+komendy, fronty, wnętrza, mocowania i technologię. Brak nowych modułów/SKU/AI.
+PL/EN używa wspólnego adaptera, Intl, trwałej preferencji, document.lang,
+fallback i pseudolokalizacji. Oryginalne JSON/DTO i diagnostyki pozostają danymi.
+Enter zatwierdza szkic; blur/Escape anuluje. Klasyczny edytor/laby nadal dostępne.
+
+Kontrole wykonane przed pierwszym commitem implementacji:
+
+- Lint bez ostrzeżeń, typecheck oraz schema/build: PASS.
+- Vitest: **458/458 PASS, 21 plików, 45,45 s** (446 wcześniejszych +12).
+- Benchmark65:55 PASS +10 oczekiwanych unsupported,0 błędów/stale.
+- AI Testing reference70:60 PASS,0 FAIL,10 NOT_RUN. To referencje, nie wynik AI.
+- Node24.23.0, Windows10, i5-6300U,4 logiczne CPU,23,4 GiB RAM.
+  1000 płyt: generateParts mediana/p95 **8,393/15,268 ms**, cutlist
+  **8,511/16,200 ms**. Początkowy JS **165,05 KiB gzip**, budżet500 PASS.
+- Hardware95: cold load50,340/115,245 ms; pełny resize0,674/1,426 ms;
+  indeks0,005/0,020 ms; SVG0,189/0,591 ms (mediana/p95). To pomiar Node, nie GPU.
+- Brak zmian w publicznych schematach, przykładach, katalogach, benchmarkach,
+  historycznych fingerprintach, golden, engine/domain i zależnościach/lockfile.
+
+Wcześniejszy przekrój8 nowych E2E:7 PASS, jeden nietrafiony punkt testu przy
+narożniku poprawiono. Pierwsza regresja nowego Studio:37/47 PASS; wykryła stare
+selektory oraz rzeczywiste problemy podwójnego alertu i powrotu do starego panelu.
+Poprawiono kod i testy, bez pomijania scenariuszy lub przenoszenia ich do legacy.
+Nagrywanie Playwright przeniesiono do osobnego pliku zgodnie z wymaganym zakresem
+opcji video. **Pełne82 E2E są w trakcie ponownego przebiegu; nie mają jeszcze PASS.**
+
+Do zamknięcia w tej sesji: wynik82 E2E, oględziny końcowych PL/EN i telefonu,
+zapis filmu, raport końcowy, push i kontrola CI/PR. Identyfikator commitu kodu
+zostanie dopisany w następnym wpisie. Runda5 początkujących użytkowników,
+fizyczne urządzenia i pełny WCAG: NOT_RUN. Gotowość komercyjna/produkcyjna oraz
+techniczne E1/P3 nie są deklarowane. Następny etap wymaga odbioru użytkownika.

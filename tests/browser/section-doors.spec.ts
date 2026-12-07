@@ -1,3 +1,4 @@
+import { confirmRemoval, details, selectSpace } from "./product-ui-helpers";
 import { test, expect, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 const panel = (p: Page) =>
@@ -11,6 +12,7 @@ async function open(page: Page) {
 }
 async function frontLayer(page: Page) {
   await page.getByRole("button", { name: "Fronty", exact: true }).click();
+  await details(page, "doors");
 }
 async function add(page: Page, whole = false) {
   await frontLayer(page);
@@ -21,6 +23,7 @@ async function add(page: Page, whole = false) {
     })
     .click();
   // Lazy catalogue chunks can take more than5 s on Windows/SwiftShader cold starts.
+  await details(page, "more");
   await expect(panel(page)).toHaveAttribute("data-door-ready", "true", {
     timeout: 15000,
   });
@@ -106,9 +109,7 @@ test("selects compartment doors on the canvas, edits handedness and preserves in
   await page
     .getByRole("button", { name: "Dodaj przegrodę", exact: true })
     .click();
-  await page
-    .getByRole("combobox", { name: "Wybierz przestrzeń", exact: true })
-    .selectOption("m-1.left");
+  await selectSpace(page, "m-1.left");
   await add(page);
   await expect(page.locator("[data-front-part]")).toHaveCount(1);
   await page
@@ -135,10 +136,9 @@ test("selects compartment doors on the canvas, edits handedness and preserves in
   await select.selectOption(manual!);
   await expect(panel(page)).toContainText("Ręczny wybór zachowany");
   await expect(select).toHaveValue(manual!);
-  await page
-    .getByRole("combobox", { name: "Wybierz przestrzeń", exact: true })
-    .selectOption("m-1.right");
+  await selectSpace(page, "m-1.right");
   await page.locator("[data-front-part]").click();
+  await details(page, "more");
   await expect(
     page.getByRole("combobox", { name: "Kierunek otwierania", exact: true }),
   ).toHaveValue("right");
@@ -198,9 +198,8 @@ test("resizes the shared cabinet, undoes front edits and reloads the full saved 
   await expect(page.locator("[data-front-part]")).toHaveCount(1);
   await page.getByRole("button", { name: "Ponów", exact: true }).click();
   await expect(page.locator("[data-front-part]")).toHaveCount(2);
-  await page
-    .getByRole("button", { name: "▯ Wymiary korpusu", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Korpus", exact: true }).click();
+  await details(page, "dimensions");
   const field = page.getByRole("spinbutton", {
     name: "Szerokość",
     exact: true,
@@ -274,26 +273,26 @@ test("invalid front settings and overlapping fronts preserve the document; remov
   await gap.fill("21");
   await gap.press("Enter");
   await expect(
-    page.locator(".studio-properties > .studio-message[role=alert]"),
+    page.locator(".product-library > .studio-message[role=alert]"),
   ).toContainText("Nieprawidłowe ustawienia drzwi");
   expect(await page.evaluate(() => window.gptmeble.serializeProject())).toBe(
     before,
   );
   await gap.press("Escape");
-  await page
-    .getByRole("combobox", { name: "Wybierz przestrzeń", exact: true })
-    .selectOption("root");
-  await page
-    .getByRole("button", { name: "Dodaj drzwi pojedyncze", exact: true })
-    .click();
+  await selectSpace(page, "root");
+  await expect(page.locator('[data-action="doors"]')).toBeDisabled();
   await expect(
-    page.locator(".studio-properties > .studio-message[role=alert]"),
-  ).toContainText("Fronty nakładają się");
+    page
+      .locator(".studio-compatibility")
+      .filter({ hasText: "Fronty nakładają się" }),
+  ).toBeVisible();
   expect(await page.evaluate(() => window.gptmeble.serializeProject())).toBe(
     before,
   );
   await page.locator("[data-front-part]").click();
+  await details(page, "more");
   await page.getByRole("button", { name: "Usuń drzwi", exact: true }).click();
+  await confirmRemoval(page);
   await expect(page.locator("[data-front-part]")).toHaveCount(0);
   const parts = await page.evaluate(() =>
     window.gptmeble.query({ op: "get_parts" }),
@@ -312,6 +311,7 @@ test("phone offers doors and material editing without horizontal overflow", asyn
     .getByRole("combobox", { name: "Materiał frontów", exact: true })
     .selectOption("white");
   // Lazy catalogue chunks can take more than5 s on Windows/SwiftShader cold starts.
+  await details(page, "more");
   await expect(panel(page)).toHaveAttribute("data-door-ready", "true", {
     timeout: 15000,
   });

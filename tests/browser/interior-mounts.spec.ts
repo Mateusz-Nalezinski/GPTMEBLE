@@ -1,3 +1,4 @@
+import { details, selectSpace } from "./product-ui-helpers";
 import { test, expect, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 const panel = (page: Page) =>
@@ -10,13 +11,11 @@ async function open(page: Page) {
   await page.locator('[data-cabinet-id="corpus-1"]').click();
 }
 async function add(page: Page, kind: "półkę" | "przegrodę", target?: string) {
-  if (target)
-    await page
-      .getByRole("combobox", { name: "Wybierz przestrzeń", exact: true })
-      .selectOption(target);
+  if (target) await selectSpace(page, target);
   await page
     .getByRole("button", { name: "Dodaj " + kind, exact: true })
     .click();
+  await details(page, "mounting");
   await expect(panel(page)).toHaveAttribute("data-mount-ready", "true");
 }
 async function result(page: Page) {
@@ -33,7 +32,7 @@ test("a new shelf gets automatic physical mounts, real holes, xray and a drawing
   await open(page);
   await add(page, "półkę");
   await expect(panel(page).getByRole("status")).toHaveText(
-    "4 łączników · 12 operacji tego modułu",
+    "4 łączniki · 12 operacji tego modułu",
   );
   await expect(page.locator(".studio-live-host .canvas-host")).toHaveAttribute(
     "data-mount-count",
@@ -111,7 +110,7 @@ test("system and per-module overrides update BOM and live3D with undo and saved 
     .getByRole("combobox", { name: "Domyślne połączenie", exact: true })
     .selectOption("dowel");
   await expect(panel(page).getByRole("status")).toHaveText(
-    "4 łączników · 8 operacji tego modułu",
+    "4 łączniki · 8 operacji tego modułu",
   );
   expect(
     (await result(page)).mounts.every((m) => m.family === "joint.dowel"),
@@ -128,7 +127,7 @@ test("system and per-module overrides update BOM and live3D with undo and saved 
   );
   await page.getByRole("button", { name: "Cofnij", exact: true }).click();
   await expect(panel(page).getByRole("status")).toHaveText(
-    "4 łączników · 8 operacji tego modułu",
+    "4 łączniki · 8 operacji tego modułu",
   );
   await page.getByRole("button", { name: "Ponów", exact: true }).click();
   await expect(panel(page).getByRole("status")).toHaveText(
@@ -281,7 +280,7 @@ test("phone exposes mounting controls without horizontal overflow", async ({
     .getByRole("combobox", { name: "Połączenie modułu", exact: true })
     .selectOption("dowel");
   await expect(panel(page).getByRole("status")).toHaveText(
-    "4 łączników · 8 operacji tego modułu",
+    "4 łączniki · 8 operacji tego modułu",
   );
   expect(
     await page.evaluate(

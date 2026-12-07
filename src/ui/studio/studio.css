@@ -1636,3 +1636,751 @@
 .studio-front-coverage input {
   flex: 0 0 auto;
 }
+
+/* PRODUCT UI 1.0: shared tokens, docked panels and a single contextual editor. */
+.product-shell {
+  --ui-canvas: #f5f7fa;
+  --ui-surface: #fff;
+  --ui-text: #17212b;
+  --ui-muted: #526273;
+  --ui-primary: #1d4ed8;
+  --ui-selected: #dbeafe;
+  --ui-border: #d8e0e8;
+  --ui-success: #166534;
+  --ui-warning: #92400e;
+  --ui-error: #b91c1c;
+  --studio-canvas: var(--ui-canvas);
+  --studio-text: var(--ui-text);
+  --studio-blue: var(--ui-primary);
+  --studio-line: var(--ui-border);
+  --studio-secondary: var(--ui-muted);
+  min-height: 0;
+  font:
+    14px/1.5 Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+}
+.product-shell button,
+.product-shell input,
+.product-shell select {
+  font-size: 14px;
+  min-height: 44px;
+}
+.product-shell .studio-header {
+  height: 72px;
+  padding: 0 24px;
+  gap: 16px;
+}
+.product-shell .studio-header-actions {
+  gap: 8px;
+}
+.product-shell .studio-brand {
+  width: auto;
+  min-width: 180px;
+}
+.product-shell .studio-header-project {
+  flex: 1;
+}
+.product-language {
+  display: flex;
+  flex-direction: column;
+  font-size: 10px;
+  color: var(--ui-muted);
+}
+.product-language select {
+  border: 0;
+  background: var(--ui-surface);
+  padding: 0 4px;
+  min-height: 32px;
+}
+.product-shell .studio-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.product-library {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 28px 16px 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-right: 1px solid var(--ui-border);
+  min-width: 0;
+}
+.product-library.is-collapsed {
+  padding: 0;
+  overflow: hidden;
+}
+.product-panel-toggle {
+  position: absolute;
+  right: 4px;
+  top: 0;
+  padding: 0 8px !important;
+  color: var(--ui-muted);
+  border: 0;
+  background: transparent;
+  z-index: 2;
+}
+.product-panel-resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 4;
+  touch-action: none;
+}
+.product-panel-resize:focus-visible,
+.product-panel-resize:hover {
+  background: var(--ui-selected);
+  outline: 2px solid var(--ui-primary);
+}
+.product-context-heading {
+  padding: 4px 2px 20px;
+}
+.product-context-heading h1 {
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 650;
+  margin: 8px 0;
+  letter-spacing: -0.3px;
+}
+.product-context-heading p {
+  font-size: 13px;
+  color: var(--ui-muted);
+  margin: 0;
+}
+.product-context-heading .studio-eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+  color: var(--ui-muted);
+}
+.product-back {
+  border: 0;
+  background: transparent;
+  display: block;
+  padding: 0 !important;
+  color: var(--ui-primary);
+  margin-bottom: 8px;
+}
+.product-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.product-shell .product-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 8px;
+  min-height: 132px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 140ms,
+    border-color 140ms,
+    transform 140ms;
+  touch-action: none;
+  overflow-wrap: anywhere;
+}
+.product-shell .product-tile:hover:not(:disabled) {
+  background: #f5f8ff;
+  border-color: #9ab2db;
+  transform: translateY(-2px);
+}
+.product-shell .product-tile:active {
+  background: var(--ui-selected);
+  transform: translateY(0);
+}
+.product-tile-graphic {
+  width: 92px;
+  max-width: 100%;
+  height: 82px;
+  flex: 0 0 auto;
+}
+.product-context-hint {
+  color: var(--ui-muted);
+  font-size: 12px;
+  padding: 16px 0;
+}
+.product-context-content {
+  min-width: 0;
+}
+.product-context-content .studio-properties {
+  padding: 0;
+  overflow: visible;
+}
+.product-context-content .studio-section-heading,
+.product-context-content .studio-enter-cabinet {
+  display: none;
+}
+.product-context-content .studio-field-grid {
+  gap: 12px;
+}
+.product-context-content .studio-number > span {
+  min-height: 20px;
+}
+.product-context-content .studio-number input {
+  width: 100%;
+  min-width: 0;
+}
+.product-extra-actions {
+  display: grid;
+  gap: 12px;
+}
+.product-selection-alternative {
+  padding: 12px 0;
+  border-top: 1px solid var(--ui-border);
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+.product-selection-picker {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  padding: 8px 0;
+}
+.product-selection-picker select {
+  width: 100%;
+  max-width: 100%;
+}
+.product-shell .studio-library-bottom {
+  margin-top: 24px;
+  padding: 12px 0 0;
+}
+.product-shell .studio-library-bottom p {
+  display: none;
+}
+.product-shell .studio-design-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.product-shell .studio-breadcrumb {
+  min-height: 44px;
+  height: auto;
+  padding: 4px 16px;
+  font-size: 12px;
+}
+.product-shell .studio-focus-badge {
+  display: none;
+}
+.product-layers {
+  position: absolute;
+  top: 6px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 2;
+  background: var(--ui-surface);
+}
+.product-layers button {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  background: white;
+  font-size: 12px;
+}
+.product-layers button[aria-pressed="true"] {
+  background: var(--ui-primary);
+  border-color: var(--ui-primary);
+  color: white;
+}
+.product-shell .studio-canvas {
+  flex: 1;
+  min-height: 0;
+}
+.product-shell .studio-canvas-title {
+  top: 12px;
+  left: 16px;
+}
+.product-shell .studio-canvas-tools {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform: none;
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--ui-border);
+  background: white;
+  box-shadow: none;
+  justify-content: center;
+  min-height: 52px;
+}
+.product-shell .studio-snap {
+  bottom: 64px;
+  left: 16px;
+  font-size: 11px;
+}
+.product-shell .studio-canvas-help {
+  display: none;
+}
+.product-shell .studio-design-note {
+  min-height: 40px;
+  padding: 8px 16px;
+}
+.product-shell .studio-design-note > span:first-child {
+  display: none;
+}
+.product-shell .studio-design-note p {
+  max-width: unset;
+}
+.product-shell .studio-right {
+  flex: 0 0 320px;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+.product-shell .studio-right-footer {
+  display: none;
+}
+.product-shell .studio-preview {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 12px 12px;
+  border-bottom: 0;
+}
+.product-shell .studio-live-host {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  margin-top: 20px;
+}
+.product-shell .studio-preview-heading {
+  padding-right: 20px;
+}
+.product-shell .studio-preview.is-expanded {
+  height: auto;
+  padding: 24px;
+}
+.product-3d-toggle {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  padding: 0 4px !important;
+  border: 0;
+  background: transparent;
+  z-index: 3;
+  color: var(--ui-muted);
+}
+.product-shell.is-3d-collapsed .studio-right {
+  flex-basis: 44px;
+}
+.product-shell.is-3d-collapsed .studio-preview {
+  visibility: hidden;
+  padding: 0;
+}
+.product-shell .studio-footer {
+  height: 30px;
+  min-height: 30px;
+}
+.product-drop-status {
+  position: fixed;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%);
+  background: var(--ui-selected);
+  border-radius: 6px;
+  padding: 8px 16px;
+  pointer-events: none;
+  z-index: 4;
+}
+.product-drop-status:empty {
+  display: none;
+}
+.product-drop-region {
+  fill: #1d4ed81a;
+  stroke: var(--ui-primary);
+  stroke-width: 3px;
+  stroke-dasharray: 6 4;
+}
+/* Each detail is one task. Advanced technology remains available without a second inspector. */
+[data-property-page="dimensions"] .studio-materials,
+[data-property-page="dimensions"] .studio-more,
+[data-property-page="dimensions"] .studio-delete,
+[data-property-page="material"] .studio-field-grid,
+[data-property-page="material"] .studio-delete,
+[data-property-page="back"] .studio-field-grid,
+[data-property-page="back"] .studio-materials,
+[data-property-page="back"] .studio-more,
+[data-property-page="back"] .studio-delete,
+[data-property-page="more"] .studio-properties > .studio-field-grid,
+[data-property-page="more"] .studio-materials,
+[data-property-page="mounting"] .studio-module-properties {
+  display: none;
+}
+[data-property-page="material"]
+  .studio-module-properties
+  > :not(.studio-more):not(.studio-section-heading),
+[data-property-page="move"] .studio-module-properties .studio-module-dimensions,
+[data-property-page="move"] .studio-module-properties .studio-more,
+[data-property-page="move"] .studio-module-properties .studio-delete {
+  display: none;
+}
+[data-property-page="dimensions"]
+  .studio-door-properties
+  [data-ui-group="dimensions"] {
+  display: block;
+}
+[data-property-page] .studio-door-properties [data-ui-group] {
+  display: none;
+}
+[data-property-page="dimensions"]
+  .studio-door-properties
+  [data-ui-group="dimensions"],
+[data-property-page="opening"]
+  .studio-door-properties
+  [data-ui-group="opening"],
+[data-property-page="material"]
+  .studio-door-properties
+  [data-ui-group="material"],
+[data-property-page="handle"]
+  .studio-door-properties
+  [data-ui-group="technology"],
+[data-property-page="more"]
+  .studio-door-properties
+  [data-ui-group="technology"] {
+  display: block;
+}
+@media (min-width: 1600px) {
+  .product-shell .studio-right {
+    flex-basis: 380px;
+  }
+}
+@media (max-width: 1180px) {
+  .product-shell .studio-mobile-tabs {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .product-shell .studio-right {
+    flex: 1;
+    border-left: 0;
+  }
+  .product-shell.mobile-2d .studio-right,
+  .product-shell.mobile-3d .studio-design-area {
+    display: none;
+  }
+  .product-shell .studio-header {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .product-shell .studio-brand {
+    min-width: 130px;
+  }
+  .product-shell .studio-open-button,
+  .product-shell .product-new-button {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 680px) {
+  .product-shell {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .product-shell .studio-header {
+    height: 100px;
+    flex-wrap: wrap;
+    padding: 8px;
+    gap: 4px;
+  }
+  .product-shell .studio-brand {
+    min-width: auto;
+    width: auto;
+  }
+  .product-shell .studio-header-project {
+    min-width: 120px;
+  }
+  .product-shell .studio-header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .product-language {
+    flex-direction: row;
+    align-items: center;
+  }
+  .product-language > span {
+    display: none;
+  }
+  .product-shell .studio-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(200px, 1fr) minmax(150px, 40dvh);
+    overflow: hidden;
+  }
+  .product-shell .product-library {
+    grid-row: 2;
+    grid-column: 1;
+    width: 100% !important;
+    padding: 16px;
+    border-right: 0;
+    border-top: 1px solid var(--ui-border);
+  }
+  .product-shell .product-library.is-collapsed {
+    height: 48px;
+    align-self: end;
+  }
+  .product-shell .studio-design-area,
+  .product-shell .studio-right {
+    grid-column: 1;
+    grid-row: 1;
+    height: auto;
+    min-height: 0;
+  }
+  .product-panel-resize {
+    display: none;
+  }
+  .product-context-heading {
+    padding-bottom: 12px;
+  }
+  .product-context-heading h1 {
+    margin-top: 4px;
+    font-size: 18px;
+  }
+  .product-tile-grid {
+    gap: 8px;
+  }
+  .product-shell .product-tile {
+    min-height: 108px;
+    padding: 8px;
+  }
+  .product-tile-graphic {
+    height: 64px;
+  }
+  .product-shell .studio-breadcrumb {
+    padding: 0 8px;
+    min-height: 40px;
+  }
+  .product-shell .studio-breadcrumb strong {
+    display: none;
+  }
+  .product-layers {
+    right: 8px;
+    top: 4px;
+  }
+  .product-layers button {
+    padding: 4px 8px;
+  }
+  .product-shell .studio-canvas {
+    min-height: 0;
+    height: auto;
+  }
+  .product-shell .studio-design-note,
+  .product-shell .studio-footer {
+    display: none;
+  }
+  .product-shell .studio-canvas-tools {
+    min-height: 44px;
+    padding: 0;
+  }
+  .product-shell .studio-canvas-tools button {
+    min-width: 36px;
+    padding: 4px 8px;
+  }
+  .product-shell .studio-snap {
+    bottom: 48px;
+    left: 8px;
+  }
+  .product-shell .studio-canvas-title {
+    display: none;
+  }
+  .product-shell .studio-preview.is-expanded {
+    inset: 4vh 3vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-shell *,
+  .product-shell *::before {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.product-raw-diagnostic {
+  font-size: 12px;
+  margin-block: 8px;
+  overflow-wrap: anywhere;
+}
+.product-shell {
+  font-size: 14px;
+}
+.product-shell .product-context .studio-section-heading {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .product-shell .studio-workspace:has(.product-library.is-collapsed) {
+    grid-template-rows: minmax(200px, 1fr) 48px;
+  }
+  .product-shell .studio-header-actions button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .product-shell .studio-history button {
+    min-width: 36px;
+  }
+  .product-shell .product-layers button {
+    min-height: 40px;
+  }
+}
+
+[data-property-page="more"] .studio-door-properties [data-ui-group] {
+  display: block;
+}
+
+.product-save-short {
+  display: none;
+}
+@media (max-width: 680px) {
+  .product-shell .studio-header {
+    display: grid;
+    height: 124px;
+    grid-template-columns: 130px minmax(0, 1fr);
+    grid-template-rows: 44px 56px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .product-shell .studio-header .studio-brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    flex: none;
+  }
+  .product-shell .studio-header-project {
+    grid-column: 2;
+    grid-row: 1;
+    order: 0;
+    min-width: 0;
+    width: 100%;
+  }
+  .product-shell .studio-project-name {
+    max-width: 100%;
+    font-size: 12px;
+    margin: 0;
+  }
+  .product-shell .studio-save-state {
+    font-size: 9px;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+  .product-shell .studio-header-actions {
+    grid-column: 1/-1;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .product-shell .studio-open-button {
+    display: inline-flex;
+  }
+  .product-shell .studio-header-actions button {
+    min-height: 44px;
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
+  .product-shell .studio-history {
+    padding-right: 4px;
+    gap: 0;
+  }
+  .product-shell .studio-history button {
+    width: 30px;
+    min-width: 30px;
+    font-size: 22px;
+  }
+  .product-shell .studio-primary {
+    gap: 4px;
+  }
+  .product-save-full {
+    display: none;
+  }
+  .product-save-short {
+    display: inline;
+  }
+  .product-shell .product-library {
+    display: block;
+  }
+  .product-shell .product-context {
+    width: 100%;
+  }
+  .product-shell .studio-breadcrumb {
+    min-height: 48px;
+  }
+  .product-shell .product-layers {
+    top: 4px;
+  }
+  .product-shell .studio-breadcrumb > button {
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+  .product-shell .studio-breadcrumb > span:not(.studio-focus-badge) {
+    display: none;
+  }
+  .product-shell .studio-mobile-tabs {
+    padding: 4px 8px;
+  }
+  .product-shell .studio-mobile-tabs button {
+    min-height: 40px;
+  }
+}
+
+.product-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.product-settings h2 {
+  font-size: 16px;
+}
+.product-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.product-shell .studio-message pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 200px;
+  overflow: auto;
+}
+@media (max-width: 680px) {
+  .product-shell .studio-header-actions > .studio-open-button,
+  .product-shell .studio-header-actions > .product-new-button {
+    display: none;
+  }
+  .product-shell .product-settings-button {
+    min-width: 44px;
+  }
+  .product-shell .studio-header-actions {
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .product-shell .studio-history button {
+    min-width: 40px;
+  }
+}
+
+.product-selected-part {
+  fill: #1d4ed855;
+  stroke: var(--ui-primary);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}

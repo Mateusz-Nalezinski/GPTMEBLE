@@ -1,3 +1,8 @@
+import {
+  confirmRemoval,
+  details,
+  projectBackground,
+} from "./product-ui-helpers";
 import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
@@ -16,9 +21,7 @@ const project = (page: Page) =>
 const open = async (page: Page, id = "corpus-1") => {
   await expect(canvas(page)).toHaveAttribute("data-view-ready", "true");
   await page.locator(`[data-cabinet-id="${id}"]`).click();
-  await expect(
-    page.getByRole("button", { name: "Dodaj przegrodę", exact: true }),
-  ).toBeVisible();
+  await expect(page.locator(".product-context")).toBeVisible();
   await expect(canvas(page)).toHaveAttribute("data-view-ready", "true");
 };
 const addPartition = async (page: Page) => {
@@ -26,6 +29,7 @@ const addPartition = async (page: Page) => {
     .getByRole("button", { name: "Dodaj przegrodę", exact: true })
     .click();
   await expect(page.locator('[data-interior-module="m-1"]')).toBeVisible();
+  await details(page, "move");
 };
 async function parts(page: Page) {
   return page.evaluate(() => {
@@ -36,14 +40,13 @@ async function parts(page: Page) {
 }
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("spinbutton", { name: "Szerokość", exact: true }),
-  ).toHaveValue("800");
+  await expect(page.locator('[data-action="dimensions"]')).toBeVisible();
 });
 
 test("click enters only that cabinet in both views; returning does not change the document", async ({
   page,
 }) => {
+  await projectBackground(page);
   await page.getByRole("button", { name: "Dodaj korpus", exact: true }).click();
   const before = await page.evaluate(() => window.gptmeble.serializeProject());
   const revision = await page.evaluate(
@@ -74,6 +77,7 @@ test("click enters only that cabinet in both views; returning does not change th
 test("adds nested shelves and partitions only to the opened cabinet, then resizes the same geometry", async ({
   page,
 }) => {
+  await projectBackground(page);
   await page.getByRole("button", { name: "Dodaj korpus", exact: true }).click();
   await page.evaluate(() =>
     window.gptmeble.execute({
@@ -115,10 +119,8 @@ test("adds nested shelves and partitions only to the opened cabinet, then resize
     size: [373, 18, 547],
   });
   expect((await project(page)).objects[0]).toEqual(first);
-  await page
-    .locator(".studio-module-tree")
-    .getByRole("button", { name: "Wymiary korpusu", exact: false })
-    .click();
+  await page.getByRole("button", { name: "Korpus", exact: true }).click();
+  await details(page, "dimensions");
   const width = page.getByRole("spinbutton", {
     name: "Szerokość",
     exact: true,
@@ -144,6 +146,7 @@ test("module dragging previews, cancels and commits one undo step while invalid 
 }) => {
   await open(page);
   await page.getByRole("button", { name: "Dodaj półkę", exact: true }).click();
+  await details(page, "move");
   const before = await page.evaluate(() => window.gptmeble.serializeProject());
   const revision = await page.evaluate(
     () => window.gptmeble.getSnapshot().revision,
@@ -216,6 +219,7 @@ test("module numeric editing, material inheritance, keyboard and safe removal us
   expect(
     (await parts(page)).find((p) => p.role === "partition")?.position[0],
   ).toBe(328);
+  await details(page, "material");
   await page.getByText("Materiał modułu", { exact: true }).first().click();
   await page
     .getByRole("combobox", { name: "Materiał modułu", exact: true })
@@ -225,18 +229,11 @@ test("module numeric editing, material inheritance, keyboard and safe removal us
   ).toBe("oak");
   await page.locator('[data-space-id="m-1.left"]').click();
   await page.getByRole("button", { name: "Dodaj półkę", exact: true }).click();
-  await page
-    .locator(".studio-module-tree")
-    .getByRole("button", { name: "Przegroda 1", exact: false })
-    .click();
-  await expect(
-    page.getByRole("button", { name: "Usuń moduł", exact: true }),
-  ).toBeDisabled();
-  await page
-    .locator(".studio-module-tree")
-    .getByRole("button", { name: "Półka 2", exact: false })
-    .click();
-  await page.getByRole("button", { name: "Usuń moduł", exact: true }).click();
+  await page.locator('[data-interior-module="m-1"]').click();
+  await expect(page.locator('[data-action="remove"]')).toBeDisabled();
+  await page.locator('[data-interior-module="m-2"]').click();
+  await page.locator('[data-action="remove"]').click();
+  await confirmRemoval(page);
   await expect(page.locator("[data-interior-module]")).toHaveCount(1);
   await page.getByRole("button", { name: "Cofnij", exact: true }).click();
   await expect(page.locator('[data-interior-module="m-2"]')).toBeVisible();
@@ -245,6 +242,7 @@ test("module numeric editing, material inheritance, keyboard and safe removal us
 test("download and reload preserve the full project while editing one cabinet", async ({
   page,
 }) => {
+  await projectBackground(page);
   await page.getByRole("button", { name: "Dodaj korpus", exact: true }).click();
   await open(page, "corpus-2");
   await addPartition(page);
@@ -268,6 +266,7 @@ test("download and reload preserve the full project while editing one cabinet", 
 test("owner removal and undo cannot leave a detached cabinet workspace", async ({
   page,
 }) => {
+  await projectBackground(page);
   await page.getByRole("button", { name: "Dodaj korpus", exact: true }).click();
   await open(page, "corpus-2");
   await addPartition(page);
@@ -289,6 +288,7 @@ test("phone opens a cabinet, adds modules and returns to the complete project", 
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await projectBackground(page);
   await page.getByRole("button", { name: "Dodaj korpus", exact: true }).click();
   await open(page, "corpus-2");
   await addPartition(page);
@@ -319,13 +319,8 @@ test("an equipped legacy cabinet opens without inventing compatible module fitti
   );
   const before = await page.evaluate(() => window.gptmeble.serializeProject());
   await open(page, "cabinet");
-  await expect(
-    page.getByRole("button", { name: "Dodaj półkę", exact: true }),
-  ).toBeDisabled();
-  await expect(
-    page.getByRole("button", { name: "Dodaj przegrodę", exact: true }),
-  ).toBeDisabled();
-  await expect(page.locator(".studio-module-hint").first()).toContainText(
+  await expect(page.locator('[data-action="interior"]')).toBeDisabled();
+  await expect(page.locator(".studio-compatibility").first()).toContainText(
     "wyposażenie montażowe",
   );
   expect(await page.evaluate(() => window.gptmeble.serializeProject())).toBe(

@@ -1,3 +1,9 @@
+import {
+  TechnicalMessage,
+  technicalText,
+  localizedDrawing,
+} from "../i18n/technology";
+import { quantity, translate as ui } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "../../domain/schema";
 import type {
@@ -12,13 +18,11 @@ import {
 import { coreEquipmentCatalogue } from "../../engine/cabinet/equipment";
 import { productKey } from "../../hardware/catalogue/library";
 import type { EquipmentChoice } from "../../domain/equipment";
-import { renderSheetSvg } from "../../hardware/technology/drawing";
 import { customFrontSize } from "../../interaction/section-doors";
 import { NumberField } from "./NumberField";
 import { formatMm } from "./labels";
-
 const text = (e: unknown) =>
-  e instanceof Error ? e.message : "Nie można obliczyć wyposażenia drzwi.";
+  e instanceof Error ? e.message : ui("copy.4cd57a46e5fe");
 function download(contents: string, name: string, mime = "application/json") {
   const url = URL.createObjectURL(new Blob([contents], { type: mime }));
   const a = document.createElement("a");
@@ -65,13 +69,15 @@ function Choice({
           );
         }}
       >
-        <option value="auto">Automatycznie</option>
-        <option value="generic">Ogólny — bez wierceń</option>
-        <option value="none">Brak — świadoma decyzja</option>
+        <option value="auto">{ui("copy.41da6eea7c0c")}</option>
+        <option value="generic">{ui("copy.0321254e65f5")}</option>
+        <option value="none">{ui("copy.11853ff860a7")}</option>
         {value.mode === "manual" &&
           !products.some((p) => productKey(p) === selected) && (
             <option value={selected}>
-              Zachowany wybór: {selected} (brak w katalogu)
+              {ui("copy.cd6132203ecf")}
+              {selected}
+              {ui("copy.8320e6e046fa")}
             </option>
           )}
         {products.map((p) => (
@@ -107,7 +113,10 @@ export function SectionDoors({
   }>();
   const [partId, setPartId] = useState("");
   const [showDrawing, setShowDrawing] = useState(false);
-  const [motion, setMotion] = useState<{ project: Project; text: string }>();
+  const [motion, setMotion] = useState<{
+    project: Project;
+    text: string;
+  }>();
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     let active = true;
@@ -144,28 +153,25 @@ export function SectionDoors({
   );
   const svg =
     showDrawing && drawing && drawing.operations.length <= 500
-      ? renderSheetSvg(drawing, { callouts: true })
+      ? localizedDrawing(drawing)
       : "";
   return (
     <section
       className="studio-door-properties"
-      aria-label="Drzwi i ich mocowania"
+      aria-label={ui("copy.343da2f7252e")}
       data-door-ready={Boolean(result)}
     >
       {definition && (
         <>
           <div className="studio-section-heading">
-            <span className="studio-eyebrow">FRONT PRZESTRZENI</span>
-            <h1>Drzwi</h1>
-            <p>
-              Przeciągnij krawędź lub narożnik frontu. Wymiary możesz też wpisać
-              poniżej.
-            </p>
+            <span className="studio-eyebrow">{ui("copy.9621cdba7e34")}</span>
+            <h1>{ui("copy.777b5f019386")}</h1>
+            <p>{ui("copy.7baec9d582b9")}</p>
           </div>
-          <label className="studio-module-policy">
-            Rodzaj drzwi
+          <label className="studio-module-policy" data-ui-group="opening">
+            {ui("copy.e905f9f322b4")}
             <select
-              aria-label="Rodzaj drzwi"
+              aria-label={ui("copy.e905f9f322b4")}
               value={definition.kind}
               onChange={(e) =>
                 onUpdate({
@@ -176,32 +182,32 @@ export function SectionDoors({
                 })
               }
             >
-              <option value="single">Pojedyncze</option>
-              <option value="double">Podwójne</option>
+              <option value="single">{ui("copy.ca80b2e3afc5")}</option>
+              <option value="double">{ui("copy.adb159a5edc2")}</option>
             </select>
           </label>
           {definition.kind === "single" && (
-            <label className="studio-module-policy">
-              Kierunek otwierania
+            <label className="studio-module-policy" data-ui-group="opening">
+              {ui("copy.a2e3011e9566")}
               <select
-                aria-label="Kierunek otwierania"
+                aria-label={ui("copy.a2e3011e9566")}
                 value={definition.hand}
                 onChange={(e) =>
                   onUpdate({ hand: e.target.value as SectionFront["hand"] })
                 }
               >
-                <option value="auto">Automatycznie</option>
-                <option value="left">Lewej</option>
-                <option value="right">Prawej</option>
-                <option value="up">Do góry — klapa</option>
-                <option value="down">W dół — klapa</option>
+                <option value="auto">{ui("copy.41da6eea7c0c")}</option>
+                <option value="left">{ui("copy.181e70173010")}</option>
+                <option value="right">{ui("copy.22fd6577b031")}</option>
+                <option value="up">{ui("copy.369c98f92ae6")}</option>
+                <option value="down">{ui("copy.28e1b006ed3e")}</option>
               </select>
             </label>
           )}
-          <label className="studio-module-policy">
-            Osadzenie frontu
+          <label className="studio-module-policy" data-ui-group="opening">
+            {ui("copy.c7f50a7b784d")}
             <select
-              aria-label="Osadzenie frontu"
+              aria-label={ui("copy.c7f50a7b784d")}
               value={definition.fit ?? "overlay"}
               onChange={(e) =>
                 onUpdate({
@@ -210,29 +216,25 @@ export function SectionDoors({
                 })
               }
             >
-              <option value="overlay">Nakładany</option>
-              <option value="inset">Wpuszczany</option>
+              <option value="overlay">{ui("copy.1e977df24ad8")}</option>
+              <option value="inset">{ui("copy.40fc533aea60")}</option>
             </select>
           </label>
-          <p className="studio-module-hint">
-            Zmiana osadzenia przywraca wymiary z przestrzeni. Wpust cofa wnętrze
-            o grubość frontu; całkowita głębokość korpusu pozostaje stała.
-          </p>
+          <p className="studio-module-hint">{ui("copy.9024bcd2bb48")}</p>
           {(definition.fit === "inset" ||
             ["up", "down"].includes(definition.hand)) && (
             <p className="studio-format-note" role="status">
-              Ruch koncepcyjny. Brak zweryfikowanego zestawu okuć dla wpustu lub
-              klapy; silnik nie generuje niepotwierdzonych wierceń zawiasów.
+              {ui("copy.99bdd0f13b5b")}
             </p>
           )}
-          <div className="studio-field-grid">
+          <div className="studio-field-grid" data-ui-group="dimensions">
             {(["width", "height"] as const).map((field) => (
               <NumberField
                 key={`${definition.id}-${field}-${front.bounds[field]}`}
                 label={
                   field === "width"
-                    ? "Szerokość zestawu frontów"
-                    : "Wysokość zestawu frontów"
+                    ? ui("copy.6197fd59feaa")
+                    : ui("copy.fd8fa0742a1c")
                 }
                 value={+front.bounds[field].toFixed(3)}
                 onCommit={(value) =>
@@ -246,15 +248,15 @@ export function SectionDoors({
               />
             ))}
           </div>
-          <details className="studio-more">
-            <summary>Przesunięcie i dopasowanie frontu</summary>
+          <details className="studio-more" data-ui-group="dimensions">
+            <summary>{ui("copy.943c5f1b89d8")}</summary>
             {(["offsetX", "offsetY"] as const).map((field) => (
               <NumberField
                 key={`${definition.id}-${field}-${definition.size?.[field] ?? 0}`}
                 label={
                   field === "offsetX"
-                    ? "Przesunięcie frontu X"
-                    : "Przesunięcie frontu Y"
+                    ? ui("copy.639e092f3492")
+                    : ui("copy.64a0b477ef5f")
                 }
                 value={definition.size?.[field] ?? 0}
                 onCommit={(value) =>
@@ -271,44 +273,36 @@ export function SectionDoors({
               disabled={!definition.size}
               onClick={() => onUpdate({ size: undefined })}
             >
-              Dopasuj front do przestrzeni
+              {ui("copy.c041a02cc2db")}
             </button>
-            <p>
-              Własny rozmiar pozostaje w mm po zmianie korpusu, a przesunięcie
-              jest względem automatycznego narożnika. Dla dwóch skrzydeł
-              zmieniasz rozmiar całego zestawu. Przeciąganie środka przesuwa
-              front.
-            </p>
+            <p>{ui("copy.1fa15aa4353e")}</p>
           </details>
-          <label className="studio-module-policy">
-            Sposób otwierania
+          <label className="studio-module-policy" data-ui-group="opening">
+            {ui("copy.c0be8432f738")}
             <select
-              aria-label="Sposób otwierania drzwi"
+              aria-label={ui("copy.ea1a75900c6d")}
               value={definition.opening}
               onChange={(e) =>
                 onUpdate({ opening: e.target.value as SectionFront["opening"] })
               }
             >
-              <option value="handle">Uchwyt</option>
-              <option value="edge">Za krawędź — koncepcja</option>
+              <option value="handle">{ui("copy.2ac61976a0f8")}</option>
+              <option value="edge">{ui("copy.515dff70c47b")}</option>
             </select>
           </label>
           {definition.opening === "edge" && (
-            <p className="studio-module-hint">
-              Dostęp palców i chwyt wymagają sprawdzenia. Nie dodano mechanizmu
-              push-to-open.
-            </p>
+            <p className="studio-module-hint">{ui("copy.b4d223e91e34")}</p>
           )}
-          <label className="studio-module-policy">
-            Materiał frontów
+          <label className="studio-module-policy" data-ui-group="material">
+            {ui("copy.92266c27d0fb")}
             <select
-              aria-label="Materiał frontów"
+              aria-label={ui("copy.92266c27d0fb")}
               value={definition.materialId ?? ""}
               onChange={(e) =>
                 onUpdate({ materialId: e.target.value || undefined })
               }
             >
-              <option value="">Dziedzicz materiał frontów korpusu</option>
+              <option value="">{ui("copy.4332706a51f1")}</option>
               {project.materials.map((m) => (
                 <option key={m.id} value={m.id}>
                   {m.name}
@@ -318,27 +312,24 @@ export function SectionDoors({
           </label>
           <NumberField
             key={`${definition.id}-${definition.gap}`}
-            label="Szczelina frontów"
+            label={ui("copy.f6b5129d2f8b")}
+            group="dimensions"
             value={definition.gap}
             onCommit={(gap) => onUpdate({ gap })}
           />
-          <p className="studio-module-hint">
-            Na wspólnej płycie każdy front kończy się po swojej stronie osi;
-            dwie jednakowe szczeliny dają podany odstęp. Zmiana szczeliny może
-            wykluczyć zawias.
-          </p>
-          <dl className="studio-module-dimensions">
+          <p className="studio-module-hint">{ui("copy.167c2f172e8e")}</p>
+          <dl className="studio-module-dimensions" data-ui-group="dimensions">
             {front.panels.map((p) => (
               <div key={p.id}>
                 <dt>
-                  Front{" "}
+                  {ui("copy.a61759020289")}{" "}
                   {p.hand === "up"
-                    ? "do góry"
+                    ? ui("copy.f6fd5c36057d")
                     : p.hand === "down"
-                      ? "w dół"
+                      ? ui("copy.8376dbd39ade")
                       : p.hand === "left"
-                        ? "lewy"
-                        : "prawy"}
+                        ? ui("copy.1f7c0df95664")
+                        : ui("copy.617d68c5cd2b")}
                 </dt>
                 <dd>
                   {formatMm(p.width)} × {formatMm(p.height)} mm
@@ -346,26 +337,26 @@ export function SectionDoors({
               </div>
             ))}
           </dl>
-          <details className="studio-more">
-            <summary>Zaawansowane wyposażenie drzwi</summary>
+          <details className="studio-more" data-ui-group="technology">
+            <summary>{ui("copy.64a816436092")}</summary>
             <Choice
-              label="Dobór zawiasów"
+              label={ui("copy.3f563bf6d513")}
               family="hinge.cup"
               value={definition.hinges}
               onChange={(hinges) => onUpdate({ hinges })}
             />
             {definition.opening === "handle" && (
               <Choice
-                label="Dobór uchwytu"
+                label={ui("copy.7d3db8d120cc")}
                 family="handle.bar"
                 value={definition.handle}
                 onChange={(handle) => onUpdate({ handle })}
               />
             )}
             <label className="studio-module-policy">
-              Liczba zawiasów na front
+              {ui("copy.311dd9cf2e8b")}
               <select
-                aria-label="Liczba zawiasów na front"
+                aria-label={ui("copy.311dd9cf2e8b")}
                 value={definition.hingeCount}
                 onChange={(e) =>
                   onUpdate({ hingeCount: Number(e.target.value) })
@@ -373,26 +364,28 @@ export function SectionDoors({
               >
                 {[2, 3, 4, 5, 6].map((n) => (
                   <option key={n} value={n}>
-                    {n} szt.
+                    {n}
+                    {ui("copy.a9604b769cda")}
                   </option>
                 ))}
               </select>
             </label>
-            <p>
-              Rozmieszczenie warsztatowe: 2–6 zawiasów, skrajne min(100 mm, ¼
-              wysokości). Liczba nie stanowi doboru nośności. Ręczny wybór
-              pozostaje po konflikcie.
-            </p>
+            <p>{ui("copy.1b8fd0c402c7")}</p>
           </details>
-          <button className="studio-delete" onClick={onRemove}>
-            Usuń drzwi
+          <button
+            className="studio-delete"
+            data-ui-group="technology"
+            onClick={onRemove}
+          >
+            {ui("copy.8c151465d8e5")}
           </button>
         </>
       )}
-      <label className="studio-door-angle">
-        Otwórz drzwi w 3D <output>{Math.min(angle, angleLimit)}°</output>
+      <label className="studio-door-angle" data-ui-group="opening">
+        {ui("copy.5d04945baa55")}
+        <output>{Math.min(angle, angleLimit)}°</output>
         <input
-          aria-label="Otwarcie drzwi"
+          aria-label={ui("copy.c0ada8e69aed")}
           type="range"
           min="0"
           max={angleLimit}
@@ -401,24 +394,26 @@ export function SectionDoors({
           onChange={(e) => onAngle(Number(e.target.value))}
         />
       </label>
-      <p className="studio-module-hint">
-        Wszystkie drzwi tego korpusu. Ruch przybliżony; model bez dopasowanego
-        zawiasu obraca się koncepcyjnie do90°. Dodanie frontów zachowuje
-        głębokość całkowitą. Nakładane skracają korpus, wpuszczane cofają
-        wnętrze; przy obu rodzajach wnętrze jest cofnięte dodatkowo o grubość
-        frontu.
-      </p>
+      <p className="studio-module-hint">{ui("copy.213b19c0903d")}</p>
       {state?.project === project && state.error && (
         <p role="alert">{state.error}</p>
       )}
       {result && (
         <>
           <p role="status">
-            {result.parts.filter((p) => p.role === "door").length} frontów ·{" "}
-            {result.technology.operations.length} operacji z mocowaniami wnętrza
+            {ui("front.summary", {
+              fronts: quantity(
+                "front",
+                result.parts.filter((p) => p.role === "door").length,
+              ),
+              operations: quantity(
+                "operation",
+                result.technology.operations.length,
+              ),
+            })}
           </p>
-          <details className="studio-more">
-            <summary>Zawiasy, uchwyty i braki</summary>
+          <details className="studio-more" data-ui-group="technology">
+            <summary>{ui("copy.4088b787da41")}</summary>
             {result.requirements.map((r) => (
               <p
                 key={r.id}
@@ -428,14 +423,10 @@ export function SectionDoors({
                     : "studio-module-hint"
                 }
               >
-                {r.message}
+                <TechnicalMessage diagnostic={r} />
               </p>
             ))}
-            <p>
-              Dokładne wkręty, głębokości pilotów, nośność i rzeczywista
-              kinematyka pozostają niepotwierdzone. Nie przypisujemy wkrętu16 mm
-              na podstawie samego podglądu.
-            </p>
+            <p>{ui("copy.3d8157b4af5d")}</p>
             <ul>
               {result.billOfMaterials.hardware.map((r) => (
                 <li key={r.intentIds.join("|")}>
@@ -456,25 +447,27 @@ export function SectionDoors({
                 )
               }
             >
-              Pobierz wyposażenie i wiercenia
+              {ui("copy.fa04f8457f6d")}
             </button>
           </details>
           <details
             className="studio-more"
+            data-ui-group="technology"
             open={showDrawing}
             onToggle={(e) => setShowDrawing(e.currentTarget.open)}
           >
-            <summary>Rysunki drzwi i mocowań</summary>
+            <summary>{ui("copy.7aa0eccf0de7")}</summary>
             <label className="studio-module-policy">
-              Formatka
+              {ui("copy.07d3e0f1723c")}
               <select
-                aria-label="Formatka drzwi i korpusu"
+                aria-label={ui("copy.863aaed8e6bf")}
                 value={drawing?.partId ?? ""}
                 onChange={(e) => setPartId(e.target.value)}
               >
                 {result.drawings.map((d) => (
                   <option key={d.partId} value={d.partId}>
-                    {d.name} · {d.operations.length} operacji
+                    {technicalText(d.name)} ·{" "}
+                    {quantity("operation", d.operations.length)}
                   </option>
                 ))}
               </select>
@@ -486,18 +479,18 @@ export function SectionDoors({
                   dangerouslySetInnerHTML={{ __html: svg }}
                 />
                 <button onClick={() => dialog.current?.showModal()}>
-                  Powiększ rysunek drzwi
+                  {ui("copy.8cc3e75ce9e8")}
                 </button>
                 <button
                   onClick={() =>
                     download(svg, "drzwi-formatka.svg", "image/svg+xml")
                   }
                 >
-                  Pobierz SVG drzwi
+                  {ui("copy.f3bb0cc82f5e")}
                 </button>
               </>
             ) : (
-              <p>Podgląd do500 operacji; pełne dane są dostępne w JSON.</p>
+              <p>{ui("copy.5610d852db82")}</p>
             )}
             {drawing && (
               <button
@@ -508,17 +501,13 @@ export function SectionDoors({
                   )
                 }
               >
-                Pobierz dane formatki drzwi
+                {ui("copy.cec8fe139b6b")}
               </button>
             )}
           </details>
           <details className="studio-more">
-            <summary>Sprawdź ruch i kolizje</summary>
-            <p>
-              Sprawdzany front porusza się przy pozostałych zamkniętych. Analiza
-              dotyczy przybliżonych brył i uwzględnia pozostałe korpusy; nie
-              certyfikuje ruchu rzeczywistego.
-            </p>
+            <summary>{ui("copy.6fbb8190f59f")}</summary>
+            <p>{ui("copy.065993264546")}</p>
             <button
               disabled={!front}
               onClick={() => {
@@ -536,7 +525,11 @@ export function SectionDoors({
                   );
                   setMotion({
                     project,
-                    text: `Sprawdzono ${ranges.length} frontów, po25 pozycji. Kontakty do przeglądu: ${conflicts.length}; kandydaci obwiedni ruchu: ${new Set(candidates).size}. Bez potwierdzenia fizycznej bezkolizyjności.`,
+                    text: ui("copy.8e4755028985", {
+                      p0: ranges.length,
+                      p1: conflicts.length,
+                      p2: new Set(candidates).size,
+                    }),
                   });
                   download(
                     JSON.stringify(ranges, null, 2),
@@ -547,28 +540,29 @@ export function SectionDoors({
                 }
               }}
             >
-              Sprawdź zakres ruchu drzwi
+              {ui("copy.83f87ea2ee97")}
             </button>
             {motion?.project === project && <p role="status">{motion.text}</p>}
             <p>
-              Przecięcia operacji:{" "}
+              {ui("copy.1db8d9e8e73a")}{" "}
               {
                 result.process.collision.collisions.filter(
                   (c) => c.status !== "intended",
                 ).length
               }
-              . Niekompletne operacje: {result.process.unresolved.length}.
+              {ui("copy.ee6240885672")}
+              {result.process.unresolved.length}.
             </p>
             {result.proximity.map((d) => (
               <p key={d.id} className="studio-message">
-                {d.message}
+                <TechnicalMessage diagnostic={d} />
               </p>
             ))}
             {result.process.check.diagnostics
               .filter((d) => d.severity === "error")
               .map((d) => (
                 <p key={d.id + d.code} className="studio-message">
-                  {d.message}
+                  <TechnicalMessage diagnostic={d} />
                 </p>
               ))}
           </details>
@@ -577,12 +571,15 @@ export function SectionDoors({
       <dialog
         ref={dialog}
         className="studio-drawing-modal"
-        aria-label="Rysunek drzwi i mocowań"
+        aria-label={ui("copy.be207d0f0321")}
       >
         <header>
-          <strong>{drawing?.name} — wiercenia</strong>
+          <strong>
+            {drawing ? technicalText(drawing.name) : ""}
+            {ui("copy.0a360a2599d7")}
+          </strong>
           <button onClick={() => dialog.current?.close()}>
-            Zamknij rysunek drzwi
+            {ui("copy.29540b000b9c")}
           </button>
         </header>
         {svg && (

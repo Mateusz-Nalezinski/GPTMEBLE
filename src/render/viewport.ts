@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { Project } from "../domain/schema";
 import { createModel } from "./model";
+import { fitViewDistance } from "./fit";
 export type CameraView = "iso" | "front" | "side" | "top";
 export class ViewportController {
   private renderer: THREE.WebGLRenderer;
@@ -22,6 +23,7 @@ export class ViewportController {
   private axes = new THREE.AxesHelper(0.5);
   private resizeObserver: ResizeObserver;
   private selectedId: string | null = null;
+  private selectedPartId: string | null = null;
   private selectedObject: THREE.Object3D | null = null;
   private sceneIdentity = "";
   private targetAngles: Record<string, number> = {};
@@ -136,7 +138,7 @@ export class ViewportController {
     this.host.dataset.mountCount = "0";
     this.host.dataset.mountXray = "false";
     if (this.studio && this.model?.updateProject(project)) {
-      this.select(this.selectedId);
+      this.select(this.selectedId, this.selectedPartId);
       this.publishBounds();
       this.draw();
       return;
@@ -152,7 +154,7 @@ export class ViewportController {
     this.model = createModel(project, 0.001, true);
     this.scene.add(this.model.root);
     this.model.setAngles(this.currentAngles);
-    this.select(this.selectedId);
+    this.select(this.selectedId, this.selectedPartId);
     this.publishBounds();
     if (refit) this.view(first ? "iso" : undefined);
     else this.draw();
@@ -220,8 +222,11 @@ export class ViewportController {
         this.host.dataset.mountCount = "error";
       });
   }
-  select(id: string | null) {
-    const group = id ? this.model?.objects.get(id) : null;
+  select(id: string | null, partId: string | null = null) {
+    const part = partId ? this.model?.partMeshes.get(partId) : undefined;
+    const group = part?.parent ? part : id ? this.model?.objects.get(id) : null;
+    this.host.dataset.selectedPart = partId ?? "";
+    this.selectedPartId = partId;
     if (
       this.helper &&
       id === this.selectedId &&
@@ -257,17 +262,6 @@ export class ViewportController {
     const center = bounds.isEmpty()
       ? new THREE.Vector3(0, 0.6, 0)
       : bounds.getCenter(new THREE.Vector3());
-    const size = bounds.isEmpty()
-      ? new THREE.Vector3(1, 1, 1)
-      : bounds.getSize(new THREE.Vector3());
-    const radius = Math.max(size.length() / 2, 0.2);
-    const fov = THREE.MathUtils.degToRad(this.camera.fov);
-    const distance =
-      (radius /
-        Math.sin(
-          Math.min(fov / 2, Math.atan(Math.tan(fov / 2) * this.camera.aspect)),
-        )) *
-      1.18;
     const direction =
       view === "front"
         ? new THREE.Vector3(0, 0, 1)
@@ -283,6 +277,13 @@ export class ViewportController {
                   .normalize();
     if (view)
       this.camera.up.set(0, view === "top" ? 0 : 1, view === "top" ? -1 : 0);
+    const distance = fitViewDistance(
+      bounds,
+      direction,
+      this.camera.up,
+      THREE.MathUtils.degToRad(this.camera.fov),
+      this.camera.aspect,
+    );
     this.camera.position.copy(center).addScaledVector(direction, distance);
     this.controls.target.copy(center);
     this.camera.far = Math.max(1000, distance * 10);

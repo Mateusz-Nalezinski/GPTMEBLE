@@ -1,9 +1,11 @@
+import { translate as ui } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "../domain/schema";
 import { ViewportController, type CameraView } from "../render/viewport";
 export function Viewport({
   project,
   selected,
+  selectedPart = null,
   angles,
   onPick,
   onEquipmentReady,
@@ -12,6 +14,7 @@ export function Viewport({
 }: {
   project: Project;
   selected: string | null;
+  selectedPart?: string | null;
   angles: Record<string, number>;
   onPick: (id: string, part: string) => void;
   onEquipmentReady?: (project: Project, cabinetIds: string[]) => void;
@@ -65,27 +68,29 @@ export function Viewport({
     controller.current?.setMountXray(mountXray);
   }, [mountXray]);
   useEffect(() => {
-    controller.current?.select(selected);
-  }, [selected, project]);
+    controller.current?.select(selected, selectedPart);
+  }, [selected, selectedPart, project]);
   useEffect(() => {
     controller.current?.setDoorAngles(angles);
   }, [angles]);
   return (
     <section
       className={`viewport${compact ? " viewport-compact" : ""}`}
-      aria-label={compact ? "Podgląd 3D" : "Widok projektu"}
+      aria-label={compact ? ui("copy.0d441d462a1c") : "Widok projektu"}
     >
       <div className="viewport-top">
-        <span className="eyebrow">PRZESTRZEŃ PROJEKTOWA</span>
+        <span className="eyebrow">{ui("copy.6d0c5a4f1c91")}</span>
         <span className="unit-pill">
-          mm · {project.objects.length} obiektów
+          {ui("copy.edbf5a92da32")}
+          {project.objects.length}
+          {ui("copy.0c0c1702cf61")}
         </span>
       </div>
       <div className="canvas-host" ref={host} />
       {compact && !error && (
         <button
           className="studio-3d-fit"
-          aria-label="Dopasuj podgląd 3D"
+          aria-label={ui("copy.adfcc4126081")}
           onClick={() => controller.current?.view("iso")}
         >
           ⛶
@@ -93,20 +98,17 @@ export function Viewport({
       )}
       {error && (
         <div className="webgl-error" role="alert">
-          <strong>Widok 3D jest niedostępny</strong>
-          <p>
-            Włącz WebGL i akcelerację sprzętową w przeglądarce. Nadal możesz
-            edytować projekt, importować JSON i eksportować formatki.
-          </p>
+          <strong>{ui("copy.b47403aaf111")}</strong>
+          <p>{ui("copy.16ce3333f75c")}</p>
         </div>
       )}
-      <div className="camera-bar" aria-label="Ustawienia kamery">
+      <div className="camera-bar" aria-label={ui("product.cameraSettings")}>
         {(
           [
             ["iso", "3D"],
-            ["front", "Przód"],
-            ["side", "Bok"],
-            ["top", "Góra"],
+            ["front", ui("copy.206d9d05abd1")],
+            ["side", ui("copy.fa49e763cce4")],
+            ["top", ui("copy.0d18072f63d1")],
           ] as const
         ).map(([key, label]) => (
           <button
@@ -123,9 +125,9 @@ export function Viewport({
         <span className="divider" />
         <button
           onClick={() => controller.current?.view()}
-          title="Dopasuj cały projekt do widoku"
+          title={ui("copy.cf44f2cf91aa")}
         >
-          Dopasuj
+          {ui("copy.10c79152695e")}
         </button>
       </div>
       <div className="viewport-bottom">
@@ -133,9 +135,7 @@ export function Viewport({
           <i className="axis x" />X <i className="axis y" />Y{" "}
           <i className="axis z" />Z
         </span>
-        <span>
-          Obrót: przeciągnij · Zoom: kółko · Przesuwanie: prawy przycisk
-        </span>
+        <span>{ui("copy.e3f70baaba62")}</span>
       </div>
     </section>
   );

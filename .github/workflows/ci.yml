@@ -26,6 +26,7 @@ jobs:
       - run: git ls-files --error-unmatch docs/CHATGPT_QUICK_START.md docs/hardware/CORE_COMPLETENESS.md public/hardware/gtv.2.1.0.json examples/cabinet-adjustable.v2.json examples/cabinet-fixed.v2.json
       - run: git diff --exit-code docs/CHATGPT_QUICK_START.md docs/hardware/CORE_COMPLETENESS.md public/hardware/gtv.2.1.0.json examples/cabinet-adjustable.v2.json examples/cabinet-fixed.v2.json
       - run: git diff --exit-code public/hardware examples/hardware examples/cabinet-equipment.v2.json docs/hardware/MISSING_DATA.md docs/hardware/CATALOGUE_COMPLETENESS.md public/schema public/testing-assets docs/CHATGPT_PROMPT.txt docs/AI_CONTRACT.md docs/AI_CONTRACT_V2.md docs/TEST_CASES.md benchmarks
+      - run: git ls-files --error-unmatch docs/PRODUCT_UI_1_0.md docs/PRODUCT_UI_IMPLEMENTATION.md src/ui/studio/context-registry.ts src/ui/i18n/locales.ts tests/product-ui.test.ts tests/browser/product-ui.spec.ts
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
@@ -47,4 +48,5 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            docs/screenshots/product-ui/
           if-no-files-found: ignore
