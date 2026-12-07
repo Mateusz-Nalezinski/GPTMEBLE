@@ -565,3 +565,59 @@ telefon oraz klawiaturę niezależną od rozmiaru korpusu. Pełna regresja71 E2E
 została uruchomiona; jej końcowy wynik oraz zrzuty będą dopisane po zakończeniu.
 Stare schematy v1/v2, prompty, archiwa benchmarków, katalogi, golden i lockfile
 mają pusty diff. `git diff --check` PASS. Bez nowych zależności.
+
+
+Implementacja/interakcje zapisane i wysłane: **7c18cda67ca01d6ccce8c20eb88a0d33009a46bd**.
+[Osobny PR#14](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/14), baza
+`feat/studio-compartment-doors`/PR#13. Konserwatywny graf JS z manifestu
+(gzipSync, unikalne pliki): początkowy **128,33 KiB**, z live3D **270,06**,
+z drzwiami i inspektorami **342,83**; budżet500 KiB zachowany. Są to sumy
+plików, nie pomiar FPS/GPU ani czasu reakcji. Źródłowe zrzuty desktop/custom/
+up/down/mobile zapisano w `docs/screenshots/custom-fronts/` i obejrzano.
+Długa klapa wymaga dopasowania kadru3D; kamera nie skacze automatycznie.
+
+Przegląd wyniku znalazł dodatkową lukę prezentacji gotowości: pusty zestaw SKU
+mógł odziedziczyć mechanics:true z technologii statycznego uchwytu, mimo
+koncepcyjnego Motion. Doprecyzowanie ustawia mechanics:false, scene.productionReady:false
+i diagnostykę CONCEPTUAL_FRONT_MOTION dla koncepcji; nie zmienia geometrii,
+UI, danych produktów ani starych ruchów. Dodano asercje obu kierunków klapy.
+Końcowa regresja tego doprecyzowania zostanie dopisana po uruchomieniu.
+
+
+### Odbiór regresji 2026-12-07
+
+Pełny lokalny zestaw na implementacji `7c18cda`: **71/71 Playwright PASS,10,3 min**
+(64 wcześniejsze +7 nowych). Końcowe zrzuty obejmują też dopasowany powiększony3D
+klap; obejrzano desktop, resize, up/down i telefon. **GitHub Actions tego samego
+commitu SUCCESS**, pełne generowanie/drift, lint/typecheck,445 jednostkowych,
+benchmarki/referencje AI, build, budżety i71 E2E:
+[run47712964791](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47712964791).
+Nie utożsamiamy jego wyniku z późniejszym doprecyzowaniem gotowości bez kontroli.
+
+SwiftShader1000 płyt:7,53 FPS, mediana133,3/p95216,6 ms.15 ruchów prostego korpusu
+do zmiany bounds Three:17,4/57,9 ms mediana/p95. To nie pomiar fizycznego paint,
+INP, nowej całej sceny klap ani kwalifikacja GPU/60 FPS. Test użytkowników,
+pełny WCAG, fizyczny montaż i rzeczywiste AI pozostają NOT_RUN.
+
+
+Po doprecyzowaniu gotowości i dodaniu przypadku bez wszystkich SKU: lint,
+typecheck i pełny **Vitest446/446 PASS**,20 plików,54,99 s (18 nowych względem428).
+Nowy przypadek sprawdza brak fałszywego mechanics:true przy pustym planie okuć.
+Nie zmieniono geometrii/ruchu/interakcji po pełnym lokalnym przebiegu71 E2E.
+
+Końcowy schema/build PASS. Pomiar sekwencyjny po zakończeniu pełnego E2E:
+1000 płyt, Node24/i5-6300U — generateParts14,493/27,778 ms, cutlist13,516/15,845 ms
+(mediana/p95). Początkowy JS128,33 KiB gzip, live3D270,06, pełny graf inspektorów
+342,95; limit500 zachowany. Nie kwalifikuje GPU ani płynności wszystkich scen.
+Wygenerowane stare kontrakty, prompty, katalogi, benchmarki i golden nadal
+bez zmian, zależności/lockfile bez zmian; kontrola diff PASS.
+
+Końcowy build po doprecyzowaniu gotowości: **7/7 nowych E2E PASS,1,4 min**.
+Wszystkie nowe gesty, wpust/klapy, rzeczywiste bounds3D, historia, zapis i telefon
+przeszły ponownie. Pełny wcześniejszy zestaw71/71 i końcowy446/446 dotyczą
+opisanych wyżej rewizji, bez ukrywania pierwszych nieudanych przebiegów.
+
+Doprecyzowanie gotowości i test bez SKU: **3f84b775e1318bdcb808c45bbc68430679aa3c12**.
+Końcowy raport i5 zrzutów są następnym commitem dokumentacyjnym tej gałęzi.
+Kod gotowy do odbioru tego zakresu; P3/E1 nadal PARTIAL, brak zatwierdzenia
+produkcyjnego. PR#14 pozostaje osobny, bez scalenia lub wdrożenia.

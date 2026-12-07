@@ -122,7 +122,9 @@ Ten sam `motionFrame` zasila płytę, uchwyt, eksport i SAT/obwiednię25 pozycji
 Przy braku dobranego zawiasu frontVersion2 dostaje taką jawną koncepcję; starszy
 front zachowuje wcześniejszy fallback. Pozostałe mechanizmy podczas analizy są
 zamknięte. Kolizje są przybliżone, prześwit i nośność niecertyfikowane.
-**productionReady:false**. Brak CSG, backendu, zależności i nowych laboratoriów.
+**productionReady:false**, również w scenie koncepcyjnej; readiness.mechanics:false
+i diagnostyka CONCEPTUAL_FRONT_MOTION nie dopuszczają pozornej kwalifikacji
+mechanizmu, nawet jeśli wyłączono wszystkie SKU. Brak CSG, backendu, zależności i nowych laboratoriów.
 
 ## Weryfikacja i punkt wznowienia
 
@@ -134,3 +136,17 @@ mouse preview/commit/cancel/stale revision, historia, zapis i telefon.
 Następny krok: odbiór tych ustawień i uzupełnienie potwierdzonych zestawów okuć.
 Nie oznaczamy P3/E1 ani kwalifikacji produkcyjnej jako DONE. Nie scalać ani
 wdrażać automatycznie; kolejne kategorie nadal wymagają osobnego zlecenia.
+
+
+## Zrzuty rzeczywistej aplikacji
+
+Chromium159/SwiftShader,1440×1000 i390×844, syntetyczny projekt. Implementacja
+interakcji `7c18cda`, lokalny Playwright; obrazy obejrzano po zapisaniu.
+Powiększony3D dopasowano do całego otwartego modelu, bez zmiany formatek.
+
+![Jeden front na dwóch wybranych polach](screenshots/custom-fronts/multi-space.png)
+
+[Własny rozmiar694×1694 po przeciąganiu](screenshots/custom-fronts/custom-size.png) ·
+[Klapa do góry](screenshots/custom-fronts/flap-up.png) ·
+[Klapa w dół](screenshots/custom-fronts/flap-down.png) ·
+[Telefon](screenshots/custom-fronts/mobile.png).
