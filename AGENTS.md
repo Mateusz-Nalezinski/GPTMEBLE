@@ -1,5 +1,9 @@
 # Instrukcje dla Codexa
 
+## Aktualne zlecenie PRODUCT UI 1.0 (2026-12-07)
+Najpierw przeczytaj [docs/PRODUCT_UI_1_0.md](docs/PRODUCT_UI_1_0.md) i obejrzyj [wzorzec SVG](docs/design/product-ui-reference.svg). To zatwierdzony przez użytkownika kierunek UI, nadrzędny wobec wcześniejszych propozycji drzewa, pływającego menu i układu inspektora. Wykorzystaj aktualny kod PR #14 lub jego nowszą kontynuację. Jeden lewy panel kontekstowy z graficznymi kafelkami, duży edytor 2D, zwijany live 3D po prawej. Tylko istniejące akcje; nie rozwijaj nowych modułów, okuć ani AI. Wspólny rejestr prezentacji i akcji, pełne i18n PL/EN głównego Studio, język niezależny od danych projektu. Zachowaj wszystkie wcześniejsze funkcje i kontrakty; niżej są historyczne etapy i obowiązujące ograniczenia techniczne. Wykonaj kryteria odbioru z dokumentu; osobny PR, bez automatycznego scalenia.
+
+
 ## Rozszerzenie frontów (2026-12-06)
 Użytkownik zlecił wspólny front na kilka pól, własne rozmiary/przeciąganie, wpust i klapy góra/dół. Czytaj docs/STUDIO_CUSTOM_FRONTS.md. Jawne frontVersion2 w projekcie3/layout3; stare fronty oraz v1/v2 zachowują znaczenie. Nie przypisuj zawiasów nakładanych do wpustu lub klap; brak zweryfikowanego zestawu pozostaje wymaganiem. Ruch koncepcyjny nie jest rzeczywistą kinematyką. Nie rozszerza to zlecenia na szuflady lub AI.
 
