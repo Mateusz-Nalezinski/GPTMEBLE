@@ -167,6 +167,9 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
     ...base.technology.scene,
     colliders: [...base.technology.scene.colliders, ...mounting.controls],
     contacts: [...base.technology.scene.contacts, ...mounting.contacts],
+    ...(hardwareScene.motions.some((m) => m.conceptual)
+      ? { productionReady: false }
+      : {}),
   };
   const screws = scene.colliders.filter((c) => c.kind === "screw");
   const ownBoreContacts = operations.flatMap((o) => {
@@ -239,6 +242,15 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
     ...base.technology.diagnostics,
     ...mounting.diagnostics,
     ...process.check.diagnostics,
+    ...hardwareScene.motions
+      .filter((m) => m.conceptual)
+      .map((m) => ({
+        id: m.id,
+        code: "CONCEPTUAL_FRONT_MOTION",
+        severity: "unknown" as const,
+        message:
+          "Koncepcyjny ruch frontu bez zweryfikowanego mechanizmu. Nie potwierdza kinematyki, podparcia, nośności ani prześwitu.",
+      })),
   ];
   const jointIds = new Set(mounting.operations.map((o) => o.id));
   const proximity = base.technology.operations.flatMap((doorOp) => {
@@ -280,6 +292,12 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
       operations,
       diagnostics,
       staticCollision,
+      readiness: {
+        ...base.technology.readiness,
+        mechanics:
+          !hardwareScene.motions.some((m) => m.conceptual) &&
+          base.technology.readiness.mechanics,
+      },
       productionReady: false as const,
     },
     mounting,

@@ -283,6 +283,13 @@ describe("versioned custom fronts in the shared Cabinet", () => {
         f = r.parts.find((p) => p.role === "door")!,
         scene = r.technology.scene;
       expect(f.hinge!.axis).toBe("x");
+      expect(r.technology.readiness.mechanics).toBe(false);
+      expect(scene.productionReady).toBe(false);
+      expect(
+        r.technology.diagnostics.some(
+          (d) => d.code === "CONCEPTUAL_FRONT_MOTION",
+        ),
+      ).toBe(true);
       expect(scene.plan.intents.some((i) => i.kind === "hinge")).toBe(false);
       expect(r.requirements.find((q) => q.role === "hinges")?.status).toBe(
         "incompatible",
@@ -346,6 +353,27 @@ describe("versioned custom fronts in the shared Cabinet", () => {
     p.layouts[0].fronts[0].frontVersion = 2;
     expect(parseSupportedProject(JSON.stringify(p)).ok).toBe(true);
     expect(s.front(id).bounds.width).toBe(794);
+  });
+  it("never qualifies a conceptual motion merely because every SKU is explicitly disabled", () => {
+    const s = setup(),
+      id = s.add();
+    expect(
+      s.set(id, {
+        hand: "down",
+        hinges: { mode: "none" },
+        handle: { mode: "none" },
+      }).ok,
+    ).toBe(true);
+    const r = s.resolve();
+    expect(r.technology.scene.plan.intents).toHaveLength(0);
+    expect(r.technology.readiness.mechanics).toBe(false);
+    expect(r.technology.scene.productionReady).toBe(false);
+    expect(
+      r.technology.diagnostics.some(
+        (d) => d.code === "CONCEPTUAL_FRONT_MOTION",
+      ),
+    ).toBe(true);
+    expect(r.productionReady).toBe(false);
   });
   it("uses actual inset handle bores on the front and preserves unknown diameters", () => {
     const s = setup(),
