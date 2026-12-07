@@ -205,7 +205,7 @@ function StudioContent({
               ? "part"
               : "cabinet"
             : "project";
-  const contextKey = `${opened ?? "project"}/${selection}/${interiorSelection?.kind}/${interiorSelection?.id}`;
+  const contextKey = `${opened ?? "project"}/${selection}/${interiorSelection?.kind}/${interiorSelection?.id}/${contextKind}`;
   const [lastPanelContext, setLastPanelContext] = useState(contextKey);
   if (lastPanelContext !== contextKey) {
     setLastPanelContext(contextKey);
@@ -497,10 +497,11 @@ function StudioContent({
         id: key,
       });
   };
-  const selectedModuleId =
-    interiorSelection?.kind === "module" ? interiorSelection.id : undefined;
+  const selectedModuleId = selectedModule?.definition.id;
   const selectedSpaceId =
-    interiorSelection?.kind === "space" ? interiorSelection.id : undefined;
+    interiorSelection?.kind === "space" && contextKind === "space"
+      ? interiorSelection.id
+      : undefined;
   const blockedActions = useMemo(() => {
     const blockedActions: Record<string, string> = {};
     if (opened && selectedModuleId) {

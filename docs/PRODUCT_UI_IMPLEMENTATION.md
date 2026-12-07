@@ -53,7 +53,8 @@ Zatwierdzenie sprawdza rewizję; jeden gest tworzy jeden wpis historii.
 Escape, niepoprawny cel, anulowanie wskaźnika i nowsza komenda nie zapisują gestu.
 
 Zmiana zaznaczenia resetuje panel i jego przewinięcie, również po powrocie
-do wcześniejszego elementu.
+do wcześniejszego elementu. Cofnięcie utworzenia zaznaczonego modułu wraca
+do poprawnego kontekstu korpusu i kafelków, zamiast pozostawiać panel nieistniejącej części.
 Wpisany wymiar zatwierdza **Enter**; **Escape lub opuszczenie pola** porzuca szkic.
 Ta sama zasada dotyczy nazwy projektu i własnych danych wiercenia. Nie zapisujemy
 przypadkowo szkicu przy klikaniu innego elementu. Niepoprawny zatwierdzony wymiar
@@ -171,12 +172,16 @@ pozostają zgodne z wcześniejszą dokumentacją.
 
 ## Wynik dostarczonego etapu
 
-Kod: `aca0df6` + **`1eda00c6188baadec3accb8c960ac81206021da8`**.
+Kod bazowy: `aca0df6` + **`1eda00c6188baadec3accb8c960ac81206021da8`**.
+Końcowa poprawka kontekstu po undo i jej regresja są zapisane w osobnym
+commicie tego PR; aktualny SHA wskazuje zakładka Commits.
 PR: [#16](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/16).
 Rewizja `aca0df6` przeszła pełne82 lokalne E2E i CI. Po domknięciu obsługi
 dotyku, locale i anulowania gestów wykonano ponownie458 unit,11 E2E Studio,
 osobny rozszerzony test gestów i nagrania; wszystkie zakończyły się PASS.
 Bieżący pełny przebieg automatyczny jest dostępny w zakładce Checks PR#16.
+Końcowy test nagrania po poprawce undo: 1/1 PASS,36,5 s; lint/typecheck/schema/build PASS.
+Pozostałe10 scenariuszy UI przeszło przed ponownym nagraniem tej samej poprawki.
 Szczegóły rewizji, czasu i urządzenia są w rejestrze realizacji.
 
 | Kryterium | Stan i dowód |
@@ -187,7 +192,7 @@ Szczegóły rewizji, czasu i urządzenia są w rejestrze realizacji.
 | PL/EN, parytet, Intl, fallback, długie etykiety | PASS — unit i browser; geometria, wiercenia i historia bez zmian po języku |
 | Telefon/tablet | PASS w zakresie emulowanych kliknięć/tapnięć, przewijania i formularzy; fizyczne urządzenia NOT_RUN |
 | Kontrast i fokus | PASS dla sprawdzonych kafelków/separatora; nie jest to pełny audyt WCAG |
-| Budżet500 KiB gzip początkowego JS | PASS —165,08 KiB |
-| Materiały wizualne | PNG PL/EN,4 rozdzielczości, front przed/po i film23,48 s,1280×720; film zdekodowany w Chromium |
+| Budżet500 KiB gzip początkowego JS | PASS —165,10 KiB |
+| Materiały wizualne | PNG PL/EN,4 rozdzielczości, front przed/po i film26,76 s,1280×720; film zdekodowany w Chromium |
 | Runda5 początkujących użytkowników | NOT_RUN — brak rzeczywistej rundy z ludźmi |
 | Akceptacja kolejnego etapu | Oczekuje odbioru użytkownika; bez automatycznego scalenia/wdrożenia |

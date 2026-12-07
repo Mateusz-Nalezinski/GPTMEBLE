@@ -30,7 +30,21 @@ test("records real tile drag, dimensions, English switch and undo", async ({
     fullPage: true,
   });
   await page.getByRole("button", { name: "Undo", exact: true }).click();
-  await page.getByRole("button", { name: "Interior", exact: true }).click();
+  await expect(page.locator(".product-context")).toHaveAttribute(
+    "data-context",
+    "cabinet",
+  );
+  await expect(page.locator(".product-context")).toHaveAttribute(
+    "data-context-page",
+    "tiles",
+  );
+  await expect(page.locator(".product-context")).not.toContainText(
+    "Element not found",
+  );
+  await page
+    .locator(".product-layers")
+    .getByRole("button", { name: "Interior", exact: true })
+    .click();
   await details(page, "doors");
   await page.locator('[data-action="door-single"]').click();
   await details(page, "dimensions");

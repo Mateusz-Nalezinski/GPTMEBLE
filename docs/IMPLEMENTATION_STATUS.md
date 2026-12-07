@@ -704,3 +704,27 @@ Pełny CI bieżącej rewizji jest publikowany w [Checks PR#16](https://github.co
 Stan: IMPLEMENTED / ODBIÓR UŻYTKOWNIKA OCZEKUJE; runda5 osób i pełny WCAG
 nadal NOT_RUN. Punkt wznowienia: odbiór tego interfejsu i zgłoszone uwagi,
 bez rozpoczynania następnego etapu lub nowych modułów.
+
+
+### PRODUCT UI 1.0 — korekta kontekstu po undo / finalny odbiór
+
+Commit materiałów: **a8d3ace593edb22d402f87fb7df61f533fd3fd03**.
+Pełne CI tego commitu i poprzedniego1eda00c: SUCCESS
+([run47883984949](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47883984949),
+[run47883140686](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47883140686)).
+
+Oględziny filmu wykryły nieaktualny panel po cofnięciu utworzenia zaznaczonej
+półki. Poprawiono klucz kontekstu i rozwiązywanie istniejącego zaznaczenia;
+undo wraca do kafelków korpusu bez błędu nieistniejącego elementu.
+Test filmu sprawdza teraz te przejścia. Geometria i publiczny kontrakt bez zmian.
+Po poprawce: lint/typecheck/schema/build PASS;10 pozostałych scenariuszy UI PASS,
+recorder początkowo FAIL tylko z powodu niejednoznacznego selektora Interior
+(kafelek i zakładka), po zawężeniu do zakładki **1/1 PASS,36,5 s,CLI_EXIT=0**.
+Pełna regresja jest uruchamiana ponownie w CI po push tej poprawki.
+
+Odświeżono film i zrzut modułu. Film **26,76 s,1280×720**, odczyt/seek Chromium
+readyState4 PASS; oględziny klatki PASS. Końcowy pomiar Node: engine
+**10,591/17,549 ms**, cutlist **14,553/21,444 ms** (mediana/p95,1000płyt);
+początkowy JS **165,10 KiB gzip**, limit500 PASS. Sprzęt jak wyżej.
+Kolejny krok: odbiór PR#16 przez użytkownika; runda5 osób/fizyczne urządzenia/
+pełny WCAG nadal NOT_RUN. Bez scalenia i rozpoczęcia następnego etapu.
