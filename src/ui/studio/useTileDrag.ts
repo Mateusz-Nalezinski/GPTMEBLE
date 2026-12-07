@@ -40,14 +40,16 @@ export function useTileDrag({
     target?: string;
   }>(null);
   useEffect(() => {
-    const cancel = () => {
+    const clear = () => {
       gesture.current = null;
-      setTimeout(() => {
-        suppress.current = false;
-      }, 0);
       callbacks.current.onPreview(null);
       setDropRegion(undefined);
       setAnnouncement("");
+    };
+    const cancel = () => {
+      // Suppress the eventual pointer-up click even when Escape preceded any movement.
+      if (gesture.current) suppress.current = true;
+      clear();
     };
     const move = (e: globalThis.PointerEvent) => {
       const g = gesture.current;
@@ -113,7 +115,8 @@ export function useTileDrag({
     };
     const finish = (e: globalThis.PointerEvent) => {
       const g = gesture.current;
-      if (!g || g.pointer !== e.pointerId) return;
+      if (!g) return;
+      if (g.pointer !== e.pointerId) return;
       move(e);
       if (gesture.current === g && g.moved && g.candidate) {
         const result = api.execute(g.candidate.command, {
@@ -122,10 +125,7 @@ export function useTileDrag({
         if (result.ok) callbacks.current.onAdded(g.candidate.selection);
         else callbacks.current.onMessage(t("error.generic"));
       }
-      cancel();
-      setTimeout(() => {
-        suppress.current = false;
-      }, 0);
+      clear();
     };
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape" && gesture.current) {
@@ -151,7 +151,15 @@ export function useTileDrag({
     announcement,
     clickAllowed: () => !suppress.current,
     begin: (e: PointerEvent<HTMLButtonElement>, action: ContextAction) => {
-      if (!action.draggable || !cabinetId || e.button !== 0) return;
+      // A new explicit action clears an earlier cancelled gesture, including non-draggable tiles.
+      suppress.current = false;
+      if (
+        !action.draggable ||
+        !cabinetId ||
+        e.button !== 0 ||
+        e.pointerType === "touch"
+      )
+        return;
       const snapshot = api.getSnapshot();
       e.currentTarget.setPointerCapture(e.pointerId);
       suppress.current = false;

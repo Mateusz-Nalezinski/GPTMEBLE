@@ -52,7 +52,8 @@ z `makeContextAddition`, istniejących builderów i `api.preview/execute`.
 Zatwierdzenie sprawdza rewizję; jeden gest tworzy jeden wpis historii.
 Escape, niepoprawny cel, anulowanie wskaźnika i nowsza komenda nie zapisują gestu.
 
-Zmiana zaznaczenia resetuje panel, również po powrocie do wcześniejszego elementu.
+Zmiana zaznaczenia resetuje panel i jego przewinięcie, również po powrocie
+do wcześniejszego elementu.
 Wpisany wymiar zatwierdza **Enter**; **Escape lub opuszczenie pola** porzuca szkic.
 Ta sama zasada dotyczy nazwy projektu i własnych danych wiercenia. Nie zapisujemy
 przypadkowo szkicu przy klikaniu innego elementu. Niepoprawny zatwierdzony wymiar
@@ -84,14 +85,16 @@ operacje pokazują powód. Nie dodajemy kafelków dla funkcji planowanych.
 
 ## Języki
 
-`src/ui/i18n/index.tsx` zawiera jeden adapter/provider i deklaracje locale.
+`src/ui/i18n/index.tsx` zawiera jeden adapter/provider; `config.ts` jest jedynym
+miejscem rejestracji locale wraz z zasobami UI i technologii.
 Typowane zasoby `locales.ts` obejmują semantyczne klucze nowych komponentów,
 `copy.ts` zachowuje stabilne klucze tekstów przeniesionego Studio. Klucza nie
 zmieniamy przy korekcie tekstu. `labels.ts` używa getterów, więc etykiety wcześniejszych
 kontrolek nie zamrażają języka w momencie importu modułu.
 
 Pierwszy start korzysta z preferencji przeglądarki; następnie z
-`gptmeble.locale.v1`. Nieobsługiwany język lub brak wpisu oznacza fallback PL,
+`gptmeble.locale.v1`. Niepoprawny zapis preferencji pomijamy. Nieobsługiwany język przeglądarki
+lub brak wpisu tłumaczenia oznacza fallback PL,
 z diagnostyką deweloperską. Wybór Polski/English nie przeładowuje strony.
 Provider aktualizuje `document.lang`. Liczby i odmiana ilości używają Intl;
 wymiary przyjmują przecinek lub kropkę, a silnik nadal otrzymuje liczby w mm.
@@ -107,7 +110,9 @@ diagnostyka nie otrzymuje wymyślonej interpretacji technicznej.
 Dodanie języka:
 1. Dodać zasoby z tym samym zestawem kluczy i placeholderów co PL, także teksty
    przeniesionych kontrolek i adapter technologii.
-2. Zadeklarować zasoby i nazwę własną/Intl locale w `index.tsx`.
+2. Zadeklarować zasoby, nazwę własną/Intl locale oraz słownik i szablony
+   technologiczne w jednym wpisie `config.ts`. Komponenty i adapter nie mają
+   osobnych warunków dla konkretnego języka.
 3. Uruchomić testy parytetu, interpolacji, pluralizacji i wartości liczbowych;
    rozszerzyć przypadki liczby mnogiej dla kategorii danego języka.
 4. Sprawdzić UI w danym języku oraz `/?uiPseudo=1` (+około 36% długości tekstów).
@@ -126,7 +131,8 @@ Node 24, `npm ci`, następnie kolejno `npm run lint`, `npm run typecheck`,
 muszą pozostać bez różnic. CI uruchamia istniejący pełny zestaw, w tym nowe testy.
 `npm run dev` uruchamia aplikację lokalnie, bez backendu lub kluczy API.
 
-Nowe testy: `tests/product-ui.test.ts`, `tests/browser/product-ui.spec.ts`.
+Nowe testy: `tests/product-ui.test.ts`, `tests/browser/product-ui.spec.ts`
+oraz osobny `product-ui-recording.spec.ts` (opcja video na poziomie pliku).
 Wcześniejsze testy Studio/wnętrza/frontów/mocowań przeniesiono na nawigację
 kafelkową, zachowując ich asercje geometrii, historii i danych. Nie przekierowano
 ich do klasycznego edytora. Nie wyłączono starych testów ani złotych danych.
@@ -142,11 +148,13 @@ Zrzuty po implementacji: [desktop PL](screenshots/product-ui/desktop-pl.png),
 [tablet](screenshots/product-ui/tablet-pl.png),
 [telefon EN](screenshots/product-ui/phone-en.png).
 Są to obrazy aplikacji z Playwright, a nie render wzorca SVG.
-Przed zmianą: [wnętrze PR #14 i wcześniejsze](screenshots/interior/),
-[fronty PR #14](screenshots/custom-fronts/). Zachowujemy historyczne zrzuty,
+Przed zmianą: [rzeczywisty widok frontu z PR #14](screenshots/custom-fronts/custom-size.png),
+[wnętrze wcześniejszego UI](screenshots/interior/desktop.png). Zachowujemy historyczne zrzuty,
 nie udajemy ponownego pomiaru wcześniejszej wersji.
 
-Testy dotykowe obejmują emulowane tapnięcia, formularze i przejście 2D/3D.
+Testy dotykowe obejmują emulowane tapnięcia, przewijanie panelu palcem,
+formularze i przejście 2D/3D. Przeciąganie kafelków jest operacją myszy;
+na ekranie dotykowym używamy dotknięcia i natywnego przewijania.
 Nie zastępują fizycznego tabletu/telefonu, testów pinch ani pełnego audytu WCAG.
 **Runda z 5 początkującymi użytkownikami: NOT_RUN** — wymaga rzeczywistych osób.
 Nie deklarujemy na tej podstawie gotowości komercyjnej, 60 FPS na dowolnym GPU,

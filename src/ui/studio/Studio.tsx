@@ -552,8 +552,8 @@ function StudioContent({
     onAdded: chooseInterior,
     onMessage: setMessage,
   });
-  const contextAction = (id: string) => {
-    if (!tileDrag.clickAllowed()) return;
+  const contextAction = (id: string, nonPointer = false) => {
+    if (!nonPointer && !tileDrag.clickAllowed()) return;
     if (id === "add-cabinet") {
       backToProject();
       add();
@@ -773,6 +773,7 @@ function StudioContent({
       </div>
       <div className="studio-workspace">
         <aside
+          key={`${contextKey}/${page}`}
           className={`studio-library product-library${panelCollapsed ? " is-collapsed" : ""}`}
           aria-label={t.library}
           style={{ width: panelCollapsed ? 48 : panelWidth }}

@@ -22,7 +22,7 @@ export function ContextPanel({
   detail: string | null;
   name?: string;
   unavailable: string;
-  onAction: (id: string) => void;
+  onAction: (id: string, nonPointer?: boolean) => void;
   onBack: () => void;
   onTileDown: (
     e: PointerEvent<HTMLButtonElement>,
@@ -96,7 +96,7 @@ export function ContextPanel({
                       : t(a.descriptionKey)
                 }
                 onPointerDown={(e) => onTileDown(e, a)}
-                onClick={() => onAction(a.id)}
+                onClick={(event) => onAction(a.id, event.detail === 0)}
               >
                 <TileGraphic kind={a.graphic} />
                 <span>{t(a.titleKey)}</span>

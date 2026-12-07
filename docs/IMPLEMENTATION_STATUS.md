@@ -664,3 +664,32 @@ zapis filmu, raport końcowy, push i kontrola CI/PR. Identyfikator commitu kodu
 zostanie dopisany w następnym wpisie. Runda5 początkujących użytkowników,
 fizyczne urządzenia i pełny WCAG: NOT_RUN. Gotowość komercyjna/produkcyjna oraz
 techniczne E1/P3 nie są deklarowane. Następny etap wymaga odbioru użytkownika.
+
+### PRODUCT UI 1.0 — domknięcie interakcji
+
+Commit implementacji: **aca0df640db775888516f10f1f0ed408bc38db45**, PR#16.
+Pełny lokalny przebieg: **82/82 Playwright PASS,13,7 min**. Ten sam commit ma
+**GitHub Actions SUCCESS**: [run47874511219](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47874511219).
+15 ruchów prostego korpusu do aktualizacji bounds Three: mediana18,4/p9539,0 ms.
+1000 płyt w SwiftShader:6,65 FPS, mediana150/p95250 ms. Nie jest to fizyczny
+paint, INP ani potwierdzenie60 FPS na docelowym sprzęcie.
+
+Dodatkowo domknięto natywne przewijanie panelu palcem (kafelki dotykamy,
+przeciąganie pozostaje operacją myszy), reset przewinięcia po zmianie kontekstu
+oraz jedną deklarację locale w `ui/i18n/config.ts`, obejmującą też technologię.
+Nowy język nie wymaga warunków w komponentach. Intl obejmuje również jednostki;
+fallback ignoruje odziedziczone klucze obiektu. Parytet testowany dla wszystkich
+zadeklarowanych języków, nie tylko przez osobny warunek dla EN.
+
+Rozszerzony test wykrył rzeczywisty przypadek dodania modułu po Escape jeszcze
+nad kafelkiem. Naprawiono maskowanie końcowego kliknięcia; następny pointerdown
+oraz aktywacja klawiaturą/AT są osobnymi intencjami. Test obejmuje również brak
+ruchu przed Escape, krótki ruch, następne Enter, undo i niedragowalny kafelek.
+
+Po tych zmianach: lint/typecheck/schema/build PASS, **458 unit PASS,44,45 s**,
+**11/11 nowych E2E PASS,2,0 min**, osobny wzmocniony gest **1/1 PASS,CLI_EXIT=0**
+i rozszerzone nagranie ze zweryfikowanym frontem694×1694 w [3,103,532]
+**1/1 PASS,CLI_EXIT=0**. Najnowszy pomiar Node: engine8,111/14,244 ms,
+cutlist7,710/11,684 ms (mediana/p95), początkowy JS **165,08 KiB gzip**.
+Publiczne schematy, katalogi, przykłady, benchmarki, golden i zależności nadal
+bez zmian. Bieżące poprawki otrzymają pełny automatyczny przebieg CI po push.

@@ -124,10 +124,40 @@ test.describe("touch and keyboard alternatives", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     const tile = page.locator('[data-action="dimensions"]');
+    const beforeScroll = await snapshot(page);
+    const tileBox = (await tile.boundingBox())!;
+    const client = await page.context().newCDPSession(page);
+    const touch = {
+      x: Math.round(tileBox.x + tileBox.width / 2),
+      y: Math.round(tileBox.y + tileBox.height / 2),
+      id: 0,
+    };
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [touch],
+    });
+    for (let i = 1; i <= 6; i++)
+      await client.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [{ ...touch, y: touch.y - i * 18 }],
+      });
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    await expect
+      .poll(() => page.locator(".product-library").evaluate((e) => e.scrollTop))
+      .toBeGreaterThan(20);
+    expect(await snapshot(page)).toEqual(beforeScroll);
+    await client.detach();
+
     expect(
       await tile.evaluate((e) => getComputedStyle(e).transitionDuration),
     ).toBe("0s");
     await tile.tap();
+    await expect
+      .poll(() => page.locator(".product-library").evaluate((e) => e.scrollTop))
+      .toBe(0);
     const width = page.getByRole("spinbutton", {
       name: "Szerokość",
       exact: true,
@@ -191,6 +221,31 @@ test("tile drop previews geometry, commits one undo, and cancels invalid, Escape
   await page.mouse.up();
   expect((await snapshot(page)).revision).toBe(cancelled.revision + 1);
   await expect(page.locator("[data-interior-module]")).toHaveCount(0);
+  const safe = await snapshot(page);
+  for (const distance of [0, 10]) {
+    const source = (await page.locator('[data-action="shelf"]').boundingBox())!;
+    await page.mouse.move(
+      source.x + source.width / 2,
+      source.y + source.height / 2,
+    );
+    await page.mouse.down();
+    if (distance)
+      await page.mouse.move(
+        source.x + source.width / 2 + distance,
+        source.y + source.height / 2,
+      );
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    expect(await snapshot(page)).toEqual(safe);
+  }
+  await page.locator('[data-action="shelf"]').focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("[data-interior-module]")).toHaveCount(1);
+  await page.getByRole("button", { name: "Cofnij", exact: true }).click();
+  expect((await snapshot(page)).document).toBe(safe.document);
+  await page.getByRole("button", { name: "Wnętrze", exact: true }).click();
+  await details(page, "more");
+  await expect(context(page)).toHaveAttribute("data-context-page", "more");
 });
 
 test("PL/EN changes live without changing selection, camera, geometry, drilling or history", async ({
@@ -230,6 +285,10 @@ test("PL/EN changes live without changing selection, camera, geometry, drilling 
     .getByRole("combobox", { name: "Language", exact: true })
     .selectOption("pl");
   await expect(page.locator("html")).toHaveAttribute("lang", "pl");
+  await page.locator('[data-space-id="m-1.above"]').click();
+  await expect
+    .poll(() => page.locator(".product-library").evaluate((e) => e.scrollTop))
+    .toBe(0);
   expect(await snapshot(page)).toEqual(before);
 });
 

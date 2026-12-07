@@ -1791,7 +1791,7 @@
     background 140ms,
     border-color 140ms,
     transform 140ms;
-  touch-action: none;
+  touch-action: pan-y;
   overflow-wrap: anywhere;
 }
 .product-shell .product-tile:hover:not(:disabled) {

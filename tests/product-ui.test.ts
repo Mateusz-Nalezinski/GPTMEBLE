@@ -11,11 +11,13 @@ import {
   makeContextAddition,
 } from "../src/ui/studio/context-registry";
 import {
+  localeDefinitions,
   resources,
   translate,
   resolveLocale,
   setLocale,
   formatNumber,
+  formatLength,
   parseDimension,
   pluralKey,
 } from "../src/ui/i18n/index";
@@ -88,6 +90,7 @@ describe("PL/EN presentation without contract changes", () => {
     try {
       expect(translate("context.shelf", {}, "en")).toBe("Półka");
     } finally {
+      expect(translate("constructor" as never, {}, "en")).toBe("constructor");
       writable["context.shelf"] = original;
       warning.mockRestore();
     }
@@ -101,26 +104,42 @@ describe("PL/EN presentation without contract changes", () => {
     expect(raw.message).toBe("Original diagnostic");
   });
   it("keeps key and placeholder parity", () => {
-    expect(Object.keys(resources.en).sort()).toEqual(
-      Object.keys(resources.pl).sort(),
+    expect(localeDefinitions.map((d) => d.id).sort()).toEqual(
+      Object.keys(resources).sort(),
     );
-    for (const key of Object.keys(
-      resources.pl,
-    ) as (keyof typeof resources.pl)[]) {
-      expect(resources.en[key].match(/\{\w+\}/g)?.sort() ?? []).toEqual(
-        resources.pl[key].match(/\{\w+\}/g)?.sort() ?? [],
+    for (const definition of localeDefinitions) {
+      for (const [source, target] of definition.technology.patterns)
+        expect(target.match(/\{p\d+\}/g)?.sort() ?? []).toEqual(
+          source.match(/\{p\d+\}/g)?.sort() ?? [],
+        );
+    }
+    for (const definition of localeDefinitions) {
+      const messages = resources[definition.id];
+      expect(Object.keys(messages).sort()).toEqual(
+        Object.keys(resources.pl).sort(),
       );
+      for (const key of Object.keys(
+        resources.pl,
+      ) as (keyof typeof resources.pl)[]) {
+        expect(messages[key].match(/\{\w+\}/g)?.sort() ?? []).toEqual(
+          resources.pl[key].match(/\{\w+\}/g)?.sort() ?? [],
+        );
+      }
     }
   });
   it("resolves browser preference, persisted preference and Polish fallback", () => {
     expect(resolveLocale(null, "en-US")).toBe("en");
     expect(resolveLocale("pl", "en-GB")).toBe("pl");
     expect(resolveLocale(null, "de-DE")).toBe("pl");
+    expect(resolveLocale("constructor", "xx")).toBe("pl");
+    expect(resolveLocale("__proto__", "en-US")).toBe("en");
     expect(translate("context.shelf", {}, "en")).toBe("Shelf");
   });
   it("uses Intl for values and plural categories, accepts decimal separators but not code", () => {
     expect(formatNumber(18.5, "pl")).toBe("18,5");
     expect(formatNumber(18.5, "en")).toBe("18.5");
+    expect(formatLength(18.5, "pl")).toMatch(/18,5\smm/);
+    expect(formatLength(18.5, "en")).toMatch(/18.5\smm/);
     expect(parseDimension("18,5")).toBe(18.5);
     expect(parseDimension("18.5")).toBe(18.5);
     expect(parseDimension("1+2")).toBeNaN();
@@ -136,9 +155,13 @@ describe("PL/EN presentation without contract changes", () => {
     expect(studioPl.width).toBe("Szerokość");
     setLocale("en");
     expect(studioPl.width).toBe("Width");
+    expect(technicalText("constructor")).toBe("constructor");
     expect(technicalText("Niezgodna grubość płyty.")).toBe(
       "Incompatible board thickness.",
     );
+    expect(
+      technicalText("Tryb generic: brak fizycznego łącznika i wierceń."),
+    ).toBe("Mode generic: no physical fastener or drilling.");
     expect(api.getSnapshot()).toBe(before);
   });
 });

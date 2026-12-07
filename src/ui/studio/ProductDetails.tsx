@@ -10,7 +10,7 @@ import { loadPresets } from "../../api/storage";
 import { NumberField } from "./NumberField";
 import { TileGraphic } from "./TileGraphic";
 import type { InteriorSelection } from "./InteriorOverlay";
-import { useI18n } from "../i18n";
+import { useI18n, formatLength } from "../i18n";
 export function CoveragePicker({
   workspace,
   selection,
@@ -280,7 +280,7 @@ export function PartProperties({
               <dt>{t("action.dimensions")}</dt>
               <dd>
                 {formatNumber(part.width)} × {formatNumber(part.height)} ×{" "}
-                {formatNumber(part.thickness)} mm
+                {formatLength(part.thickness)}
               </dd>
             </div>
             <div>

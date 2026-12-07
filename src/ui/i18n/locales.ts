@@ -51,7 +51,8 @@ export const pl = {
   "context.hint": "Kliknij miejsce w meblu, aby dodać element",
   "context.spaceHint": "Co chcesz umieścić w tym miejscu?",
   "context.elementHint": "Wybierz, co chcesz zmienić",
-  "context.dragHint": "Wybierz kafelek lub przeciągnij element do przestrzeni.",
+  "context.dragHint":
+    "Kliknij kafelek lub przeciągnij myszą. Na ekranie dotykowym dotknij kafelka.",
   "action.addCabinet": "Dodaj korpus",
   "action.addPanel": "Płyta uniwersalna",
   "action.presets": "Gotowy mebel",
@@ -176,7 +177,8 @@ export const en: Record<keyof typeof pl, string> = {
   "context.hint": "Click a place in your furniture to add an element",
   "context.spaceHint": "What would you like to put here?",
   "context.elementHint": "Choose what you would like to change",
-  "context.dragHint": "Choose a tile or drag an element into a space.",
+  "context.dragHint":
+    "Click a tile or drag with a mouse. On a touchscreen, tap a tile.",
   "action.addCabinet": "Add cabinet",
   "action.addPanel": "Universal panel",
   "action.presets": "Furniture presets",
