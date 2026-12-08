@@ -1,5 +1,15 @@
 # Instrukcje dla Codexa
 
+## Podparcie obrysu frontu (2026-12-08)
+
+Zgłoszenie użytkownika: półki/przegrody otaczające front mają dochodzić do czoła
+korpusu, zamiast dziedziczyć globalne cofnięcie wnętrza. Czytaj aktualną sekcję
+głębokości w docs/STUDIO_CUSTOM_FRONTS.md. Efektywna głębokość jest per moduł
+w resolveCabinetLayout; nie poprawiaj samego mesha. Płyty za frontem wpuszczanym
+pozostają cofnięte, aby nie przecinały frontu. Zachowuj ID, jeden generator,
+format v1/v2 i layout1/2 oraz rzeczywiste wymiary formatek/mocowań/rysunków.
+
+
 ## Hardware Authoring P0 (2026-12-07)
 
 Aktualne zlecenie rozszerza zakaz okuć dla tego zakresu. Czytaj wszystkie dokumenty

@@ -81,6 +81,8 @@ export interface ResolvedInteriorModule {
   width: number;
   height: number;
   materialId: string;
+  /** Effective board depth, including support of the actual front perimeter. */
+  depth: number;
 }
 export interface ResolvedCabinetLayout {
   layout: CabinetLayout;
@@ -162,6 +164,7 @@ export function resolveCabinetLayout(
       width: horizontal ? space.width : t,
       height: horizontal ? t : space.height,
       materialId: definition.materialId ?? p.materialId,
+      depth: metrics.bodyDepth,
     });
     spaces.delete(space.id);
     if (horizontal) {
@@ -215,6 +218,38 @@ export function resolveCabinetLayout(
       : 0);
   if (depth <= 0)
     throw Error("Brak głębokości wnętrza za frontem wpuszczanym.");
+  // Keep the existing recess for open interiors. Only boards framing a front
+  // reach the body face; boards crossing an inset opening must stay behind it.
+  const epsilon = 1e-6;
+  const overlap = (a: number, length: number, b: number, span: number) =>
+    Math.min(a + length, b + span) - Math.max(a, b) > epsilon;
+  const contains = (start: number, span: number, edge: number) =>
+    edge >= start - epsilon && edge <= start + span + epsilon;
+  for (const module of modules) {
+    const behindInset = fronts.filter(
+      (f) =>
+        f.definition.fit === "inset" &&
+        overlap(module.x, module.width, f.bounds.x, f.bounds.width) &&
+        overlap(module.y, module.height, f.bounds.y, f.bounds.height),
+    );
+    const supportsFront = fronts.some((f) => {
+      const gap = f.definition.fit === "inset" ? f.definition.gap : 0,
+        b = f.bounds;
+      return (
+        (overlap(module.y, module.height, b.y, b.height) &&
+          (contains(module.x, module.width, b.x - gap) ||
+            contains(module.x, module.width, b.x + b.width + gap))) ||
+        (overlap(module.x, module.width, b.x, b.width) &&
+          (contains(module.y, module.height, b.y - gap) ||
+            contains(module.y, module.height, b.y + b.height + gap)))
+      );
+    });
+    module.depth = behindInset.length
+      ? Math.min(...behindInset.map((f) => f.panels[0].z)) - p.backThickness
+      : supportsFront
+        ? metrics.bodyDepth
+        : depth;
+  }
   return {
     layout,
     modules,

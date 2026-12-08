@@ -247,7 +247,7 @@ describe("versioned custom fronts in the shared Cabinet", () => {
     ).toBe(false);
     expect(s.project().objects[0].params).toMatchObject({ depth: 550 });
   });
-  it("resolves mixed inset/overlay front Z from the one body depth and avoids divider interference", () => {
+  it("resolves mixed front Z and brings their shared divider to the body face", () => {
     const s = setup(),
       m = s.module("root", "partition"),
       a = s.add(`${m}.left`),
@@ -256,7 +256,7 @@ describe("versioned custom fronts in the shared Cabinet", () => {
     expect(s.front(a).panels[0].z).toBe(514);
     expect(s.front(b).panels[0].z).toBe(532);
     const divider = s.parts().find((p) => p.role === "partition")!;
-    expect(divider.position[2] + divider.size[2]).toBe(514);
+    expect(divider.position[2] + divider.size[2]).toBe(532);
     expect(s.parts().find((p) => p.role === "side-left")!.width).toBe(529);
   });
   it("keeps inset custom bounds inside its opening and rejects an impossible depth", () => {
@@ -391,5 +391,101 @@ describe("versioned custom fronts in the shared Cabinet", () => {
       [443, 1728],
     ]);
     expect(ops.every((o) => o.diameter.state === "unknown")).toBe(true);
+  });
+  for (const boundaryKind of ["partition", "shelf"] as const)
+    it(`extends the ${boundaryKind} around an inset front but keeps covered and unrelated modules recessed`, () => {
+      const s = setup(),
+        boundary = s.module("root", boundaryKind),
+        selected = `${boundary}.${boundaryKind === "partition" ? "left" : "below"}`,
+        other = `${boundary}.${boundaryKind === "partition" ? "right" : "above"}`,
+        inside = s.module(
+          selected,
+          boundaryKind === "partition" ? "shelf" : "partition",
+        ),
+        unrelated = s.module(
+          other,
+          boundaryKind === "partition" ? "shelf" : "partition",
+        ),
+        f = s.add(selected);
+      expect(s.set(f, { fit: "inset" }).ok).toBe(true);
+      const end = (id: string) => {
+        const p = s.parts().find((p) => p.id === `corpus-1/interior/${id}`)!;
+        return p.position[2] + p.size[2];
+      };
+      expect(end(boundary)).toBe(550);
+      expect(end(inside)).toBe(532);
+      expect(end(unrelated)).toBe(532);
+      const side = s.parts().find((p) => p.role === "side-left")!;
+      expect(end(boundary)).toBe(side.position[2] + side.size[2]);
+    });
+  it("keeps plates behind a multi-space inset front clear while extending its surrounding shelf", () => {
+    const s = setup(),
+      shelf = s.module("root", "shelf"),
+      divider = s.module(`${shelf}.above`, "partition"),
+      f = s.add([`${divider}.left`, `${divider}.right`]);
+    expect(s.set(f, { fit: "inset" }).ok).toBe(true);
+    const parts = s.parts(),
+      surrounding = parts.find((p) => p.id.endsWith(`/interior/${shelf}`))!,
+      covered = parts.find((p) => p.id.endsWith(`/interior/${divider}`))!;
+    expect(surrounding.position[2] + surrounding.size[2]).toBe(550);
+    expect(covered.position[2] + covered.size[2]).toBe(s.front(f).panels[0].z);
+  });
+  it("recalculates the support perimeter after custom resize and restores it through history and import", () => {
+    const s = setup(),
+      divider = s.module("root", "partition"),
+      f = s.add(`${divider}.left`);
+    s.set(f, { fit: "inset" });
+    const id = `corpus-1/interior/${divider}`,
+      end = () => {
+        const p = s.parts().find((p) => p.id === id)!;
+        return p.position[2] + p.size[2];
+      };
+    expect(end()).toBe(550);
+    expect(
+      s.set(f, { size: { offsetX: 20, offsetY: 20, width: 300, height: 1600 } })
+        .ok,
+    ).toBe(true);
+    expect(end()).toBe(532);
+    s.api.execute({ op: "undo", payload: {} });
+    expect(end()).toBe(550);
+    const restored = createApi(JSON.parse(s.api.serializeProject()));
+    const row = generateCutlist(restored.getSnapshot().project).find(
+      (p) => p.id === id,
+    )!;
+    expect(row.width).toBe(547);
+    const model = createModel(restored.getSnapshot().project);
+    model.root.updateMatrixWorld(true);
+    const bounds = new Box3().setFromObject(model.partMeshes.get(id)!);
+    expect(bounds.max.z).toBeCloseTo(0.55);
+    model.dispose();
+  });
+  it("recalculates support depths, cutlists and drilling drawings from resized real plates", () => {
+    const s = setup(),
+      divider = s.module("root", "partition"),
+      shelf = s.module(`${divider}.left`, "shelf"),
+      f = s.add(`${divider}.left`);
+    s.set(f, { fit: "inset" });
+    s.add(`${divider}.right`);
+    const change = {
+      op: "update_params" as const,
+      payload: { id: "corpus-1", params: { depth: 650, thickness: 20 } },
+    };
+    const saved = s.api.serializeProject();
+    expect(s.api.preview(change).ok).toBe(true);
+    expect(s.api.serializeProject()).toBe(saved);
+    expect(s.api.execute(change).ok).toBe(true);
+    const r = s.resolve(),
+      id = `corpus-1/interior/${divider}`,
+      boundary = r.parts.find((p) => p.id === id)!,
+      behind = r.parts.find((p) => p.id.endsWith(`/interior/${shelf}`))!;
+    expect(boundary.position[2] + boundary.size[2]).toBe(630);
+    expect(behind.position[2] + behind.size[2]).toBe(610);
+    expect(r.drawings.find((d) => d.partId === id)!.width).toBe(627);
+    expect(generateCutlist(s.project()).find((p) => p.id === id)!.width).toBe(
+      627,
+    );
+    expect(r.mounting.connections.some((c) => c.moduleId === divider)).toBe(
+      true,
+    );
   });
 });

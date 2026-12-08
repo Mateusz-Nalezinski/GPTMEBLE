@@ -40,8 +40,9 @@ przeciąganie, wpust i kierunki góra/dół. Nie rozszerzamy szuflad, AI ani SKU
 
 ## Jawny kontrakt
 
-Nadal projekt3/layout3. Stare fronty bez nowych pól zachowują geometrię, głębokości,
-ID, domyślne wartości, dobór i ruch. Nowe funkcje wymagają **frontVersion:2**.
+Nadal projekt3/layout3. Stare fronty bez nowych pól zachowują obrys i położenie,
+ID, domyślne wartości, dobór i ruch. Korekta głębokości obramowania layout3
+po zgłoszeniu2026-12-08 jest opisana poniżej. Nowe funkcje wymagają **frontVersion:2**.
 Resolver/semantyczna walidacja odrzuca nowe pola/kierunki bez tego znacznika.
 JSON Schema opisuje strukturę; kontrola referencji, wersji i zależności należy
 obowiązkowo do validateSupportedProject/API, tak samo jak wcześniejsze reguły.
@@ -81,18 +82,40 @@ Gabaryt D pozostaje stały. `deriveCabinet` nadal oblicza konstrukcyjną głębo
 korpusu; `cabinetLayoutParams` rezerwuje T, jeśli choć jeden front jest nakładany.
 Gdy wszystkie są wpuszczane, nie ma rezerwy poza korpusem: boki/wieńce sięgają D.
 Dla czoła korpusu F=backThickness+bodyDepth tył frontu nakładanego wynosi F,
-a wpuszczanego F−T. Jeżeli jest choć jeden wpust, wszystkie płyty modułów wnętrza
-są cofnięte dodatkowo oT. To celowa, prosta reguła zapewniająca miejsce także
-frontowi obejmującemu wewnętrzne przegrody; nie lokalna optymalizacja cofnięcia.
-Zmiana może przeliczyć głębokości i stacje mocowań, nie przesuwa W/H mebla.
+a wpuszczanego F−T.
+
+**Korekta po zgłoszeniu użytkownika (2026-12-08):** płyty otaczające front mają
+sięgać czoła korpusu F. Dawna globalna reguła „każdy moduł cofnięty oT, gdy jest
+choć jeden wpust” powodowała szczelinę także przy przegrodzie lub półce stanowiącej
+obramowanie. Resolver wyznacza teraz efektywną głębokość każdej formatki osobno:
+
+- Rzeczywista krawędź frontu nakładanego lub krawędź frontu wpuszczanego wraz ze
+  szczeliną styka się w XY z półką/przegrodą → jej czoło dochodzi do F.
+- Płyta przechodząca **za** frontem wpuszczanym (dodatnie przecięcie XY) kończy
+  się na jego tylnej płaszczyźnie F−T. Ta reguła ma pierwszeństwo, aby nie
+  wprowadzać kolizji z frontem obejmującym kilka pól.
+- Pozostałe moduły zachowują dotychczasowe cofnięcie. Wymiary niestandardowe,
+  przesunięcia, zmiana osadzenia, usunięcie frontu i zmiana wymiarów mebla
+  przeliczają zależność automatycznie. Nie przesuwamy płyt w XY ani nie
+  dodajemy brakujących płyt wokół frontu swobodnie umieszczonego w świetle.
+
+[Przykład: wpust po lewej i front nakładany po prawej](../examples/cabinet-front-support.v3.json).
+Przegroda kończy się naZ532 mm, półka schowana za wpustem naZ514 mm.
+
+Efektywne `ResolvedInteriorModule.depth` nie jest nowym parametrem pliku.
+Powstaje tylko w jednym resolverze i zasila generator Part, live3D, formatki,
+mocowania oraz rysunki UVN. JSON, ID i historia zachowują dotychczasowy format.
+To jawnie opisana korekta geometrii layout3 zgodnie ze zgłoszeniem, również dla
+już zapisanych projektów; projekty v1/v2 i layout1/2 nie zmieniają geometrii.
+Bez dodawania danych okuć, nowych parametrów procesu lub kwalifikacji produkcyjnej.
 
 800×1800×550,T18,plecy3,gap3:
 
-| Konfiguracja | Bok: głębokość | Moduły: głębokość | Tył / czoło frontu |
-|---|---:|---:|---:|
-| Nakładany |529|529|532 /550|
-| Tylko wpuszczany |547|529|532 /550|
-| Nakładany + wpuszczany |529|511|nakł.532 /550; wpust514 /532|
+| Konfiguracja | Bok: głębokość | Obramowanie frontu | Płyta za wpustem / pozostała cofnięta | Tył / czoło frontu |
+|---|---:|---:|---:|---:|
+| Nakładany |529|529|529|532 /550|
+| Tylko wpuszczany |547|547|529|532 /550|
+| Nakładany + wpuszczany |529|529|511|nakł.532 /550; wpust514 /532|
 
 Wpust na root:758×1758, X/Y21; nakładany794×1794,X/Y3.
 Wspólny resolver wylicza prostokąt wybranych regionów. Każdy liść przecinający
@@ -150,3 +173,8 @@ Powiększony3D dopasowano do całego otwartego modelu, bez zmiany formatek.
 [Klapa do góry](screenshots/custom-fronts/flap-up.png) ·
 [Klapa w dół](screenshots/custom-fronts/flap-down.png) ·
 [Telefon](screenshots/custom-fronts/mobile.png).
+
+
+[Zrzut po korekcie głębokości obramowania](screenshots/custom-fronts/front-support-depth.png).
+Przykład mieszanych frontów, przebieg głównego UI, undo/redo i reload sprawdzono
+w nowym scenariuszu browser/custom-fronts; rzeczywiste wyniki są w rejestrze.

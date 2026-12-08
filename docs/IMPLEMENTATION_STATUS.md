@@ -787,3 +787,47 @@ lint/typecheck/schema drift/build/benchmark65/measure PASS. AI smoke8PASS,
 reference60PASS/10NOT_RUN, extended69PASS/1SKIP/0FAIL; referencje nie są pomiarem AI.
 Budżet JS181,24KiB gzip potwierdzony na Linux CI. Końcowy commit dokumentacyjny
 zapisuje ten wynik i punkt wznowienia, bez zmian zachowania.
+
+
+## Korekta głębokości płyt otaczających front — 2026-12-08
+
+Zgłoszenie użytkownika: półki/przegrody mogą pozostawać cofnięte we wnętrzu,
+ale te stanowiące obramowanie dodanego frontu mają dochodzić do tej samej
+płaszczyzny co korpus. Baza po fetch: `925abf0` na feat/hardware-authoring-p0
+(zachowano nowsze workflow Pages), osobna gałąź `fix/front-support-depth`.
+
+Przyczyna: obecność choć jednego wpustu cofała globalnie każdy moduł o grubość
+frontu. `resolveCabinetLayout` wyznacza teraz efektywne `depth` każdej płyty.
+Styki z rzeczywistym obrysem frontu wydłużają obramowanie; przecięcie XY z
+frontem wpuszczanym ma pierwszeństwo i zachowuje cofnięcie za jego tyłem.
+Pozostałe moduły utrzymują dawny wymiar. Bez przesuwania płyt w XY/dodawania płyt,
+nowych okuć lub danych produkcyjnych. To korekta layout3, nie nowy format pliku.
+ID, v1/v2, layout1/2 i złote fixture bez zmian. Part zasila jednocześnie
+renderer, formatki, połączenia i Drawing DTO; brak poprawki tylko w meshu.
+
+Specyfikacja i przykład: [STUDIO_CUSTOM_FRONTS](STUDIO_CUSTOM_FRONTS.md)
+i [cabinet-front-support.v3.json](../examples/cabinet-front-support.v3.json).
+Przykład zweryfikowany walidatorem/silnikiem: przegrodaZ532, półka za wpustemZ514,
+front wpuszczanyZ514–532, nakładanyZ532–550 mm.
+
+Kontrole: lint/typecheck/schema/build PASS; **495/495 unit**,22pliki,49,08s.
+Cztery nowe regresje przed poprawką FAIL, po poprawce PASS; łącznie dodano5 testów
+obejmujących pion/poziom, front na kilka pól, własny rozmiar, undo/import,
+zmianę grubości/głębokości, cutlist, Drawing DTO i rzeczywiste bounds Three.
+Regresja przeglądarkowa custom-fronts/section-doors/interior-mounts:19PASS/1FAIL
+(5,5min); nowy scenariusz błędnie przełączał warstwę po wyborze pola, wracając
+do całego korpusu. Aplikacja poprawnie odrzuciła nachodzący front. Po korekcie
+kolejności wyboru i oczekiwaniu na zapis, nowy scenariusz **1/1PASS,28,7s,CLI_EXIT=0**.
+Nie przedstawiamy pierwszego przebiegu jako20/20. Powtórzone lint/typecheck PASS.
+Opis reguły w głównym UI uaktualniono w PL/EN; oględziny zrzutu wykryły dawny
+nieaktualny opis globalnego cofnięcia. Zrzut rzeczywistej aplikacji:
+docs/screenshots/custom-fronts/front-support-depth.png. Po zmianie opisu PL/EN
+powtórzony build i nowy scenariusz1/1PASS,28,8s,CLI_EXIT=0; zrzut odświeżono.
+Pełna regresja jest uruchamiana automatycznie w PR; wynik CI pozostaje dostępny
+w kontrolach PR. Identyfikator implementacji zostanie zapisany po commicie.
+
+Ograniczenie: pojedyncza prostokątna płyta przechodząca za wpustem musi pozostać
+cofnięta na całym swoim obrysie, także jeżeli inny front dotyka jej innego odcinka.
+Nie powstają schodkowe/wcinane płyty ani nowe podziały. Własny front wiszący w
+środku światła nie tworzy automatycznie nieistniejącego obramowania.
+Następny krok: odbiór poprawki przez użytkownika; bez automatycznego merge/deploy.

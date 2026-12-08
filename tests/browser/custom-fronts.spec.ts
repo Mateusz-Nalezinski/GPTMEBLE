@@ -322,3 +322,87 @@ test("keyboard editing targets the selected front and never resizes the cabinet"
     (await page.evaluate(() => window.gptmeble.getSnapshot().project)).objects,
   ).toHaveLength(1);
 });
+
+test("surrounding divider follows inset and overlay fronts through UI, undo and reload", async ({
+  page,
+}, info) => {
+  await open(page);
+  await page
+    .getByRole("button", { name: "Dodaj przegrodę", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Fronty", exact: true }).click();
+  const addToSelectedSpace = async () => {
+    await details(page, "doors");
+    await page
+      .getByRole("button", { name: "Dodaj drzwi pojedyncze", exact: true })
+      .click();
+    await details(page, "more");
+    await expect(panel(page)).toHaveAttribute("data-door-ready", "true", {
+      timeout: 15000,
+    });
+  };
+  await selectSpace(page, "m-1.left");
+  await addToSelectedSpace();
+  await page
+    .getByRole("combobox", { name: "Osadzenie frontu", exact: true })
+    .selectOption("inset");
+  const dividerEnd = () =>
+    page.evaluate(() => {
+      const r = window.gptmeble.query({ op: "get_parts" });
+      if (!r.ok) throw Error(JSON.stringify(r.errors));
+      const p = r.data.find((p) => p.role === "partition")!;
+      return p.position[2] + p.size[2];
+    });
+  expect(await dividerEnd()).toBe(550);
+  await selectSpace(page, "m-1.right");
+  await addToSelectedSpace();
+  expect(await dividerEnd()).toBe(532);
+  const host = page.locator(".studio-live-host .canvas-host");
+  await expect
+    .poll(async () => {
+      const bounds = JSON.parse(
+        (await host.getAttribute("data-door-bounds")) ?? "{}",
+      );
+      return Object.values(bounds)
+        .map((b) => +(b as { min: number[] }).min[2].toFixed(3))
+        .sort();
+    })
+    .toEqual([0.514, 0.532]);
+  await page.getByRole("button", { name: "Cofnij", exact: true }).click();
+  expect(await dividerEnd()).toBe(550);
+  await page.getByRole("button", { name: "Ponów", exact: true }).click();
+  expect(await dividerEnd()).toBe(532);
+  const saved = await page.evaluate(() =>
+    JSON.stringify(JSON.parse(window.gptmeble.serializeProject())),
+  );
+  await expect
+    .poll(() =>
+      page.evaluate(() => localStorage.getItem("gptmeble.project.v1")),
+    )
+    .toBe(saved);
+  await page.reload();
+  await expect(canvas(page)).toHaveAttribute("data-view-ready", "true");
+  expect(await dividerEnd()).toBe(532);
+  await page.locator('[data-cabinet-id="corpus-1"]').click();
+  await page.getByRole("button", { name: "Fronty", exact: true }).click();
+  await page.locator("[data-front-part]").first().click();
+  await details(page, "more");
+  await page
+    .getByRole("slider", { name: "Otwarcie drzwi", exact: true })
+    .focus();
+  await page.keyboard.press("End");
+  await expect
+    .poll(async () => {
+      const bounds = JSON.parse(
+        (await host.getAttribute("data-door-bounds")) ?? "{}",
+      );
+      return Math.max(
+        ...Object.values(bounds).map((b) => (b as { max: number[] }).max[2]),
+      );
+    })
+    .toBeGreaterThan(0.7);
+  await page.screenshot({
+    path: info.outputPath("front-support-depth.png"),
+    fullPage: true,
+  });
+});

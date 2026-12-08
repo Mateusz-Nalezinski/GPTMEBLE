@@ -139,7 +139,7 @@ export const copyPl = {
   "copy.8c151465d8e5": "Usuń drzwi",
   "copy.5d04945baa55": "Otwórz drzwi w 3D",
   "copy.213b19c0903d":
-    "Wszystkie drzwi tego korpusu. Ruch przybliżony; model bez dopasowanego zawiasu obraca się koncepcyjnie do90°. Dodanie frontów zachowuje głębokość całkowitą. Nakładane skracają korpus, wpuszczane cofają wnętrze; przy obu rodzajach wnętrze jest cofnięte dodatkowo o grubość frontu.",
+    "Wszystkie drzwi tego korpusu. Ruch przybliżony; model bez dopasowanego zawiasu obraca się koncepcyjnie do90°. Dodanie frontów zachowuje głębokość całkowitą. Płyty otaczające front dochodzą do czoła korpusu. Płyty za frontem wpuszczanym pozostają cofnięte o jego grubość.",
   "copy.3282000cfe48": "frontów ·",
   "copy.3812d16837f2": "operacji z mocowaniami wnętrza",
   "copy.4088b787da41": "Zawiasy, uchwyty i braki",
@@ -464,7 +464,7 @@ export const copyEn: Record<keyof typeof copyPl, string> = {
   "copy.8c151465d8e5": "Remove doors",
   "copy.5d04945baa55": "Open doors in 3D",
   "copy.213b19c0903d":
-    "All doors of this cabinet. Approximate motion; without a matching hinge the front rotates conceptually up to 90°. Overall depth is preserved. Overlay fronts shorten the carcass; inset fronts move the interior back. Both also move the interior back by the front thickness.",
+    "All doors of this cabinet. Approximate motion; without a matching hinge the front rotates conceptually up to 90°. Overall depth is preserved. Boards framing the front reach the carcass face. Boards behind an inset front remain recessed by its thickness.",
   "copy.3282000cfe48": "fronts ·",
   "copy.3812d16837f2": "operations including interior fasteners",
   "copy.4088b787da41": "Hinges, handles and missing data",
