@@ -45,11 +45,12 @@ export function createEquipmentLayer(
       mesh.userData = {
         objectId: result.cabinetId,
         partId:
-          intent?.kind === "hinge"
+          v.mountedPartId ??
+          (intent?.kind === "hinge"
             ? intent.doorId
             : intent?.kind === "handle"
               ? intent.partId
-              : scene.parts[0].id,
+              : scene.parts[0].id),
       };
       parent.add(mesh);
       model.meshes.push(mesh);

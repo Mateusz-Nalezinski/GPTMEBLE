@@ -1,3 +1,5 @@
+import { createModel } from "../src/render/model";
+import { createEquipmentLayer } from "../src/render/equipment";
 import { describe, it, expect } from "vitest";
 import { createApi } from "../src/api";
 import { studioProject } from "../src/interaction/carcass";
@@ -423,5 +425,24 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     ).toEqual([0, 0, -6]);
     d.mechanics.joints[2].axis = "x";
     expect(() => compileFrontSystem(d)).toThrow();
+  });
+  it("picks the real anchor plate for runtime solids and fasteners in the shared Three layer", () => {
+    const s = setup("fold-up");
+    s.set({
+      hardwareSystem: { mode: "manual", definition: syntheticFrontSystem() },
+    });
+    const r = s.resolve(),
+      model = createModel(s.project()),
+      layer = createEquipmentLayer(model, [r]);
+    expect(
+      model.meshes.find((m) => m.name.endsWith("/solid/member"))!.userData
+        .partId,
+    ).toBe(s.front().panels[1].id);
+    expect(
+      model.meshes.find((m) => m.name.endsWith("/fastener/pilot-1"))!.userData
+        .partId,
+    ).toBe("corpus-1/side-left/0");
+    layer.dispose();
+    model.dispose();
   });
 });

@@ -433,6 +433,7 @@ export function installFrontHardware(
     scene.visual.push({
       id,
       ownerId: owner,
+      mountedPartId: a.part.id,
       shape:
         g.shape === "cylinder" || g.shape === "tube" || g.shape === "cone"
           ? "cylinder"
@@ -537,6 +538,7 @@ export function installFrontHardware(
         scene.visual.push({
           id,
           ownerId: owner,
+          mountedPartId: a.part.id,
           shape: "cylinder",
           size: [diam!, effective, diam!],
           frame,
@@ -563,6 +565,7 @@ export function installFrontHardware(
         scene.visual.push({
           id: id + "/head",
           ownerId: owner,
+          mountedPartId: a.part.id,
           shape: "cylinder",
           size: [head!, hh!, head!],
           frame: headFrame,

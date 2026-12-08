@@ -39,6 +39,8 @@ export interface Motion {
   trajectory?: { kind: "parallel" | "over"; rise: number; reach: number };
 }
 export interface MountedPrimitive extends Primitive {
+  /** Stable board owning a runtime authored solid; also drives UI picking. */
+  mountedPartId?: string;
   authoringGeometry?: {
     kind: "box" | "cylinder" | "tube" | "cone" | "L" | "U" | "polygon";
     wall?: number;
