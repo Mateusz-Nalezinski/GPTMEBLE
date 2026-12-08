@@ -1,4 +1,11 @@
 # Instrukcje dla Codexa
+
+## Obowiązkowy start każdej sesji — organizacja repozytorium
+
+Zanim zaczniesz jakiekolwiek zmiany, przeczytaj [docs/REPOSITORY_WORKFLOW.md](docs/REPOSITORY_WORKFLOW.md). To stałe zasady Git, CI, odbioru, bezpieczeństwa i publikacji, niezależne od etapu produktu. Sprawdź aktualną gałąź, SHA, otwarte PR i niezapisane zmiany. Kontynuuj istniejący PR tego samego tematu; nie twórz kolejnego stosu gałęzi. Nie scalaj, nie wdrażaj, nie kasuj refs ani nie zmieniaj ustawień bez wyraźnej zgody właściciela.
+
+**Przejściowo: naprawa struktury.** Przeczytaj [docs/REPOSITORY_RECOVERY_PLAN.md](docs/REPOSITORY_RECOVERY_PLAN.md). Main jeszcze nie zawiera całego najnowszego kodu. Nie rozpoczynaj nowych funkcji na starej bazie; najpierw kontrolowana integracja i odbiór. Po zakończeniu R4 usuń wyłącznie tę przejściową notę, zachowując stałe zasady. Aktualny rejestr realizacji czytaj, jeśli istnieje w danej rewizji. Poniższe instrukcje techniczne pozostają w mocy, z uwzględnieniem rzeczywistego aktualnego zakresu i wersji.
+
 Przeczytaj README.md, docs/ARCHITECTURE.md, docs/API.md, docs/ALPHA.md oraz examples/cabinet.json przed zmianami. Dokumenty są specyfikacją, nie istniejącym kodem.
 Priorytety: prostota obsługi, API-first, deterministyczne parametryczne modele, mała liczba zależności, szybkość, lokalne działanie. UI i renderer są adapterami, nie źródłem prawdy. Jedno źródło geometrii i BOM: czysty silnik TypeScript. Każda operacja UI przechodzi przez tę samą warstwę komend co import AI. Nie wykonuj kodu pochodzącego z importu (eval, dynamiczne skrypty). Nie dodawaj backendu, płatnej integracji AI, kont, telemetrii, ciężkiego CAD/WASM bez uzasadnienia i zgody.
 Jednostki mm, osie X szerokość, Y wysokość, Z głębokość; front +Z, lokalny początek lewy dolny tylny narożnik. Konwersja do metrów na granicy eksportu/renderera. Stabilne ID, jawne wersje schematu, walidacja, transakcje, undo/redo. Materiał, usłojenie i okleiny są danymi produkcyjnymi, nie tylko grafiką. Nie zgaduj wymiarów ze zdjęć bez skali: oznacz założenia.
