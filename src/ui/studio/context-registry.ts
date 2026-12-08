@@ -156,3 +156,16 @@ export function makeContextAddition(
     selection: { kind: "module" as const, id: added.moduleId },
   };
 }
+
+export const frontVariants = [
+  "left",
+  "right",
+  "double",
+  "lift-up",
+  "drop-down",
+  "fold-up",
+  "up-over",
+  "parallel-up",
+  "fixed",
+] as const;
+export type FrontVariant = (typeof frontVariants)[number];

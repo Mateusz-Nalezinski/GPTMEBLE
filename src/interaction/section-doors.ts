@@ -59,12 +59,64 @@ export function updateSectionDoors(
   const parsed = sectionFrontSchema.safeParse({
     ...layout.fronts[index],
     ...patch,
+    ...(patch.hinges !== undefined && patch.hardwareSystem === undefined
+      ? { hardwareSystem: undefined }
+      : {}),
+    ...(layout.fronts[index].frontVersion === 3 &&
+    patch.hand !== undefined &&
+    patch.mechanism === undefined
+      ? {
+          mechanism:
+            patch.hand === "up"
+              ? ("lift-up" as const)
+              : patch.hand === "down"
+                ? ("drop-down" as const)
+                : ("swing" as const),
+        }
+      : {}),
+    ...([
+      patch.hardwareSystem,
+      patch.mechanism,
+      patch.thickness,
+      patch.gaps,
+      patch.division,
+      patch.panelOverrides,
+      patch.massKg,
+      patch.densityKgM3,
+      patch.accessoryMassKg,
+      patch.handleMassKg,
+      patch.handlePlacement,
+      patch.overhang,
+    ].some((v) => v !== undefined) || patch.opening === "push"
+      ? { frontVersion: 3 as const }
+      : {}),
     ...(patch.fit !== undefined ||
     patch.size !== undefined ||
     patch.covers !== undefined ||
     patch.hand === "up" ||
     patch.hand === "down"
-      ? { frontVersion: 2 }
+      ? {
+          frontVersion:
+            layout.fronts[index].frontVersion === 3 ||
+            patch.frontVersion === 3 ||
+            patch.mechanism !== undefined ||
+            [
+              patch.hardwareSystem,
+              patch.thickness,
+              patch.gaps,
+              patch.division,
+              patch.panelOverrides,
+              patch.massKg,
+              patch.densityKgM3,
+              patch.accessoryMassKg,
+              patch.handleMassKg,
+              patch.handlePlacement,
+              patch.overhang,
+            ].some((v) => v !== undefined) ||
+            patch.opening === "push"
+              ? (3 as const)
+              : (2 as const),
+        }
       : {}),
   });
   if (!parsed.success)
@@ -115,4 +167,35 @@ export function customFrontSize(
     width: b.width,
     height: b.height,
   };
+}
+
+/** Explicit new intent; historical addSectionDoors remains frozen. */
+export function addFrontAssembly(
+  project: Project,
+  cabinetId: string,
+  target: string | string[],
+  variant: NonNullable<SectionFront["mechanism"]> | "left" | "right" | "double",
+) {
+  const layout = withSectionDoors(layoutForCabinet(project, cabinetId));
+  let id: string;
+  do {
+    id = `f-${layout.nextId++}`;
+  } while (layout.fronts.some((f) => f.id === id));
+  const targets = Array.isArray(target) ? target : [target];
+  layout.fronts.push(
+    sectionFrontSchema.parse({
+      id,
+      target: targets[0],
+      frontVersion: 3,
+      hardwareSystem: { mode: "auto" },
+      kind: variant === "double" ? "double" : "single",
+      mechanism: ["left", "right", "double"].includes(variant)
+        ? "swing"
+        : variant,
+      hand:
+        variant === "right" ? "right" : variant === "left" ? "left" : "auto",
+      ...(targets.length > 1 ? { covers: targets.slice(1) } : {}),
+    }),
+  );
+  return { command: layoutCommand(project, layout), frontId: id };
 }

@@ -20,7 +20,9 @@ export function ModuleProperties({
   materials: Material[];
   unavailable: string;
   onUpdate: (
-    patch: Partial<Pick<InteriorModule, "position" | "materialId">>,
+    patch: Partial<
+      Pick<InteriorModule, "position" | "materialId" | "frontSetback">
+    >,
   ) => boolean;
   onRemove: () => void;
 }) {
@@ -87,13 +89,20 @@ export function ModuleProperties({
         </div>
         <div>
           <dt>{ui("copy.4d9842656264")}</dt>
-          <dd>{formatMm(workspace.depth)} mm</dd>
+          <dd>{formatMm(module.depth)} mm</dd>
         </div>
         <div>
           <dt>{ui("copy.6c2c0af259a5")}</dt>
           <dd>{formatMm(workspace.thickness)} mm</dd>
         </div>
       </dl>
+      {workspace.layout.layoutVersion === 3 && (
+        <NumberField
+          label={ui("front.shelfSetback")}
+          value={module.definition.frontSetback ?? 0}
+          onCommit={(n) => onUpdate({ frontSetback: n })}
+        />
+      )}
       <details className="studio-more">
         <summary>{ui("copy.920a8fae074c")}</summary>
         <label className="studio-module-policy">

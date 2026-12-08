@@ -69,6 +69,11 @@ export function resolveCabinetEquipment(
         sideId?: string;
         key: string;
         unsupportedHinge?: string;
+        handlePlacement?: {
+          x: number;
+          y: number;
+          orientation: "vertical" | "horizontal";
+        };
       }
     >;
     settings?: Map<string, ReturnType<typeof resolveDoorSettings>>;
@@ -282,6 +287,18 @@ export function resolveCabinetEquipment(
         if (p.family !== "handle.bar")
           throw new Error("Niezgodna rodzina uchwytu.");
         const pitch = valueOf(p.profile.pitch);
+        if (binding?.handlePlacement && pitch !== undefined) {
+          const h = binding.handlePlacement,
+            dx = h.orientation === "horizontal" ? pitch / 2 : 0,
+            dy = h.orientation === "vertical" ? pitch / 2 : 0;
+          if (
+            h.x - dx < 0 ||
+            h.x + dx > door.width ||
+            h.y - dy < 0 ||
+            h.y + dy > door.height
+          )
+            throw Error("Otwory uchwytu wychodzą poza front.");
+        }
         const length = valueOf(p.dimensions.drawing.length),
           width = valueOf(p.dimensions.drawing.width);
         if (
@@ -304,20 +321,24 @@ export function resolveCabinetEquipment(
         product: ref(handle),
         sectionId: "root",
         partId: door.id,
-        center: vertical
-          ? [
-              door.width / 2,
-              binding?.hand === "up"
-                ? BASIC_DOOR_POLICY.handleEdgeInsetMm
-                : door.height - BASIC_DOOR_POLICY.handleEdgeInsetMm,
-            ]
-          : [
-              hand === "left"
-                ? door.width - BASIC_DOOR_POLICY.handleEdgeInsetMm
-                : BASIC_DOOR_POLICY.handleEdgeInsetMm,
-              door.height / 2,
-            ],
-        orientation: vertical ? "horizontal" : "vertical",
+        center: binding?.handlePlacement
+          ? [binding.handlePlacement.x, binding.handlePlacement.y]
+          : vertical
+            ? [
+                door.width / 2,
+                binding?.hand === "up"
+                  ? BASIC_DOOR_POLICY.handleEdgeInsetMm
+                  : door.height - BASIC_DOOR_POLICY.handleEdgeInsetMm,
+              ]
+            : [
+                hand === "left"
+                  ? door.width - BASIC_DOOR_POLICY.handleEdgeInsetMm
+                  : BASIC_DOOR_POLICY.handleEdgeInsetMm,
+                door.height / 2,
+              ],
+        orientation:
+          binding?.handlePlacement?.orientation ??
+          (vertical ? "horizontal" : "vertical"),
       });
     if (hinge || handle)
       need(

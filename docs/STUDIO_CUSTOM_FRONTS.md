@@ -178,3 +178,12 @@ Powiększony3D dopasowano do całego otwartego modelu, bez zmiany formatek.
 [Zrzut po korekcie głębokości obramowania](screenshots/custom-fronts/front-support-depth.png).
 Przykład mieszanych frontów, przebieg głównego UI, undo/redo i reload sprawdzono
 w nowym scenariuszu browser/custom-fronts; rzeczywiste wyniki są w rejestrze.
+
+
+## Kontynuacja FRONT COMPLETE (jawna wersja3)
+
+[Raport](FRONT_COMPLETE_IMPLEMENTATION.md): nowe mechanizmy, wspólny graf ruchu,
+dwie formatki HF-type, niezależne otwarcie i import zestawu w Studio.
+Starsze reguły/frontVersion2 nie migrują przy odczycie. Standardowe kafelki
+zachowują dotychczasowy kontrakt; pełne ustawienia wymagają jawnego włączenia
+lub wyboru nowego mechanizmu. Stan PARTIAL, brak kwalifikacji OEM.

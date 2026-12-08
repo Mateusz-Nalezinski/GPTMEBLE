@@ -67,3 +67,9 @@ Wyposażenie w głównym edytorze korzysta z jawnego projektu v2:
 Główne przyciski kopiowania/pobierania dobierają instrukcję do wersji aktualnego
 projektu. Poniższa instrukcja v1 i historyczne benchmarki pozostają zachowane;
 nie rozszerzaj ich po cichu o pola okuć.
+
+
+Fronty: [Quick Start](FRONT_QUICK_START.md), [rozszerzony kontrakt](FRONT_AI_CONTRACT.md).
+Tworzenie zestawu okuć z PDF bez zmiany kodu SKU: [generowana instrukcja v2](hardware/authoring/FRONT_SYSTEM_AI_CONTRACT.md).
+To jawne rozszerzenia projektu3/frontVersion3. Zamrożony prompt v1 zachowuje znaczenie.
+Ograniczenia i niewykonane próby rzeczywistego ChatGPT: [raport](FRONT_COMPLETE_IMPLEMENTATION.md).

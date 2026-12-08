@@ -831,3 +831,39 @@ cofnięta na całym swoim obrysie, także jeżeli inny front dotyka jej innego o
 Nie powstają schodkowe/wcinane płyty ani nowe podziały. Własny front wiszący w
 środku światła nie tworzy automatycznie nieistniejącego obramowania.
 Następny krok: odbiór poprawki przez użytkownika; bez automatycznego merge/deploy.
+
+
+## 2026-12-08 — FRONT COMPLETE, rdzeń P0/P1 (PARTIAL)
+
+Baza: PR#20, `a53f73f78d52ad1233700d87c2f2e56fc5a8663a`; zawiera #19 i #18.
+Gałąź `feat/front-complete`, bez powrotu do main. Ponowny fetch potwierdził
+niezmienioną bazę PR#20. Hash implementacji zostanie dopisany po commicie.
+Raport i macierz: [FRONT_COMPLETE_IMPLEMENTATION.md](FRONT_COMPLETE_IMPLEMENTATION.md).
+
+Wdrożono jawny FrontAssembly3, dwie formatki HF-type ze wspólnym driverem,
+hierarchię i wspólny poseAssembly dla Three/kolizji; niezależne otwarcia,
+HS/HL jako różne trajektorie koncepcyjne, front stały bez ruchu. Grubości,
+indywidualne szczeliny/podziały/materiały/słoje/okleiny, masa jawna, uchwyt X/Y,
+kontrolowane wystawanie i jawne cofnięcie modułu layout3. Zachowano #19.
+
+Hardware Authoring2/front.system@1: walidowany JSON, wspólny evaluator i silnik,
+źródła/unknown, zakresy, BOM, kotwice UVN, graf i technologia. Import w panelu
+frontu oraz istniejącym Lab; dokładne definicje w przenośnym zapisie projektu,
+konflikty wersji, rollback, undo/redo. Auto/manual/generic/none z uzasadnieniem;
+niezgodny manual pozostaje zapisany. GTV090/080/070 dokładne NF/K bez interpolacji,
+A wpustu przeliczone między punktami odniesienia; częściowe referencje HK/HF top
+oraz GTV DESIGN. Nie dodano backendu, zależności ani nowych laboratoriów.
+Instrukcje AI generowane z kodu, w tym krótki Quick Start i pakiet tworzenia okuć.
+
+Zweryfikowano523/523 Vitest (24 pliki), lint i typecheck. Pełne90 E2E i pomiary
+trwają; końcowe wyniki, media i hash dopisze następny wpis. Historyczne schematy,
+prompty v1/v2, złote fixture i archiwa benchmarków nie zostały zmienione.
+
+Blokady: nowe klapy nie mają pełnej kinematyki OEM/zakwalifikowanych mocowań;
+HF top brakuje kompletnej pętli, osi, konfiguracji ramion i nośności; HS/HL,
+165°, stałe i push nie mają kompletnych referencji produkcyjnych. Push jest
+intencją i kontrolą zgodności, nie gotowym fizycznym zestawem. Braki NF7,5/NF−3
+nie zmieniają wymiarów mebla. Rzeczywisty ChatGPT3 próby oraz test laika NOT_RUN,
+z protokołem w raporcie. Nie oznaczono FRONT COMPLETE ani P0/P1 jako DONE.
+Następny krok: domknąć bieżące kontrole/PR, potem uzupełniać konkretne dane i
+bramki z listy raportu. Bez automatycznego scalenia, wdrożenia i szuflad.

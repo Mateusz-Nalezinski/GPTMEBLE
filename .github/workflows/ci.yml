@@ -29,6 +29,8 @@ jobs:
       - run: git ls-files --error-unmatch docs/PRODUCT_UI_1_0.md docs/PRODUCT_UI_IMPLEMENTATION.md src/ui/studio/context-registry.ts src/ui/i18n/locales.ts tests/product-ui.test.ts tests/browser/product-ui.spec.ts
       - run: git ls-files --error-unmatch public/hardware/authoring/definition.v1.schema.json docs/hardware/authoring/HARDWARE_AI_CONTRACT.md docs/hardware/authoring/IMPLEMENTATION_REPORT.md examples/hardware/authoring/gtv-fchc090.json
       - run: git diff --exit-code public/hardware/authoring examples/hardware/authoring docs/hardware/authoring/HARDWARE_AI_CONTRACT.md docs/hardware/authoring/PACKAGE_METRICS.json
+      - run: git ls-files --error-unmatch public/schema/hardware-front-system.v2.json public/fronts/AI_CONTRACT.md public/fronts/HARDWARE_AI_CONTRACT.md docs/FRONT_COMPLETE_IMPLEMENTATION.md
+      - run: git diff --exit-code public/fronts docs/FRONT_AI_CONTRACT.md docs/hardware/authoring/FRONT_SYSTEM_AI_CONTRACT.md examples/front-*.v3.json
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
@@ -53,4 +55,5 @@ jobs:
             test-results/
             docs/screenshots/product-ui/
             docs/screenshots/hardware-authoring/
+            docs/screenshots/front-complete/
           if-no-files-found: ignore

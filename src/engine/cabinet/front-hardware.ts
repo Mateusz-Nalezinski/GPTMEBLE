@@ -1,0 +1,605 @@
+import type { ResolvedSectionFront } from "../../domain/section-fronts";
+import type { Part } from "../parts";
+import { describeFrontAssembly } from "./front-assembly";
+import {
+  compileFrontSystem,
+  type FrontContext,
+} from "../../hardware/authoring/front-system";
+import { frontReferences } from "../../hardware/authoring/front-references";
+import type { FrontSystemDefinition } from "../../hardware/authoring/front-system-schema";
+import {
+  compileDefinition,
+  productIdentity,
+} from "../../hardware/authoring/compiler";
+import { resolveAuthored, axisFrame } from "../../hardware/authoring/resolve";
+import { resolveHingeFit } from "../../hardware/hinge-fit";
+import { resolveCabinetV1 } from "./adapter-v1";
+import type { FurnitureObject } from "../../domain/schema";
+type Cabinet = Extract<FurnitureObject, { type: "cabinet.basic" }>;
+import type { Assembly, Motion } from "../../hardware/assembly";
+import { known, unknown, type Vec } from "../../hardware/schema";
+import { faceSpace } from "../../hardware/technology/frames";
+import { deriveEntry } from "../../hardware/technology/templates";
+import {
+  operationV2Schema,
+  type OperationV2,
+} from "../../hardware/technology/schema";
+import { add, scale, identityFrame } from "../../hardware/math";
+import { BASIC_DOOR_POLICY } from "../../domain/equipment-policy";
+const refs = frontReferences();
+function context(
+  front: ResolvedSectionFront,
+  object: Cabinet,
+  parts: Part[],
+): FrontContext {
+  const report = describeFrontAssembly(front, parts),
+    a = front.panels[0],
+    b = front.panels[1] ?? a;
+  return {
+    width: object.params.width,
+    height: object.params.height,
+    depth: object.params.depth,
+    frontThickness: Math.max(...front.panels.map((p) => p.thickness)),
+    massKg: report.mass.kg,
+    powerFactor:
+      report.mass.kg === null ? null : object.params.height * report.mass.kg,
+    pAWidth: a.width,
+    pAHeight: a.height,
+    pAThickness: a.thickness,
+    pBWidth: b.width,
+    pBHeight: b.height,
+    pBThickness: b.thickness,
+  };
+}
+function cupDefinition(d: FrontSystemDefinition) {
+  if (!d.hinge) return undefined;
+  const h = d.hinge;
+  const compiled = compileDefinition(h);
+  if (!d.hingeRows?.length || compiled.product.family !== "hinge.cup")
+    return compiled;
+  const facts = compileFrontSystem(d).facts,
+    rows = d.hingeRows
+      .filter(
+        (row) =>
+          facts.resolve(row.overlay).trusted &&
+          facts.resolve(row.k).trusted &&
+          facts.n(row.overlay) !== undefined &&
+          facts.n(row.k) !== undefined,
+      )
+      .map((row) => ({ overlay: facts.n(row.overlay)!, k: facts.fact(row.k) }));
+  return {
+    ...compiled,
+    product: {
+      ...compiled.product,
+      profile: {
+        ...compiled.product.profile,
+        overlayTable: known(
+          rows,
+          d.sources[0].id,
+          "Exact documented NF/K rows; no interpolation",
+        ),
+      },
+    },
+  };
+}
+export function selectFrontHardware(
+  front: ResolvedSectionFront,
+  object: Cabinet,
+  parts: Part[],
+  available = refs,
+) {
+  const choice = front.definition.hardwareSystem ?? { mode: "auto" as const },
+    description = describeFrontAssembly(front, parts),
+    ctx = context(front, object, parts);
+  const source =
+    choice.mode === "manual"
+      ? choice.definition
+        ? [choice.definition]
+        : []
+      : available;
+  const candidates = source
+    .map((d) => {
+      const adjusted = { ...ctx };
+      if (d.compatibility.powerFactor === "height-times-mass-plus-handle")
+        adjusted.powerFactor =
+          ctx.massKg === null || front.definition.handleMassKg === undefined
+            ? null
+            : object.params.height *
+              (ctx.massKg + front.definition.handleMassKg);
+      if (d.compatibility.powerFactor === "twice-upper-height-times-total-mass")
+        adjusted.powerFactor =
+          ctx.massKg === null
+            ? null
+            : (2 * front.panels[0].height +
+                (front.definition.gaps?.top ?? front.definition.gap) +
+                (front.definition.gaps?.bottom ?? front.definition.gap) +
+                (front.definition.gaps?.between ?? front.definition.gap)) *
+              ctx.massKg;
+      const c = compileFrontSystem(d, adjusted),
+        reasons: string[] = [],
+        missing: string[] = [];
+      if (!d.compatibility.mechanisms.includes(front.mechanism))
+        reasons.push("MECHANISM_MISMATCH");
+      if (!d.compatibility.openingModes.includes(front.definition.opening))
+        reasons.push("OPENING_MODE_UNCONFIRMED");
+      if (d.compatibility.minimumGap) {
+        const minimum = c.facts.resolve(d.compatibility.minimumGap);
+        if (!minimum.trusted || minimum.value === undefined)
+          missing.push("OPENING_GAP_UNKNOWN");
+        else if (
+          Math.min(
+            ...(["left", "right", "top", "bottom", "between"] as const).map(
+              (edge) => front.definition.gaps?.[edge] ?? front.definition.gap,
+            ),
+          ) < minimum.value
+        )
+          reasons.push("OPENING_GAP_TOO_SMALL");
+      }
+      const mountingEdges =
+        front.mechanism === "swing"
+          ? front.panels.map((p) => p.hand)
+          : ["left", "right"];
+      const fits = description.supports.filter((s) =>
+        mountingEdges.includes(s.edge),
+      );
+      if (fits.some((s) => !s.partId)) reasons.push("SUPPORT_PLATE_MISSING");
+      if (
+        fits.some(
+          (s) =>
+            !d.compatibility.fits.includes(
+              s.fit as "full" | "partial" | "inset",
+            ),
+        )
+      )
+        reasons.push("FIT_MISMATCH");
+      if (
+        d.compatibility.symmetry === "equal" &&
+        Math.abs(ctx.pAHeight! - ctx.pBHeight!) > 1e-6
+      )
+        reasons.push("EQUAL_PANELS_REQUIRED");
+      if (
+        d.compatibility.symmetry === "upper-at-least-lower" &&
+        ctx.pAHeight! < ctx.pBHeight!
+      )
+        reasons.push("UPPER_PANEL_TOO_SMALL");
+      for (const r of d.compatibility.ranges) {
+        const x = adjusted[r.field],
+          lo = r.min ? c.facts.resolve(r.min) : undefined,
+          hi = r.max ? c.facts.resolve(r.max) : undefined;
+        if (x === null || (lo && !lo.trusted) || (hi && !hi.trusted))
+          missing.push("RANGE_UNKNOWN:" + r.field);
+        else if (
+          (lo?.value !== undefined && x! < lo.value) ||
+          (hi?.value !== undefined && x! > hi.value)
+        )
+          reasons.push("OUT_OF_RANGE:" + r.field);
+      }
+      if (description.mass.kg === null) missing.push("FRONT_MASS_UNKNOWN");
+      if (
+        !d.compatibility.ranges.some(
+          (r) => r.field === "massKg" || r.field === "powerFactor",
+        )
+      )
+        missing.push("MANUFACTURER_LOAD_RULE_REQUIRED");
+      const cup = cupDefinition(d);
+      if (cup)
+        for (const panel of front.panels) {
+          const p = parts.find((p) => p.id === panel.id)!,
+            side = parts.find(
+              (p) =>
+                p.id ===
+                description.supports.find((s) => s.edge === panel.hand)?.partId,
+            );
+          try {
+            if (!side) throw Error("No support");
+            resolveHingeFit(
+              cup.product,
+              p,
+              side,
+              panel.hand as "left" | "right",
+            );
+          } catch {
+            reasons.push("NF_K_OR_THICKNESS_UNCONFIRMED");
+          }
+        }
+      const components = d.components.map((k) => ({
+        id: k.id,
+        product: k.product ?? null,
+        label: k.label,
+        quantity:
+          !c.facts.resolve(k.quantity).trusted ||
+          c.facts.n(k.quantity) === undefined
+            ? null
+            : c.facts.n(k.quantity)! *
+              (d.hinge ? front.definition.hingeCount * front.panels.length : 1),
+        required: k.required,
+        role: k.role,
+      }));
+      if (
+        components.some(
+          (k) => k.required && (!k.product || k.quantity === null),
+        )
+      )
+        missing.push("INCOMPLETE_SET");
+      if (!d.operations.length)
+        missing.push("FASTENING_QUALIFICATION_REQUIRED");
+      if (d.mechanics.mode === "unknown") missing.push("OEM_MECHANICS_UNKNOWN");
+      return {
+        definition: d,
+        key: productIdentity(d.product),
+        compatible: reasons.length === 0,
+        reasons: [...new Set(reasons)],
+        missing: [...new Set(missing)],
+        components,
+        score:
+          components.filter((k) => k.product && k.quantity !== null).length *
+            10 -
+          missing.length,
+        powerFactor: adjusted.powerFactor,
+      };
+    })
+    .sort(
+      (a, b) =>
+        Number(b.compatible) - Number(a.compatible) ||
+        b.score - a.score ||
+        a.key.localeCompare(b.key, "en"),
+    );
+  const selected = ["auto", "manual"].includes(choice.mode)
+    ? candidates.find((c) => c.compatible)
+    : undefined;
+  return {
+    mode: choice.mode,
+    policy: "front-hardware@1",
+    selected: selected ?? null,
+    candidates,
+    manualPreserved: choice.mode === "manual",
+    status:
+      choice.mode === "none"
+        ? "none"
+        : choice.mode === "generic"
+          ? "generic"
+          : selected
+            ? "partial"
+            : "unresolved",
+  };
+}
+/** Adds validated family data into the existing Assembly and OperationV2 pipeline. */
+export function installFrontHardware(
+  front: ResolvedSectionFront,
+  object: Cabinet,
+  parts: Part[],
+  scene: Assembly,
+) {
+  const selection = selectFrontHardware(front, object, parts),
+    selected = selection.selected,
+    operations: OperationV2[] = [];
+  if (!selected)
+    return {
+      selection,
+      operations,
+      sources: [] as FrontSystemDefinition["sources"],
+      fastenings: [] as {
+        id: string;
+        partId: string;
+        product: unknown;
+        diameter: unknown;
+        length: unknown;
+      }[],
+    };
+  const d = selected.definition,
+    ctx = context(front, object, parts),
+    compiled = compileFrontSystem(d, ctx),
+    owner = front.panels[0].id.slice(0, -2) + "/hardware-system",
+    description = describeFrontAssembly(front, parts);
+  const role = (r: string) =>
+    r.startsWith("panel.")
+      ? parts.find((p) => p.id === front.panels[r.endsWith("a") ? 0 : 1]?.id)
+      : parts.find(
+          (p) =>
+            p.id ===
+            description.supports.find((s) => s.edge === r.split(".")[1])
+              ?.partId,
+        );
+  const anchor = (a: FrontSystemDefinition["geometry"][number]["anchor"]) => {
+    const part = role(a.role);
+    if (!part) return undefined;
+    const r = a.uvn.map((e) => compiled.facts.evaluate(e));
+    if (r.some((x) => x.value === undefined)) return undefined;
+    const face = faceSpace(part, a.face, [r[0].value!, r[1].value!]);
+    return {
+      part,
+      face,
+      point: add(face.entry, scale(face.inward, r[2].value!)),
+      trusted: r.every((x) => x.trusted),
+    };
+  };
+  const cup = cupDefinition(d);
+  if (cup) {
+    const intents = front.panels.map((p) => {
+      const door = parts.find((k) => k.id === p.id)!,
+        inset = Math.min(
+          BASIC_DOOR_POLICY.hingeEndInsetMm,
+          door.height * BASIC_DOOR_POLICY.shortDoorInsetFraction,
+        ),
+        count = front.definition.hingeCount;
+      return {
+        id: `front-system-${front.definition.id}-${p.id.split("/").at(-1)}`,
+        kind: "hinge" as const,
+        sectionId: "root",
+        product: {
+          manufacturer: cup.product.manufacturer,
+          sku: cup.product.sku,
+          version: cup.product.version,
+        },
+        doorId: p.id,
+        sideId: description.supports.find((s) => s.edge === p.hand)!.partId!,
+        hand: p.hand as "left" | "right",
+        mounts: Array.from({ length: count }, (_, i) => ({
+          key: "station-" + i,
+          y: p.y + inset + ((p.height - 2 * inset) * i) / (count - 1),
+        })),
+      };
+    });
+    const authored = resolveAuthored(
+      resolveCabinetV1(object),
+      { hardwareSchemaVersion: 1, cabinetId: object.id, intents },
+      [cup],
+      parts,
+    );
+    for (const item of [
+      ...authored.scene.visual,
+      ...authored.scene.colliders,
+    ]) {
+      const intent = intents.find((i) =>
+        item.ownerId.startsWith(`${object.id}/hardware/${i.id}`),
+      );
+      if (intent) {
+        const target = scene.motions.find((m) =>
+          m.partIds.includes(intent.doorId),
+        )?.id;
+        if (item.motionId) item.motionId = target;
+        if ("linkageProxy" in item && item.linkageProxy && target)
+          item.linkageProxy.motionId = target;
+      }
+    }
+    scene.plan.intents.push(...authored.scene.plan.intents);
+    scene.visual.push(...authored.scene.visual);
+    scene.colliders.push(
+      ...authored.scene.colliders.filter(
+        (c) => !parts.some((p) => p.id === c.id),
+      ),
+    );
+    scene.contacts.push(...authored.scene.contacts);
+    scene.diagnostics.push(...authored.scene.diagnostics);
+    operations.push(...authored.operations);
+  }
+  const graph: Motion[] = [];
+  for (const j of d.mechanics.joints) {
+    const a = anchor(j.pivot),
+      angle = compiled.facts.n(j.angle),
+      part = j.panel ? role("panel." + j.panel) : undefined;
+    if (!a || angle === undefined || (j.panel && !part)) continue;
+    graph.push({
+      id: owner + "/joint/" + j.id,
+      parentId: j.parent ? owner + "/joint/" + j.parent : undefined,
+      driverId: front.panels[0].id.slice(0, -2),
+      kind: j.kind === "prismatic" ? "slide" : "hinge",
+      axis: j.axis === "z" ? undefined : j.axis,
+      pivot: a.point,
+      max: angle,
+      direction: j.direction,
+      partIds: part ? [part.id] : [],
+      approximate: true,
+      ...(d.mechanics.mode !== "approximate"
+        ? { conceptual: true as const }
+        : {}),
+    });
+  }
+  // Incomplete declared graphs never partially replace a working conceptual graph.
+  if (
+    graph.length === d.mechanics.joints.length &&
+    front.panels.every((p) => graph.some((m) => m.partIds.includes(p.id))) &&
+    d.mechanics.mode !== "unknown"
+  ) {
+    const previous = scene.motions.filter((m) =>
+      m.partIds.some((id) => front.panels.some((p) => p.id === id)),
+    );
+    for (const item of [...scene.visual, ...scene.colliders]) {
+      const old = previous.find((m) => m.id === item.motionId),
+        next =
+          old &&
+          graph.find((m) => m.partIds.some((id) => old.partIds.includes(id)));
+      if (next) item.motionId = next.id;
+    }
+    scene.motions = scene.motions.filter((m) => !previous.includes(m));
+    scene.motions.push(...graph);
+    for (const p of front.panels) {
+      const m = graph.find((m) => m.partIds.includes(p.id))!;
+      for (const item of [...scene.visual, ...scene.colliders])
+        if (item.id === p.id) item.motionId = m.id;
+    }
+  }
+  const motionFor = (part: Part) =>
+    scene.motions.find((m) => m.partIds.includes(part.id))?.id;
+  for (const g of d.geometry) {
+    const a = anchor(g.anchor);
+    if (!a) continue;
+    const size = g.size.map((e) => compiled.facts.evaluate(e).value!) as Vec,
+      frame = { ...identityFrame, origin: a.point },
+      motionId = g.motion
+        ? graph.find((m) => m.id === owner + "/joint/" + g.motion)?.id
+        : motionFor(a.part),
+      id = owner + "/solid/" + g.id;
+    scene.visual.push({
+      id,
+      ownerId: owner,
+      shape:
+        g.shape === "cylinder" || g.shape === "tube" || g.shape === "cone"
+          ? "cylinder"
+          : "box",
+      size,
+      frame,
+      motionId,
+      representation: "authored-proxy",
+      authoringGeometry: { kind: g.shape, wall: g.wall },
+    });
+    if (g.control)
+      scene.colliders.push({
+        id,
+        ownerId: owner,
+        kind: "hardware",
+        size,
+        frame,
+        motionId,
+        confidence: "approximate",
+      });
+  }
+  for (const op of d.operations) {
+    const a = anchor(op.anchor);
+    if (!a) continue;
+    const source = d.sources.find((s) => s.id === op.source)!,
+      trusted = a.trusted;
+    const facts = compiled.facts,
+      technical = (ref: string) =>
+        facts.resolve(ref).trusted
+          ? facts.fact(ref)
+          : unknown("Unverified parameter: " + ref),
+      uv = op.anchor.uvn.slice(0, 2).map((e) => facts.evaluate(e).value!) as [
+        number,
+        number,
+      ];
+    const operation = operationV2Schema.parse(
+      deriveEntry(a.part, {
+        schemaVersion: 2,
+        id: owner + "/op/" + op.id,
+        hardwareId: owner,
+        partId: a.part.id,
+        templateKey: op.id,
+        kind: op.kind,
+        face: op.anchor.face,
+        uv: trusted
+          ? known(uv, source.id, "Authored physical UV", "derived")
+          : unknown("Visual-only UV"),
+        entry: unknown(),
+        direction: unknown(),
+        diameter: technical(op.diameter),
+        depth: technical(op.depth),
+        through: op.through,
+        length: unknown(),
+        width: unknown(),
+        angle: unknown(),
+        axis: "u",
+        tolerance: unknown(),
+        constraints: { edgeMargin: unknown(), remainingMaterial: unknown() },
+        fastening: op.fastener?.product
+          ? known(op.fastener.product, source.id)
+          : unknown(),
+        authority: source.kind === "workshop" ? "workshop" : "manufacturer",
+        sources: [source.id],
+      }),
+    );
+    operations.push(operation);
+    if (op.fastener && trusted) {
+      const f = op.fastener,
+        diam = facts.n(f.diameter),
+        len = facts.n(f.length),
+        head = facts.n(f.headDiameter),
+        hh = facts.n(f.headHeight),
+        stack = facts.n(f.hardwareThickness),
+        refs = [
+          f.diameter,
+          f.length,
+          f.headDiameter,
+          f.headHeight,
+          f.hardwareThickness,
+        ],
+        complete =
+          refs.every((k) => facts.resolve(k).trusted) &&
+          f.lengthConvention !== "unknown";
+      if (
+        complete &&
+        diam! > 0 &&
+        len! > 0 &&
+        head! > 0 &&
+        hh! > 0 &&
+        stack !== undefined
+      ) {
+        const effective =
+            len! - (f.lengthConvention === "including-head" ? hh! : 0),
+          base = add(a.face.entry, scale(a.face.inward, -stack)),
+          frame = axisFrame(base, a.face.inward),
+          motionId = motionFor(a.part),
+          id = owner + "/fastener/" + op.id;
+        frame.origin = add(
+          frame.origin,
+          add(scale(frame.x, -diam! / 2), scale(frame.z, -diam! / 2)),
+        );
+        scene.visual.push({
+          id,
+          ownerId: owner,
+          shape: "cylinder",
+          size: [diam!, effective, diam!],
+          frame,
+          motionId,
+          representation: "authored-proxy",
+        });
+        scene.colliders.push({
+          id,
+          ownerId: owner,
+          kind: "screw",
+          size: [diam!, effective, diam!],
+          frame,
+          motionId,
+          confidence: "approximate",
+        });
+        const headFrame = axisFrame(
+          add(base, scale(a.face.inward, -hh!)),
+          a.face.inward,
+        );
+        headFrame.origin = add(
+          headFrame.origin,
+          add(scale(headFrame.x, -head! / 2), scale(headFrame.z, -head! / 2)),
+        );
+        scene.visual.push({
+          id: id + "/head",
+          ownerId: owner,
+          shape: "cylinder",
+          size: [head!, hh!, head!],
+          frame: headFrame,
+          motionId,
+          representation: "authored-proxy",
+        });
+        if (effective - stack > a.part.thickness)
+          scene.diagnostics.push({
+            id,
+            code: "FASTENER_BREAKTHROUGH",
+            message: "Fastener penetrates opposite face",
+            severity: "error",
+          });
+      }
+    }
+  }
+  scene.productionReady = false;
+  const sources = [
+    ...d.sources,
+    ...(cup
+      ? cup.definition.sources.flatMap((s) => [
+          s,
+          {
+            ...s,
+            id: `authoring/${cup.product.manufacturer}/${cup.product.sku}/v${cup.product.version}/${s.id}`,
+          },
+        ])
+      : []),
+  ];
+  const fastenings = d.operations
+    .filter((o) => o.fastener)
+    .map((o) => ({
+      id: owner + "/fastener/" + o.id,
+      partId: role(o.anchor.role)?.id ?? "unknown",
+      product: o.fastener!.product ?? null,
+      diameter: compiled.facts.fact(o.fastener!.diameter),
+      length: compiled.facts.fact(o.fastener!.length),
+    }));
+  return { selection, operations, sources, fastenings };
+}

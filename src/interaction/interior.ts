@@ -91,9 +91,16 @@ export function updateInteriorModule(
   project: Project,
   cabinetId: string,
   moduleId: string,
-  patch: Partial<Pick<InteriorModule, "position" | "materialId" | "mounting">>,
+  patch: Partial<
+    Pick<
+      InteriorModule,
+      "position" | "materialId" | "mounting" | "frontSetback"
+    >
+  >,
 ): Command {
   const layout = structuredClone(layoutForCabinet(project, cabinetId));
+  if (patch.frontSetback !== undefined && layout.layoutVersion !== 3)
+    throw Error("Jawne cofnięcie wymaga layoutVersion3 z frontami.");
   const module = layout.modules.find((m) => m.id === moduleId);
   if (!module) throw new Error("Nie znaleziono modułu.");
   Object.assign(module, patch);

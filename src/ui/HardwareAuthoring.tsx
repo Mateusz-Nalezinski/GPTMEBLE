@@ -1,3 +1,4 @@
+import { FrontSystemLab } from "./FrontSystemLab";
 import {
   useEffect,
   useMemo,
@@ -315,6 +316,7 @@ function Authoring({ api }: { api: ProjectApi }) {
         <a href="?hardwareLab=1">{t("hw.legacy")}</a>
         <a href="./">{t("hw.return")}</a>
       </header>
+      <FrontSystemLab api={api} />
       <p className="hardware-warning" role="status">
         {t("hw.notice")}
       </p>
@@ -441,7 +443,11 @@ function Authoring({ api }: { api: ProjectApi }) {
                     <td>
                       {f.product ? productIdentity(f.product) : t("hw.none")}
                     </td>
-                    <td>{f.status === "partial" ? t("hw.proxy") : t("hw.specified")}</td>
+                    <td>
+                      {f.status === "partial"
+                        ? t("hw.proxy")
+                        : t("hw.specified")}
+                    </td>
                   </tr>
                 ))}
               </tbody>

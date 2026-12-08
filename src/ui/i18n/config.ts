@@ -1,3 +1,4 @@
+import { frontsPl, frontsEn } from "./fronts";
 import { authoringPl, authoringEn } from "./authoring";
 import { pl, en } from "./locales";
 import { copyPl, copyEn } from "./copy";
@@ -7,8 +8,8 @@ import { drawingEn } from "./drawing.en";
 
 /** The one registration point for a language and all its presentation resources. */
 export const resources = {
-  pl: { ...pl, ...copyPl, ...authoringPl },
-  en: { ...en, ...copyEn, ...authoringEn },
+  pl: { ...pl, ...copyPl, ...authoringPl, ...frontsPl },
+  en: { ...en, ...copyEn, ...authoringEn, ...frontsEn },
 };
 export type Locale = keyof typeof resources;
 export type MessageKey = keyof typeof resources.pl;

@@ -171,3 +171,26 @@ i nowy BOM, zmienione części i liczbę operacji. Zwrócona rewizja musi odpowi
 projektowi przed zastosowaniem komendy. Nowe półki/połączenia wymagają jawnych
 `policy:"cabinet-core@1"`, `catalogueVersion:"2.1.0"`; starszy basic-door@1
 zachowuje2.0.0. Zapis Drawer nie jest jeszcze publiczną funkcją.
+
+
+## FRONT COMPLETE — jawne frontVersion3 i runtime zestawu v2
+
+Nowe pola wymagają schemaVersion3/layoutVersion3/frontVersion3.
+[Quick Start](FRONT_QUICK_START.md), [pełny kontrakt](FRONT_AI_CONTRACT.md)
+i [raport](FRONT_COMPLETE_IMPLEMENTATION.md). v1/v2 i stare fronty nie migrują
+przy odczycie. set_cabinet_layout pozostaje wspólną komendą zmian, z preview,
+kontrolą rewizji i undo. api.setFrontOpening(partId|assemblyId,0..1) zmienia tylko
+stan widoku; bez rewizji, historii i zmiany formatek. HF otwiera się jako zespół;
+dwa skrzydła niezależnie. Stary set_door_angle obejmuje cały korpus i czyści
+lokalne nadpisania.
+
+resolveSectionDoors zwraca dodatkowo frontAssemblies (masa, płyty bazowe, braki,
+cztery poziomy gotowości) i frontHardware (wybór z uzasadnieniem, operacje,
+komponenty, mocowania i źródła). front-hardware@1 jest polityką częściowego
+doboru, nie kwalifikacją nośności. Ruch nowych klap jest koncepcyjny.
+
+hardwareSystem z mode manual osadza dokładną definition authoringVersion2,
+front.system@1. Tryby auto/generic/none nie zawierają definicji. Import jest
+zamknięty, walidowany i przenośny. Stare opakowanie hardwareProjectVersion1
+oraz Hardware Authoring v1 pozostają obsługiwane. Schemat:
+public/schema/hardware-front-system.v2.json. [Instrukcja generowana](hardware/authoring/FRONT_SYSTEM_AI_CONTRACT.md).

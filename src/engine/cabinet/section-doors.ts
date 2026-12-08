@@ -1,3 +1,6 @@
+import { installFrontHardware } from "./front-hardware";
+import { describeFrontAssembly } from "./front-assembly";
+import { buildFrontMotions } from "./front-motion";
 import type { Project } from "../../domain/schema";
 import { resolveCabinetLayout } from "../../domain/layout";
 import {
@@ -14,7 +17,11 @@ import { resolveInteriorMounts } from "./interior-mounts";
 import { freezeDeep } from "./model";
 import { buildSheetDrawing } from "../../hardware/technology/drawing";
 import { inspectTechnologyCollisions } from "../../hardware/technology/validate";
-import { inspectMotionRange, poseAssembly } from "../../hardware/motion";
+import {
+  inspectMotionRange,
+  poseAssembly,
+  anglesToMotionState,
+} from "../../hardware/motion";
 import { rotateY, boxBounds, type Bounds } from "../../hardware/math";
 import type { Collider } from "../../hardware/collision";
 import { valueOf } from "../../hardware/schema";
@@ -45,10 +52,15 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
       sideId?: string;
       key: string;
       unsupportedHinge?: string;
+      handlePlacement?: {
+        x: number;
+        y: number;
+        orientation: "vertical" | "horizontal";
+      };
     }
   >();
   const overrides = resolved.fronts.flatMap((f) =>
-    f.panels.map((panel) => {
+    f.panels.map((panel, index) => {
       const edge =
         panel.hand === "left" ? f.space.x : f.space.x + f.space.width;
       const sides = parts.filter(
@@ -64,19 +76,26 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
       );
       doors.set(panel.id, {
         hand: panel.hand,
-        unsupportedHinge: ["up", "down"].includes(panel.hand)
-          ? "Klapa góra/dół: brak zweryfikowanego zestawu zawiasów, podpór/podnośników i ich wierceń. Ruch jest koncepcyjny. Ręczny wybór pozostaje zapisany."
-          : f.definition.fit === "inset"
-            ? "Front wpuszczany: brak potwierdzonego zestawu K/H dla tego montażu. Nie stosujemy danych zawiasu nakładanego. Ręczny wybór pozostaje zapisany."
-            : undefined,
+        unsupportedHinge:
+          f.mechanism !== "swing"
+            ? "Klapa góra/dół: brak zweryfikowanego zestawu zawiasów, podpór/podnośników i ich wierceń. Ruch jest koncepcyjny. Ręczny wybór pozostaje zapisany."
+            : f.definition.fit === "inset"
+              ? "Front wpuszczany: brak potwierdzonego zestawu K/H dla tego montażu. Nie stosujemy danych zawiasu nakładanego. Ręczny wybór pozostaje zapisany."
+              : undefined,
         sideId: sides.length === 1 ? sides[0].id : undefined,
         key: `front-${f.definition.id}-${panel.id.split("/").at(-1)}`,
+        handlePlacement: f.definition.handlePlacement,
       });
       return {
         partId: panel.id,
-        hinges: f.definition.hinges,
+        hinges:
+          f.mechanism === "fixed" || f.definition.hardwareSystem !== undefined
+            ? { mode: "none" as const }
+            : f.definition.hinges,
         handle:
-          f.definition.opening === "edge"
+          f.definition.opening !== "handle" ||
+          f.mechanism === "fixed" ||
+          (f.mechanism === "fold-up" && index === 0)
             ? { mode: "none" as const }
             : f.definition.handle,
         hingeCount: f.definition.hingeCount,
@@ -161,8 +180,52 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
           item.stage = 1;
         }
     }
+  for (const front of resolved.fronts.filter(
+    (f) => f.definition.frontVersion === 3,
+  )) {
+    const graph = buildFrontMotions(front),
+      ids = new Set(front.panels.map((p) => p.id));
+    const old = hardwareScene.motions.filter((m) =>
+      m.partIds.some((id) => ids.has(id)),
+    );
+    hardwareScene.motions = hardwareScene.motions.filter(
+      (m) => !old.includes(m),
+    );
+    hardwareScene.motions.push(...graph);
+    for (const panel of front.panels) {
+      const motion = graph.find((m) => m.partIds.includes(panel.id));
+      const owners = hardwareScene.plan.intents.flatMap((i) =>
+        (i.kind === "handle" && i.partId === panel.id) ||
+        (i.kind === "hinge" && i.doorId === panel.id)
+          ? [`${cabinetId}/hardware/${i.id}`]
+          : [],
+      );
+      for (const item of [...hardwareScene.visual, ...hardwareScene.colliders])
+        if (
+          item.id === panel.id ||
+          owners.some(
+            (o) => item.ownerId === o || item.ownerId.startsWith(o + "/"),
+          )
+        ) {
+          item.motionId = motion?.id;
+          item.stage = 1;
+        }
+    }
+  }
+  const frontHardware = resolved.fronts
+    .filter(
+      (f) => f.definition.frontVersion === 3 && f.definition.hardwareSystem,
+    )
+    .map((f) => ({
+      frontId: f.definition.id,
+      ...installFrontHardware(f, object, parts, hardwareScene),
+    }));
   const mounting = resolveInteriorMounts(project, cabinetId, library);
-  const operations = [...base.technology.operations, ...mounting.operations];
+  const operations = [
+    ...base.technology.operations,
+    ...frontHardware.flatMap((f) => f.operations),
+    ...mounting.operations,
+  ];
   const scene = {
     ...base.technology.scene,
     colliders: [...base.technology.scene.colliders, ...mounting.controls],
@@ -238,8 +301,27 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
   const requirements = base.requirements.filter((r) =>
     ["hinges", "handle", "fastenings"].includes(r.role),
   );
+  for (const h of frontHardware)
+    if (h.selection.mode !== "none")
+      requirements.push({
+        id: `${cabinetId}/fronts/${h.frontId}/system-requirement`,
+        componentId: `${cabinetId}/fronts/${h.frontId}`,
+        role: "fastenings",
+        status: h.selection.selected ? "unknown" : "incompatible",
+        message: [
+          h.selection.status,
+          ...(h.selection.selected?.missing ??
+            h.selection.candidates.flatMap((c) => c.reasons)),
+        ].join(", "),
+      });
   const diagnostics = [
     ...base.technology.diagnostics,
+    ...hardwareScene.diagnostics.filter(
+      (d) =>
+        !base.technology.diagnostics.some(
+          (b) => b.id === d.id && b.code === d.code,
+        ),
+    ),
     ...mounting.diagnostics,
     ...process.check.diagnostics,
     ...hardwareScene.motions
@@ -284,6 +366,19 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
   const combined = {
     ...base,
     parts,
+    frontHardware,
+    frontAssemblies: resolved.fronts.map((f) =>
+      describeFrontAssembly(f, parts),
+    ),
+    billOfMaterials: {
+      ...base.billOfMaterials,
+      frontSystems: frontHardware.map((h) => ({
+        frontId: h.frontId,
+        selection: h.selection.status,
+        components: h.selection.selected?.components ?? [],
+        fastenings: h.fastenings,
+      })),
+    },
     components: base.components.filter((c) => c.kind === "door"),
     requirements,
     technology: {
@@ -305,9 +400,14 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
     external,
     crossConflicts,
     proximity,
-    policy: extended.length ? "section-fronts@2" : layout.frontPolicy,
+    policy: resolved.fronts.some((f) => f.definition.frontVersion === 3)
+      ? "front-assembly@1"
+      : extended.length
+        ? "section-fronts@2"
+        : layout.frontPolicy,
     sources: [
       ...mounting.sources,
+      ...frontHardware.flatMap((h) => h.sources),
       ...(extended.length
         ? [
             {
@@ -374,6 +474,7 @@ export function resolveProjectSectionDoors(project: Project) {
 export function inspectSectionDoorMotion(
   result: SectionDoorResult,
   doorId: string,
+  angles: Record<string, number> = {},
 ) {
   const motion = result.technology.scene.motions.find((m) =>
     m.partIds.includes(doorId),
@@ -386,5 +487,11 @@ export function inspectSectionDoorMotion(
     result.technology.scene,
     motion.id,
     result.external,
+    24,
+    anglesToMotionState(
+      result.technology.scene.motions,
+      angles,
+      result.cabinetId,
+    ),
   );
 }

@@ -1,3 +1,5 @@
+import { motionTransform, anglesToMotionState } from "../hardware/motion";
+import { point } from "../hardware/math";
 import * as THREE from "three";
 import type { Project } from "../domain/schema";
 import { generateParts } from "../engine";
@@ -40,6 +42,7 @@ export function createModel(
     maxAngleDeg: number;
     axis: "x" | "y";
   }[] = [];
+  const articulated: { part: (typeof parts)[number]; mesh: THREE.Mesh }[] = [];
   const meshes: THREE.Mesh[] = [];
   const partMeshes = new Map<string, THREE.Mesh>();
   const batches = new Map<string, THREE.Mesh[]>();
@@ -68,7 +71,10 @@ export function createModel(
     );
     if (outlines && edgeGeometry)
       mesh.add(new THREE.LineSegments(edgeGeometry, edgeMaterial));
-    if (part.hinge) {
+    if (part.frontMotion) {
+      parent.add(mesh);
+      articulated.push({ part, mesh });
+    } else if (part.hinge) {
       const pivot = new THREE.Group();
       pivot.position.fromArray(part.hinge.pivot);
       mesh.position.sub(pivot.position);
@@ -91,7 +97,7 @@ export function createModel(
         batches.set(part.materialId, batch);
       }
     }
-    if (part.hinge || !useInstances) meshes.push(mesh);
+    if (part.hinge || part.frontMotion || !useInstances) meshes.push(mesh);
   }
   for (const [materialId, batch] of batches) {
     const instanced = new THREE.InstancedMesh(
@@ -126,7 +132,8 @@ export function createModel(
       if (
         useInstances ||
         hinges.length ||
-        nextParts.some((p) => p.hinge) ||
+        articulated.length ||
+        nextParts.some((p) => p.hinge || p.frontMotion) ||
         nextParts.length !== partMeshes.size ||
         next.objects.length !== objects.size ||
         next.materials.length !== materials.size ||
@@ -158,6 +165,31 @@ export function createModel(
       return true;
     },
     setAngles(angles: Record<string, number>) {
+      for (const { part, mesh } of articulated) {
+        const info = part.frontMotion!,
+          frame = motionTransform(
+            info.graph,
+            info.motionId,
+            anglesToMotionState(info.graph, angles, part.objectId),
+          );
+        mesh.position.fromArray(
+          point(
+            frame,
+            part.position.map((v, i) => v + part.size[i] / 2) as [
+              number,
+              number,
+              number,
+            ],
+          ),
+        );
+        mesh.quaternion.setFromRotationMatrix(
+          new THREE.Matrix4().makeBasis(
+            new THREE.Vector3(...frame.x),
+            new THREE.Vector3(...frame.y),
+            new THREE.Vector3(...frame.z),
+          ),
+        );
+      }
       for (const hinge of hinges)
         hinge.pivot.rotation[hinge.axis] =
           THREE.MathUtils.degToRad(

@@ -1,3 +1,8 @@
+import {
+  canonicalDefinition,
+  productIdentity,
+} from "../hardware/authoring/compiler";
+import { compileFrontSystem } from "../hardware/authoring/front-system";
 import { z } from "zod";
 import { cabinetConstraints, deriveCabinet } from "./cabinet";
 import { cabinetEquipmentSchema } from "./equipment";
@@ -210,6 +215,7 @@ function validateWithSchema(
       seen.add(item.id);
     });
   }
+  const frontDefinitions = new Map<string, string>();
   const materialIds = new Set(project.materials.map((m) => m.id));
   if (project.schemaVersion !== 1) {
     const seen = new Set<string>();
@@ -269,10 +275,38 @@ function validateWithSchema(
             "Drzwi przestrzeni wymagają doorCount równego zero; stare fronty nie są migrowane automatycznie.",
           );
         for (const front of layout.fronts)
+          if (front.hardwareSystem?.definition)
+            try {
+              const d = compileFrontSystem(
+                  front.hardwareSystem.definition,
+                ).definition,
+                key = productIdentity(d.product),
+                content = canonicalDefinition(d),
+                old = frontDefinitions.get(key);
+              if (old && old !== content)
+                add(
+                  path,
+                  "Konflikt treści definicji tej samej wersji zestawu frontu.",
+                );
+              frontDefinitions.set(key, content);
+            } catch (e) {
+              add(
+                path,
+                e instanceof Error
+                  ? e.message
+                  : "Invalid front hardware system",
+              );
+            }
+        for (const front of layout.fronts)
           if (front.materialId && !materialIds.has(front.materialId))
             add(path, "Materiał frontu nie istnieje w projekcie.");
+        for (const front of layout.fronts)
+          for (const override of Object.values(front.panelOverrides ?? {}))
+            if (override.materialId && !materialIds.has(override.materialId))
+              add(path, "Materiał członu frontu nie istnieje w projekcie.");
         partCount += layout.fronts.reduce(
-          (sum, f) => sum + (f.kind === "double" ? 2 : 1),
+          (sum, f) =>
+            sum + (f.kind === "double" || f.mechanism === "fold-up" ? 2 : 1),
           0,
         );
       }

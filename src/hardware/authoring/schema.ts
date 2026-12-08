@@ -9,7 +9,7 @@ export const AUTHORING_LIMITS = {
   definitions: 40,
 } as const;
 export const unitSchema = z.enum(["mm", "deg", "scalar", "count"]);
-export type Unit = z.infer<typeof unitSchema>;
+export type Unit = z.infer<typeof unitSchema> | "kg" | "kg/m3" | "kg-mm";
 export type Expression =
   | number
   | { ref: string }

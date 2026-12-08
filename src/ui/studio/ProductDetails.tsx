@@ -1,3 +1,4 @@
+import { frontVariants, type FrontVariant } from "./context-registry";
 import { generateParts } from "../../engine";
 import { technicalText } from "../i18n/technology";
 import { translate as ui } from "../i18n";
@@ -16,11 +17,13 @@ export function CoveragePicker({
   selection,
   onSelect,
   onAdd,
+  onAddVariant,
 }: {
   workspace?: ResolvedCabinetLayout;
   selection: InteriorSelection;
   onSelect: (s: InteriorSelection) => void;
   onAdd: (target: string | string[], kind: "single" | "double") => void;
+  onAddVariant: (target: string | string[], variant: FrontVariant) => void;
 }) {
   const { t, formatNumber } = useI18n();
   const [picked, setPicked] = useState<string[]>([]);
@@ -39,6 +42,7 @@ export function CoveragePicker({
             className="product-tile"
             disabled={!target.length}
             data-action={`door-${kind}`}
+            data-front-variant={kind === "single" ? "left" : "double"}
             aria-label={
               kind === "single"
                 ? ui("copy.7a1aa0e87b84")
@@ -54,6 +58,56 @@ export function CoveragePicker({
             </span>
           </button>
         ))}
+      </div>
+      <div className="product-tile-grid">
+        {frontVariants
+          .filter((v) => v !== "left" && v !== "double")
+          .map((variant) => (
+            <button
+              key={variant}
+              className="product-tile"
+              data-front-variant={variant}
+              disabled={!target.length}
+              onClick={() => onAddVariant(target, variant)}
+            >
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <rect
+                  x="12"
+                  y="8"
+                  width="40"
+                  height="48"
+                  rx="2"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+                {variant === "fold-up" ? (
+                  <>
+                    <path
+                      d="M12 32H52M24 24L32 16L40 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                  </>
+                ) : (
+                  <path
+                    d={
+                      variant === "right"
+                        ? "M52 8L12 32L52 56"
+                        : variant === "fixed"
+                          ? "M20 20L44 44M44 20L20 44"
+                          : "M24 24L32 16L40 24M32 16V46"
+                    }
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                )}
+              </svg>
+              <span>{t(`front.variant.${variant}`)}</span>
+            </button>
+          ))}
       </div>
       <label className="studio-space-picker">
         {ui("copy.e6eb63228bc2")}

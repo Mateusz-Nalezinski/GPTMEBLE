@@ -15,6 +15,11 @@ export interface Part {
   materialId: string;
   grainAxis: "width" | "height" | "none";
   edges: Edges;
+  frontMotion?: {
+    assemblyId: string;
+    motionId: string;
+    graph: import("../hardware/assembly").Motion[];
+  };
   hinge?: {
     pivot: Vector3;
     direction: 1 | -1;

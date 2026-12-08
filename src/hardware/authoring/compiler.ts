@@ -1,12 +1,12 @@
+import { resolveAuthoringFacts } from "./facts";
 import { z } from "zod";
-import { productSchema, unknown, known, type Fact } from "../schema";
+import { productSchema, known, unknown } from "../schema";
 import {
   parseDefinition,
   AuthoringError,
   reject,
   type HardwareDefinition,
   type Expression,
-  type Unit,
 } from "./schema";
 export const templateParameters = {
   "hinge.cup": {
@@ -35,140 +35,11 @@ export const templateParameters = {
 } as const;
 function compileUncached(input: unknown) {
   const definition = parseDefinition(input),
-    values = new Map<
-      string,
-      { value?: number; unit: Unit; trusted: boolean }
-    >(),
-    active = new Set<string>();
-  const sources = new Map(definition.sources.map((s) => [s.id, s]));
-  if (sources.size !== definition.sources.length)
-    reject("sources", "DUPLICATE", "unique source ids");
-  const evaluate = (
-    expr: Expression,
-    depth = 0,
-  ): { value?: number; unit: Unit; trusted: boolean } => {
-    if (depth > 16) reject("parameters", "DEPTH", "expression depth <=16");
-    if (typeof expr === "number")
-      return { value: expr, unit: "scalar", trusted: true };
-    if ("ref" in expr) return resolve(expr.ref);
-    const args = expr.args.map((a) => evaluate(a, depth + 1)),
-      [a, b] = args;
-    let unit = a.unit;
-    if (expr.op === "mul") {
-      if (args.filter((a) => a.unit !== "scalar").length > 1)
-        reject("parameters", "UNIT", "multiplication by scalars only");
-      unit = args.find((a) => a.unit !== "scalar")?.unit ?? "scalar";
-    } else if (expr.op === "div") {
-      if (args.length !== 2)
-        reject("parameters", "ARITY", "division has two operands");
-      if (b.value === 0) reject("parameters", "DIV_ZERO", "nonzero divisor");
-      if (b.unit !== "scalar" && b.unit !== a.unit)
-        reject("parameters", "UNIT", "compatible quotient");
-      unit = b.unit === a.unit ? "scalar" : a.unit;
-    } else if (args.some((x) => x.unit !== unit))
-      reject("parameters", "UNIT", "matching units");
-    let value: number | undefined;
-    if (args.every((x) => x.value !== undefined)) {
-      const ns = args.map((x) => x.value!);
-      value =
-        expr.op === "add"
-          ? ns.reduce((s, n) => s + n)
-          : expr.op === "sub"
-            ? ns.slice(1).reduce((s, n) => s - n, ns[0])
-            : expr.op === "mul"
-              ? ns.reduce((s, n) => s * n, 1)
-              : expr.op === "div"
-                ? ns[0] / ns[1]
-                : expr.op === "min"
-                  ? Math.min(...ns)
-                  : Math.max(...ns);
-      if (!Number.isFinite(value) || Math.abs(value) > 100000)
-        reject("parameters", "FINITE", "finite result <=100000");
-    }
-    return { value, unit, trusted: args.every((x) => x.trusted) };
-  };
-  const resolve = (
-    key: string,
-  ): { value?: number; unit: Unit; trusted: boolean } => {
-    if (values.has(key)) return values.get(key)!;
-    if (active.has(key))
-      reject("parameters." + key, "CYCLE", "acyclic parameter references");
-    if (!Object.hasOwn(definition.parameters, key))
-      reject("parameters." + key, "REF", "existing parameter");
-    active.add(key);
-    const f = definition.parameters[key];
-    let result: { value?: number; unit: Unit; trusted: boolean } = {
-      value: undefined,
-      unit:
-        f.unit ??
-        (templateParameters[definition.template.id] as Record<string, Unit>)[
-          key
-        ] ??
-        "mm",
-      trusted: false,
-    };
-    if (f.status !== "unknown" && f.status !== "conflict") {
-      if (!sources.has(f.source))
-        reject("parameters." + key + ".source", "SOURCE", "existing source");
-      const kind = sources.get(f.source)!.kind;
-      if (
-        f.status === "documented" &&
-        !["technical-sheet", "catalog", "product-page"].includes(kind)
-      )
-        reject(
-          "parameters." + key,
-          "AUTHORITY",
-          "manufacturer source for documented fact",
-        );
-      if (f.status === "measured" && kind !== "measurement")
-        reject("parameters." + key, "AUTHORITY", "measurement evidence");
-      if (f.status === "workshop" && kind !== "workshop")
-        reject("parameters." + key, "AUTHORITY", "workshop evidence");
-      const v =
-        f.status === "derived"
-          ? evaluate(f.expr)
-          : { value: f.value, unit: f.unit, trusted: f.status !== "visual" };
-      if (v.unit !== f.unit)
-        reject(
-          "parameters." + key,
-          "UNIT",
-          "expression unit equals declared unit",
-        );
-      result = { ...v, trusted: v.trusted && kind !== "design" };
-    } else if (
-      f.status === "conflict" &&
-      f.sources.some((s) => !sources.has(s))
-    )
-      reject("parameters." + key, "SOURCE", "existing conflict sources");
-    values.set(key, result);
-    active.delete(key);
-    return result;
-  };
-  Object.keys(definition.parameters).forEach(resolve);
-  const n = (key: string) =>
-    Object.hasOwn(definition.parameters, key) ? resolve(key).value : undefined;
-  const fact = (key: string): Fact<number> => {
-    if (!Object.hasOwn(definition.parameters, key))
-      return unknown("Not supplied: " + key);
-    const f = definition.parameters[key],
-      r = resolve(key);
-    if (r.value === undefined)
-      return unknown("reason" in f ? f.reason : "Unknown dependency");
-    return known(
-      r.value,
-      "source" in f ? f.source : definition.sources[0].id,
-      f.status,
-      !r.trusted
-        ? "approximate"
-        : f.status === "derived"
-          ? "derived"
-          : f.status === "measured"
-            ? "measured"
-            : f.status === "workshop"
-              ? "derived"
-              : "documented",
+    { values, evaluate, resolve, n, fact } = resolveAuthoringFacts(
+      definition.parameters,
+      definition.sources,
+      templateParameters[definition.template.id],
     );
-  };
   for (const [key, unit] of Object.entries(
     templateParameters[definition.template.id],
   ))
@@ -353,7 +224,7 @@ function compileUncached(input: unknown) {
 }
 export type CompiledHardware = ReturnType<typeof compileUncached>;
 /** Canonical full content is the collision-free identity. Hash is display-only, never an overwrite key. */
-export function canonicalDefinition(d: HardwareDefinition) {
+export function canonicalDefinition(d: unknown) {
   return JSON.stringify(sort(d));
 }
 function sort(v: unknown): unknown {

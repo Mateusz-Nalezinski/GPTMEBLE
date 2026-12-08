@@ -1,5 +1,16 @@
 # Instrukcje dla Codexa
 
+## FRONT COMPLETE (2026-12-08)
+
+Aktualne zlecenie rozszerza zakres frontów zgodnie z docs/FRONT_COMPLETE_PLAN.md
+i docs/FRONT_COMPLETE_IMPLEMENTATION.md. FrontVersion3 jest jawnym rozszerzeniem
+layout3; starsze fronty i v1/v2 zachowują semantykę. Jeden Cabinet i wspólne
+motionFrame/poseAssembly. HF-type ma dwie rzeczywiste formatki i ruchomą oś
+środkową, nie dwa fronty wokół stałej osi. Nie nazywaj koncepcji kinematyką OEM.
+Pracuj P0 potem P1; bez szuflad, auto merge/deploy. Realne próby ChatGPT i laika
+raportuj oddzielnie od fixture/Playwright. Nie zgaduj mas, osi i mocowań.
+
+
 ## Podparcie obrysu frontu (2026-12-08)
 
 Zgłoszenie użytkownika: półki/przegrody otaczające front mają dochodzić do czoła

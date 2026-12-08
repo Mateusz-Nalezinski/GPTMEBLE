@@ -7,7 +7,8 @@ import {
   identityFrame,
   point,
   boxBounds,
-  cross, length,
+  cross,
+  length,
   type Frame,
   type Bounds,
 } from "./math";
@@ -31,7 +32,19 @@ export function motionFrame(m: Motion, progress: number, stage = 1): Frame {
   )
     throw new Error("Postęp ruchu musi należeć do 0..1.");
   if (m.kind === "slide")
-    return { ...identityFrame, origin: [0, 0, m.max * progress * stage] };
+    return {
+      ...identityFrame,
+      origin: [0, 0, m.direction * m.max * progress * stage],
+    };
+  if (m.trajectory?.kind === "parallel")
+    return {
+      ...identityFrame,
+      origin: [
+        0,
+        m.trajectory.rise * progress,
+        m.trajectory.reach * Math.sin(Math.PI * progress),
+      ],
+    };
   const angle = m.max * progress;
   const a = (-m.direction * angle * Math.PI) / 180;
   const rotation: Frame =
@@ -46,12 +59,58 @@ export function motionFrame(m: Motion, progress: number, stage = 1): Frame {
   const translation: Vec = [
     0,
     0,
-    m.conceptual ? 0 : 3 * Math.sin((angle * Math.PI) / 180),
+    (m.conceptual ? 0 : 3 * Math.sin((angle * Math.PI) / 180)) +
+      (m.trajectory?.reach ?? 0) * Math.sin((Math.PI * progress) / 2),
   ];
+  translation[1] = (m.trajectory?.rise ?? 0) * progress;
   return {
     ...rotation,
     origin: add(add(m.pivot, translation), scale(point(rotation, m.pivot), -1)),
   };
+}
+/** Shared graph transform for boards, hardware, inspection and export. */
+export function motionTransform(
+  motions: Motion[],
+  id: string,
+  state: MotionState,
+  stage = 1,
+  active = new Set<string>(),
+): Frame {
+  const m = motions.find((m) => m.id === id);
+  if (!m || active.has(id) || active.size >= 24)
+    throw Error("Nieprawidłowy graf ruchu.");
+  active.add(id);
+  const own = motionFrame(
+    m,
+    state[m.id] ?? (m.driverId ? state[m.driverId] : undefined) ?? 0,
+    stage,
+  );
+  const result = m.parentId
+    ? compose(motionTransform(motions, m.parentId, state, 1, active), own)
+    : own;
+  active.delete(id);
+  return result;
+}
+export function anglesToMotionState(
+  motions: Motion[],
+  angles: Record<string, number>,
+  cabinetId: string,
+): MotionState {
+  return Object.fromEntries(
+    motions.map((m) => [
+      m.id,
+      Math.min(
+        1,
+        Math.max(
+          0,
+          (angles[m.driverId ?? m.partIds[0]] ??
+            angles[m.partIds[0]] ??
+            angles[cabinetId] ??
+            0) / (m.driverId ? 90 : m.max),
+        ),
+      ),
+    ]),
+  );
 }
 function posedFrame(
   assembly: Assembly,
@@ -66,7 +125,10 @@ function posedFrame(
   return compose(
     assembly.world,
     motion
-      ? compose(motionFrame(motion, state[motion.id] ?? 0, stage), frame)
+      ? compose(
+          motionTransform(assembly.motions, motion.id, state, stage),
+          frame,
+        )
       : frame,
   );
 }
@@ -108,15 +170,40 @@ export function poseAssembly(
   });
   return {
     visual: assembly.visual.map((v) => {
-      if(v.linkageProxy){
-        const l=v.linkageProxy,m=assembly.motions.find(m=>m.id===l.motionId)!;
-        const end=point(motionFrame(m,state[m.id]??0),l.moving),delta=add(end,scale(l.fixed,-1)),distance=length(delta);
-        if(distance<1e-8)throw new Error("Degenerate conceptual link");
-        const y=scale(delta,1/distance),z0=cross([0,1,0],y),z=length(z0)<1e-8?[0,0,1] as Vec:scale(z0,1/length(z0)),x=cross(y,z);
-        const frame={origin:add(l.fixed,add(scale(x,-v.size[0]/2),scale(z,-v.size[2]/2))),x,y,z};
-        return {...v,size:[v.size[0],distance,v.size[2]] as Vec,frame:compose(assembly.world,frame)};
+      if (v.linkageProxy) {
+        const l = v.linkageProxy,
+          m = assembly.motions.find((m) => m.id === l.motionId)!;
+        const end = point(
+            motionTransform(assembly.motions, m.id, state),
+            l.moving,
+          ),
+          delta = add(end, scale(l.fixed, -1)),
+          distance = length(delta);
+        if (distance < 1e-8) throw new Error("Degenerate conceptual link");
+        const y = scale(delta, 1 / distance),
+          z0 = cross([0, 1, 0], y),
+          z =
+            length(z0) < 1e-8 ? ([0, 0, 1] as Vec) : scale(z0, 1 / length(z0)),
+          x = cross(y, z);
+        const frame = {
+          origin: add(
+            l.fixed,
+            add(scale(x, -v.size[0] / 2), scale(z, -v.size[2] / 2)),
+          ),
+          x,
+          y,
+          z,
+        };
+        return {
+          ...v,
+          size: [v.size[0], distance, v.size[2]] as Vec,
+          frame: compose(assembly.world, frame),
+        };
       }
-      return {...v,frame:posedFrame(assembly,v.frame,v.motionId,v.stage,state)};
+      return {
+        ...v,
+        frame: posedFrame(assembly, v.frame, v.motionId, v.stage, state),
+      };
     }),
     colliders,
     contacts,
@@ -137,19 +224,74 @@ export function inspectMotionRange(
   motionId: string,
   external: Collider[] = [],
   steps = 24,
+  baseState: MotionState = {},
 ) {
   const motion = assembly.motions.find((m) => m.id === motionId);
   if (!motion || !Number.isInteger(steps) || steps < 2 || steps > 360)
     throw new Error("Nieprawidłowy ruch lub liczba próbek (2..360).");
-  const samples = Array.from({ length: steps + 1 }, (_, i) => {
-    const pose = poseAssembly(assembly, { [motionId]: i / steps }, external);
+  const sample = (progress: number) => {
+    const pose = poseAssembly(
+      assembly,
+      {
+        ...baseState,
+        ...Object.fromEntries(
+          assembly.motions
+            .filter(
+              (m) =>
+                m.id === motionId ||
+                (motion.driverId && m.driverId === motion.driverId),
+            )
+            .map((m) => [m.id, progress]),
+        ),
+      },
+      external,
+    );
     return {
-      progress: i / steps,
+      progress: progress,
       collisions: pose.collision.collisions,
       colliders: pose.colliders,
     };
-  });
-  const moving = assembly.colliders.filter((c) => c.motionId === motionId),
+  };
+  const samples = Array.from({ length: steps + 1 }, (_, i) =>
+    sample(i / steps),
+  );
+  // New explicit graph only: refine intervals where the sampled collision set changes.
+  // This remains sampling, not proof of clearance between sample points.
+  if (motion.driverId) {
+    const signature = (s: ReturnType<typeof sample>) =>
+      s.collisions
+        .filter((c) => c.status !== "intended")
+        .map((c) => c.a + ":" + c.b + ":" + c.status)
+        .sort()
+        .join("|");
+    const refine = (
+      a: ReturnType<typeof sample>,
+      b: ReturnType<typeof sample>,
+      depth: number,
+    ) => {
+      if (depth === 0 || signature(a) === signature(b)) return;
+      const mid = sample((a.progress + b.progress) / 2);
+      samples.push(mid);
+      refine(a, mid, depth - 1);
+      refine(mid, b, depth - 1);
+    };
+    const base = [...samples];
+    for (let i = 1; i < base.length; i++) refine(base[i - 1], base[i], 2);
+    samples.sort((a, b) => a.progress - b.progress);
+  }
+  const affected = new Set(
+    assembly.motions
+      .filter(
+        (m) =>
+          m.id === motionId ||
+          (m.driverId === motion.driverId && motion.driverId !== undefined) ||
+          m.parentId === motionId,
+      )
+      .map((m) => m.id),
+  );
+  const moving = assembly.colliders.filter(
+      (c) => c.motionId && affected.has(c.motionId),
+    ),
     swept: {
       id: string;
       bounds: Bounds;
@@ -157,9 +299,9 @@ export function inspectMotionRange(
       candidates: string[];
     }[] = [];
   const fixed = [
-    ...assembly.colliders
-      .filter((c) => c.motionId !== motionId)
-      .map((c) => ({ ...c, frame: compose(assembly.world, c.frame) })),
+    ...poseAssembly(assembly, baseState).colliders.filter(
+      (c) => !c.motionId || !affected.has(c.motionId),
+    ),
     ...external,
   ];
   for (const c of moving) {
@@ -169,21 +311,49 @@ export function inspectMotionRange(
         return boxBounds(posed.frame, posed.size);
       }),
     );
-    // Any point moves no farther than r*dTheta between consecutive samples.
-    // Add translation derivative (<=3 mm/radian) for the surrogate hinge.
+    // A chain bound sums angular speed and translation speed of every ancestor.
+    // Absolute radii deliberately overestimate, including displaced child pivots.
+    const chain: Motion[] = [];
+    let node: Motion | undefined = assembly.motions.find(
+      (m) => m.id === c.motionId,
+    );
+    while (node) {
+      if (chain.includes(node) || chain.length >= 24)
+        throw Error("Invalid motion graph");
+      chain.push(node);
+      node = node.parentId
+        ? assembly.motions.find((m) => m.id === node!.parentId)
+        : undefined;
+    }
     const local = boxBounds(c.frame, c.size),
-      r = Math.hypot(
-        ...local.max.map((v, i) =>
-          Math.max(
-            Math.abs(v - motion.pivot[i]),
-            Math.abs(local.min[i] - motion.pivot[i]),
+      radius =
+        Math.hypot(
+          ...local.max.map((v, i) =>
+            Math.max(Math.abs(v), Math.abs(local.min[i])),
           ),
-        ),
-      );
+        ) +
+        chain.reduce(
+          (s, m) =>
+            s +
+            Math.hypot(...m.pivot) +
+            (m.trajectory?.rise ?? 0) +
+            (m.trajectory?.reach ?? 0) +
+            3,
+          0,
+        );
     const pad =
-      motion.kind === "hinge"
-        ? (r + 3) * ((motion.max * Math.PI) / 180 / steps)
-        : 0;
+      chain.reduce(
+        (sum, m) =>
+          sum +
+          (m.kind === "slide"
+            ? m.max
+            : ((radius + Math.hypot(...m.pivot) + 3) * m.max * Math.PI) / 180) +
+          (m.trajectory
+            ? Math.abs(m.trajectory.rise) +
+              Math.PI * Math.abs(m.trajectory.reach)
+            : 0),
+        0,
+      ) / steps;
     const envelope = {
       min: bounds.min.map((v) => v - pad) as Vec,
       max: bounds.max.map((v) => v + pad) as Vec,

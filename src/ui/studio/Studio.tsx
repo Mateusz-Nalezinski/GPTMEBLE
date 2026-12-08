@@ -49,6 +49,7 @@ import { I18nProvider, useI18n, localeDefinitions } from "../i18n";
 import { resolveCabinetLayout } from "../../domain/layout";
 import {
   addSectionDoors,
+  addFrontAssembly,
   updateSectionDoors,
   removeSectionDoors,
 } from "../../interaction/section-doors";
@@ -243,17 +244,20 @@ function StudioContent({
     setPreview(null);
     setFitVersion((n) => n + 1);
   };
-  const run = (command: unknown) => {
+  const run = (command: unknown, expectedRevision?: number) => {
     setPreview(null);
-    const result = api.execute(command);
+    const result = api.execute(
+      command,
+      expectedRevision === undefined ? undefined : { expectedRevision },
+    );
     setRawDiagnostics(result.ok ? [] : result.errors);
     setMessage(errorText(result));
     return result.ok;
   };
   const runRef = useRef(run);
-  const runInterior = (build: () => Command) => {
+  const runInterior = (build: () => Command, expectedRevision?: number) => {
     try {
-      return run(build());
+      return run(build(), expectedRevision);
     } catch (e) {
       setMessage(e instanceof Error ? e.message : t.invalid);
       return false;
@@ -534,6 +538,8 @@ function StudioContent({
         }
       }
     }
+    if (selectedFront?.mechanism === "fixed")
+      blockedActions.toggle = tr("front.fixedNote");
     return blockedActions;
   }, [
     api,
@@ -541,6 +547,8 @@ function StudioContent({
     opened,
     selectedModuleId,
     selectedSpaceId,
+    selectedFront?.mechanism,
+    tr,
     unavailable,
     locale,
   ]);
@@ -599,6 +607,21 @@ function StudioContent({
     }
     if (id === "remove") {
       removeModule();
+      return;
+    }
+    if (
+      id === "toggle" &&
+      opened &&
+      selectedFront?.definition.frontVersion === 3
+    ) {
+      const key = `${opened}/fronts/${selectedFront.definition.id}`,
+        value =
+          snapshot.doorAngles[key] ??
+          snapshot.doorAngles[selectedFront.panels[0].id] ??
+          snapshot.doorAngles[opened] ??
+          0;
+      const result = api.setFrontOpening(key, value > 0 ? 0 : 1);
+      if (!result.ok) setMessage(result.errors.map((e) => e.message).join(" "));
       return;
     }
     if (id === "toggle" && opened) {
@@ -834,6 +857,23 @@ function StudioContent({
                   <CoveragePicker
                     workspace={workspace}
                     onAdd={addFront}
+                    onAddVariant={(target, variant) => {
+                      if (!opened) return;
+                      try {
+                        const a = addFrontAssembly(
+                          api.getSnapshot().project,
+                          opened,
+                          target,
+                          variant,
+                        );
+                        if (run(a.command)) {
+                          setFrontLayer(true);
+                          chooseInterior({ kind: "front", id: a.frontId });
+                        }
+                      } catch (e) {
+                        setMessage(String(e));
+                      }
+                    }}
                     selection={interiorSelection}
                     onSelect={chooseInterior}
                   />
@@ -911,21 +951,59 @@ function StudioContent({
                               project={active}
                               cabinetId={opened}
                               front={selectedFront}
-                              angle={snapshot.doorAngles[opened] ?? 0}
-                              onAngle={(angle) =>
-                                run({
-                                  op: "set_door_angle",
-                                  payload: { id: opened, angle },
-                                })
+                              angles={snapshot.doorAngles}
+                              onPanelOpening={(id, progress) => {
+                                const result = api.setFrontOpening(
+                                  id,
+                                  progress,
+                                );
+                                if (!result.ok)
+                                  setMessage(
+                                    result.errors
+                                      .map((e) => e.message)
+                                      .join(" "),
+                                  );
+                              }}
+                              angle={
+                                snapshot.doorAngles[
+                                  `${opened}/fronts/${selectedFront.definition.id}`
+                                ] ??
+                                snapshot.doorAngles[
+                                  selectedFront.panels[0].id
+                                ] ??
+                                snapshot.doorAngles[opened] ??
+                                0
                               }
+                              onAngle={(angle) => {
+                                if (
+                                  selectedFront.definition.frontVersion === 3
+                                ) {
+                                  const result = api.setFrontOpening(
+                                    `${opened}/fronts/${selectedFront.definition.id}`,
+                                    angle / 90,
+                                  );
+                                  if (!result.ok)
+                                    setMessage(
+                                      result.errors
+                                        .map((e) => e.message)
+                                        .join(" "),
+                                    );
+                                } else
+                                  run({
+                                    op: "set_door_angle",
+                                    payload: { id: opened, angle },
+                                  });
+                              }}
                               onUpdate={(patch) =>
-                                runInterior(() =>
-                                  updateSectionDoors(
-                                    api.getSnapshot().project,
-                                    opened,
-                                    selectedFront.definition.id,
-                                    patch,
-                                  ),
+                                runInterior(
+                                  () =>
+                                    updateSectionDoors(
+                                      api.getSnapshot().project,
+                                      opened,
+                                      selectedFront.definition.id,
+                                      patch,
+                                    ),
+                                  snapshot.revision,
                                 )
                               }
                               onRemove={() =>

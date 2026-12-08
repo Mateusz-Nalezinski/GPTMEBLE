@@ -1,4 +1,5 @@
-import {generateAuthoringArtifacts} from "./authoring-artifacts";
+import { generateFrontArtifacts } from "./front-artifacts";
+import { generateAuthoringArtifacts } from "./authoring-artifacts";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { getProjectSchema, presetSchema } from "../src/domain/schema";
 import { z } from "zod";
@@ -87,3 +88,5 @@ writeFileSync(
 );
 
 generateAuthoringArtifacts();
+
+generateFrontArtifacts();

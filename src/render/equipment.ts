@@ -3,7 +3,7 @@ import type { createModel } from "./model";
 import type { Assembly } from "../hardware/assembly";
 import type { Part } from "../engine";
 import { hardwareGeometryPool } from "./hardware-geometry";
-import { poseAssembly } from "../hardware/motion";
+import { poseAssembly, anglesToMotionState } from "../hardware/motion";
 import { identityFrame, point, type Frame } from "../hardware/math";
 import type { Vec } from "../hardware/schema";
 
@@ -89,12 +89,7 @@ export function createEquipmentLayer(
         const scene = result.technology.scene;
         const posed = poseAssembly(
           { ...scene, world: identityFrame },
-          Object.fromEntries(
-            scene.motions.map((m) => [
-              m.id,
-              Math.min(1, Math.max(0, (angles[result.cabinetId] ?? 0) / m.max)),
-            ]),
-          ),
+          anglesToMotionState(scene.motions, angles, result.cabinetId),
         );
         for (const { part, mesh } of fronts) {
           const c = posed.colliders.find((c) => c.id === part.id)!;

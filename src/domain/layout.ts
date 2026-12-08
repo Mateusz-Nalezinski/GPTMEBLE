@@ -55,13 +55,20 @@ const layoutV3Schema = layoutV2Schema.extend({
   layoutVersion: z.literal(3),
   frontPolicy: z.literal("section-doors@1").default("section-doors@1"),
   fronts: z.array(sectionFrontSchema).max(25).default([]),
+  modules: z
+    .array(
+      layoutV2Schema.shape.modules.element.extend({
+        frontSetback: z.number().finite().min(0).max(20000).optional(),
+      }),
+    )
+    .max(100),
 });
 export const cabinetLayoutSchema = z.discriminatedUnion("layoutVersion", [
   layoutV1Schema,
   layoutV2Schema,
   layoutV3Schema,
 ]);
-export type InteriorModule = z.infer<typeof layoutV2Schema>["modules"][number];
+export type InteriorModule = z.infer<typeof layoutV3Schema>["modules"][number];
 export type CabinetLayout = z.infer<typeof cabinetLayoutSchema>;
 export interface InteriorSpace {
   id: string;
@@ -214,7 +221,11 @@ export function resolveCabinetLayout(
   const depth =
     metrics.bodyDepth -
     (layout.layoutVersion === 3 && layout.fronts.some((f) => f.fit === "inset")
-      ? t
+      ? Math.max(
+          ...fronts
+            .filter((f) => f.definition.fit === "inset")
+            .flatMap((f) => f.panels.map((p) => p.thickness)),
+        )
       : 0);
   if (depth <= 0)
     throw Error("Brak głębokości wnętrza za frontem wpuszczanym.");
@@ -229,26 +240,77 @@ export function resolveCabinetLayout(
     const behindInset = fronts.filter(
       (f) =>
         f.definition.fit === "inset" &&
-        overlap(module.x, module.width, f.bounds.x, f.bounds.width) &&
-        overlap(module.y, module.height, f.bounds.y, f.bounds.height),
+        f.panels.some(
+          (p) =>
+            overlap(module.x, module.width, p.x, p.width) &&
+            overlap(module.y, module.height, p.y, p.height),
+        ),
     );
     const supportsFront = fronts.some((f) => {
       const gap = f.definition.fit === "inset" ? f.definition.gap : 0,
         b = f.bounds;
       return (
         (overlap(module.y, module.height, b.y, b.height) &&
-          (contains(module.x, module.width, b.x - gap) ||
-            contains(module.x, module.width, b.x + b.width + gap))) ||
+          (contains(
+            module.x,
+            module.width,
+            b.x -
+              (f.definition.fit === "inset"
+                ? (f.definition.gaps?.left ?? gap)
+                : 0),
+          ) ||
+            contains(
+              module.x,
+              module.width,
+              b.x +
+                b.width +
+                (f.definition.fit === "inset"
+                  ? (f.definition.gaps?.right ?? gap)
+                  : 0),
+            ))) ||
         (overlap(module.x, module.width, b.x, b.width) &&
-          (contains(module.y, module.height, b.y - gap) ||
-            contains(module.y, module.height, b.y + b.height + gap)))
+          (contains(
+            module.y,
+            module.height,
+            b.y -
+              (f.definition.fit === "inset"
+                ? (f.definition.gaps?.bottom ?? gap)
+                : 0),
+          ) ||
+            contains(
+              module.y,
+              module.height,
+              b.y +
+                b.height +
+                (f.definition.fit === "inset"
+                  ? (f.definition.gaps?.top ?? gap)
+                  : 0),
+            )))
       );
     });
     module.depth = behindInset.length
-      ? Math.min(...behindInset.map((f) => f.panels[0].z)) - p.backThickness
+      ? Math.min(
+          ...behindInset.flatMap((f) =>
+            f.panels
+              .filter(
+                (p) =>
+                  overlap(module.x, module.width, p.x, p.width) &&
+                  overlap(module.y, module.height, p.y, p.height),
+              )
+              .map((p) => p.z),
+          ),
+        ) - p.backThickness
       : supportsFront
         ? metrics.bodyDepth
         : depth;
+    if (module.definition.frontSetback !== undefined) {
+      module.depth = Math.min(
+        module.depth,
+        metrics.bodyDepth - module.definition.frontSetback,
+      );
+      if (module.depth <= 0)
+        throw Error("Cofnięcie płyty nie pozostawia dodatniej głębokości.");
+    }
   }
   return {
     layout,
@@ -269,6 +331,26 @@ export function cabinetLayoutParams(
 ): CabinetParams {
   return layout.layoutVersion === 3 &&
     layout.fronts.some((f) => f.fit !== "inset")
-    ? { ...p, doorCount: 1 }
+    ? {
+        ...p,
+        depth:
+          p.depth +
+          p.thickness -
+          Math.max(
+            ...layout.fronts
+              .filter((f) => f.fit !== "inset")
+              .flatMap((f) => [
+                f.panelOverrides?.a?.thickness ?? f.thickness ?? p.thickness,
+                ...(f.kind === "double" || f.mechanism === "fold-up"
+                  ? [
+                      f.panelOverrides?.b?.thickness ??
+                        f.thickness ??
+                        p.thickness,
+                    ]
+                  : []),
+              ]),
+          ),
+        doorCount: 1,
+      }
     : p;
 }

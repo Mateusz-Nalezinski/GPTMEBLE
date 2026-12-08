@@ -1,3 +1,4 @@
+import { frontSystemChoiceSchema } from "../hardware/authoring/front-system-schema";
 import { z } from "zod";
 import type { CabinetParams } from "./schema";
 import type { InteriorSpace } from "./layout";
@@ -13,12 +14,92 @@ export const sectionFrontSchema = z.strictObject({
     .string()
     .regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/)
     .optional(),
-  opening: z.enum(["handle", "edge"]).default("handle"),
+  opening: z.enum(["handle", "edge", "push"]).default("handle"),
   hinges: equipmentChoiceSchema.default({ mode: "auto" }),
   handle: equipmentChoiceSchema.default({ mode: "auto" }),
   hingeCount: z.number().int().min(2).max(6).default(2),
   /** Explicit opt-in; absent fields preserve section-doors@1 geometry. */
-  frontVersion: z.literal(2).optional(),
+  frontVersion: z.union([z.literal(2), z.literal(3)]).optional(),
+  mechanism: z
+    .enum([
+      "swing",
+      "lift-up",
+      "drop-down",
+      "fold-up",
+      "up-over",
+      "parallel-up",
+      "fixed",
+    ])
+    .optional(),
+  hardwareSystem: frontSystemChoiceSchema.optional(),
+  thickness: z.number().finite().positive().max(100).optional(),
+  gaps: z
+    .strictObject({
+      left: z.number().min(0).max(20),
+      right: z.number().min(0).max(20),
+      top: z.number().min(0).max(20),
+      bottom: z.number().min(0).max(20),
+      between: z.number().min(0).max(20),
+    })
+    .partial()
+    .optional(),
+  division: z.number().finite().min(0.1).max(0.9).optional(),
+  panelOverrides: z
+    .strictObject({
+      a: z
+        .strictObject({
+          thickness: z.number().positive().max(100).optional(),
+          materialId: z.string().min(1).max(80).optional(),
+          densityKgM3: z.number().positive().max(3000).optional(),
+          grainAxis: z.enum(["width", "height", "none"]).optional(),
+          edges: z
+            .strictObject({
+              top: z.string().max(80),
+              bottom: z.string().max(80),
+              left: z.string().max(80),
+              right: z.string().max(80),
+            })
+            .optional(),
+        })
+        .optional(),
+      b: z
+        .strictObject({
+          thickness: z.number().positive().max(100).optional(),
+          materialId: z.string().min(1).max(80).optional(),
+          densityKgM3: z.number().positive().max(3000).optional(),
+          grainAxis: z.enum(["width", "height", "none"]).optional(),
+          edges: z
+            .strictObject({
+              top: z.string().max(80),
+              bottom: z.string().max(80),
+              left: z.string().max(80),
+              right: z.string().max(80),
+            })
+            .optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  massKg: z.number().finite().positive().max(1000).optional(),
+  densityKgM3: z.number().finite().positive().max(3000).optional(),
+  accessoryMassKg: z.number().finite().min(0).max(100).optional(),
+  handleMassKg: z.number().finite().min(0).max(100).optional(),
+  handlePlacement: z
+    .strictObject({
+      x: z.number().finite().min(0).max(20000),
+      y: z.number().finite().min(0).max(20000),
+      orientation: z.enum(["horizontal", "vertical"]),
+    })
+    .optional(),
+  overhang: z
+    .strictObject({
+      left: z.number().min(0).max(500),
+      right: z.number().min(0).max(500),
+      top: z.number().min(0).max(500),
+      bottom: z.number().min(0).max(500),
+    })
+    .partial()
+    .optional(),
   covers: z
     .array(z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,85}$/))
     .min(1)
@@ -40,6 +121,7 @@ export interface ResolvedSectionFront {
   space: InteriorSpace;
   bounds: { x: number; y: number; width: number; height: number };
   automaticBounds: { x: number; y: number; width: number; height: number };
+  mechanism: NonNullable<SectionFront["mechanism"]>;
   panels: {
     id: string;
     hand: "left" | "right" | "up" | "down";
@@ -49,6 +131,7 @@ export interface ResolvedSectionFront {
     width: number;
     height: number;
     materialId: string;
+    thickness: number;
   }[];
 }
 
@@ -69,13 +152,58 @@ export function resolveSectionFronts(
     if (seen.has(definition.id)) throw Error("Powtórzony identyfikator drzwi.");
     seen.add(definition.id);
     if (
-      definition.frontVersion !== 2 &&
+      ![2, 3].includes(definition.frontVersion ?? 0) &&
       (definition.covers ||
         definition.size ||
         definition.fit ||
         ["up", "down"].includes(definition.hand))
     )
       throw Error("Nowe ustawienia frontu wymagają jawnego frontVersion:2.");
+    if (
+      definition.frontVersion !== 3 &&
+      [
+        definition.hardwareSystem,
+        definition.mechanism,
+        definition.thickness,
+        definition.gaps,
+        definition.division,
+        definition.panelOverrides,
+        definition.massKg,
+        definition.densityKgM3,
+        definition.accessoryMassKg,
+        definition.handleMassKg,
+        definition.handlePlacement,
+        definition.overhang,
+      ].some((v) => v !== undefined)
+    )
+      throw Error("Nowe właściwości zespołu wymagają frontVersion:3.");
+    if (
+      definition.hardwareSystem &&
+      (definition.hardwareSystem.mode === "manual") !==
+        Boolean(definition.hardwareSystem.definition)
+    )
+      throw Error(
+        "Tryb manual wymaga dokładnej definicji zestawu; pozostałe tryby jej nie przechowują.",
+      );
+    if (definition.hardwareSystem && definition.hinges.mode === "manual")
+      throw Error(
+        "Wybierz jeden system okuć: dotychczasowe zawiasy manual albo zestaw frontu. Ręczny wybór nie jest zastępowany automatycznie.",
+      );
+    if (definition.opening === "push" && definition.frontVersion !== 3)
+      throw Error("Push-to-open wymaga frontVersion:3.");
+    const mechanism =
+      definition.mechanism ??
+      (definition.hand === "up"
+        ? "lift-up"
+        : definition.hand === "down"
+          ? "drop-down"
+          : "swing");
+    if (mechanism === "swing" && ["up", "down"].includes(definition.hand))
+      throw Error("Mechanizm swing wymaga otwierania w lewo lub w prawo.");
+    if (definition.kind === "double" && mechanism !== "swing")
+      throw Error(
+        "Podwójne skrzydła wymagają mechanizmu swing. Łamany front jest jednym zespołem single.",
+      );
     if (
       definition.kind === "double" &&
       ["up", "down"].includes(definition.hand)
@@ -122,24 +250,29 @@ export function resolveSectionFronts(
         );
     }
     const t = p.thickness,
-      g = definition.gap;
+      g = definition.gap,
+      gl = definition.gaps?.left ?? g,
+      gr = definition.gaps?.right ?? g,
+      gt = definition.gaps?.top ?? g,
+      gb = definition.gaps?.bottom ?? g,
+      gm = definition.gaps?.between ?? g;
     const inset = definition.fit === "inset";
     const x = inset
-      ? space.x + g
-      : space.x - (near(space.x, t) ? t - g : (t - g) / 2);
+      ? space.x + gl
+      : space.x - (near(space.x, t) ? t - gl : (t - gl) / 2);
     const y = inset
-      ? space.y + g
-      : space.y - (near(space.y, t) ? t - g : (t - g) / 2);
+      ? space.y + gb
+      : space.y - (near(space.y, t) ? t - gb : (t - gb) / 2);
     const right = inset
-      ? space.x + space.width - g
+      ? space.x + space.width - gr
       : space.x +
         space.width +
-        (near(space.x + space.width, p.width - t) ? t - g : (t - g) / 2);
+        (near(space.x + space.width, p.width - t) ? t - gr : (t - gr) / 2);
     const top = inset
-      ? space.y + space.height - g
+      ? space.y + space.height - gt
       : space.y +
         space.height +
-        (near(space.y + space.height, p.height - t) ? t - g : (t - g) / 2);
+        (near(space.y + space.height, p.height - t) ? t - gt : (t - gt) / 2);
     const automaticBounds = { x, y, width: right - x, height: top - y };
     const rect = definition.size
       ? {
@@ -151,7 +284,18 @@ export function resolveSectionFronts(
       : automaticBounds;
     const limit = inset
       ? space
-      : { x: 0, y: 0, width: p.width, height: p.height };
+      : {
+          x: -(definition.overhang?.left ?? 0),
+          y: -(definition.overhang?.bottom ?? 0),
+          width:
+            p.width +
+            (definition.overhang?.left ?? 0) +
+            (definition.overhang?.right ?? 0),
+          height:
+            p.height +
+            (definition.overhang?.bottom ?? 0) +
+            (definition.overhang?.top ?? 0),
+        };
     if (
       rect.x < limit.x - 1e-6 ||
       rect.y < limit.y - 1e-6 ||
@@ -177,34 +321,65 @@ export function resolveSectionFronts(
         "Fronty nakładają się. Wybierz wolną przestrzeń lub usuń obejmujące ją drzwi.",
       );
     bounds.push(rect);
-    const count = definition.kind === "double" ? 2 : 1;
-    const width = (rect.width - (count - 1) * g) / count;
-    if (width <= 0)
-      throw Error("Za mało miejsca na podwójne drzwi i szczeliny.");
+    const count =
+      definition.kind === "double" || mechanism === "fold-up" ? 2 : 1;
+    const span =
+      (mechanism === "fold-up" ? rect.height : rect.width) - (count - 1) * gm;
+    if (span <= 0) throw Error("Za mało miejsca na podział i szczeliny.");
+    const division = definition.division ?? 0.5;
+    const sizes =
+      count === 1 ? [span] : [span * division, span * (1 - division)];
+    const folding = mechanism === "fold-up";
+    if (definition.handlePlacement) {
+      const handlePanels = folding
+        ? [1]
+        : Array.from({ length: count }, (_, i) => i);
+      if (
+        handlePanels.some(
+          (i) =>
+            definition.handlePlacement!.x > (folding ? rect.width : sizes[i]) ||
+            definition.handlePlacement!.y > (folding ? sizes[i] : rect.height),
+        )
+      )
+        throw Error("Uchwyt znajduje się poza formatką frontu.");
+    }
     return {
       definition,
       space,
       bounds: rect,
       automaticBounds,
-      panels: Array.from({ length: count }, (_, i) => ({
-        id: `${cabinetId}/fronts/${definition.id}/${i === 0 ? "a" : "b"}`,
-        hand:
-          count === 1
-            ? definition.hand === "auto"
-              ? near(space.x + space.width, p.width - t) && !near(space.x, t)
-                ? ("right" as const)
-                : ("left" as const)
-              : definition.hand
-            : i === 0
-              ? ("left" as const)
-              : ("right" as const),
-        x: rect.x + i * (width + g),
-        y: rect.y,
-        z: frontPlane - (inset ? t : 0),
-        width,
-        height: rect.height,
-        materialId: definition.materialId ?? p.frontMaterialId,
-      })),
+      mechanism,
+      panels: Array.from({ length: count }, (_, i) => {
+        const key = i === 0 ? "a" : "b",
+          overrides = definition.panelOverrides?.[key],
+          thickness = overrides?.thickness ?? definition.thickness ?? t;
+        return {
+          id: `${cabinetId}/fronts/${definition.id}/${key}`,
+          hand:
+            mechanism === "swing"
+              ? count === 2
+                ? i === 0
+                  ? "left"
+                  : "right"
+                : definition.hand === "auto"
+                  ? near(space.x + space.width, p.width - t) &&
+                    !near(space.x, t)
+                    ? "right"
+                    : "left"
+                  : definition.hand
+              : mechanism === "drop-down"
+                ? "down"
+                : "up",
+          x: rect.x + (!folding && i === 1 ? sizes[0] + gm : 0),
+          y: rect.y + (folding && i === 0 ? sizes[1] + gm : 0),
+          z: frontPlane - (inset ? thickness : 0),
+          width: folding ? rect.width : sizes[i],
+          height: folding ? sizes[i] : rect.height,
+          materialId:
+            overrides?.materialId ?? definition.materialId ?? p.frontMaterialId,
+          thickness,
+        };
+      }),
     };
   });
 }

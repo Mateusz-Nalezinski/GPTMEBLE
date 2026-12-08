@@ -1,3 +1,4 @@
+import { FrontAssemblyControls } from "./FrontAssemblyControls";
 import {
   TechnicalMessage,
   technicalText,
@@ -94,6 +95,8 @@ export function SectionDoors({
   cabinetId,
   front,
   angle,
+  angles = {},
+  onPanelOpening = () => {},
   onAngle,
   onUpdate,
   onRemove,
@@ -102,6 +105,8 @@ export function SectionDoors({
   cabinetId: string;
   front?: ResolvedSectionFront;
   angle: number;
+  angles?: Record<string, number>;
+  onPanelOpening?: (id: string, progress: number) => void;
   onAngle: (n: number) => void;
   onUpdate: (p: Partial<Omit<SectionFront, "id" | "target">>) => boolean;
   onRemove: () => void;
@@ -168,6 +173,14 @@ export function SectionDoors({
             <h1>{ui("copy.777b5f019386")}</h1>
             <p>{ui("copy.7baec9d582b9")}</p>
           </div>
+          <FrontAssemblyControls
+            front={front}
+            project={project}
+            result={result}
+            angles={angles}
+            onOpening={onPanelOpening}
+            onUpdate={onUpdate}
+          />
           <label className="studio-module-policy" data-ui-group="opening">
             {ui("copy.e905f9f322b4")}
             <select
@@ -177,7 +190,12 @@ export function SectionDoors({
                 onUpdate({
                   kind: e.target.value as SectionFront["kind"],
                   ...(e.target.value === "double"
-                    ? { hand: "auto" as const }
+                    ? {
+                        hand: "auto" as const,
+                        ...(definition.frontVersion === 3
+                          ? { mechanism: "swing" as const }
+                          : {}),
+                      }
                     : {}),
                 })
               }
@@ -288,8 +306,12 @@ export function SectionDoors({
             >
               <option value="handle">{ui("copy.2ac61976a0f8")}</option>
               <option value="edge">{ui("copy.515dff70c47b")}</option>
+              <option value="push">{ui("front.push")}</option>
             </select>
           </label>
+          {definition.opening === "push" && (
+            <p role="status">{ui("front.pushUnknown")}</p>
+          )}
           {definition.opening === "edge" && (
             <p className="studio-module-hint">{ui("copy.b4d223e91e34")}</p>
           )}
@@ -381,19 +403,34 @@ export function SectionDoors({
           </button>
         </>
       )}
-      <label className="studio-door-angle" data-ui-group="opening">
-        {ui("copy.5d04945baa55")}
-        <output>{Math.min(angle, angleLimit)}°</output>
-        <input
-          aria-label={ui("copy.c0ada8e69aed")}
-          type="range"
-          min="0"
-          max={angleLimit}
-          step="1"
-          value={Math.min(angle, angleLimit)}
-          onChange={(e) => onAngle(Number(e.target.value))}
-        />
-      </label>
+      {front?.mechanism !== "fixed" && (
+        <label className="studio-door-angle" data-ui-group="opening">
+          {ui("copy.5d04945baa55")}
+          <output>
+            {definition?.frontVersion === 3
+              ? `${Math.round((angle / 90) * 100)}%`
+              : `${Math.min(angle, angleLimit)}°`}
+          </output>
+          <input
+            aria-label={ui("copy.c0ada8e69aed")}
+            type="range"
+            min="0"
+            max={definition?.frontVersion === 3 ? 100 : angleLimit}
+            step="1"
+            value={
+              definition?.frontVersion === 3
+                ? (angle / 90) * 100
+                : Math.min(angle, angleLimit)
+            }
+            onChange={(e) =>
+              onAngle(
+                Number(e.target.value) *
+                  (definition?.frontVersion === 3 ? 0.9 : 1),
+              )
+            }
+          />
+        </label>
+      )}
       <p className="studio-module-hint">{ui("copy.213b19c0903d")}</p>
       {state?.project === project && state.error && (
         <p role="alert">{state.error}</p>
@@ -513,7 +550,7 @@ export function SectionDoors({
               onClick={() => {
                 try {
                   const ranges = front!.panels.map((p) =>
-                    inspectSectionDoorMotion(result, p.id),
+                    inspectSectionDoorMotion(result, p.id, angles),
                   );
                   const conflicts = ranges.flatMap((r) =>
                     r.samples.flatMap((s) =>

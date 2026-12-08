@@ -33,10 +33,20 @@ export interface Motion {
   approximate: true;
   axis?: "x" | "y";
   conceptual?: true;
+  /** Optional bounded hierarchy; pivots are in the closed cabinet frame. */
+  parentId?: string;
+  driverId?: string;
+  trajectory?: { kind: "parallel" | "over"; rise: number; reach: number };
 }
 export interface MountedPrimitive extends Primitive {
-  authoringGeometry?: {kind: "box"|"cylinder"|"tube"|"cone"|"L"|"U"|"polygon"; wall?:number;points?:[number,number][];holes?:{center:[number,number];radius:number}[];proxy?:boolean};
-  linkageProxy?: {fixed:Vec;moving:Vec;motionId:string};
+  authoringGeometry?: {
+    kind: "box" | "cylinder" | "tube" | "cone" | "L" | "U" | "polygon";
+    wall?: number;
+    points?: [number, number][];
+    holes?: { center: [number, number]; radius: number }[];
+    proxy?: boolean;
+  };
+  linkageProxy?: { fixed: Vec; moving: Vec; motionId: string };
   motionId?: string;
   stage?: number;
 }

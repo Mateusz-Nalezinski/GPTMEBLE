@@ -184,3 +184,9 @@ frontu po jawnym podglądzie. Projekt eksportuje dokładne definicje w wersjonow
 opakowaniu. Prowadnica jest poglądowym przykładem Lab, bez nowego modułu Drawer.
 [Instrukcja i raport P0](docs/hardware/authoring/IMPLEMENTATION_REPORT.md).
 Brak kwalifikacji produkcyjnej; nieznane długości wkrętów i mechanika są jawne.
+
+
+FRONT COMPLETE (w trakcie, **PARTIAL**): [stan i macierz funkcji](docs/FRONT_COMPLETE_IMPLEMENTATION.md),
+[Quick Start frontów dla ChatGPT](docs/FRONT_QUICK_START.md),
+[tworzenie zestawu okuć JSON](docs/hardware/authoring/FRONT_SYSTEM_AI_CONTRACT.md).
+Nowe klapy mają jawnie koncepcyjny ruch; nie jest to gotowość produkcyjna OEM.

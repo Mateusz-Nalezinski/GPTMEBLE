@@ -128,9 +128,39 @@ export class ProjectApi {
     const hardware = replaces
       ? this.incomingHardware
       : getHardwareBundle(this.project);
-    return hardware
-      ? withHardware(draft, hardware)
-      : validateSupportedProject(draft);
+    if (!hardware) return validateSupportedProject(draft);
+    if (replaces) return withHardware(draft, hardware);
+    const checked = validateSupportedProject(draft);
+    if (!checked.ok) return checked;
+    const next = structuredClone(hardware);
+    for (const cmd of mutations)
+      if (cmd.op === "duplicate_object") {
+        const { id, newId } = cmd.payload;
+        for (const binding of hardware.bindings.filter(
+          (b) => b.cabinetId === id,
+        ))
+          next.bindings.push({
+            ...binding,
+            cabinetId: newId,
+            partId: binding.partId?.replace(id + "/", newId + "/"),
+            sideId: binding.sideId?.replace(id + "/", newId + "/"),
+          });
+      }
+    const partIds = new Set(generateParts(checked.data).map((p) => p.id));
+    const cabinets = new Set(checked.data.objects.map((o) => o.id));
+    const detached = next.bindings.filter(
+      (b) =>
+        !cabinets.has(b.cabinetId) ||
+        (b.partId && !partIds.has(b.partId)) ||
+        (b.sideId && !partIds.has(b.sideId)),
+    );
+    next.bindings = next.bindings.filter((b) => !detached.includes(b));
+    const result = withHardware(checked.data, next);
+    if (result.ok && detached.length)
+      result.warnings.push(
+        `Odłączono okucia usuniętych płyt: ${detached.map((b) => b.id).join(", ")}.`,
+      );
+    return result;
   }
   preview(input: unknown): ApiResult<Project> {
     const parsed = commandSchema.safeParse(input);
@@ -166,6 +196,8 @@ export class ProjectApi {
       const object = this.project.objects.find((o) => o.id === cmd.payload.id);
       if (!object || object.type !== "cabinet.basic")
         return this.fail("Nie znaleziono szafki.", "payload.id");
+      for (const id of Object.keys(this.doorAngles))
+        if (id.startsWith(object.id + "/fronts/")) delete this.doorAngles[id];
       this.doorAngles[object.id] = cmd.payload.angle;
       this.notify();
       return this.success(null);
@@ -191,7 +223,14 @@ export class ProjectApi {
     this.revision++;
     this.doorAngles = Object.fromEntries(
       Object.entries(this.doorAngles).filter(([id]) =>
-        this.project.objects.some((o) => o.id === id),
+        this.project.objects.some(
+          (o) =>
+            o.id === id ||
+            (id.startsWith(o.id + "/fronts/") &&
+              generateParts(this.project).some(
+                (p) => p.id === id || p.id.startsWith(id + "/"),
+              )),
+        ),
       ),
     );
     this.notify();
@@ -516,6 +555,37 @@ export class ProjectApi {
     } finally {
       this.incomingHardware = undefined;
     }
+  }
+  /** View state only: independent panel or coupled assembly, no document/history mutation. */
+  setFrontOpening(id: string, progress: number): ApiResult<null> {
+    if (!Number.isFinite(progress) || progress < 0 || progress > 1)
+      return this.fail("Postęp otwarcia musi należeć do0..1.");
+    for (const object of this.project.objects) {
+      if (object.type !== "cabinet.basic" || this.project.schemaVersion !== 3)
+        continue;
+      const layout = this.project.layouts.find(
+        (l) => l.cabinetId === object.id,
+      );
+      if (!layout || layout.layoutVersion !== 3) continue;
+      const fronts = workspaceForCabinet(this.project, object.id).fronts;
+      const f = fronts.find(
+        (f) =>
+          `${object.id}/fronts/${f.definition.id}` === id ||
+          f.panels.some((p) => p.id === id),
+      );
+      if (!f) continue;
+      if (f.mechanism === "fixed")
+        return this.fail("Front stały nie ma ruchu.");
+      const assembly = `${object.id}/fronts/${f.definition.id}`;
+      if (f.mechanism === "fold-up") this.doorAngles[assembly] = progress * 90;
+      else
+        for (const p of f.panels)
+          if (id === assembly || id === p.id)
+            this.doorAngles[p.id] = progress * 90;
+      this.notify();
+      return this.success(null);
+    }
+    return this.fail("Nie znaleziono zespołu frontu.");
   }
   applyHardware(
     bundle: HardwareBundle,
