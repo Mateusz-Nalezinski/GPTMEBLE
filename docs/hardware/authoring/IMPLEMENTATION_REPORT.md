@@ -1,7 +1,7 @@
 # Hardware Authoring System — raport P0
 
-Baza: PR#16 `ce87edc` + specyfikacja PR#17 `8219ffd` (fetch2026-12-07,
-bez nowszych zmian na tych gałęziach). Gałąź: `feat/hardware-authoring-p0`.
+Baza: PR#16 `ce87edc` + specyfikacja PR#17 `8219ffd` (audyt2026-12-07,
+ponowny fetch2026-12-08 bez nowszych zmian na tych gałęziach). Gałąź: `feat/hardware-authoring-p0`.
 Zakres: trzy szablony istniejącego Hardware Engine. Bez nowego Cabinet,
 przebudowy Product UI, Cabineteer, backendu, płatnego AI i zależności.
 Wyniki końcowe i commity: rejestr na końcu tego dokumentu oraz
@@ -163,7 +163,7 @@ import przez UI w czystej przeglądarce bez lokalnej biblioteki. Nie osłabiano
 starych asercji. Lint wykrył zbędne memo rysunku, a typecheck zbędny warunek
 prowadnicy; po korektach powtórzono lint/typecheck/build i pełne86 E2E.
 Dodatkowe testy AI/smoke/extended uruchamia również istniejący pełny workflow CI;
-wynik GitHub Actions zostanie odnotowany oddzielnie, nie jest domniemany z lokalnego PASS.
+potwierdzony wynik GitHub Actions jest zapisany poniżej, oddzielnie od lokalnego PASS.
 
 ### Pokrycie kryteriów P0
 
@@ -226,3 +226,20 @@ Istniejący eksport GLB/OBJ zachowuje zakres płyt; dane nowych okuć przenosi p
 JSON, sceny i Drawing DTO. Kontrola kolizji jest diagnostyką broad-phase/próbkowaną.
 Następny krok: odbiór tego PR i wykonanie protokołu zwykły ChatGPT + nowy PDF
 z pobieranego kontraktu. Bez automatycznego scalenia, wdrożenia i kolejnego modułu.
+
+
+## Zapis w GitHubie i CI implementacji
+
+Commit implementacji: **825ff4de72ad45563f989387628061a83b2f7a08**.
+Push i zgodność HEAD/origin0/0 potwierdzone.
+[PR#18](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/18)
+ma bazę `docs/hardware-authoring-system`; pozostaje otwarty, bez merge/deploy.
+Pełne [GitHub Actions47993968013](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47993968013)
+dla tego commitu: **SUCCESS**. **490/490 unit,86/86 E2E (5,7min)**,
+103/103 test:geometry (podzbiór490), lint/typecheck/schema drift/build,
+benchmark65 oraz measure/measure:hardware/authoring PASS.
+AI smoke8PASS, reference70:60PASS/10NOT_RUN; extended69PASS/1SKIP/0FAIL
+(234 udane próby referencyjne,3 pominięte). To kontrole oceniającego, nie pomiar AI;
+H03 bez rzeczywistego pliku pozostaje SKIP. CI początkowy JS181,24KiB gzip<500.
+Artefakty rysunków, PNG, nagrań i wyników są również do pobrania z tego runu.
+Ten końcowy zapis dokumentacji nie zmienia zachowania ani zakresu odbioru.

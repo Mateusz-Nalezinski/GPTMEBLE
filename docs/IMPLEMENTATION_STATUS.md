@@ -778,5 +778,12 @@ Niezależna próba użytkownik+zwykłyChatGPT+nowyPDF **NOT_RUN** — pakiet/pro
 jest gotowy, lecz fixture nie zamyka tej bramki odbioru.
 
 **Kolejny krok:** odbiór PR P0 i zewnętrzna próba zgodnie z kontraktem. Nie zaczynać
-kolejnych modułów bez akceptacji. Identyfikator commitu i stan PR/CI zostaną
-dopisane po rzeczywistym zapisie implementacji w GitHubie.
+kolejnych modułów bez akceptacji. Implementacja: **825ff4de72ad45563f989387628061a83b2f7a08**,
+push i zgodność origin0/0 potwierdzone. [PR#18](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/18)
+otwarty, base `docs/hardware-authoring-system`, bez merge/deploy.
+Pełne [CI47993968013](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47993968013)
+**SUCCESS**:490unit/86E2E (5,7min),103geometry jako podzbiór,
+lint/typecheck/schema drift/build/benchmark65/measure PASS. AI smoke8PASS,
+reference60PASS/10NOT_RUN, extended69PASS/1SKIP/0FAIL; referencje nie są pomiarem AI.
+Budżet JS181,24KiB gzip potwierdzony na Linux CI. Końcowy commit dokumentacyjny
+zapisuje ten wynik i punkt wznowienia, bez zmian zachowania.
