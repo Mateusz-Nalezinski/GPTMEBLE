@@ -824,7 +824,7 @@ nieaktualny opis globalnego cofnięcia. Zrzut rzeczywistej aplikacji:
 docs/screenshots/custom-fronts/front-support-depth.png. Po zmianie opisu PL/EN
 powtórzony build i nowy scenariusz1/1PASS,28,8s,CLI_EXIT=0; zrzut odświeżono.
 Pełna regresja jest uruchamiana automatycznie w PR; wynik CI pozostaje dostępny
-w kontrolach PR. Identyfikator implementacji zostanie zapisany po commicie.
+w kontrolach PR. Implementacja: **18101ce84cb1039d4ebc66a89e82c9caf156242c**; gałąź fix/front-support-depth.
 
 Ograniczenie: pojedyncza prostokątna płyta przechodząca za wpustem musi pozostać
 cofnięta na całym swoim obrysie, także jeżeli inny front dotyka jej innego odcinka.
