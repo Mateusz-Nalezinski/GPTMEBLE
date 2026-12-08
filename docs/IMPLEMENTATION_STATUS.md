@@ -867,3 +867,32 @@ nie zmieniają wymiarów mebla. Rzeczywisty ChatGPT3 próby oraz test laika NOT_
 z protokołem w raporcie. Nie oznaczono FRONT COMPLETE ani P0/P1 jako DONE.
 Następny krok: domknąć bieżące kontrole/PR, potem uzupełniać konkretne dane i
 bramki z listy raportu. Bez automatycznego scalenia, wdrożenia i szuflad.
+
+
+## 2026-12-08 — FRONT COMPLETE: zapis implementacji i odbiór przekroju
+
+Kod: `547a2f8bc3a783a1d374911e470f89c80c5d82e1` oraz
+`40ab527bf0efcbe1ca10901e8c93e0657acd4004` (wybór rzeczywistej płyty zakotwiczenia
+importowanego okucia w Three). [PR#22](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/22),
+baza docs/front-completion-plan. Stan całego FRONT COMPLETE nadal **PARTIAL**.
+
+Rzeczywiste kontrole:525/525 Vitest;90/90 E2E i ponowne3/3 nowego przepływu;
+lint/typecheck/schema/build PASS. Benchmark65 reference:55 pass +10 oczekiwanych
+unsupported,bez błędów; nie pomiar AI. Pakiet188,42KiB gzip przy limicie500.
+Silnik1000 płyt p95 15,674ms,formatki9,396ms,pointer→bounds26,1ms.
+SwiftShader orbit1000 płyt6,81FPS; sprzętowe GPU NOT_RUN.
+CI kodu547a2f8 [SUCCESS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48179037428).
+Bieżące statusy kolejnych commitów w PR; hash i wynik runu nie są mieszane.
+
+Pełna [macierz, źródła, ograniczenia i punkt wznowienia](FRONT_COMPLETE_IMPLEMENTATION.md),
+[zrzuty i dwa filmy](screenshots/front-complete/README.md), generowane instrukcje
+[frontów](FRONT_QUICK_START.md) i [okuć](hardware/authoring/FRONT_SYSTEM_AI_CONTRACT.md)
+są zapisane w repo. Wersje v1/v2 i stare golden/archiwa pozostają bez zmian.
+
+Rzeczywisty ChatGPT NOT_RUN: brak CLI browser-act, inicjalizacja wbudowanej
+przeglądarki zakończona błędem kernel assets/os error3. Brak sesji zewnętrznego
+modelu; nie odczytywano profilu/sekretów ani nie kupowano API. Test laika NOT_RUN.
+Wznowić od danych/mocowań/osi konkretnych HF/HK/dolnych oraz referencji P1
+HS/HL/165°/push/stałych/uchwytu1-punktowego, zgodnie z listą w raporcie.
+Nie zastępować braków ruchem koncepcyjnym. Nie rozpoczynać szuflad bez akceptacji
+FRONT COMPLETE przez użytkownika. Nie scalać ani wdrażać automatycznie.

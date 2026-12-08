@@ -182,3 +182,56 @@ bez SKU/Lab; zapisać czas, błędy i pomoc. Playwright tego odbioru nie zastęp
 523/523 Vitest (24 pliki), lint i typecheck PASS. Pełny przebieg przeglądarkowy,
 pomiary, media i commity są dopisywane po zakończeniu rzeczywistych kontroli.
 Nie zalicza się przebiegów na nieaktualnym dist.
+
+
+## Wyniki końcowego sprawdzenia przekroju
+
+PR: [#22](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/22).
+Implementacja `547a2f8bc3a783a1d374911e470f89c80c5d82e1`, poprawka wyboru
+rzeczywistej płyty zakotwiczenia `40ab527bf0efcbe1ca10901e8c93e0657acd4004`.
+Importowane bryły i wkręty przekazują teraz stabilny mountedPartId do raycastu
+Three; kliknięcie nie wybiera przypadkowo pierwszej płyty korpusu.
+
+| Kontrola | Rzeczywisty wynik |
+|---|---|
+| lint, typecheck, schema, build | PASS |
+| Pełny Vitest po poprawce | 525/525,24 pliki,52,67s lokalnie |
+| Pełny Playwright | 90/90,18,4min na Windows/SwiftShader |
+| Ponowny test nowego przepływu po doprecyzowaniu danych | 3/3,1,2min |
+| Benchmark65 (reference, nie rzeczywisty AI) | 55 pass +10 oczekiwanych unsupported;0 błędów AI/engine/schema |
+| Pakiet początkowy | 188,42 KiB gzip,limit500 PASS |
+| Silnik1000 płyt / formatki | p95 15,674 /9,396ms |
+| Pointer→zmiana bounds Three | median10,7 /p95 26,1ms; nie jest to GPU paint/INP |
+| Orbit1000 płyt | 6,81 FPS,SwiftShader; typowe sprzętowe GPU NOT_RUN |
+| Katalog95 / pełny resize / SVG | p95 145,269 /2,129 /0,961ms; Node, nie pomiar GPU |
+| Historyczne v1/v2, golden i archiwa benchmarków | bez zmian |
+
+Środowisko lokalne: Node24.23.0,Windows10.0.19045,i5-6300U,4 logiczne CPU,
+23,4GiB RAM,Chromium159/ANGLE SwiftShader. Nie utożsamiamy wyniku programowego
+renderera z celem30 FPS na sprzętowej karcie. Ostrzeżenie Vite o nieskutecznym
+podziale dynamicznego importu jest jawne; budowa i budżet przechodzą.
+
+CI kodu547a2f8: [Alpha checks — SUCCESS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48179037428).
+Bieżące kontrole późniejszych commitów są widoczne w PR#22; nie przypisujemy
+wyniku zakończonego runu innemu hashowi. Workflow sprawdza generowane kontrakty,
+całą regresję, benchmarki/referencje, budżety i publikuje artefakty testowe.
+Nie uruchamia wdrożenia tej gałęzi.
+
+[Zrzuty i filmy](screenshots/front-complete/README.md) obejrzano w aplikacji.
+Filmy pokazują koncepcyjny HF-type i niezależne skrzydła/HL/HS, nie certyfikowane
+mechanizmy OEM. Mały podgląd może ucinać obrys daleko otwartego frontu; dostępne
+są istniejące powiększenie, dopasowanie i kamera. Okleiny obu członów są danymi
+JSON; pełny, dedykowany edytor ich wszystkich krawędzi nie został tu dodany.
+Uchwyt2-punktowy zachowuje działającą technologię; nowy przekrój uchwytu1-punktowego
+pozostaje brakiem P1. Skrajne rozmiary i brak dozwolonych stanowisk mocowania
+wymagają diagnozy, nie samowolnego przesunięcia osi producenta.
+
+Próba dostępu do niezależnego ChatGPT: browser-act CLI nie jest zainstalowane;
+wbudowana przeglądarka nie zainicjalizowała środowiska (kernel assets / os error3).
+Nie otwarto sesji modelu, nie odczytywano profilu ani danych uwierzytelniających.
+Nie instalowano dodatkowej infrastruktury. Dlatego rzeczywisty pomiar3 modeli/
+przypadków pozostaje NOT_RUN; dostępny jest pakiet i protokół odbioru ręcznego.
+
+Całość **PARTIAL**. Ten raport nie zamyka bramek OEM, AI ani laika i nie jest
+zgodą na szuflady. Repozytorium pozostaje działające; kod i dowody są w PR,
+bez automatycznego scalenia i wdrożenia.
