@@ -1,0 +1,63 @@
+{
+  "authoringVersion": 1,
+  "product": {
+    "manufacturer": "DEMO",
+    "sku": "TEST-HANDLE-128",
+    "version": 1,
+    "label": "SYNTHETIC — handle.bar"
+  },
+  "template": {
+    "id": "handle.bar",
+    "version": 1
+  },
+  "units": "mm",
+  "sources": [
+    {
+      "id": "synthetic-authoring",
+      "kind": "workshop",
+      "title": "Synthetic authored dimensions and test process, not a sale product",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "parameters": {
+    "length": {
+      "value": 156,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "width": {
+      "value": 10,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "height": {
+      "value": 28,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "pitch": {
+      "value": 128,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "holeDiameter": {
+      "value": 5,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    }
+  },
+  "motion": {
+    "mode": "conceptual",
+    "note": "Authored proportions and segment synchronization; not manufacturer data"
+  },
+  "fastenings": [],
+  "geometry": [],
+  "notes": [
+    "Synthetic fixture only; not production data."
+  ]
+}

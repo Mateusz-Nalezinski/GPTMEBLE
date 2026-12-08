@@ -1,3 +1,4 @@
+import { useI18n } from "./i18n";
 import { useEffect, useMemo, useRef, useState, lazy, Suspense } from "react";
 import { hardwareExample } from "../hardware/examples";
 import { resolveHardware } from "../hardware/assembly";
@@ -6,6 +7,7 @@ import { createHardwareViewport } from "../render/hardware";
 import { gtvLibrary } from "../hardware/gtv";
 import "./hardware-lab.css";
 import type { ProjectApi } from "../api";
+const HardwareAuthoring = lazy(() => import("./HardwareAuthoring"));
 const TechnologyPanel = lazy(() => import("./TechnologyPanel"));
 const text = {
   title: "Laboratorium okuć",
@@ -35,6 +37,33 @@ function save(value: unknown) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export default function HardwareLab({ api }: { api?: ProjectApi }) {
+  const { t } = useI18n();
+  const [authoring, setAuthoring] = useState(
+    new URLSearchParams(location.search).get("authoring") === "1",
+  );
+  if (authoring && api)
+    return (
+      <Suspense fallback={<p>…</p>}>
+        <HardwareAuthoring api={api} />
+      </Suspense>
+    );
+  return (
+    <LegacyHardwareLab
+      api={api}
+      onAuthoring={() => setAuthoring(true)}
+      label={t("hw.open")}
+    />
+  );
+}
+function LegacyHardwareLab({
+  api,
+  onAuthoring,
+  label,
+}: {
+  api?: ProjectApi;
+  onAuthoring: () => void;
+  label: string;
+}) {
   const [mode, setMode] = useState<"front" | "drawer">("front"),
     [progress, setProgress] = useState(0),
     [custom, setCustom] = useState<unknown>(null),
@@ -103,6 +132,7 @@ export default function HardwareLab({ api }: { api?: ProjectApi }) {
         {text.notice}
       </p>
       <nav>
+        {api && <button onClick={onAuthoring}>{label}</button>}
         <button
           onClick={() => {
             setMode("front");

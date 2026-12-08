@@ -35,6 +35,8 @@ export interface Motion {
   conceptual?: true;
 }
 export interface MountedPrimitive extends Primitive {
+  authoringGeometry?: {kind: "box"|"cylinder"|"tube"|"cone"|"L"|"U"|"polygon"; wall?:number;points?:[number,number][];holes?:{center:[number,number];radius:number}[];proxy?:boolean};
+  linkageProxy?: {fixed:Vec;moving:Vec;motionId:string};
   motionId?: string;
   stage?: number;
 }

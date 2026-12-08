@@ -1,3 +1,6 @@
+import type { Part } from "../engine";
+import type { Assembly } from "../hardware/assembly";
+import { getHardwareBundle } from "../hardware/authoring/document";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { Project } from "../domain/schema";
@@ -160,11 +163,17 @@ export class ViewportController {
     else this.draw();
   }
   async loadEquipment(project: Project) {
+    const authoredBundle = getHardwareBundle(project);
+    const authoredModule = authoredBundle
+      ? await import("../hardware/authoring/resolve")
+      : undefined;
     const hasDoors =
       project.schemaVersion === 3 &&
       project.layouts.some((l) => l.layoutVersion === 3 && l.fronts.length);
     const hasEquipment =
-      (project.schemaVersion !== 1 && project.equipment.length > 0) || hasDoors;
+      (project.schemaVersion !== 1 && project.equipment.length > 0) ||
+      hasDoors ||
+      Boolean(authoredBundle);
     const hasMounts =
       project.schemaVersion === 3 &&
       project.layouts.some((l) => l.layoutVersion !== 1);
@@ -187,10 +196,39 @@ export class ViewportController {
     if (this.disposed || this.project !== project || !this.model) return;
     this.equipment?.dispose();
     this.interiorMounts?.dispose();
-    const results = equipmentModules
+    const results: {
+      cabinetId: string;
+      parts: Part[];
+      technology: { scene: Assembly };
+    }[] = equipmentModules
       ? [...equipmentModules[0].resolveProjectEquipment(project)]
       : [];
     results.push(...(doorModule?.resolveProjectSectionDoors(project) ?? []));
+    if (authoredBundle && authoredModule) {
+      for (const authored of authoredModule.resolveAuthoredProject(
+        project,
+        authoredBundle,
+      )) {
+        const index = results.findIndex(
+          (r) => r.cabinetId === authored.cabinetId,
+        );
+        if (index >= 0)
+          results[index] = {
+            ...results[index],
+            technology: {
+              ...results[index].technology,
+              scene: authoredModule.mergeAuthoredScene(
+                results[index].technology.scene,
+                authored.technology.scene,
+              ),
+            },
+          };
+        else results.push(authored);
+      }
+      this.host.dataset.authoredHardwareCount = String(
+        authoredBundle.bindings.length,
+      );
+    }
     if (equipmentModules) {
       this.equipment = equipmentModules[1].createEquipmentLayer(
         this.model,

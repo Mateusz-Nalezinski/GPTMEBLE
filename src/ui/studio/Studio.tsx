@@ -1,3 +1,5 @@
+import { documentValue, hardwareView } from "../../hardware/authoring/document";
+import { parseDocument as parseSupportedProject } from "../../hardware/authoring/document";
 import { validationMessage } from "../i18n/validation";
 import { TechnicalMessage, technicalText } from "../i18n/technology";
 import { translate as ui } from "../i18n";
@@ -12,11 +14,7 @@ import {
 } from "react";
 import type { ProjectApi, ApiResult } from "../../api";
 import { saveLocalProject } from "../../api/storage";
-import {
-  MAX_IMPORT_BYTES,
-  parseSupportedProject,
-  type Project,
-} from "../../domain/schema";
+import { MAX_IMPORT_BYTES, type Project } from "../../domain/schema";
 import {
   frontEditable,
   newCarcass,
@@ -426,7 +424,7 @@ function StudioContent({
       return;
     }
     const next = modal === "new" ? studioProject() : imported;
-    if (next && run({ op: "import_project", payload: next })) {
+    if (next && api.importText(JSON.stringify(documentValue(next))).ok) {
       setSelection(next.objects[0]?.id ?? null);
       setOpenedCabinet(null);
       setInteriorSelection(null);
@@ -652,7 +650,9 @@ function StudioContent({
             key={project.name}
             value={project.name}
             onChange={(name) =>
-              run({ op: "import_project", payload: { ...project, name } })
+              api.importText(
+                JSON.stringify(documentValue(project, { ...project, name })),
+              )
             }
           />
           <span
@@ -1283,7 +1283,7 @@ function StudioContent({
           )}
           <FrontCanvas
             api={api}
-            project={visibleProject}
+            project={hardwareView(project, visibleProject)}
             selected={selection}
             onSelect={(id) => {
               setSelection(id);
@@ -1403,7 +1403,7 @@ function StudioContent({
                 }
               >
                 <LiveViewport
-                  project={visibleProject}
+                  project={hardwareView(project, visibleProject)}
                   mountXray={Boolean(opened) && mountXray}
                   selected={selection}
                   selectedPart={

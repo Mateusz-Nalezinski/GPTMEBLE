@@ -1,4 +1,11 @@
 import {
+  validateDocument,
+  documentValue,
+  getHardwareBundle,
+  withHardware,
+} from "../hardware/authoring/document";
+import type { HardwareBundle } from "../hardware/authoring/schema";
+import {
   commandSchema,
   getCommandSchema,
   getCommandSchemaV2,
@@ -10,7 +17,6 @@ import {
   projectV2Schema,
   projectV3Schema,
   supportedProjectV2Schema,
-  parseSupportedProject,
   schemaDiagnostics,
   validateProject,
   validateSupportedProject,
@@ -62,13 +68,14 @@ function freeze<T>(value: T): T {
 export class ProjectApi {
   private project: Project;
   private revision = 0;
+  private incomingHardware: HardwareBundle | null | undefined;
   private past: Project[] = [];
   private future: Project[] = [];
   private doorAngles: Record<string, number> = {};
   private listeners = new Set<() => void>();
   private snapshot: Snapshot;
   constructor(initial: unknown = exampleProject()) {
-    const result = validateSupportedProject(initial);
+    const result = validateDocument(initial);
     if (!result.ok)
       throw new Error(result.errors.map((e) => e.message).join(" "));
     this.project = freeze(result.data);
@@ -115,7 +122,15 @@ export class ProjectApi {
         error instanceof Error ? error.message : "Błąd komendy.",
       );
     }
-    return validateSupportedProject(draft);
+    const replaces = mutations.some(
+      (m) => m.op === "import_project" || m.op === "create_project",
+    );
+    const hardware = replaces
+      ? this.incomingHardware
+      : getHardwareBundle(this.project);
+    return hardware
+      ? withHardware(draft, hardware)
+      : validateSupportedProject(draft);
   }
   preview(input: unknown): ApiResult<Project> {
     const parsed = commandSchema.safeParse(input);
@@ -479,14 +494,38 @@ export class ProjectApi {
   }
   listTypes = listTypes;
   describeType = describeType;
+  getHardwareDependencies() {
+    return structuredClone(getHardwareBundle(this.project) ?? null);
+  }
+  async resolveAuthoredHardware() {
+    const bundle = getHardwareBundle(this.project);
+    if (!bundle) return [];
+    return (
+      await import("../hardware/authoring/resolve")
+    ).resolveAuthoredProject(this.project, bundle);
+  }
   serializeProject() {
-    return JSON.stringify(this.project, null, 2);
+    return JSON.stringify(documentValue(this.project), null, 2);
   }
   importText(text: string): ApiResult<Project | null> {
-    const result = parseSupportedProject(text);
-    return result.ok
-      ? this.execute({ op: "import_project", payload: result.data })
-      : result;
+    const result = validateDocument(text);
+    if (!result.ok) return result;
+    this.incomingHardware = getHardwareBundle(result.data) ?? null;
+    try {
+      return this.execute({ op: "import_project", payload: result.data });
+    } finally {
+      this.incomingHardware = undefined;
+    }
+  }
+  applyHardware(
+    bundle: HardwareBundle,
+    expectedRevision: number,
+  ): ApiResult<Project | null> {
+    if (expectedRevision !== this.revision)
+      return this.fail("Projekt zmienił się podczas edycji. Spróbuj ponownie.");
+    const result = withHardware(this.project, bundle);
+    if (!result.ok) return result;
+    return this.importText(JSON.stringify(documentValue(result.data)));
   }
   query(request: ExportQuery): Promise<ApiResult<Blob>>;
   query(request: { op: "get_project" }): ApiResult<Project>;

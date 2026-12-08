@@ -16,3 +16,10 @@ Przed rozszerzaniem szuflad dopracować uniwersalny sposób definiowania okuć. 
 Zachować PRODUCT UI 1.0 i jeden Cabinet; nie tworzyć równoległego silnika, nie integrować Cabineteer, nie dodawać masowo SKU, nie zmieniać głównego interfejsu. Rozszerzyć istniejący Hardware Lab i wspólną ścieżkę używaną przez Studio. Najpierw zawias + prowadnik + mocowania, prowadnica kulkowa i uchwyt; inne rodziny są mapą rozwoju, a nie automatycznym zleceniem implementacji wszystkich.
 
 Dokumenty są wymaganiami i propozycjami architektury. Nazwy DTO, format wersji i konkretna składnia są robocze; agent ma je uzgodnić z kodem, udokumentować finalny kontrakt i wygenerować rzeczywiste schematy oraz przykłady z implementacji. Nie prezentować przykładów koncepcyjnych jako działającego importu.
+
+## Implementacja P0
+
+Bieżący stan, instrukcja użycia, jawny format projektu i ograniczenia są w
+[IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md). Generowany pakiet dla zwykłego
+ChatGPT: [HARDWARE_AI_CONTRACT.md](HARDWARE_AI_CONTRACT.md). Nie mylić tego kontraktu
+z wcześniejszymi koncepcyjnymi przykładami w specyfikacji.

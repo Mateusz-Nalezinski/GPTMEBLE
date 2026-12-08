@@ -1,3 +1,5 @@
+import { getHardwareBundle } from "../hardware/authoring/document";
+import { TechnicalMessage } from "./i18n/technology";
 import { translate as ui } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "../domain/schema";
@@ -30,6 +32,10 @@ export function Viewport({
     ready.current = onEquipmentReady;
   }, [onPick, onEquipmentReady]);
   const [error, setError] = useState(false);
+  const [equipmentError, setEquipmentError] = useState<{
+    project: Project;
+    message: string;
+  }>();
   const [view, setView] = useState<CameraView>("iso");
   useEffect(() => {
     try {
@@ -57,7 +63,12 @@ export function Viewport({
       .then((ids) => {
         if (active) ready.current?.(project, ids ?? []);
       })
-      .catch(() => {
+      .catch((e: unknown) => {
+        if (active && getHardwareBundle(project))
+          setEquipmentError({
+            project,
+            message: e instanceof Error ? e.message : String(e),
+          });
         if (active) ready.current?.(project, []);
       });
     return () => {
@@ -95,6 +106,16 @@ export function Viewport({
         >
           ⛶
         </button>
+      )}
+      {equipmentError?.project === project && (
+        <p role="alert">
+          <TechnicalMessage
+            diagnostic={{
+              code: "HARDWARE_LOAD",
+              message: equipmentError.message,
+            }}
+          />
+        </p>
       )}
       {error && (
         <div className="webgl-error" role="alert">

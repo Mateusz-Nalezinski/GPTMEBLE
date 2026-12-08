@@ -1,6 +1,6 @@
+import { documentValue, parseDocument } from "../hardware/authoring/document";
 import {
   MAX_IMPORT_BYTES,
-  parseSupportedProject,
   presetSchema,
   type Preset,
   type Project,
@@ -13,7 +13,7 @@ export function saveLocalProject(
   storage: Storage,
 ): string | null {
   try {
-    const json = JSON.stringify(project);
+    const json = JSON.stringify(documentValue(project));
     if (new TextEncoder().encode(json).length > MAX_IMPORT_BYTES)
       return "Projekt jest za duży do zapisu lokalnego (2 MiB).";
     storage.setItem(PROJECT_KEY, json);
@@ -24,7 +24,7 @@ export function saveLocalProject(
 }
 export function loadLocalProject(storage: Storage): Validation<Project> | null {
   const value = storage.getItem(PROJECT_KEY);
-  return value ? parseSupportedProject(value) : null;
+  return value ? parseDocument(value) : null;
 }
 export function loadPresets(storage: Storage): Preset[] {
   const value = storage.getItem(PRESETS_KEY);

@@ -1,0 +1,107 @@
+{
+  "authoringVersion": 1,
+  "product": {
+    "manufacturer": "DEMO",
+    "sku": "EXTENDED-HANDLE-TEST",
+    "version": 1,
+    "label": "SYNTHETIC — handle.bar"
+  },
+  "template": {
+    "id": "handle.bar",
+    "version": 1
+  },
+  "units": "mm",
+  "sources": [
+    {
+      "id": "synthetic-authoring",
+      "kind": "workshop",
+      "title": "Synthetic authored dimensions and test process, not a sale product",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "parameters": {
+    "length": {
+      "value": 156,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "width": {
+      "value": 10,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "height": {
+      "value": 28,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "pitch": {
+      "value": 128,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "holeDiameter": {
+      "value": 5,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "halfPitch": {
+      "status": "derived",
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "expr": {
+        "op": "div",
+        "args": [
+          {
+            "ref": "pitch"
+          },
+          2
+        ]
+      }
+    },
+    "screwLength": {
+      "status": "unknown",
+      "reason": "No screw specification"
+    }
+  },
+  "motion": {
+    "mode": "conceptual",
+    "note": "Authored proportions and segment synchronization; not manufacturer data"
+  },
+  "fastenings": [
+    {
+      "mount": "handle",
+      "length": "screwLength",
+      "lengthConvention": "unknown"
+    }
+  ],
+  "geometry": [
+    {
+      "id": "schematic-channel",
+      "component": "handle",
+      "shape": "U",
+      "size": [
+        10,
+        6,
+        {
+          "ref": "halfPitch"
+        }
+      ],
+      "origin": [
+        -5,
+        -3,
+        0
+      ],
+      "wall": 1,
+      "accuracy": "visual"
+    }
+  ],
+  "notes": [
+    "Synthetic fixture only; not production data."
+  ]
+}

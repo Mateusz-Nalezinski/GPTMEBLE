@@ -1,0 +1,132 @@
+{
+  "authoringVersion": 1,
+  "product": {
+    "manufacturer": "GTV",
+    "sku": "ZM-FCHC090BEO",
+    "version": 2,
+    "label": "FCHC090 H0 — authoring reference (NF15/K4)"
+  },
+  "template": {
+    "id": "hinge.cup",
+    "version": 1
+  },
+  "units": "mm",
+  "sources": [
+    {
+      "id": "authoring-fchc090-p2",
+      "kind": "technical-sheet",
+      "title": "GTV FCHC090 — mounting / PDF2",
+      "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/ZM-FCHC_zawias_puszkowy_instrukcja_5.pdf",
+      "pdfPage": 2,
+      "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "parameters": {
+    "cupDiameter": {
+      "value": 35,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "cupDepth": {
+      "value": 12,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "cupPitch": {
+      "value": 45,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "cupScrewOffset": {
+      "value": 9.5,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "plateHeight": {
+      "value": 0,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "plateSetback": {
+      "value": 37,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "platePitch": {
+      "value": 32,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "overlay": {
+      "value": 15,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "k": {
+      "value": 4,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "frontMin": {
+      "value": 16,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "frontMax": {
+      "value": 18,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "cupPilotDiameter": {
+      "value": 2,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "platePilotDiameter": {
+      "value": 2,
+      "unit": "mm",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    },
+    "openingAngle": {
+      "value": 96,
+      "unit": "deg",
+      "status": "documented",
+      "source": "authoring-fchc090-p2"
+    }
+  },
+  "motion": {
+    "mode": "conceptual",
+    "note": "OEM linkage axes are not documented. Connector glyphs telescope; not rigid OEM links. Cup and screws follow front; plate stays on side."
+  },
+  "fastenings": [
+    {
+      "mount": "cup",
+      "pilotDiameter": "cupPilotDiameter",
+      "lengthConvention": "unknown"
+    },
+    {
+      "mount": "plate",
+      "pilotDiameter": "platePilotDiameter",
+      "lengthConvention": "unknown"
+    }
+  ],
+  "geometry": [],
+  "notes": [
+    "Definition revision2 is separate from historical catalogue@1; not a new OEM variant.",
+    "Screw length, diameter, pilots depth, load, linkage axes and tolerances unknown. No production qualification."
+  ]
+}

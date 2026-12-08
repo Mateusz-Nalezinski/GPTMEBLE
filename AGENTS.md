@@ -1,5 +1,18 @@
 # Instrukcje dla Codexa
 
+## Hardware Authoring P0 (2026-12-07)
+
+Aktualne zlecenie rozszerza zakaz okuć dla tego zakresu. Czytaj wszystkie dokumenty
+w docs/hardware/authoring oraz IMPLEMENTATION_REPORT.md. Trzy szablony danych,
+jeden istniejący silnik. Opakowanie hardwareProjectVersion1 jest jawne; bazowe
+projekty v1/v2/v3 i katalogi pozostają zamrożone. Nie usuwaj zależności przy
+ponownej walidacji/historii/filtrze widoku. Instrukcję dla GPT i schema generuje
+npm run schema. Unknown nie staje się wymiarem proxy w technologii. Konceptualne
+łączniki nie są sztywną kinematyką OEM. Prowadnica pozostaje Lab bez nowego Drawer.
+Nie dodawaj kolejnych rodzin/modułów przed odbiorem użytkownika i niezależnym
+testem zwykłego ChatGPT; NOT_RUN nie jest PASS.
+
+
 ## Aktualne zlecenie PRODUCT UI 1.0 (2026-12-07)
 Najpierw przeczytaj [docs/PRODUCT_UI_1_0.md](docs/PRODUCT_UI_1_0.md) i obejrzyj [wzorzec SVG](docs/design/product-ui-reference.svg). To zatwierdzony przez użytkownika kierunek UI, nadrzędny wobec wcześniejszych propozycji drzewa, pływającego menu i układu inspektora. Wykorzystaj aktualny kod PR #14 lub jego nowszą kontynuację. Jeden lewy panel kontekstowy z graficznymi kafelkami, duży edytor 2D, zwijany live 3D po prawej. Tylko istniejące akcje; nie rozwijaj nowych modułów, okuć ani AI. Wspólny rejestr prezentacji i akcji, pełne i18n PL/EN głównego Studio, język niezależny od danych projektu. Zachowaj wszystkie wcześniejsze funkcje i kontrakty; niżej są historyczne etapy i obowiązujące ograniczenia techniczne. Wykonaj kryteria odbioru z dokumentu; osobny PR, bez automatycznego scalenia.
 

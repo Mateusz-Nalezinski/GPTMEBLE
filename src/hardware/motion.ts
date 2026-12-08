@@ -7,6 +7,7 @@ import {
   identityFrame,
   point,
   boxBounds,
+  cross, length,
   type Frame,
   type Bounds,
 } from "./math";
@@ -106,10 +107,17 @@ export function poseAssembly(
     };
   });
   return {
-    visual: assembly.visual.map((v) => ({
-      ...v,
-      frame: posedFrame(assembly, v.frame, v.motionId, v.stage, state),
-    })),
+    visual: assembly.visual.map((v) => {
+      if(v.linkageProxy){
+        const l=v.linkageProxy,m=assembly.motions.find(m=>m.id===l.motionId)!;
+        const end=point(motionFrame(m,state[m.id]??0),l.moving),delta=add(end,scale(l.fixed,-1)),distance=length(delta);
+        if(distance<1e-8)throw new Error("Degenerate conceptual link");
+        const y=scale(delta,1/distance),z0=cross([0,1,0],y),z=length(z0)<1e-8?[0,0,1] as Vec:scale(z0,1/length(z0)),x=cross(y,z);
+        const frame={origin:add(l.fixed,add(scale(x,-v.size[0]/2),scale(z,-v.size[2]/2))),x,y,z};
+        return {...v,size:[v.size[0],distance,v.size[2]] as Vec,frame:compose(assembly.world,frame)};
+      }
+      return {...v,frame:posedFrame(assembly,v.frame,v.motionId,v.stage,state)};
+    }),
     colliders,
     contacts,
     collision: checkCollisions([...colliders, ...external], contacts),

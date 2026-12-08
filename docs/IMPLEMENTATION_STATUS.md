@@ -740,3 +740,43 @@ Reference70:60 PASS/10 NOT_RUN; extended69 PASS,0 FAIL — nadal nie pomiar mode
 Budżet początkowego JS165,10 KiB gzip potwierdzony również w CI.
 Ostatni commit dokumentacyjny zapisuje ten wynik bez zmian zachowania.
 PR#16 pozostaje do odbioru; nie scalono ani nie wdrożono aplikacji.
+
+
+## Hardware Authoring System P0 — 2026-12-08
+
+Baza: PR#16 ce87edc + dokumentacja PR#17 8219ffd; gałąź
+`feat/hardware-authoring-p0`. Fetch potwierdził brak nowszego kodu na bazie;
+nie nadpisywano pracy i nie scalano gałęzi. Szczegóły kontraktu, źródeł,
+ograniczeń, metryk i materiałów: [raport P0](hardware/authoring/IMPLEMENTATION_REPORT.md).
+
+**Wdrożone:** ścisły JSON authoring v1, compiler do istniejącego Hardware Engine,
+trzy szablony (dokładne SKU GTV ZM-FCHC090BEO@2 + dwie referencje syntetyczne),
+paramRefs/AST/jednostki/proweniencja/unknown, limity, import runtime bez builda,
+lokalna biblioteka z blokadą konfliktu wersji, generowany pojedynczy kontrakt GPT,
+rozszerzenie istniejącego Hardware Lab PL/EN. Lekka geometria zawiasu z widocznymi
+wkrętami i konceptualnymi członami korzysta ze wspólnego poseAssembly w Lab/Studio.
+Montaż daje spójne BOM/UVN/rysunki rzeczywistych płyt; wizualne proxy nie tworzą
+fikcyjnych danych procesu. Jawny hardwareProjectVersion1 przenosi definicje i
+wersje w projekcie, zachowuje historię/resize/import w czystej przeglądarce.
+Publiczne kontrakty v1/v2/v3 oraz stare katalogi/golden/archiwa bez zmiany semantyki.
+
+**Kontrole lokalne:** lint/typecheck/schema/build PASS, **490/490 unit**,22pliki,
+**86/86 E2E**,15,9min,CLI_EXIT=0; poprzednie458unit/82E2E zachowane. Benchmark65:
+55PASS/10oczekiwanychunsupported,0błędów; to referencje, nie rzeczywisty AI.
+Measure/measure:hardware/authoring CPU PASS; początkowy JS181,22KiB gzip<500.
+W CI zachowano pełną dotychczasową regresję i dodano kontrolę generowanych
+artefaktów authoring/pomiar CPU. Wynik zdalnego uruchomienia będzie zapisany osobno.
+PNG przed/po, rysunki, prowadnica, uchwyt, PL/EN i Studio oraz film17,6s1280×720
+są w docs/screenshots/hardware-authoring; odczyt/seek filmu i oględziny PASS.
+
+**Decyzje i braki:** brak produkcyjnego solvera OEM bez osi, nieznane wkręty i
+parametry procesu pozostają unknown/proxy. Syntetyczne przykłady nie są produktami
+GTV. Prowadnica pozostaje w Lab, przypisanie do nieistniejącego Drawer blokowane.
+Nie zmieniono PRODUCT UI i nie dodano zależności. Nie deklarujemy produkcji/CNC,
+pełnej kontroli kolizji ani60FPS. Oryginały PDF/STEP/OBJ nie są publikowane.
+Niezależna próba użytkownik+zwykłyChatGPT+nowyPDF **NOT_RUN** — pakiet/protokół
+jest gotowy, lecz fixture nie zamyka tej bramki odbioru.
+
+**Kolejny krok:** odbiór PR P0 i zewnętrzna próba zgodnie z kontraktem. Nie zaczynać
+kolejnych modułów bez akceptacji. Identyfikator commitu i stan PR/CI zostaną
+dopisane po rzeczywistym zapisie implementacji w GitHubie.

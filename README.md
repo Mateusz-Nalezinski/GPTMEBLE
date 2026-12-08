@@ -174,3 +174,13 @@ To jawny osobny plan `hardwareSchemaVersion:1` oparty o istniejący `ResolvedCab
 W tym samym laboratorium przycisk **„Technologia i katalog (v2)”** otwiera bibliotekę 95 konfiguracji GTV, wybór rzeczywistej formatki, szablony montażu, import planu AI, przeliczenie szerokości z undo/redo oraz podgląd/pobieranie SVG i danych rysunku. Dostępnych jest 15 scenariuszy odbiorowych. Brakujące dane montażowe pozostają unknown, a nieistniejące płyty skrzynki szuflady są wymaganiami. Żaden SKU nie jest obecnie zatwierdzony do produkcji.
 
 [Kontrakt technologii v2 i użycie](docs/hardware/TECHNOLOGY_V2.md), [kompletność każdego SKU](docs/hardware/CATALOGUE_COMPLETENESS.md), [raport rozbudowy](docs/hardware/EXPANSION_REPORT.md), [mały indeks](public/hardware/index.v2.json), [instrukcje AI według rodzin](public/hardware/ai/). Nowy katalog i panel są ładowane dopiero na żądanie. Oryginały modeli i PDF pozostają poza repozytorium. `npm run measure:hardware` mierzy ładowanie katalogu, przeliczenie, filtrację i SVG.
+
+## Okucia z pliku JSON bez rekompilacji
+
+W istniejącym `/?hardwareLab=1` wybierz **Authoring: dodaj okucie z JSON**. Pobierz
+jednoplikową instrukcję dla zwykłego ChatGPT, dołącz stronę PDF dokładnego SKU,
+zaimportuj odpowiedź i sprawdź podgląd. Zawias/uchwyt można przypisać do istniejącego
+frontu po jawnym podglądzie. Projekt eksportuje dokładne definicje w wersjonowanym
+opakowaniu. Prowadnica jest poglądowym przykładem Lab, bez nowego modułu Drawer.
+[Instrukcja i raport P0](docs/hardware/authoring/IMPLEMENTATION_REPORT.md).
+Brak kwalifikacji produkcyjnej; nieznane długości wkrętów i mechanika są jawne.
