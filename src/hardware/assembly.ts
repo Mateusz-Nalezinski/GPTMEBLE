@@ -363,7 +363,7 @@ export function resolveHardware(
               intent.hand === "left" ? "front" : "back",
               derived(
                 [
-                  door.position[2] + pos[2] - side.position[2],
+                  side.width + pos[2],
                   mount.y + pos[1] - side.position[1],
                 ],
                 source,
@@ -403,7 +403,7 @@ export function resolveHardware(
                 (hand === 1 ? side.thickness : 0) +
                 hand * plateHeight,
               mount.y,
-              door.position[2] - setback,
+              side.position[2] + side.width - setback,
             ],
           },
           undefined,

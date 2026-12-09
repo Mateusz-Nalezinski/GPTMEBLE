@@ -78,6 +78,39 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     );
     expect(r.productionReady).toBe(false);
   });
+  it.each(["left", "right", "double"] as const)(
+    "reserves an explicit hinge stand-off without changing the catalogue mounting setback (%s)",
+    (variant) => {
+      const s = setup(variant);
+      const d = structuredClone(frontReferences().find(
+        (x) => x.product.sku === "ZM-FCHC090BEO",
+      )!);
+      d.product.sku = "TEST-STANDOFF";
+      const h = d.hinge!;
+      h.product.sku = "TEST-STANDOFF-HINGE";
+      h.sources.push({id:"workshop-standoff",kind:"workshop",title:"Synthetic fixture, not GTV evidence",checkedAt:"2026-12-09"});
+      h.parameters.frontStandOff = {status:"workshop",value:4.5,unit:"mm",source:"workshop-standoff"};
+      h.rigidModel = {version:1,source:"workshop-standoff",solids:[
+        {id:"cup",member:"cup",anchor:"cup",shape:"tube",size:[35,12,35],offset:[-17.5,17.5,0],rotationX:90,wall:1},
+        {id:"plate",member:"plate",anchor:"plate",shape:"box",size:[2,44,20],offset:[0,-22,-10]},
+      ]};
+      expect(s.set({hardwareSystem:{mode:"manual",definition:d}}).ok).toBe(true);
+      const r=s.resolve();
+      const parts=r.parts;
+      for(const panel of s.front().panels) {
+        const door=parts.find(p=>p.id===panel.id)!;
+        const side=parts.find(p=>p.role===(panel.hand==="left"?"side-left":"side-right"))!;
+        const bodyFace=side.position[2]+side.width;
+        expect(door.position[2]-bodyFace).toBeCloseTo(4.5);
+        expect(door.position[2]+door.thickness).toBeCloseTo(350);
+        const ops=r.frontHardware[0].operations.filter(o=>o.partId===side.id&&o.templateKey.startsWith("plate-pilot"));
+        expect(ops).toHaveLength(4);
+        for(const op of ops) expect(bodyFace-valueOf(op.entry)![2]).toBeCloseTo(37);
+      }
+      expect(r.frontHardware[0].operations.filter(o=>o.kind==="cup")).toHaveLength(s.front().panels.length*2);
+      expect(r.productionReady).toBe(false);
+    },
+  );
   it("uses the documented hinge limit without claiming exact OEM motion", () => {
     const s = setup();
     const r = s.resolve();

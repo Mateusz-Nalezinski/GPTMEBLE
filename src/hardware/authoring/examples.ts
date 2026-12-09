@@ -3,6 +3,7 @@ import { compileDefinition } from "./compiler";
 import { resolveCabinet, generateResolvedCabinet } from "../../engine/cabinet";
 import type { HardwarePlan } from "../schema";
 import { resolveAuthored } from "./resolve";
+import { hingeStandOff } from "./stand-off";
 const source = "authoring-fchc090-p2";
 export function hingeDefinition(): HardwareDefinition {
   const parameters: HardwareDefinition["parameters"] = {};
@@ -143,6 +144,15 @@ export function authoringExample(
     }),
     parts = generateResolvedCabinet(cabinet),
     id = (role: string) => parts.find((p) => p.role === role)!.id;
+  // Lab deliberately offsets the sample front; the production layout keeps
+  // total depth by reserving the same clearance within its body depth.
+  const standOff = hingeStandOff(d);
+  for (const part of parts)
+    if (part.role === "door" && standOff) {
+      part.position = [part.position[0], part.position[1], part.position[2] + standOff];
+      if (part.hinge)
+        part.hinge = {...part.hinge, pivot: [part.hinge.pivot[0], part.hinge.pivot[1], part.hinge.pivot[2] + standOff]};
+    }
   const base = { id: "authored", product: d.product, sectionId: "root" };
   const plan: HardwarePlan = {
     hardwareSchemaVersion: 1,
@@ -186,7 +196,7 @@ export function authoringExample(
         version: d.product.version,
       }),
   );
-  return { cabinet, plan, ...resolveAuthored(cabinet, plan, [c]) };
+  return { cabinet, plan, ...resolveAuthored(cabinet, plan, [c], parts) };
 }
 
 export function extendedDefinition(): HardwareDefinition {

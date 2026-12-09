@@ -1,5 +1,6 @@
 import { resolveAuthoringFacts } from "./facts";
 import { validateFourBar } from "./rigid-hinge";
+import { hingeStandOff } from "./stand-off";
 import { z } from "zod";
 import { productSchema, known, unknown } from "../schema";
 import {
@@ -226,6 +227,7 @@ function compileUncached(input: unknown) {
               threadEngagement: u(),
             },
   });
+  hingeStandOff(definition);
   const model = definition.rigidModel;
   if (model) {
     if (family !== "hinge.cup" || definition.geometry.length)

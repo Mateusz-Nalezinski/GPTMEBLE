@@ -1,4 +1,5 @@
 import { frontSystemChoiceSchema } from "../hardware/authoring/front-system-schema";
+import { hingeStandOff } from "../hardware/authoring/stand-off";
 import { z } from "zod";
 import type { CabinetParams } from "./schema";
 import type { InteriorSpace } from "./layout";
@@ -116,6 +117,13 @@ export const sectionFrontSchema = z.strictObject({
     .optional(),
 });
 export type SectionFront = z.infer<typeof sectionFrontSchema>;
+/** Explicit manual replacement model only. XY gaps remain independent. */
+export function sectionFrontStandOff(f: SectionFront) {
+  return f.frontVersion === 3 && f.fit !== "inset" &&
+    f.hardwareSystem?.mode === "manual"
+    ? hingeStandOff(f.hardwareSystem.definition?.hinge)
+    : 0;
+}
 export interface ResolvedSectionFront {
   definition: SectionFront;
   space: InteriorSpace;
@@ -372,7 +380,7 @@ export function resolveSectionFronts(
                 : "up",
           x: rect.x + (!folding && i === 1 ? sizes[0] + gm : 0),
           y: rect.y + (folding && i === 0 ? sizes[1] + gm : 0),
-          z: frontPlane - (inset ? thickness : 0),
+          z: frontPlane - (inset ? thickness : 0) + sectionFrontStandOff(definition),
           width: folding ? rect.width : sizes[i],
           height: folding ? sizes[i] : rect.height,
           materialId:

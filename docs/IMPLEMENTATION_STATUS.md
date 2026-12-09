@@ -1,3 +1,7 @@
+## R5 hinge fit correction (PARTIAL)
+
+Manual replacement cup definitions may specify an explicit workshop/documented/measured `frontStandOff` (0..10 mm). Closed front stays at the requested total cabinet depth, body is shortened accordingly. Plate setback is measured from the real support face, not the rear of the moving front. Lab uses the same explicit offset. Historical definitions without the fact are unchanged. This is not a manufacturer clearance recommendation. Regression tests cover left/right/double. R5 synthetic prototype still requires full application and mechanical/fastener qualification. CI pending.
+
 # Stan realizacji MASTER_PLAN
 
 ## FRONT HARDWARE CORE — drugi przekrój (PARTIAL, weryfikacja w toku)
