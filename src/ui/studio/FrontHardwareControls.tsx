@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { SectionFront } from "../../domain/section-fronts";
 import type { SectionDoorResult } from "../../engine/cabinet/section-doors";
 import { frontReferences } from "../../hardware/authoring/front-references";
+import { basicLiftReferences, isBasicLift } from "../../hardware/authoring/basic-lifts";
 import {
   localFrontSystems,
   acceptFrontSystem,
@@ -28,7 +29,7 @@ export function FrontHardwareControls({
     }),
     [json, setJson] = useState("");
   const current = front.hardwareSystem,
-    definitions = [...frontReferences(), ...library],
+    definitions = [...frontReferences(), ...basicLiftReferences(), ...library],
     selection = result?.frontHardware.find(
       (h) => h.frontId === front.id,
     )?.selection;
@@ -73,6 +74,7 @@ export function FrontHardwareControls({
             const definition = options.get(e.target.value);
             onUpdate({
               frontVersion: 3,
+              ...(definition && isBasicLift(definition) ? {mechanism:definition.compatibility.mechanisms[0],kind:"single",hand:"auto",hinges:{mode:"auto"}} as const : {}),
               hardwareSystem:
                 e.target.value === "legacy"
                   ? undefined

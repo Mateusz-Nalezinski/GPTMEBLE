@@ -82,6 +82,45 @@ function cupDefinition(d: FrontSystemDefinition) {
     },
   };
 }
+/** Original BASIC sample gate: never reuse fixed UV outside its exact layout. */
+function exactBasicLiftLayout(
+  front: ResolvedSectionFront, object: Cabinet, parts: Part[],
+  facts: ReturnType<typeof compileFrontSystem>["facts"],
+) {
+  const description = describeFrontAssembly(front, parts);
+        const p = object.params, f = front.definition;
+        const g = facts.n("demoGap"), t = facts.n("demoThickness");
+        const b = facts.n("demoBackThickness");
+        const near = (a: number, x: number) => Math.abs(a - x) < 1e-6;
+        const folded = front.mechanism === "fold-up";
+        const ph = (p.height - (folded ? 3 : 2) * (g ?? 0)) / (folded ? 2 : 1);
+        const exact =
+          f.target === "root" &&
+          !f.covers?.length && f.fit !== "inset" &&
+          ["fold-up", "up-over", "parallel-up", "lift-up"].includes(front.mechanism) &&
+          g !== undefined && t !== undefined && b !== undefined &&
+          near(p.width, facts.n("demoWidth") ?? -1) &&
+          near(p.height, facts.n("demoHeight") ?? -1) &&
+          near(p.depth, facts.n("demoDepth") ?? -1) &&
+          near(p.thickness, t) && near(p.backThickness, b) &&
+          (["left", "right", "top", "bottom", "between"] as const)
+            .every(k => near(f.gaps?.[k] ?? f.gap, g)) &&
+          front.panels.length === (folded ? 2 : 1) &&
+          front.panels.every((a, i) =>
+            near(a.x, g) && near(a.y, folded && i === 0 ? p.height - g - ph : g) &&
+            near(a.width, p.width - 2 * g) && near(a.height, ph) &&
+            near(a.thickness, t) && near(a.z, p.depth - t)) &&
+          description.supports.filter(s => s.edge === "left" || s.edge === "right")
+            .every(s => {
+              const side = parts.find(q => q.id === s.partId);
+              return side !== undefined && near(side.position[2], b) &&
+                near(side.position[1], 0) && near(side.width, p.depth - t - b) &&
+                near(side.height, p.height) && near(side.thickness, t);
+            });
+
+  return exact;
+}
+
 export function selectFrontHardware(
   front: ResolvedSectionFront,
   object: Cabinet,
@@ -120,37 +159,13 @@ export function selectFrontHardware(
         missing: string[] = [];
       // A BASIC lift with fixed UV coordinates is a manual, exact-layout sample.
       // Never silently reuse its drilling after editing the furniture.
-      if (c.facts.n("basicLiftPreview") === 1) {
-        const p = object.params, f = front.definition;
-        const g = c.facts.n("demoGap"), t = c.facts.n("demoThickness");
-        const b = c.facts.n("demoBackThickness");
-        const near = (a: number, x: number) => Math.abs(a - x) < 1e-6;
-        const folded = front.mechanism === "fold-up";
-        const ph = (p.height - (folded ? 3 : 2) * (g ?? 0)) / (folded ? 2 : 1);
-        const exact =
-          choice.mode === "manual" && f.target === "root" &&
-          !f.covers?.length && f.fit !== "inset" &&
-          ["fold-up", "up-over", "parallel-up", "lift-up"].includes(front.mechanism) &&
-          g !== undefined && t !== undefined && b !== undefined &&
-          near(p.width, c.facts.n("demoWidth") ?? -1) &&
-          near(p.height, c.facts.n("demoHeight") ?? -1) &&
-          near(p.depth, c.facts.n("demoDepth") ?? -1) &&
-          near(p.thickness, t) && near(p.backThickness, b) &&
-          (["left", "right", "top", "bottom", "between"] as const)
-            .every(k => near(f.gaps?.[k] ?? f.gap, g)) &&
-          front.panels.length === (folded ? 2 : 1) &&
-          front.panels.every((a, i) =>
-            near(a.x, g) && near(a.y, folded && i === 0 ? p.height - g - ph : g) &&
-            near(a.width, p.width - 2 * g) && near(a.height, ph) &&
-            near(a.thickness, t) && near(a.z, p.depth - t)) &&
-          description.supports.filter(s => s.edge === "left" || s.edge === "right")
-            .every(s => {
-              const side = parts.find(q => q.id === s.partId);
-              return side !== undefined && near(side.position[2], b) &&
-                near(side.position[1], 0) && near(side.width, p.depth - t - b) &&
-                near(side.height, p.height) && near(side.thickness, t);
-            });
-        if (!exact) reasons.push("BASIC_LIFT_SAMPLE_LAYOUT_MISMATCH");
+      const basicMode = c.facts.n("basicLiftPreview");
+      if (basicMode === 1 || basicMode === 2) {
+        const exact = exactBasicLiftLayout(front, object, parts, c.facts);
+        if (choice.mode !== "manual" || (basicMode === 1 && !exact))
+          reasons.push("BASIC_LIFT_SAMPLE_LAYOUT_MISMATCH");
+        if (basicMode === 2 && !exact)
+          missing.push("BASIC_LIFT_VISUAL_ONLY_NO_DRILLING");
         missing.push("BASIC_LIFT_PROTOTYPE_NOT_QUALIFIED");
       }
       if (!d.compatibility.mechanisms.includes(front.mechanism))
@@ -495,7 +510,10 @@ export function installFrontHardware(
         if (item.id === p.id) item.motionId = m.id;
     }
   }
-  const basicLift = compiled.facts.n("basicLiftPreview") === 1;
+  const basicMode = compiled.facts.n("basicLiftPreview");
+  const basicLift = basicMode === 1 || basicMode === 2;
+  const adaptive = basicMode === 2 && !exactBasicLiftLayout(front, object, parts, compiled.facts);
+  const activeOperations = adaptive ? [] : d.operations;
   if (basicLift && !graphInstalled) {
     const first = front.panels[0];
     const main = scene.motions.find(m => m.partIds.includes(first.id));
@@ -519,7 +537,31 @@ export function installFrontHardware(
   const motionFor = (part: Part) =>
     scene.motions.find((m) => m.partIds.includes(part.id))?.id;
   for (const g of d.geometry) {
-    const a = anchor(g.anchor);
+    // At other dimensions, adapt only the visual origin. Never rescale a
+    // manufacturer's drilling or pretend a fixed sample fits a new cabinet.
+    let visualAnchor = g.anchor;
+    if (adaptive) {
+      const part = role(g.anchor.role);
+      if (!part || g.control) continue;
+      const uvn = g.anchor.uvn.map(e=>compiled.facts.evaluate(e).value!) as Vec;
+      const size = g.size.map(e=>compiled.facts.evaluate(e).value!) as Vec;
+      const side = g.anchor.role.startsWith("support.");
+      const demoWidth = compiled.facts.n("demoWidth")!;
+      const demoHeight = compiled.facts.n("demoHeight")!;
+      const demoGap = compiled.facts.n("demoGap")!;
+      const demoDepth = compiled.facts.n("demoDepth")! - compiled.facts.n("demoThickness")! - compiled.facts.n("demoBackThickness")!;
+      const ph = (demoHeight - (front.mechanism==="fold-up"?3:2)*demoGap)/(front.mechanism==="fold-up"?2:1);
+      const width = demoWidth - 2*demoGap;
+      const du = side ? part.width-demoDepth : uvn[0]>width/2 ? part.width-width : 0;
+      const dv = side ? front.bounds.y+front.bounds.height+(front.definition.gaps?.top??front.definition.gap)-part.position[1]-demoHeight : uvn[1]>ph/2 ? part.height-ph : 0;
+      const extentU = side ? size[2] : size[0], extentV = size[1];
+      if (extentU > part.width || extentV > part.height || (side && extentV > front.bounds.height)) {
+        scene.diagnostics.push({id:owner+"/solid/"+g.id,code:"BASIC_LIFT_VISUAL_NO_SPACE",message:"Preview solid omitted: insufficient space",severity:"unknown"});
+        continue;
+      }
+      visualAnchor={...g.anchor,uvn:[Math.max(0,Math.min(part.width-extentU,uvn[0]+du)),Math.max(0,Math.min(part.height-extentV,uvn[1]+dv)),uvn[2]]};
+    }
+    const a = anchor(visualAnchor);
     if (!a) continue;
     if (g.motion && !graphInstalled) {
       scene.diagnostics.push({
@@ -579,7 +621,7 @@ export function installFrontHardware(
       linkageProxy: {fixed: a, moving: b, motionId: moving.motionId},
     });
   }
-  for (const op of d.operations) {
+  for (const op of activeOperations) {
     const a = anchor(op.anchor);
     if (!a) continue;
     const source = d.sources.find((s) => s.id === op.source)!,
@@ -719,7 +761,7 @@ export function installFrontHardware(
         ])
       : []),
   ];
-  const fastenings = d.operations
+  const fastenings = activeOperations
     .filter((o) => o.fastener)
     .map((o) => ({
       id: owner + "/fastener/" + o.id,

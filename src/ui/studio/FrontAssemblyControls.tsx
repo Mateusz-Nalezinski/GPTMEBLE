@@ -1,4 +1,7 @@
 import { FrontHardwareControls } from "./FrontHardwareControls";
+import { basicLiftReferences, isBasicLift } from "../../hardware/authoring/basic-lifts";
+import { productIdentity } from "../../hardware/authoring/compiler";
+const basicLifts = basicLiftReferences();
 import type { Project } from "../../domain/schema";
 import type {
   ResolvedSectionFront,
@@ -41,15 +44,18 @@ export function FrontAssemblyControls({
         {t("front.system")}
         <select
           aria-label={t("front.system")}
-          value={front.mechanism}
-          onChange={(e) =>
+          value={isBasicLift(f.hardwareSystem?.definition) ? productIdentity(f.hardwareSystem!.definition!.product) : front.mechanism}
+          onChange={(e) => {
+            const d = basicLifts.find(x=>productIdentity(x.product)===e.target.value);
             onUpdate({
               frontVersion: 3,
-              mechanism: e.target.value as SectionFront["mechanism"],
+              mechanism: d ? d.compatibility.mechanisms[0] : e.target.value as SectionFront["mechanism"],
               kind: e.target.value === "swing" ? f.kind : "single",
               hand: "auto",
-            })
-          }
+              ...(d ? {hardwareSystem:{mode:"manual",definition:d}, hinges:{mode:"auto"}} as const
+                : isBasicLift(f.hardwareSystem?.definition) ? {hardwareSystem:{mode:"auto"}} as const : {}),
+            });
+          }}
         >
           {(
             [
@@ -66,6 +72,9 @@ export function FrontAssemblyControls({
               {t(`front.variant.${v}`)}
             </option>
           ))}
+          <optgroup label="AVENTOS BASIC">
+            {basicLifts.map(d=><option key={productIdentity(d.product)} value={productIdentity(d.product)}>{d.product.label}</option>)}
+          </optgroup>
         </select>
       </label>
       {f.frontVersion === 3 && (
