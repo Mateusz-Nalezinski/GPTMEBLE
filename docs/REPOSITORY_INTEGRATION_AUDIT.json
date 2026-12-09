@@ -1,0 +1,889 @@
+{
+  "auditDate": "2026-12-09",
+  "main": "789bbe12ef2ffc5be4af4265ccf491bdd62043c5",
+  "productTip": "33958ef24407c8b0653f617cf318ca79c7c69c87",
+  "uxTip": "152581944f9584d7e89c5bc21805523a92eca5f8",
+  "governanceTip": "b2f5b0685e0c1f4af3a1a40852b8aad01f057505",
+  "integrationMergeTip": "a1aaaeb49d3258342917c5bb3767210e64c36404",
+  "mainDivergenceBeforeIntegration": "2\t53",
+  "pullRequests": [
+    {
+      "number": 1,
+      "title": "GPTMEBLE v0.1.0-alpha: API, silnik parametryczny i lokalny projektant 3D",
+      "state": "OPEN",
+      "baseRefName": "main",
+      "baseRefOid": "4526592e8cb2b35c29d2ab0fa9211191d7c696ef",
+      "headRefName": "feat/v0.1.0-alpha",
+      "headRefOid": "d89bec775ab22abdd41892bcf65b1e80e6d20787",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/1",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "77e9663aef1a438701c3f6d1ccdd04634600a85b",
+        "a7929e2497c6b5b8940c2eaaec0b37e5785416b3",
+        "d89bec775ab22abdd41892bcf65b1e80e6d20787"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47428913591/job/145376704043"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 2,
+      "title": "Cabinet Engine + GPT Benchmark: AI Lab, kontrakt AI i plan modułów",
+      "state": "OPEN",
+      "baseRefName": "feat/v0.1.0-alpha",
+      "baseRefOid": "d89bec775ab22abdd41892bcf65b1e80e6d20787",
+      "headRefName": "feat/cabinet-ai-benchmark",
+      "headRefOid": "0e3997c86a1a22f15fd6eb96dfd6655cb9a01601",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/2",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "0e3997c86a1a22f15fd6eb96dfd6655cb9a01601"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47438067802/job/145408255761"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 3,
+      "title": "P1: uniwersalny resolver i modułowy silnik szafki",
+      "state": "OPEN",
+      "baseRefName": "feat/cabinet-ai-benchmark",
+      "baseRefOid": "0e3997c86a1a22f15fd6eb96dfd6655cb9a01601",
+      "headRefName": "feat/cabinet-engine-p1",
+      "headRefOid": "81e4ceafdc33ab17031374934b54ede3f73b93ce",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/3",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "81e4ceafdc33ab17031374934b54ede3f73b93ce"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47493495176/job/145591297329"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 4,
+      "title": "AI Testing Lab: 70 scenariuszy, ocena odpowiedzi i historia testów",
+      "state": "OPEN",
+      "baseRefName": "feat/cabinet-engine-p1",
+      "baseRefOid": "81e4ceafdc33ab17031374934b54ede3f73b93ce",
+      "headRefName": "feat/ai-testing-lab",
+      "headRefOid": "4c8c76033c6c112c5cdda2a964665b011e3c7c85",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/4",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "4c8c76033c6c112c5cdda2a964665b011e3c7c85"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47498807041/job/145607912861"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 5,
+      "title": "Hardware Engine v1 i biblioteka GTV",
+      "state": "OPEN",
+      "baseRefName": "feat/ai-testing-lab",
+      "baseRefOid": "4c8c76033c6c112c5cdda2a964665b011e3c7c85",
+      "headRefName": "feat/hardware-engine-gtv",
+      "headRefOid": "a5aabb23e870b87d802976dd3b8743ec23ad3152",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/5",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "2edf6aed0078dece38d3d3ca05a30796ab781517",
+        "a5aabb23e870b87d802976dd3b8743ec23ad3152"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47519169059/job/145671408116"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 6,
+      "title": "GTV: 95 konfiguracji i technologia montażu formatek v2",
+      "state": "OPEN",
+      "baseRefName": "feat/hardware-engine-gtv",
+      "baseRefOid": "a5aabb23e870b87d802976dd3b8743ec23ad3152",
+      "headRefName": "feat/gtv-machining-library",
+      "headRefOid": "0640238fd92de60e821d924ef2d33667b0a6975d",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/6",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "0640238fd92de60e821d924ef2d33667b0a6975d"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47526160670/job/145693063273"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 7,
+      "title": "Master Plan: inteligentne podzespoły, jakość okuć i prostota GPTMEBLE",
+      "state": "OPEN",
+      "baseRefName": "feat/gtv-machining-library",
+      "baseRefOid": "0640238fd92de60e821d924ef2d33667b0a6975d",
+      "headRefName": "docs/master-plan-cabinet",
+      "headRefOid": "c4649644a738646ce44e998f982d9005e74d9470",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/7",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "b95cc9f26bd4c66f295875611b50307453e9e636",
+        "b290fcc0b922a4dc3951d6522640d8825ca65c8c",
+        "c4649644a738646ce44e998f982d9005e74d9470"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47543512037/job/145746869507"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 8,
+      "title": "feat: wyposażenie szafki w głównym edytorze — E1 PARTIAL",
+      "state": "OPEN",
+      "baseRefName": "docs/master-plan-cabinet",
+      "baseRefOid": "c4649644a738646ce44e998f982d9005e74d9470",
+      "headRefName": "feat/cabinet-functional-core",
+      "headRefOid": "93ec27b054e72b3d780411116aa39bd08469473a",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/8",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "441a1b753bc3c5e71d8a0132e0f7cdfae82b1b43",
+        "ee5bdd9f2d88a4902a78b6b1cc00dfe5969e52a6",
+        "651d4b810a7b6c1946d0d537ab4d50e66b874cc4",
+        "93ec27b054e72b3d780411116aa39bd08469473a"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47561269100/job/145802859565"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 9,
+      "title": "E1: zawias NF15, półki i połączenia korpusu; przygotowanie Drawer E2",
+      "state": "OPEN",
+      "baseRefName": "feat/cabinet-functional-core",
+      "baseRefOid": "93ec27b054e72b3d780411116aa39bd08469473a",
+      "headRefName": "feat/cabinet-shelves-joints",
+      "headRefOid": "23875617fcc8be75db9c4172c0ca3b7f9f4ccc1d",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/9",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "30d26fc52f7302ca6108444f0bb9b1fd1547a6bf",
+        "23875617fcc8be75db9c4172c0ca3b7f9f4ccc1d"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47566373132/job/145818936492"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 10,
+      "title": "Strategia produktu: 2D-first, 3D-live, AI-ready",
+      "state": "OPEN",
+      "baseRefName": "main",
+      "baseRefOid": "4526592e8cb2b35c29d2ab0fa9211191d7c696ef",
+      "headRefName": "docs/ux-first-commercial-strategy",
+      "headRefOid": "152581944f9584d7e89c5bc21805523a92eca5f8",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/10",
+      "uniqueCommitsVersusProductTip": 4,
+      "commitsSinceRecordedBase": [
+        "d402fc5838c64a6e51517354178cc00026cfcc3b",
+        "b6ba19ab73e113c2af3b0e22d2f53c3871ee1ce8",
+        "8a189c1fa68a11b52f7749b9f461ffc9eb376a1f",
+        "152581944f9584d7e89c5bc21805523a92eca5f8"
+      ],
+      "checks": [],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 11,
+      "title": "Studio P1: konfigurator korpusu 2D z podglądem 3D na żywo",
+      "state": "OPEN",
+      "baseRefName": "feat/cabinet-shelves-joints",
+      "baseRefOid": "23875617fcc8be75db9c4172c0ca3b7f9f4ccc1d",
+      "headRefName": "feat/studio-2d-carcass",
+      "headRefOid": "bc0d356011af5ca951e36b9c0b0ba70c9f08b0aa",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/11",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "1cec3196cf5a300ec0cd85435d4532d62f3916e7",
+        "752ec3b11e0884fc0fbb283b9d0c4df348fc1859",
+        "b44a802dab83b11496d7e5340349d5c70aa3fab9",
+        "ae6078fc925a393414b1f298131c00f04d2c462c",
+        "bc0d356011af5ca951e36b9c0b0ba70c9f08b0aa"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47686453449/job/146198945144"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 12,
+      "title": "Studio: korpus, moduły i automatyczne mocowania półek oraz przegród",
+      "state": "OPEN",
+      "baseRefName": "feat/studio-2d-carcass",
+      "baseRefOid": "bc0d356011af5ca951e36b9c0b0ba70c9f08b0aa",
+      "headRefName": "feat/studio-cabinet-workspace",
+      "headRefOid": "7535ccf0a7a529fed8b38a372ec6aa58d51a66d2",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/12",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "1729d0d6c8486087529fcf0eb320b59f996ae885",
+        "04b2d5f5dd648e1b224229dc2f5ba84a1b264c6e",
+        "a293520e52ca582466d2987a823782cb75e62cae",
+        "b9e833cd70d7c801426e86d761d307068df57aae",
+        "9574cb9a3e7aa0c13ca660ca74ecfd9ab0a897e6",
+        "7535ccf0a7a529fed8b38a372ec6aa58d51a66d2"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47702431293/job/146249277666"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 13,
+      "title": "Studio: drzwi przestrzeni, wspólne okucia i rysunki wierceń",
+      "state": "OPEN",
+      "baseRefName": "feat/studio-cabinet-workspace",
+      "baseRefOid": "7535ccf0a7a529fed8b38a372ec6aa58d51a66d2",
+      "headRefName": "feat/studio-compartment-doors",
+      "headRefOid": "bd68e1cf00f0a3b2da2f98d70e71f5255f5edc1d",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/13",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "3e406095a838477cbce9753be088e87ab396f56c",
+        "bd68e1cf00f0a3b2da2f98d70e71f5255f5edc1d"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47710109649/job/146273571895"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 14,
+      "title": "Studio: wspólne fronty, rozmiary myszą, wpust i klapy",
+      "state": "OPEN",
+      "baseRefName": "feat/studio-compartment-doors",
+      "baseRefOid": "bd68e1cf00f0a3b2da2f98d70e71f5255f5edc1d",
+      "headRefName": "feat/studio-custom-fronts",
+      "headRefOid": "2c530cb53b61dd38bff77771623624419be70faa",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/14",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "7c18cda67ca01d6ccce8c20eb88a0d33009a46bd",
+        "3f84b775e1318bdcb808c45bbc68430679aa3c12",
+        "2c530cb53b61dd38bff77771623624419be70faa"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47757299910/job/146423470014"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 15,
+      "title": "PRODUCT UI 1.0: zatwierdzony wzorzec kafelkowy i i18n",
+      "state": "OPEN",
+      "baseRefName": "feat/studio-custom-fronts",
+      "baseRefOid": "2c530cb53b61dd38bff77771623624419be70faa",
+      "headRefName": "docs/product-ui-context-tiles",
+      "headRefOid": "0b945ac7c2ab6768ef850e6835319832641c8832",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/15",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "6655a541ee6383e02e00ba49bf8f0ce8b1ff412f",
+        "fd51135764770f4af50234e201a5645e89cd0588",
+        "0b945ac7c2ab6768ef850e6835319832641c8832"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47859515665/job/146769506731"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 16,
+      "title": "feat(ui): PRODUCT UI 1.0 — kontekstowe kafelki, PL/EN i live 3D",
+      "state": "OPEN",
+      "baseRefName": "docs/product-ui-context-tiles",
+      "baseRefOid": "0b945ac7c2ab6768ef850e6835319832641c8832",
+      "headRefName": "feat/product-ui-1-0",
+      "headRefOid": "ce87edccb1f902bf32755fb9175d8a0f716b4030",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/16",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "aca0df640db775888516f10f1f0ed408bc38db45",
+        "1eda00c6188baadec3accb8c960ac81206021da8",
+        "a8d3ace593edb22d402f87fb7df61f533fd3fd03",
+        "99cb9b98a2631371f1092e1233d08ac0dea36c67",
+        "ce87edccb1f902bf32755fb9175d8a0f716b4030"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47887487328/job/146868400857"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 17,
+      "title": "Hardware Authoring System — deklaratywne okucia z PDF, mechanika i mocowania",
+      "state": "OPEN",
+      "baseRefName": "feat/product-ui-1-0",
+      "baseRefOid": "ce87edccb1f902bf32755fb9175d8a0f716b4030",
+      "headRefName": "docs/hardware-authoring-system",
+      "headRefOid": "8219ffdb06f3fd78123e492d7ae71c7289b09200",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/17",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "8219ffdb06f3fd78123e492d7ae71c7289b09200"
+      ],
+      "checks": [],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 18,
+      "title": "Hardware Authoring P0: runtime JSON, mocowania i wspólny Lab/Studio",
+      "state": "OPEN",
+      "baseRefName": "docs/hardware-authoring-system",
+      "baseRefOid": "8219ffdb06f3fd78123e492d7ae71c7289b09200",
+      "headRefName": "feat/hardware-authoring-p0",
+      "headRefOid": "925abf0bacbdb9ff503afafa77486b2e9cdb7fc7",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/18",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "825ff4de72ad45563f989387628061a83b2f7a08",
+        "305802aeea4751767d3c7713de6b10f97cd64ef3",
+        "271b7e5545ddf68e0c5a1613d9cb7d88740e3117",
+        "925abf0bacbdb9ff503afafa77486b2e9cdb7fc7"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48008014997/job/147278827319"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48008005390/job/147288921283"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48008005390/job/147288919469"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 19,
+      "title": "Poprawka: półki i przegrody dochodzą do obramowania frontu",
+      "state": "OPEN",
+      "baseRefName": "feat/hardware-authoring-p0",
+      "baseRefOid": "925abf0bacbdb9ff503afafa77486b2e9cdb7fc7",
+      "headRefName": "fix/front-support-depth",
+      "headRefOid": "b584f8029c43d5a098ac1a3771f09d89952f54bd",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/19",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "18101ce84cb1039d4ebc66a89e82c9caf156242c",
+        "b584f8029c43d5a098ac1a3771f09d89952f54bd"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48152651283/job/147783574743"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 20,
+      "title": "FRONT COMPLETE — plan domknięcia frontów, w tym klapy łamane HF",
+      "state": "OPEN",
+      "baseRefName": "fix/front-support-depth",
+      "baseRefOid": "b584f8029c43d5a098ac1a3771f09d89952f54bd",
+      "headRefName": "docs/front-completion-plan",
+      "headRefOid": "a53f73f78d52ad1233700d87c2f2e56fc5a8663a",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/20",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "a53f73f78d52ad1233700d87c2f2e56fc5a8663a"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48162092086/job/147817042081"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 21,
+      "title": "Governance: stałe zasady Codexa i plan bezpiecznej konsolidacji Git",
+      "state": "OPEN",
+      "baseRefName": "main",
+      "baseRefOid": "789bbe12ef2ffc5be4af4265ccf491bdd62043c5",
+      "headRefName": "docs/repository-governance",
+      "headRefOid": "b2f5b0685e0c1f4af3a1a40852b8aad01f057505",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/21",
+      "uniqueCommitsVersusProductTip": 5,
+      "commitsSinceRecordedBase": [
+        "b146dca8155b91d2a3d7d24d48f04b23358e9590",
+        "a644427d4ed9110c9a503b038b8ba656f3eb67e9",
+        "b2f5b0685e0c1f4af3a1a40852b8aad01f057505"
+      ],
+      "checks": [],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    },
+    {
+      "number": 22,
+      "title": "FRONT COMPLETE: FrontAssembly v3 i Hardware Authoring v2 (PARTIAL)",
+      "state": "OPEN",
+      "baseRefName": "docs/front-completion-plan",
+      "baseRefOid": "a53f73f78d52ad1233700d87c2f2e56fc5a8663a",
+      "headRefName": "feat/front-complete",
+      "headRefOid": "33958ef24407c8b0653f617cf318ca79c7c69c87",
+      "url": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/22",
+      "uniqueCommitsVersusProductTip": 0,
+      "commitsSinceRecordedBase": [
+        "547a2f8bc3a783a1d374911e470f89c80c5d82e1",
+        "40ab527bf0efcbe1ca10901e8c93e0657acd4004",
+        "33958ef24407c8b0653f617cf318ca79c7c69c87"
+      ],
+      "checks": [
+        {
+          "name": "checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48180778066/job/147882821447"
+        }
+      ],
+      "integration": "ANCESTOR",
+      "disposition": "Keep open until approved integration merge and R4 audit"
+    }
+  ],
+  "backupTags": [
+    {
+      "tag": "backup/2026-12-09-main",
+      "sha": "789bbe12ef2ffc5be4af4265ccf491bdd62043c5"
+    },
+    {
+      "tag": "backup/2026-12-09-stack",
+      "sha": "33958ef24407c8b0653f617cf318ca79c7c69c87"
+    },
+    {
+      "tag": "backup/2026-12-09-ux",
+      "sha": "152581944f9584d7e89c5bc21805523a92eca5f8"
+    },
+    {
+      "tag": "backup/2026-12-09-pages",
+      "sha": "925abf0bacbdb9ff503afafa77486b2e9cdb7fc7"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-22",
+      "sha": "33958ef24407c8b0653f617cf318ca79c7c69c87"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-21",
+      "sha": "b2f5b0685e0c1f4af3a1a40852b8aad01f057505"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-20",
+      "sha": "a53f73f78d52ad1233700d87c2f2e56fc5a8663a"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-19",
+      "sha": "b584f8029c43d5a098ac1a3771f09d89952f54bd"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-18",
+      "sha": "925abf0bacbdb9ff503afafa77486b2e9cdb7fc7"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-17",
+      "sha": "8219ffdb06f3fd78123e492d7ae71c7289b09200"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-16",
+      "sha": "ce87edccb1f902bf32755fb9175d8a0f716b4030"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-15",
+      "sha": "0b945ac7c2ab6768ef850e6835319832641c8832"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-14",
+      "sha": "2c530cb53b61dd38bff77771623624419be70faa"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-13",
+      "sha": "bd68e1cf00f0a3b2da2f98d70e71f5255f5edc1d"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-12",
+      "sha": "7535ccf0a7a529fed8b38a372ec6aa58d51a66d2"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-11",
+      "sha": "bc0d356011af5ca951e36b9c0b0ba70c9f08b0aa"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-10",
+      "sha": "152581944f9584d7e89c5bc21805523a92eca5f8"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-09",
+      "sha": "23875617fcc8be75db9c4172c0ca3b7f9f4ccc1d"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-08",
+      "sha": "93ec27b054e72b3d780411116aa39bd08469473a"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-07",
+      "sha": "c4649644a738646ce44e998f982d9005e74d9470"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-06",
+      "sha": "0640238fd92de60e821d924ef2d33667b0a6975d"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-05",
+      "sha": "a5aabb23e870b87d802976dd3b8743ec23ad3152"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-04",
+      "sha": "4c8c76033c6c112c5cdda2a964665b011e3c7c85"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-03",
+      "sha": "81e4ceafdc33ab17031374934b54ede3f73b93ce"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-02",
+      "sha": "0e3997c86a1a22f15fd6eb96dfd6655cb9a01601"
+    },
+    {
+      "tag": "backup/2026-12-09-pr-01",
+      "sha": "d89bec775ab22abdd41892bcf65b1e80e6d20787"
+    }
+  ],
+  "refs": [
+    {
+      "ref": "refs/heads/feat/ai-testing-lab",
+      "sha": "4c8c76033c6c112c5cdda2a964665b011e3c7c85",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/cabinet-ai-benchmark",
+      "sha": "0e3997c86a1a22f15fd6eb96dfd6655cb9a01601",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/cabinet-engine-p1",
+      "sha": "81e4ceafdc33ab17031374934b54ede3f73b93ce",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/cabinet-functional-core",
+      "sha": "93ec27b054e72b3d780411116aa39bd08469473a",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/cabinet-shelves-joints",
+      "sha": "23875617fcc8be75db9c4172c0ca3b7f9f4ccc1d",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/front-complete",
+      "sha": "33958ef24407c8b0653f617cf318ca79c7c69c87",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/gtv-machining-library",
+      "sha": "0640238fd92de60e821d924ef2d33667b0a6975d",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/hardware-authoring-p0",
+      "sha": "305802aeea4751767d3c7713de6b10f97cd64ef3",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/hardware-engine-gtv",
+      "sha": "a5aabb23e870b87d802976dd3b8743ec23ad3152",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/product-ui-1-0",
+      "sha": "ce87edccb1f902bf32755fb9175d8a0f716b4030",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/studio-2d-carcass",
+      "sha": "bc0d356011af5ca951e36b9c0b0ba70c9f08b0aa",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/studio-cabinet-workspace",
+      "sha": "7535ccf0a7a529fed8b38a372ec6aa58d51a66d2",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/studio-compartment-doors",
+      "sha": "bd68e1cf00f0a3b2da2f98d70e71f5255f5edc1d",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/studio-custom-fronts",
+      "sha": "2c530cb53b61dd38bff77771623624419be70faa",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/feat/v0.1.0-alpha",
+      "sha": "d89bec775ab22abdd41892bcf65b1e80e6d20787",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/fix/front-support-depth",
+      "sha": "b584f8029c43d5a098ac1a3771f09d89952f54bd",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/integration/consolidate-alpha",
+      "sha": "a1aaaeb49d3258342917c5bb3767210e64c36404",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/heads/main",
+      "sha": "4526592e8cb2b35c29d2ab0fa9211191d7c696ef",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "sha": "789bbe12ef2ffc5be4af4265ccf491bdd62043c5",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/docs/front-completion-plan",
+      "sha": "a53f73f78d52ad1233700d87c2f2e56fc5a8663a",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/docs/hardware-authoring-system",
+      "sha": "8219ffdb06f3fd78123e492d7ae71c7289b09200",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/docs/master-plan-cabinet",
+      "sha": "c4649644a738646ce44e998f982d9005e74d9470",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/docs/product-ui-context-tiles",
+      "sha": "0b945ac7c2ab6768ef850e6835319832641c8832",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/docs/repository-governance",
+      "sha": "b2f5b0685e0c1f4af3a1a40852b8aad01f057505",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/docs/ux-first-commercial-strategy",
+      "sha": "152581944f9584d7e89c5bc21805523a92eca5f8",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/ai-testing-lab",
+      "sha": "4c8c76033c6c112c5cdda2a964665b011e3c7c85",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/cabinet-ai-benchmark",
+      "sha": "0e3997c86a1a22f15fd6eb96dfd6655cb9a01601",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/cabinet-engine-p1",
+      "sha": "81e4ceafdc33ab17031374934b54ede3f73b93ce",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/cabinet-functional-core",
+      "sha": "93ec27b054e72b3d780411116aa39bd08469473a",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/cabinet-shelves-joints",
+      "sha": "23875617fcc8be75db9c4172c0ca3b7f9f4ccc1d",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/front-complete",
+      "sha": "33958ef24407c8b0653f617cf318ca79c7c69c87",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/gtv-machining-library",
+      "sha": "0640238fd92de60e821d924ef2d33667b0a6975d",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/hardware-authoring-p0",
+      "sha": "925abf0bacbdb9ff503afafa77486b2e9cdb7fc7",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/hardware-engine-gtv",
+      "sha": "a5aabb23e870b87d802976dd3b8743ec23ad3152",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/product-ui-1-0",
+      "sha": "ce87edccb1f902bf32755fb9175d8a0f716b4030",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/studio-2d-carcass",
+      "sha": "bc0d356011af5ca951e36b9c0b0ba70c9f08b0aa",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/studio-cabinet-workspace",
+      "sha": "7535ccf0a7a529fed8b38a372ec6aa58d51a66d2",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/studio-compartment-doors",
+      "sha": "bd68e1cf00f0a3b2da2f98d70e71f5255f5edc1d",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/studio-custom-fronts",
+      "sha": "2c530cb53b61dd38bff77771623624419be70faa",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/feat/v0.1.0-alpha",
+      "sha": "d89bec775ab22abdd41892bcf65b1e80e6d20787",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/fix/front-support-depth",
+      "sha": "b584f8029c43d5a098ac1a3771f09d89952f54bd",
+      "integrationAncestor": true
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "sha": "789bbe12ef2ffc5be4af4265ccf491bdd62043c5",
+      "integrationAncestor": true
+    }
+  ],
+  "originalPagesWorkflowPreserved": true,
+  "applicationTreeIdenticalToProductTip": true,
+  "bundleSha256": "a10de002a93662a5b03b5b5d225298066fa3898a0a4b07f6171c80966cf42d3f"
+}

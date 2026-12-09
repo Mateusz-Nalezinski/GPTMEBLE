@@ -1,5 +1,29 @@
 # Stan realizacji MASTER_PLAN
 
+## Bieżące zadanie — 2026-12-09: konsolidacja R0–R3
+
+Rozwój funkcji jest zamrożony. [Raport integracji](REPOSITORY_INTEGRATION_REPORT.md)
+i [audyt wszystkich22PR/refs](REPOSITORY_INTEGRATION_AUDIT.json) zastępują historyczny
+snapshot #21. Zasady [REPOSITORY_WORKFLOW](REPOSITORY_WORKFLOW.md) obowiązują stale.
+Main789bbe1 nie zawiera jeszcze aktualnej aplikacji; jeden kandydat integracyjny
+`integration/consolidate-alpha`, osobny worktree. Bez merge/deploy/usuwania/ustawień.
+
+R0/R1/R2 PASS: kopie26tagów remote, bundle z próbnym odtworzeniem/fsck, zachowane
+wszystkie głowy22PR, main, #10 i #21. Mergecommits5b3c129 (produkt33958ef),
+f36c139 (zasadyb2f5b06),a1aaaeb (UX1525819). Kod/testy/kontrakty/archiwa identyczne
+z33958ef; Pages aktywny blob main bez zmiany. R3 kontrole integracji PENDING.
+FRONT COMPLETE nadal PARTIAL; szczegółowe braki nie zmieniają się przez integrację.
+Pages zastane HTTP404 mimo success API deploy; checkout925abf0, nie eventSHA789bbe1.
+Nie zmieniono ustawień ani publikacji. Przywrócenie publicznego działania wymaga
+osobnego odbioru diagnozy/deploy. Wyniki poprzedniego produktu:525unit/90E2E,
+[pełne CI33958ef PASS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48180778066).
+
+**Następny krok:** pełna regresja integracji, jeden PR do main i odbiór właściciela.
+R4/R5 NOT_STARTED. Poniższe wpisy są historią realizacji; dawne „kolejne kroki”
+nie stanowią bieżącego zlecenia. Brak zgody na nowy moduł, main merge lub deploy.
+
+---
+
 **Aktualny kierunek od 2026-12-06: 2D-first, 3D-live, AI-ready.**
 Po [Studio P1](STUDIO_P1.md) użytkownik zlecił osobny widok korpusu oraz moduły
 półek i przegród. Aktualny przekrój P2 opisuje [STUDIO_INTERIOR.md](STUDIO_INTERIOR.md).

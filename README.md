@@ -1,41 +1,30 @@
 # GPTMEBLE · v0.1.0-alpha
 
-Główny interfejs: **[PRODUCT UI 1.0 — kontekstowe kafelki, PL/EN i live 3D](docs/PRODUCT_UI_IMPLEMENTATION.md)**.
-Kliknij korpus lub przestrzeń, a następnie wybierz czynność w lewym panelu.
-Klasyczny edytor pozostaje pod `?legacy=1`.
+Lekki lokalny projektant **2D-first, 3D-live, AI-ready**: projekt → korpus →
+przestrzeń → półki/przegrody/fronty. Kliknij korpus, wybierz element i użyj
+kontekstowych kafelków w lewym panelu. Live 3D korzysta z tych samych formatek.
+Bez konta, backendu, obowiązkowego API OpenAI i telemetrii. PL/EN w nagłówku.
+Edytor klasyczny pozostaje pod `?legacy=1`.
 
-Aktualne rozszerzenie: [wspólne i niestandardowe fronty, wpust, klapy góra/dół](docs/STUDIO_CUSTOM_FRONTS.md). Jawny frontVersion2, jeden Cabinet i wspólne komendy. Niepotwierdzone okucia pozostają wymaganiami.
+**Aktualny stan:** konsolidacja R0–R3 na `integration/consolidate-alpha`,
+[raport i mapa wszystkich PR](docs/REPOSITORY_INTEGRATION_REPORT.md).
+Main czeka na odbiór i nie zawiera jeszcze aktualnej aplikacji. To jeden kandydat
+integracyjny, bez scalenia, zmiany ustawień ani publicznego wdrożenia.
+[Stałe zasady repozytorium](docs/REPOSITORY_WORKFLOW.md) obowiązują przy każdym zadaniu.
 
-Aktualna kontynuacja: [drzwi przestrzeni w Studio](docs/STUDIO_DOORS.md). Zakładki Wnętrze/Fronty, pojedyncze/podwójne drzwi, kierunek, materiał, istniejące zawiasy i uchwyt, ruch oraz wspólne rysunki. Nieznane mocowania pozostają jawne.
+[PRODUCT UI 1.0](docs/PRODUCT_UI_IMPLEMENTATION.md) jest bieżącym interfejsem;
+[strategia UX](docs/PRODUCT_UX_STRATEGY.md) wyjaśnia kierunek.
+[Rejestr realizacji](docs/IMPLEMENTATION_STATUS.md) jest głównym źródłem stanu.
+Jeden uniwersalny Cabinet i wspólne API zachowują projekty v1/v2/v3 oraz stare
+layouty. [Fronty P0/P1](docs/FRONT_COMPLETE_IMPLEMENTATION.md) pozostają **PARTIAL**:
+nowe klapy mają ruch koncepcyjny, brak pełnej kwalifikacji OEM/produkcji.
+Brakujące dane nie są zastępowane zgadywanymi otworami lub nośnością.
+Nie rozwijamy teraz nowych funkcji. Szuflady wymagają osobnego odbioru frontów.
 
-
-Lekki, lokalny konfigurator mebli parametrycznych: **2D-first, 3D-live, AI-ready**.
-Zmieniaj korpus bez znajomości CAD, wpisując wymiary lub przeciągając uchwyty.
-Podgląd 3D korzysta z tych samych formatek i aktualizuje się na żywo. Bez konta,
-backendu, klucza OpenAI, telemetrii i sieciowych CDN.
-
-Aktualny etap: **projekt → korpus → półki i przegrody → fronty**. Kliknij korpus, aby
-wyświetlić tylko jego wnętrze, wybierz przestrzeń i dodaj moduł. „Cały projekt”
-wraca do wszystkich korpusów. [Instrukcja i kontrakt układu wnętrza](docs/STUDIO_INTERIOR.md).
-Nowe moduły mają [automatyczne mocowania na konfirmaty/kołki](docs/INTERIOR_MOUNTING.md),
-podgląd3D, zestawienie i rysunki obu łączonych płyt. Nieznane dane wiercenia
-pozostają oznaczone; brak kwalifikacji produkcyjnej.
-[Instrukcja, audyt ponownego użycia kodu,
-wyniki testów i ograniczenia Studio P1](docs/STUDIO_P1.md).
-Strategia produktu: [PR #10](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/10).
-Kontynuacja wnętrza została zlecona przez użytkownika. Obecne zlecenie obejmuje także drzwi przestrzeni; nie rozwijamy teraz szuflad ani AI.
-
-Aktualny kierunek rozwoju: **jeden uniwersalny generator szafki**. Wdrożony rdzeń P1 zawiera `ResolvedCabinet`, dziedziczenie, wersjonowane profile, stabilne klucze i adapter v1. Szafki podblatowe, wiszące, słupki, komody, regały i szafy są konfiguracjami tego samego generatora. Publiczny format projektów zachowuje zgodność z alfą; wcześniejszy interfejs pozostaje pod `?legacy=1`. Witryny i nowe moduły konstrukcyjne pozostają dalszym etapem. Stoły, krzesła, łóżka i inne kategorie nie są rozwijane.
-
-Rozwój według [MASTER_PLAN](docs/MASTER_PLAN.md): [stan realizacji](docs/IMPLEMENTATION_STATUS.md).
-Wcześniejsza integracja **E1 PARTIAL**, zachowana w edytorze klasycznym, obejmuje wyposażenie drzwi,
-rysunki i jawny zapis projektu v2, zachowując v1. [Instrukcja i ograniczenia](docs/CABINET_E1.md),
-[generowany kontrakt AI v2](docs/AI_CONTRACT_V2.md).
-Kontynuacja E1 dodaje jawne `cabinet-core@1`/katalog2.1.0: zestaw FCHC090 H0
-dla18/3/NF15, półki stałe/regulowane, połączenia korpusu i podgląd konsekwencji.
-[Obsługa, dane i ograniczenia](docs/CABINET_E1_CONSTRUCTION.md),
-[krótki Quick Start ChatGPT](docs/CHATGPT_QUICK_START.md).
-Starsze wersje pozostają przypięte. Brak zatwierdzenia montażu produkcyjnego.
+Działają korpusy, izolowane wnętrze, półki/przegrody z automatycznymi mocowaniami,
+fronty, historia, zapis/import/eksport, formatki, rysunki i opcjonalne laboratoria.
+Poszczególne kontrakty i ich ograniczenia opisują dokumenty poniżej; historyczne
+raporty nie są deklaracją kompletności produkcyjnej aktualnego programu.
 
 ## Uruchomienie
 
@@ -57,7 +46,7 @@ Katalog `dist/` jest gotowy do dowolnego statycznego hostingu przez HTTPS, równ
 
 ## Pierwszy projekt w Studio
 
-1. Zaznacz korpus na rysunku lub liście. Przeciągnij krawędź/narożnik, aby zmienić wymiar; przeciwległa krawędź zostaje na miejscu. Przeciągnięcie środka przesuwa korpus. Kliknij tło, aby zobaczyć kafelek „Dodaj korpus”; nowy korpus pojawi się obok istniejących.
+1. Zaznacz korpus na rysunku. Przeciągnij krawędź/narożnik, aby zmienić wymiar; przeciwległa krawędź zostaje na miejscu. Przeciągnięcie środka przesuwa korpus. Kliknij tło, aby zobaczyć kafelek „Dodaj korpus”; nowy korpus pojawi się obok istniejących.
 2. Kliknij niebieską liczbę na rysunku i wpisz wartość w mm. Enter zatwierdza, Escape anuluje. Po lewej wybierz „Wymiary”, „Materiał” lub „Plecy”. Wymiary zmieniasz w tym samym panelu. Escape i opuszczenie pola porzucają szkic; Enter go zatwierdza.
 3. Kółko powiększa wokół kursora, Spacja + przeciągnięcie lub środkowy przycisk przesuwa widok. „Dopasuj” obejmuje cały projekt. Przyciąganie ma krok5 mm i linie sąsiednich korpusów; Alt wyłącza je. Strzałki przesuwają o1 mm (Shift10 mm), Delete wyświetla skutki usunięcia i prosi o potwierdzenie.
 4. Zobacz zmianę w live 3D; przeciągnij podgląd, aby go obrócić. Możesz powiększyć podgląd i dopasować kamerę. Na telefonie przełączaj zakładki2D/3D i korzystaj z pól wymiarów.
@@ -156,12 +145,12 @@ Dokumentacja: [architektura](docs/ARCHITECTURE.md), [API i geometria](docs/API.m
 
 Kod, dokumentacja, prompty AI i przykłady są na bieżąco wersjonowane i wysyłane do GitHuba. Każde zakończone zadanie obejmuje aktualizację potrzebnej dokumentacji, commit i push na gałąź roboczą. Pełne zasady zapisu i synchronizacji opisuje [AGENTS.md](AGENTS.md).
 
-Alfa generuje nominalne wymiary płyt, bez korekty na okleiny, wierceń, kontroli kolizji, doboru okuć, CNC i certyfikacji konstrukcji. Projekt przed wykonaniem wymaga sprawdzenia. Tekstury producentów, STEP/DXF/PDF, nesting, HTTP/MCP i integracja analizy obrazu w aplikacji pozostają poza zakresem.
+Historyczny zakres bazowego v1 obejmuje nominalne wymiary płyt bez technologii. Jawne nowsze kontrakty dodają wiercenia, dobór okuć i poglądową kontrolę kolizji zgodnie z raportami; nie oznacza to kwalifikacji CNC ani certyfikacji konstrukcji. Projekt przed wykonaniem wymaga sprawdzenia. Tekstury producentów, STEP/DXF/PDF, nesting, HTTP/MCP i integracja analizy obrazu w aplikacji pozostają poza zakresem.
 
 
 ## Hardware Engine i GTV (wewnętrzny kontrakt)
 
-Uruchom `npm run dev`, następnie otwórz `http://127.0.0.1:5173/?hardwareLab=1`. Laboratorium umożliwia podgląd własnych uproszczonych okuć, ruch frontu i prowadnicy, sprawdzenie planu montażu, kontrolę zakresu ruchu oraz pobranie wyniku i generowanej dokumentacji AI. Pięć konfiguracji GTV: zawias DCHCB H0, PRESTIGE H45 L450, uchwyt G1 128, wkręt 4×16 i konfirmat 7×50. Wymagania mocowań nie są potwierdzeniem doboru konkretnego wkrętu.
+Uruchom `npm run dev`, następnie otwórz `http://127.0.0.1:5173/?hardwareLab=1`. Laboratorium umożliwia podgląd własnych uproszczonych okuć, ruch frontu i prowadnicy, sprawdzenie planu montażu, kontrolę zakresu ruchu oraz pobranie wyniku i generowanej dokumentacji AI. Historyczny katalog v1 zawiera pięć konfiguracji GTV: zawias DCHCB H0, PRESTIGE H45 L450, uchwyt G1 128, wkręt 4×16 i konfirmat 7×50. Wymagania mocowań nie są potwierdzeniem doboru konkretnego wkrętu.
 
 To jawny osobny plan `hardwareSchemaVersion:1` oparty o istniejący `ResolvedCabinet`; JSON projektu v1 i jego eksporty zachowują dotychczasowe znaczenie. Niekompletne dane pozostają `unknown`. Ruch i bryły są przybliżone; brak zatwierdzenia produkcyjnego i certyfikacji braku kolizji. Oryginałów PDF/STEP/OBJ nie dołączamy do publicznego repozytorium.
 
