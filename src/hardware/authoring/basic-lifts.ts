@@ -71,7 +71,7 @@ function make(family: Family, row: Row): D {
   const geometry: D["geometry"]=[], operations: D["operations"]=[];
   type Anchor=D["geometry"][number]["anchor"];
   const solid=(id:string,role:Anchor["role"],face:Anchor["face"],uvn:Vec,size:Vec)=>{
-    geometry.push({id,anchor:{role,face,uvn},shape:"box",size,control:false,accuracy:"visual"});
+    geometry.push({id,anchor:{role,face,uvn:[...uvn]},shape:"box",size:[...size],control:false,accuracy:"visual"});
   };
   const op=(id:string,role:Anchor["role"],face:Anchor["face"],u:number,v:number,kind:D["operations"][number]["kind"],diameter:string,depth:string)=>{
     operations.push({id,anchor:{role,face,uvn:[u,v,0]},kind,diameter,depth,through:false,source:"drawing"});

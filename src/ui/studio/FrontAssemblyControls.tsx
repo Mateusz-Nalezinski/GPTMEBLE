@@ -86,6 +86,11 @@ export function FrontAssemblyControls({
                 : "front.conceptual",
             )}
           </p>
+          {isBasicLift(f.hardwareSystem?.definition) && (
+            <p className="studio-format-note" data-ui-group="opening">
+              {t("front.basicLiftNote")}
+            </p>
+          )}
           {front.mechanism !== "fixed" && (
             <div data-ui-group="opening">
               <strong>{t("front.independent")}</strong>

@@ -229,3 +229,32 @@ test("runtime front set imports atomically from Studio and reopens without a loc
   ).toEqual(definition);
   await fresh.close();
 });
+
+test("built-in AVENTOS presets are selectable in Studio without importing a file", async ({ page }) => {
+  await create(page, "fold-up");
+  const mechanism = page.getByRole("combobox", { name: "Mechanizm frontu", exact: true });
+  const types = ["HF", "HS", "HL", "HK", "HKS", "HKXS", "HKI"];
+  for (const type of types) {
+    await mechanism.selectOption("GPTMEBLE/AVENTOS-BASIC-" + type + "@2");
+    await expect(mechanism).toHaveValue("GPTMEBLE/AVENTOS-BASIC-" + type + "@2");
+    const saved = JSON.parse(await page.evaluate(() => window.gptmeble.serializeProject()));
+    expect(saved.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("AVENTOS-BASIC-" + type);
+    const resolved = await page.evaluate(async () => {
+      const r = await window.gptmeble.resolveSectionDoors("corpus-1");
+      if (!r.ok) throw Error(JSON.stringify(r.errors));
+      return r.data;
+    });
+    expect(resolved.frontHardware[0].selection.selected?.definition.product.sku).toBe("AVENTOS-BASIC-" + type);
+    expect(resolved.technology.scene.visual.some(v=>v.id.includes("/solid/lift-arm-"))).toBe(true);
+    expect(resolved.productionReady).toBe(false);
+  }
+  await mechanism.selectOption("GPTMEBLE/AVENTOS-BASIC-HF@2");
+  await expect.poll(async()=>Object.keys(await bounds(page)).length).toBe(2);
+  const closed=await bounds(page);
+  await page.getByRole("slider",{name:"Otwieranie niezależne Otwórz cały zespół",exact:true}).fill("75");
+  await expect.poll(async()=>JSON.stringify(await bounds(page))).not.toBe(JSON.stringify(closed));
+  await page.reload();
+  await expect(page.locator(".studio-canvas > svg")).toHaveAttribute("data-view-ready","true");
+  const restored=JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()));
+  expect(restored.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("AVENTOS-BASIC-HF");
+});
