@@ -1,10 +1,10 @@
 # Zasady prowadzenia GPTMEBLE — obowiązujące dla ludzi i agentów
-Wersja 1.0, 2026-12-08. Właściciel zatwierdza scalenia i publikację. Ten dokument reguluje Git, CI, odbiór i organizację pracy, nie zmienia architektury produktu. Podczas naprawy obowiązuje wyjątek opisany w [planie integracji](REPOSITORY_RECOVERY_PLAN.md).
+Wersja 1.1, 2026-12-09. Właściciel zatwierdza scalenia i publikację. Ten dokument reguluje Git, CI, odbiór i organizację pracy, nie zmienia architektury produktu. [Plan integracji](REPOSITORY_RECOVERY_PLAN.md) jest historyczny; bieżące bramki są w IMPLEMENTATION_STATUS.md.
 
 ## 1. Jedno źródło prawdy
 - Po integracji `main` jest jedyną domyślną, aktualną i sprawdzoną bazą kodu, kontraktów, dokumentacji i przykładów. Stabilny oznacza działający w zadeklarowanym zakresie, nie production-ready mebli. Nie utrzymuj osobnego, stale rozbieżnego develop.
 - Jeden aktywny główny temat (np. fronty), jedna krótko żyjąca gałąź i jeden PR do main. Równoległy niezależny fix jest wyjątkiem; sprawdź zależności i skoordynuj zmiany. Nie twórz nowej gałęzi/PR na każdy prompt, poprawkę, raport ani etap dokumentacji; kontynuuj istniejący PR, jeżeli dotyczy tego samego tematu.
-- Nowe zadanie zaczynaj od świeżego origin/main, dopiero po integracji. Zależne PR-y (stack) tylko po uzasadnieniu i zgodzie właściciela, max dwa poziomy, z jawną kolejnością scalenia. Nie rozpoczynaj trzeciego poziomu. W trakcie obecnej naprawy nie twórz kolejnych gałęzi produktowych.
+- Nowe zadanie zaczynaj od świeżego origin/main, dopiero po integracji. Zależne PR-y (stack) tylko po uzasadnieniu i zgodzie właściciela, max dwa poziomy, z jawną kolejnością scalenia. Nie rozpoczynaj trzeciego poziomu. Nie twórz gałęzi produktowych podczas uzgodnionego zamrożenia funkcji.
 - Nazwy: feat/fronts-p0, fix/inset-support, docs/..., chore/...; integration/... wyłącznie do uzgodnionej integracji. Bez datowanych duplikatów i gałęzi typu final-final.
 - Issues = plan, backlog, pomysły, błędy i kryteria. PR = rzeczywista zmiana. Jeden główny rejestr stanu: docs/IMPLEMENTATION_STATUS.md; nie mnożyć sprzecznych planów. Dokumentację aktualizuj w tym samym PR co kod. Historyczne ustalenia oznacz jako historyczne; nie pozostawiaj ich jako aktualnych poleceń w AGENTS.md.
 
@@ -32,10 +32,15 @@ Wersja 1.0, 2026-12-08. Właściciel zatwierdza scalenia i publikację. Ten doku
 - W docelowym układzie publikacja z zatwierdzonego main lub jawnie zatwierdzonego tagu/SHA, najlepiej ręczne workflow_dispatch z kontrolą środowiska; build dokładnie z wybranej rewizji, test i dowód deploy. Podgląd roboczy lokalny lub osobne preview, bez przypadkowego zastąpienia publicznej wersji. Zmiana trybu publikacji osobno akceptowana.
 - Tag stabilnego punktu (np. v0.2.0-alpha.1, po ustaleniu numeru) nie jest deklaracją gotowości produkcyjnej. Zachowuj changelog, zgodność starszych JSON, instrukcję odtworzenia. Nie zmieniaj istniejących tagów. Cofanie opublikowanej zmiany przez jawny revert/PR i zatwierdzone ponowne wdrożenie sprawdzonego SHA, nie reset/force push.
 
-## 6. Codex — koniec każdej sesji
+## 6. Każdy agent AI — koniec sesji
 Raport w języku użytkownika: co faktycznie zrobiono, PR/branch/SHA, wynik CI, DONE/PARTIAL/BLOCKED/NOT_RUN, pozostałe ryzyko, jeden następny krok. Nie twórz osobnego PR wyłącznie dla raportu; uzupełnij istniejący opis/rejestr. Nie pozostawiaj zmian tylko lokalnie bez informacji. Nie przechodź automatycznie do następnego modułu.
 
-## 7. Docelowy szkic
+## 7. Współpraca agentów
+- AGENTS.md jest jednym wspólnym wejściem dla Codexa, Copilota, Antigravity oraz pozostałych wykonawców. Adaptery instrukcji nie powielają reguł. W razie braku automatycznego odczytu właściciel zleca odczyt ręczny.
+- Jeden aktywny wykonawca i jedno zadanie/PR. Przy zmianie agenta najpierw zakończ pracę poprzedniego, zapisz checkpoint z branch/PR/SHA, stanem zmian, testami, ograniczeniami i następnym krokiem. Nie pracuj równolegle na tym samym worktree.
+- Agenci mogą realizować zakres zlecenia, ale nie zmieniają architektury, kryteriów odbioru ani roadmapy bez zgody właściciela. Panel HTML architekta jest prywatnym widokiem stanu i wymagań, aktualizowanym przez ChatGPT na polecenie; nie publikuj go w publicznym repo. Dowody techniczne pozostają w Git i CI, a nie w samym kolorze kafelka.
+
+## 8. Docelowy szkic
 ```mermaid
 flowchart TD
  A[Issue i kryteria odbioru] --> B[Świeży main]
