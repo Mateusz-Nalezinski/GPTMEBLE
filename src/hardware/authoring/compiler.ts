@@ -1,4 +1,5 @@
 import { resolveAuthoringFacts } from "./facts";
+import { solveFourBar } from "./rigid-hinge";
 import { z } from "zod";
 import { productSchema, known, unknown } from "../schema";
 import {
@@ -225,6 +226,38 @@ function compileUncached(input: unknown) {
               threadEngagement: u(),
             },
   });
+  const model = definition.rigidModel;
+  if (model) {
+    if (family !== "hinge.cup" || definition.geometry.length)
+      reject("rigidModel", "TEMPLATE", "hinge.cup with replacement solids only");
+    if (!definition.sources.some((s) => s.id === model.source))
+      reject("rigidModel.source", "SOURCE", "existing source");
+    if (new Set(model.solids.map((g) => g.id)).size !== model.solids.length ||
+        !model.solids.some((g) => g.member === "cup") ||
+        !model.solids.some((g) => g.member === "plate"))
+      reject("rigidModel.solids", "COMPONENTS", "unique IDs and cup/plate");
+    for (const g of model.solids) {
+      if ((g.shape === "polygon" && !g.points) ||
+          (g.holes?.length && g.shape !== "polygon") ||
+          g.holes?.some((h) => h.center.some((v) => Math.abs(v)+h.radius>0.5)) ||
+          (g.wall !== undefined && g.wall >= Math.min(...g.size)/2) ||
+          (!model.linkage && (g.member === "link-a" || g.member === "link-b")))
+        reject("rigidModel.solids." + g.id, "GEOMETRY", "valid contour, wall and moving member");
+    }
+    if (model.linkage) {
+      const source = definition.sources.find((s) => s.id === model.linkage!.source);
+      if (!source || !["technical-sheet","catalog","measurement","workshop"].includes(source.kind))
+        reject("rigidModel.linkage.source", "SOURCE", "technical or measured/workshop evidence");
+      if (!model.solids.some((g) => g.member === "link-a") ||
+          !model.solids.some((g) => g.member === "link-b"))
+        reject("rigidModel.solids", "LINKS", "both rigid arms");
+      try {
+        for (let i=0;i<=180;i++) solveFourBar(model.linkage,i/180);
+      } catch {
+        reject("rigidModel.linkage", "KINEMATICS", "nonsingular reachable path");
+      }
+    }
+  }
   const missing = Object.entries(templateParameters[family])
     .filter(([key]) => n(key) === undefined)
     .map(([key]) => key);

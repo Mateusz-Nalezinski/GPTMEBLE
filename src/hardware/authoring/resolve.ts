@@ -39,6 +39,7 @@ import {
 } from "./compiler";
 import { reject, type HardwareBundle } from "./schema";
 import { checkCollisions } from "../collision";
+import { rotateY } from "../math";
 export interface FasteningInstance {
   id: string;
   partId: string;
@@ -174,6 +175,52 @@ export function authorAssembly(
         const d = n("cupDiameter")!,
           depth = n("cupDepth")!,
           motionId = owner;
+        const replacement = c.definition.rigidModel;
+        if (replacement) {
+          const stationOps = operations.filter((o) => o.hardwareId === mount);
+          const entries = new Map(stationOps.flatMap((o) => {
+            const p = valueOf(o.entry);
+            return p ? [[o.templateKey,p] as const] : [];
+          }));
+          const p0 = entries.get("plate-pilot-0"), p1 = entries.get("plate-pilot-1");
+          if (!p0 || !p1) reject("rigidModel", "ANCHOR", "both plate holes");
+          const plateCenter = scale(add(p0,p1),0.5);
+          entries.set("plate",plateCenter);
+          const hand = intent.hand === "left" ? 1 : -1;
+          const driver = scene.motions.find((m) => m.id === owner)!;
+          if (replacement.linkage) {
+            const f = replacement.linkage;
+            const expected = add(base,[hand*f.plateDatum[0],f.plateDatum[1],f.plateDatum[2]]);
+            if (length(add(expected,scale(plateCenter,-1))) > 0.05)
+              reject("rigidModel.linkage.plateDatum","FIT","matches actual mounting plate");
+            driver.rigidHinge ??= {linkage:f,member:"cup",origin:base,hand};
+            driver.driverId = owner;
+            for (const member of ["link-a","link-b"] as const)
+              scene.motions.push({
+                id: mount + "/" + member, kind:"hinge", max:driver.max,
+                pivot:base, direction:hand, partIds:[], driverId:owner,
+                approximate:true, conceptual:true,
+                rigidHinge:{linkage:f,member,origin:base,hand},
+              });
+          }
+          for (const g of replacement.solids) {
+            const at = entries.get(g.anchor);
+            if (!at) reject("rigidModel.solids." + g.id,"ANCHOR","actual drilling entry");
+            const rotation = rotateY([0,0,0],hand*(g.rotationY ?? 0));
+            // Low corner in left-hand reference. Mirror across the station X
+            // plane while preserving a right-handed local frame.
+            const offset:Vec=[hand*g.offset[0],g.offset[1],g.offset[2]];
+            const origin=add(at,offset);
+            const frame={...rotation,origin:hand===1?origin:add(origin,scale(rotation.x,-g.size[0]))};
+            const motion = g.member === "cup" ? owner : g.member === "plate" ? undefined : mount+"/"+g.member;
+            const v=addSolid(scene,mount+"/model/"+g.id,mount,
+              ["cylinder","tube","cone"].includes(g.shape)?"cylinder":"box",
+              g.size,frame,motion,{kind:g.shape,wall:g.wall,points:g.points,holes:g.holes,...(hand===-1?{mirrorX:true}:{})});
+            v.mountedPartId=g.member==="cup"?intent.doorId:intent.sideId;
+          }
+          if (!replacement.linkage) report("RIGID_MODEL_MOTION_UNKNOWN",mount);
+          continue;
+        }
         cylinder(
           scene,
           mount + "/cup-shell",
@@ -313,8 +360,9 @@ export function authorAssembly(
         } else report("PLATE_ANCHORS_UNKNOWN", mount);
       }
       for (const v of scene.visual.slice(firstVisual))
-        v.mountedPartId = v.motionId === owner ? intent.doorId : intent.sideId;
-      report("CONCEPT_LINKS_NOT_RIGID_KINEMATICS", owner);
+        v.mountedPartId ??= v.motionId === owner ? intent.doorId : intent.sideId;
+      if (!c.definition.rigidModel)
+        report("CONCEPT_LINKS_NOT_RIGID_KINEMATICS", owner);
     } else if (intent.kind === "slide") {
       for (const v of old) {
         scene.visual.push({

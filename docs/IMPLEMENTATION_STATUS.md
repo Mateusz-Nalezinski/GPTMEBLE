@@ -1,5 +1,14 @@
 # Stan realizacji MASTER_PLAN
 
+## FRONT HARDWARE CORE — drugi przekrój (PARTIAL, weryfikacja w toku)
+
+Dodano opcjonalny `rigidModel.version:1` dla zawiasu: zastępowanie brył,
+kotwy z rzeczywistych operacji cup/plate/pilot, odbicie strony, obroty Y i
+solver czteroczłonu z zamknięciem pętli. Brak danych osi Blum nadal blokuje
+wierny ruch tego SKU. Testy syntetyczne nie są odbiorem producenta. Kontrakty
+generowane muszą zostać odświeżone poleceniem npm run schema; lokalny checkout
+niedostępny w ChatGPT. Nie zmieniano main ani publikacji.
+
 ## 2026-12-09 — FRONT HARDWARE CORE, pierwszy przekrój (PARTIAL)
 
 Baza: main `9a93f350d70453b1f011800fccd9572a9a25cd93`, PR #24 scalony,

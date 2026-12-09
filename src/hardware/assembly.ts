@@ -1,4 +1,5 @@
 import { resolveBallSlideFit } from "./slide-fit";
+import type { FourBar } from "./authoring/rigid-hinge";
 import { resolveHingeFit } from "./hinge-fit";
 import {
   generateResolvedCabinet,
@@ -37,6 +38,7 @@ export interface Motion {
   parentId?: string;
   driverId?: string;
   trajectory?: { kind: "parallel" | "over"; rise: number; reach: number };
+  rigidHinge?: { linkage: FourBar; member: "cup" | "link-a" | "link-b"; origin: Vec; hand: 1 | -1 };
 }
 export interface MountedPrimitive extends Primitive {
   /** Stable board owning a runtime authored solid; also drives UI picking. */

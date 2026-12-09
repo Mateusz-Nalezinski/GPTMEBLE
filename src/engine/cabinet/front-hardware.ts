@@ -346,6 +346,21 @@ export function installFrontHardware(
       [cup],
       parts,
     );
+    // Preserve the rigid station graph when supplied; never remap its arms
+    // to the front transform. The front, handles and screws share the cup pose.
+    const rigidDrivers = authored.scene.motions.filter(
+      (m) => m.rigidHinge && m.partIds.length > 0,
+    );
+    for (const driver of rigidDrivers) {
+      const target = scene.motions.find((m) => m.partIds.some((id) => driver.partIds.includes(id)));
+      if (!target) continue;
+      target.rigidHinge = driver.rigidHinge;
+      for (const link of authored.scene.motions.filter(
+        (m) => m.rigidHinge && m.driverId === driver.id && m.id !== driver.id,
+      )) {
+        scene.motions.push({...link,driverId:target.driverId ?? target.id});
+      }
+    }
     // Keep the shared front driver and conceptual pivot, but use the
     // documented product limit, not the generic 90-degree preview limit.
     const opening = cup.values.get("openingAngle");
@@ -370,7 +385,9 @@ export function installFrontHardware(
         const target = scene.motions.find((m) =>
           m.partIds.includes(intent.doorId),
         )?.id;
-        if (item.motionId) item.motionId = target;
+        if (item.motionId && !authored.scene.motions.some(
+          (m) => m.id === item.motionId && m.rigidHinge && m.partIds.length === 0,
+        )) item.motionId = target;
         if ("linkageProxy" in item && item.linkageProxy && target)
           item.linkageProxy.motionId = target;
       }
@@ -410,6 +427,7 @@ export function installFrontHardware(
   }
   // Incomplete declared graphs never partially replace a working conceptual graph.
   const graphInstalled =
+    !cup?.definition.rigidModel?.linkage &&
     graph.length === d.mechanics.joints.length &&
     front.panels.every((p) => graph.some((m) => m.partIds.includes(p.id))) &&
     d.mechanics.mode !== "unknown";
