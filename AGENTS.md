@@ -1,5 +1,12 @@
 # Instrukcje dla Codexa
 
+## Obowiązkowy start każdej sesji — organizacja repozytorium
+
+Zanim zaczniesz jakiekolwiek zmiany, przeczytaj [docs/REPOSITORY_WORKFLOW.md](docs/REPOSITORY_WORKFLOW.md). To stałe zasady Git, CI, odbioru, bezpieczeństwa i publikacji, niezależne od etapu produktu. Sprawdź aktualną gałąź, SHA, otwarte PR i niezapisane zmiany. Kontynuuj istniejący PR tego samego tematu; nie twórz kolejnego stosu gałęzi. Nie scalaj, nie wdrażaj, nie kasuj refs ani nie zmieniaj ustawień bez wyraźnej zgody właściciela.
+
+**Przejściowo: naprawa struktury.** Przeczytaj [docs/REPOSITORY_RECOVERY_PLAN.md](docs/REPOSITORY_RECOVERY_PLAN.md). Main jeszcze nie zawiera całego najnowszego kodu. Nie rozpoczynaj nowych funkcji na starej bazie; najpierw kontrolowana integracja i odbiór. Po zakończeniu R4 usuń wyłącznie tę przejściową notę, zachowując stałe zasady. Aktualny rejestr realizacji czytaj, jeśli istnieje w danej rewizji. Poniższe instrukcje techniczne pozostają w mocy, z uwzględnieniem rzeczywistego aktualnego zakresu i wersji.
+
+
 ## FRONT COMPLETE (2026-12-08)
 
 Aktualne zlecenie rozszerza zakres frontów zgodnie z docs/FRONT_COMPLETE_PLAN.md
