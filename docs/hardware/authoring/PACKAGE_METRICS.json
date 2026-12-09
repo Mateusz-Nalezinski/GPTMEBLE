@@ -1,7 +1,7 @@
 {
   "measurement": "UTF-8 bytes; not token estimate",
-  "contractBytes": 28419,
-  "schemaBytes": 15327,
+  "contractBytes": 36941,
+  "schemaBytes": 23849,
   "exampleBytes": {
     "gtv-fchc090": 3272,
     "synthetic-extended": 2114,
