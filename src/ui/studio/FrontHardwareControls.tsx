@@ -3,6 +3,7 @@ import type { SectionFront } from "../../domain/section-fronts";
 import type { SectionDoorResult } from "../../engine/cabinet/section-doors";
 import { frontReferences } from "../../hardware/authoring/front-references";
 import { basicLiftReferences, isBasicLift } from "../../hardware/authoring/basic-lifts";
+import { basicHingeReferences, basicHingeKind } from "../../hardware/authoring/basic-hinges";
 import {
   localFrontSystems,
   acceptFrontSystem,
@@ -29,7 +30,7 @@ export function FrontHardwareControls({
     }),
     [json, setJson] = useState("");
   const current = front.hardwareSystem,
-    definitions = [...frontReferences(), ...basicLiftReferences(), ...library],
+    definitions = [...frontReferences(), ...basicHingeReferences(), ...basicLiftReferences(), ...library],
     selection = result?.frontHardware.find(
       (h) => h.frontId === front.id,
     )?.selection;
@@ -72,9 +73,11 @@ export function FrontHardwareControls({
           }
           onChange={(e) => {
             const definition = options.get(e.target.value);
+            const hingeKind = basicHingeKind(definition);
             onUpdate({
               frontVersion: 3,
               ...(definition && isBasicLift(definition) ? {mechanism:definition.compatibility.mechanisms[0],kind:"single",hand:"auto",hinges:{mode:"auto"}} as const : {}),
+              ...(hingeKind ? {mechanism:"swing",fit:hingeKind==="inset"?"inset":"overlay",hand:front.hand==="left"||front.hand==="right"?front.hand:"auto",hinges:{mode:"auto"}} as const : {}),
               hardwareSystem:
                 e.target.value === "legacy"
                   ? undefined

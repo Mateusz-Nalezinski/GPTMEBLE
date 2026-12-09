@@ -17,6 +17,7 @@ import { resolveSectionDoors } from "../src/engine/cabinet/section-doors";
 import { generateParts } from "../src/engine";
 import { frontReferences } from "../src/hardware/authoring/front-references";
 import { basicLiftReferences } from "../src/hardware/authoring/basic-lifts";
+import { basicHingeReferences } from "../src/hardware/authoring/basic-hinges";
 import {
   compileFrontSystem,
   acceptFrontSystem,
@@ -542,6 +543,36 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(h.operations).toHaveLength(16);
     expect(h.operations.filter(o=>o.partId==="corpus-1/side-left/0").map(o=>valueOf(o.entry))).toEqual([[18,537,231],[18,473,231],[18,537,103],[18,473,103]]);
     expect(plan.operations.filter(o=>o.id.startsWith("left-front-")).map(o=>o.anchor.uvn)).toEqual([0,1,2,3].map(i=>[27.5,384-32*i,0]));
+  });
+  it.each(["left","right"] as const)("BASIC inset and wide hinges use exact cup, screw and plate coordinates (%s)",hand=>{
+    for(const d of basicHingeReferences()){
+      const s=setup(hand),inset=d.product.sku==="71B3750";
+      expect(()=>compileFrontSystem(d)).not.toThrow();
+      const assigned=s.set({hardwareSystem:{mode:"manual",definition:d},fit:inset?"inset":"overlay",gap:3});
+      expect(assigned.ok,JSON.stringify(assigned)).toBe(true);
+      const r=s.resolve(),h=r.frontHardware[0];
+      expect(h.selection.selected?.definition.product.sku).toBe(d.product.sku);
+      const cups=h.operations.filter(o=>o.kind==="cup");
+      expect(cups).toHaveLength(2);
+      const door=r.parts.find(p=>p.id===s.front().panels[0].id)!;
+      const side=r.parts.find(p=>p.role==="side-"+hand)!;
+      const cup=cups[0],entry=valueOf(cup.entry)!;
+      expect(valueOf(cup.diameter)).toBe(35);
+      expect(valueOf(cup.depth)).toBe(inset?13:11.7);
+      expect(entry[0]).toBe(door.position[0]+(hand==="left"?21.5:door.width-21.5));
+      const pilots=h.operations.filter(o=>o.hardwareId===cup.hardwareId&&o.templateKey.startsWith("cup-pilot"));
+      expect(pilots.map(o=>valueOf(o.entry))).toEqual([-22.5,22.5].map(y=>[entry[0]+(hand==="left"?-9.5:9.5),entry[1]+y,entry[2]]));
+      const plates=h.operations.filter(o=>o.hardwareId===cup.hardwareId&&o.templateKey.startsWith("plate-pilot"));
+      expect(plates).toHaveLength(2);
+      expect(plates.map(o=>valueOf(o.entry)![2])).toEqual([1,1].map(()=>side.position[2]+side.width-(inset?56.5:37)));
+      expect(plates.map(o=>valueOf(o.entry)![1])).toEqual([entry[1]-16,entry[1]+16]);
+      expect(pilots.every(o=>o.diameter.state==="unknown")).toBe(true);
+      const motion=r.technology.scene.motions.find(m=>m.partIds.includes(door.id));
+      expect(motion?.max).toBe(inset?110:155);
+      expect(motion?.pivot[2]).toBe(door.position[2]+18);
+      expect(r.productionReady).toBe(false);
+      if(!inset)expect(h.selection.selected?.missing).toContain("WIDE_HINGE_ADDITIONAL_PLATE_SCREW_REQUIRED");
+    }
   });
   it("supports a declared prismatic hardware member without pretending it is a hinge", () => {
     const d = syntheticFrontSystem();

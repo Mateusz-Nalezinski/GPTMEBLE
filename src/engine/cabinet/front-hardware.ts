@@ -7,6 +7,7 @@ import {
 } from "../../hardware/authoring/front-system";
 import { frontReferences } from "../../hardware/authoring/front-references";
 import { planAventos } from "../../hardware/authoring/aventos-planning";
+import { basicHingeKind } from "../../hardware/authoring/basic-hinges";
 import type { FrontSystemDefinition } from "../../hardware/authoring/front-system-schema";
 import {
   compileDefinition,
@@ -234,6 +235,13 @@ export function selectFrontHardware(
         )
       )
         missing.push("MANUFACTURER_LOAD_RULE_REQUIRED");
+      const basicHinge = basicHingeKind(d);
+      if(basicHinge) {
+        missing.push("BASIC_HINGE_APPROXIMATE_TRAJECTORY");
+        if(basicHinge==="wide")missing.push("WIDE_HINGE_ADDITIONAL_PLATE_SCREW_REQUIRED");
+        if(front.panels.some(p=>p.thickness!==18))reasons.push("BASIC_HINGE_18MM_SCOPE");
+        if(basicHinge==="inset" && Math.min(front.definition.gaps?.left??front.definition.gap,front.definition.gaps?.right??front.definition.gap)<1) reasons.push("BASIC_INSET_MINIMUM_GAP");
+      }
       const cup = cupDefinition(d);
       if (cup)
         for (const panel of front.panels) {
@@ -424,7 +432,17 @@ export function installFrontHardware(
         const target = scene.motions.find((m) =>
           m.partIds.includes(intent.doorId),
         );
-        if (target?.kind === "hinge") target.max = opening.value;
+        if (target?.kind === "hinge") {
+          target.max = opening.value;
+          if(basicHingeKind(d)) {
+            // Approximate safe outer-face pivot for square 18mm boards. Do not
+            // change actual drilling or assert OEM zero protrusion.
+            const door=parts.find(p=>p.id===intent.doorId)!;
+            const edge=intent.hand==="left"?door.position[0]:door.position[0]+door.width;
+            target.pivot=[edge,target.pivot[1],door.position[2]+door.thickness];
+            target.conceptual=true;
+          }
+        }
       }
     }
     for (const item of [

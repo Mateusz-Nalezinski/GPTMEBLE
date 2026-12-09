@@ -306,7 +306,8 @@ export function authorAssembly(
           );
           const moving = add(base, scale(axis, -3)),
             fixed = add(center, scale(normal, 8));
-          for (const [i, offset] of [-5, 5].entries()) {
+          const basic = n("basicHingePreview");
+          for (const [i, offset] of (basic===2?[-8,8]:[-5, 5]).entries()) {
             const start = add(fixed, [0, offset, 0]),
               end = add(moving, [0, offset, 0]);
             const link = addSolid(
@@ -314,7 +315,7 @@ export function authorAssembly(
               mount + "/concept-link-" + i,
               mount,
               "box",
-              [4, 20, 3],
+              basic===2?[9,20,5]:basic===1?[6,20,3]:[4, 20, 3],
               identityFrame,
             );
             link.linkageProxy = { fixed: start, moving: end, motionId };
@@ -348,7 +349,7 @@ export function authorAssembly(
             mount + "/arm-channel",
             mount,
             "box",
-            [10, 7, 24],
+            basic===2?[16,10,40]:basic===1?[12,11,24]:[10, 7, 24],
             armFrame,
             undefined,
             { kind: "U", wall: 1.5 },
