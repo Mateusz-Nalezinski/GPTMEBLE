@@ -26,6 +26,7 @@ export function aventosPlanningSources(family: string): D["sources"] {
     {id:"hf-side",kind:"technical-sheet",title:"Blum TD-142/3 – system screws",url:"https://d2.blum.com/services/BEC003/me55579279_td_dok_bau_%24sen_%24aof_%24v3.pdf",pdfPage:9,checkedAt:"2026-12-09"},
     {id:"hf-front",kind:"technical-sheet",title:"Blum TD-142/3 – front and hinge planning",url:"https://d2.blum.com/services/BEC003/me55579279_td_dok_bau_%24sen_%24aof_%24v3.pdf",pdfPage:11,checkedAt:"2026-12-09"},
     {id:"hf-upper-hinge",kind:"technical-sheet",title:"Blum 70T5550.TL screw-on technical attributes",url:"https://www.hpponline.co.uk/DocumentHandler/26544/70t5550-product-data-sheet.pdf",pdfPage:1,checkedAt:"2026-12-09"},
+    {id:"hf-middle-hinge",kind:"technical-sheet",title:"Blum 78Z5500T product data, 134 degrees, screw-on 45/9.5",url:"https://store.venerota.it/download/GetProductAttachment?downloadGuid=55a8fb9c-0655-42f7-b0e6-55dbfa8813be",pdfPage:1,checkedAt:"2026-12-09"},
     {id:"hf-plate",kind:"catalog",title:"Blum straight mounting plate 175H3100, 20/32",url:"https://publications.blum.com/2026/catalogue/en/144/",checkedAt:"2026-12-09"},
     {id:"hf-stations",kind:"workshop",title:"GPTMEBLE equal station spacing, 100 mm edge inset; not OEM station coordinates",checkedAt:"2026-12-09"},
   );
@@ -39,7 +40,7 @@ export function aventosPlanningSources(family: string): D["sources"] {
 }
 export function catalogLiftFamily(d:D): Family|undefined {
   const key=d.product.sku.replace(/^AVENTOS-BASIC-/,"");
-  return d.product.manufacturer==="GPTMEBLE" && d.product.version===3 &&
+  return d.product.manufacturer==="GPTMEBLE" && d.product.version===3 && d.product.sku.startsWith("AVENTOS-BASIC-") &&
     Object.hasOwn(ranges,key) ? key as Family : undefined;
 }
 export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:Part[]) {
@@ -63,8 +64,9 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
   const warnings:string[]=[], blockers:string[]=[], operations:Hole[]=[];
   const [minH,maxH,minD]=ranges[family];
   if(!left||!right||!top||!bottom)blockers.push("AVENTOS_SUPPORTS_UNKNOWN");
+  if(aventosPlanningSources(family).some(s=>!d.sources.some(q=>q.id===s.id)))blockers.push("AVENTOS_SOURCE_MISSING");
   if(kh<minH||kh>maxH||kb>1800||lt<minD)blockers.push("AVENTOS_CABINET_RANGE");
-  if(f.target!=="root"||f.covers?.length||f.size||f.overhang)blockers.push("AVENTOS_STANDARD_ROOT_ONLY");
+  if(f.target!=="root"||f.covers?.length||f.size||f.overhang||Math.abs(kh-p.height)>1e-6||Math.abs(kb-p.width)>1e-6)blockers.push("AVENTOS_STANDARD_ROOT_ONLY");
   if(f.fit==="inset"||f.opening==="push")blockers.push("AVENTOS_STANDARD_OVERLAY_ONLY");
   if(a.thickness<16||a.thickness>28|| (b&&(b.thickness<16||b.thickness>28)))blockers.push("AVENTOS_BOARD_THICKNESS_UNQUALIFIED");
   if(family==="HF" && (!b||a.height+1e-6<b.height||tkh>1200))blockers.push("AVENTOS_HF_PANEL_RATIO");
@@ -129,6 +131,7 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
       const panel=family==="HF"?b!:a, panelRole=family==="HF"?"panel.b":"panel.a";
       const x=hand==="left"?overlay("left")+12.5:panel.width-overlay("right")-12.5;
       const z=family==="HF"?(kh<520?170:189):family==="HK"?62+overlay("top"):armOffset===null?null:armOffset+overlay("top");
+      if(family==="HF" && z!==null && panel.height-z-32<17+overlay("bottom")) warnings.push("AVENTOS_DRILL_OUTSIDE_BOARD");
       if(z!==null)for(let i=0;i<(family==="HF"?2:4);i++)
         push(hand+"-front-"+i,panelRole,"B",x,panel.height-z-32*i,family==="HF"?"hf-front":family==="HL"?"hl-front":"hk-drill");
     }
@@ -142,13 +145,15 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
         if(rowOk){
           const y=a.height-17.5-tb;
           push("upper-cup-"+i,"panel.a","B",x,y,"hf-stations","cup","cupDiameter","cupDepthMin");
-          for(const [j,dx] of [-22.5,22.5].entries())push("upper-cup-screw-"+i+"-"+j,"panel.a","B",x+dx,y+9.5,"hf-stations");
+          for(const [j,dx] of [-22.5,22.5].entries())push("upper-cup-screw-"+i+"-"+j,"panel.a","B",x+dx,y-9.5,"hf-stations");
           // Top panel horizontal 20/32 plate; X is aligned to the cup station.
           const worldX=a.x+x;
           for(const [j,dist] of [20,52].entries())push("upper-plate-"+i+"-"+j,"support.top","A",worldX-top!.position[0],top!.height-dist,"hf-stations");
         }
         if(middleOk){
-          push("middle-cup-"+i,"panel.b","B",x,b.height-17.5-middleTb,"hf-stations","cup","cupDiameter","cupDepthMin");
+          const y=b.height-17.5-middleTb;
+          push("middle-cup-"+i,"panel.b","B",x,y,"hf-stations","cup","cupDiameter","cupDepthMin");
+          for(const [j,dx] of [-22.5,22.5].entries())push("middle-cup-screw-"+i+"-"+j,"panel.b","B",x+dx,y-9.5,"hf-stations");
           for(const [j,dist] of [20,52].entries())push("middle-plate-"+i+"-"+j,"panel.a","B",x,dist,"hf-stations");
         }
       }

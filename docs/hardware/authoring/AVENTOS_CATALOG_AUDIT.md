@@ -12,3 +12,5 @@ Sources (printed catalogue page numbers in URL, individual technical sheets are 
 - HKi catalogue pp6,7: sides16–25; min depth271; recess 265×120 radius25 depth12, tolerance and exact datum still require verification. Not modelled as drilling.
 
 Candidate selection only; a SKU must not be used as approved BOM. Standard ranges checked using actual boards; visual preview remains available even if a candidate is out of range. Never apply old sample UV after resize. Unknown pilot dimensions remain unknown. No false approval. 
+
+2026-12-09 follow-up: 78Z5500T product sheet confirms screw-on 45/9.5, cup 35, depth 12.6 and opening 134 degrees. Both upper and middle cup screw axes are 9.5 mm toward the panel interior from the cup centre, with 45 mm pitch. Lower arm bracket must preserve at least 17 mm plus bottom overlay below the lower screw. Added explicit coordinate regression tests.

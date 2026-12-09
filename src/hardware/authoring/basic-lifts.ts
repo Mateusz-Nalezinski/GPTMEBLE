@@ -122,6 +122,8 @@ export function basicLiftReferences(): D[] {
       d.parameters.cupDepthMin={status:"documented",value:12.6,unit:"mm",source:"hf-front"};
       d.parameters.cupPitch={status:"documented",value:45,unit:"mm",source:"hf-upper-hinge"};
       d.parameters.cupOffset={status:"documented",value:9.5,unit:"mm",source:"hf-upper-hinge"};
+      d.parameters.middleCupPitch={status:"documented",value:45,unit:"mm",source:"hf-middle-hinge"};
+      d.parameters.middleCupOffset={status:"documented",value:9.5,unit:"mm",source:"hf-middle-hinge"};
       d.parameters.platePitch={status:"documented",value:32,unit:"mm",source:"hf-plate"};
       d.parameters.plateSetback={status:"documented",value:20,unit:"mm",source:"hf-plate"};
     }

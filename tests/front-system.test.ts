@@ -484,6 +484,40 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(resized.technology.scene.visual.filter(v=>v.id.includes("/solid/lift-arm-"))).toHaveLength(2);
     expect(resized.productionReady).toBe(false);
   });
+  it("recalculates the HK top system-screw and front coordinates on real resized boards", () => {
+    const s=setup("lift-up"), d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HK")!;
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:400,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
+    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",massKg:3,handleMassKg:0.2}).ok).toBe(true);
+    for(const [width,height,depth] of [[600,400,350],[720,500,380]]) {
+      expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width,height,depth}}}).ok).toBe(true);
+      const h=s.resolve().frontHardware[0], plan=h.selection.selected!.planning!;
+      expect(plan.blockers).toEqual([]);
+      expect(plan.lf).toBeCloseTo(height*3.2);
+      expect(plan.liftSku).toBe("22K2510");
+      expect(h.operations).toHaveLength(16);
+      const side=h.operations.filter(o=>o.partId==="corpus-1/side-left/0");
+      expect(side).toHaveLength(4);
+      expect(side.map(o=>valueOf(o.entry))).toEqual([37,69,133,165].map(z=>[18,height-36,depth-18-z]));
+      expect(side.every(o=>valueOf(o.diameter)===5&&valueOf(o.depth)===11.5)).toBe(true);
+      const front=plan.operations.filter(o=>o.id.startsWith("left-front-"));
+      expect(front.map(o=>o.anchor.uvn)).toEqual([0,1,2,3].map(i=>[27.5,height-6-77-i*32,0]));
+    }
+  });
+  it("keeps the HF top cup and screw offsets tied to the panel top and adds the separate middle hinges", () => {
+    const s=setup("fold-up"),d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HF")!;
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:600,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
+    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",massKg:5,division:0.5}).ok).toBe(true);
+    const plan=s.resolve().frontHardware[0].selection.selected!.planning!;
+    expect(plan.blockers).toEqual([]);
+    expect(plan.hingeCount).toBe(2);
+    expect(plan.operations).toHaveLength(32);
+    for(const prefix of ["upper","middle"]){
+      const cup=plan.operations.find(o=>o.id===prefix+"-cup-0")!;
+      const [x,y]=cup.anchor.uvn as number[];
+      expect(plan.operations.find(o=>o.id===prefix+"-cup-screw-0-0")!.anchor.uvn).toEqual([x-22.5,y-9.5,0]);
+      expect(plan.operations.find(o=>o.id===prefix+"-cup-screw-0-1")!.anchor.uvn).toEqual([x+22.5,y-9.5,0]);
+    }
+  });
   it("supports a declared prismatic hardware member without pretending it is a hinge", () => {
     const d = syntheticFrontSystem();
     d.parameters.stroke = {
