@@ -885,5 +885,22 @@
   ],
   "originalPagesWorkflowPreserved": true,
   "applicationTreeIdenticalToProductTip": true,
-  "bundleSha256": "a10de002a93662a5b03b5b5d225298066fa3898a0a4b07f6171c80966cf42d3f"
+  "bundleSha256": "a10de002a93662a5b03b5b5d225298066fa3898a0a4b07f6171c80966cf42d3f",
+  "integrationPullRequest": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/23",
+  "verifiedCandidate": {
+    "sha": "a94eaf0c371cf4766475be120563f673ab48cdb3",
+    "ci": "https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48236142139",
+    "conclusion": "SUCCESS",
+    "unit": 525,
+    "e2e": 90,
+    "localBrowserFlows": 6,
+    "roundtripProjects": 8
+  },
+  "pagesArtifact": {
+    "id": 16145805805,
+    "downloadedOutsideRepository": true,
+    "checkoutSha": "925abf0bacbdb9ff503afafa77486b2e9cdb7fc7",
+    "sha256": "6a5cfdc657197e59f8d212f2a34ab055f8f2f8a8557f8d49fe9100f004c9eebf",
+    "publicHttpStatus": 404
+  }
 }

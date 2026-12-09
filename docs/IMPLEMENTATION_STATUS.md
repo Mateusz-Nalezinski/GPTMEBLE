@@ -11,14 +11,20 @@ Main789bbe1 nie zawiera jeszcze aktualnej aplikacji; jeden kandydat integracyjny
 R0/R1/R2 PASS: kopie26tagów remote, bundle z próbnym odtworzeniem/fsck, zachowane
 wszystkie głowy22PR, main, #10 i #21. Mergecommits5b3c129 (produkt33958ef),
 f36c139 (zasadyb2f5b06),a1aaaeb (UX1525819). Kod/testy/kontrakty/archiwa identyczne
-z33958ef; Pages aktywny blob main bez zmiany. R3 kontrole integracji PENDING.
+z33958ef; Pages aktywny blob main bez zmiany. R3 kontrole techniczne PASS; odbiór właściciela PENDING.
+[CI a94eaf0 SUCCESS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48236142139):525/525unit,90/90E2E,bezflaky.
+Lokalne schema/drift/lint/typecheck/build,103geometry/130hardware,benchmark65,
+AIreference8/60/69+H03SKIP,report,pomiary PASS; dodatkowe6/6przepływów przeglądarkowych
+na osobnym4183 i8roundtripów v1/v2/v3 PASS. [Dowody](screenshots/repository-integration/README.md).
 FRONT COMPLETE nadal PARTIAL; szczegółowe braki nie zmieniają się przez integrację.
 Pages zastane HTTP404 mimo success API deploy; checkout925abf0, nie eventSHA789bbe1.
 Nie zmieniono ustawień ani publikacji. Przywrócenie publicznego działania wymaga
 osobnego odbioru diagnozy/deploy. Wyniki poprzedniego produktu:525unit/90E2E,
 [pełne CI33958ef PASS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48180778066).
 
-**Następny krok:** pełna regresja integracji, jeden PR do main i odbiór właściciela.
+**Następny krok:** odbiór [jednego PR integracyjnego #23](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/23),
+sprawdzenie CI końcowego SHA i osobna decyzja o zastanym Pages404.
+PR pozostaje draft do rozstrzygnięcia tej bramki; bez automatycznego merge/deploy.
 R4/R5 NOT_STARTED. Poniższe wpisy są historią realizacji; dawne „kolejne kroki”
 nie stanowią bieżącego zlecenia. Brak zgody na nowy moduł, main merge lub deploy.
 

@@ -16,7 +16,7 @@ bez main merge, kasowania refs, ustawień i deploy. Specyfikacja: PR #21,
   `integration/consolidate-alpha` od aktualnego origin/main. Trzy merge commits,
   bez rebase/squash/force push i bez 22 osobnych merge do main. Każda głowa PR
   i każdy lokalny/zdalny head sprzed integracji jest przodkiem integracji.
-- R3 IN_PROGRESS: pełne kontrole integracji i CI będą uzupełnione po wykonaniu.
+- R3: kontrole techniczne PASS (525 unit / 90 E2E i pełne CI); publiczne Pages BLOCKED/HTTP404 już przed integracją.
   Odbiór właściciela PENDING. R4/R5 NOT_STARTED; żadnego zamknięcia PR/usuwania.
 
 Plan R2 przewidywał najpierw merge organizacyjnego PR #21 do main. Nowsze zlecenie
@@ -94,7 +94,7 @@ Każda zdalna głowa odpowiada main lub jednemu z22PR. Starsze lokalne main i au
 również są przodkami zachowanych głów; nie wykryto unikalnej niepowiązanej pracy.
 
 Dodatkowa kopia: `E:/gptmeble-recovery-backup-2026-12-09/before-integration.bundle`.
-Odtworzenie testowe: `restore-check.git` w tym samym katalogu. Zawiera wszystkie refs
+Odtworzenie testowe: `restore-check.git` i pełny checkout `restore-worktree` w tym samym katalogu. Checkout33958ef czysty; hash złotego fixture identyczny. SHA256 bundle: `a10de002a93662a5b03b5b5d225298066fa3898a0a4b07f6171c80966cf42d3f`. Zawiera wszystkie refs
 przed integracją i tagi; to nie kopia sekretów, node_modules ani lokalnych PDF.
 Początkowo brak niezapisanych plików projektu, więc nie było utraconego untracked kodu.
 Metadane repo/Pages/deploy/refs i pełny odczyt PR zapisano osobno poza publicznym repo.
@@ -120,7 +120,7 @@ adres https://mateusz-nalezinski.github.io/GPTMEBLE/.
 Ostatni deployment8371805585 i [run48011149670](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48011149670)
 mają status success i eventSHA main789bbe1. **Rzeczywisty checkout buildu to
 925abf0bacbdb9ff503afafa77486b2e9cdb7fc7** — potwierdzony logiem checkout, a nie
-samym event SHA. Artifact github-pages16145805805 był dostępny/nieexpired w audycie.
+samym event SHA. Artifact github-pages16145805805 pobrano do kopii poza repo: pages-48011149670.zip. Sprawdzono ZIP/TAR, index.html i dokładny925abf0 wewnątrz JS. SHA256: `6a5cfdc657197e59f8d212f2a34ab055f8f2f8a8557f8d49fe9100f004c9eebf`.
 
 Odczyt publicznego URL **HTTP404 „There isn't a GitHub Pages site here”** przed
 integracją. To istniejąca niespójność API/deploy/publicURL, nie regresja konsolidacji.
@@ -135,8 +135,56 @@ osobnego odbioru; nie są wykonywane w R0–R3. Nie uruchomiono workflow_dispatc
 
 ## Testy i ograniczenia
 
-Wyniki integracji: PENDING — do uzupełnienia rzeczywistymi logami i CI dokładnego SHA.
-Poprzedni produkt525unit/90E2E PASS nie zastępuje testu integracji.
+Sprawdzony kandydat `a94eaf0c371cf4766475be120563f673ab48cdb3`:
+[pełne CI48236142139 — SUCCESS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48236142139).
+90/90 E2E,5,8min, bez flaky;525/525 unit,24pliki. CI obejmuje wszystkie kroki
+istniejącego Alpha checks/checks, od npm ci i driftu do pomiarów i przeglądarki.
+Końcowy commit uzupełnia tylko dokumentację/dowody; jego dokładny SHA i pełne CI
+są dostępne w [PR #23](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/23).
+Nie zastępuj statusu jego CI statusem wcześniejszego runu.
+
+| Kontrola lokalna (Windows, Node24.23.0) | Wynik |
+| --- | --- |
+| npm ci; schema + brak driftu | PASS |
+| lint; typecheck; build | PASS |
+| npm test | 525/525 PASS,24pliki,58,2s |
+| test:geometry (podzbiór unit) | 103/103 PASS |
+| test:hardware (podzbiór unit) | 130/130 PASS |
+| benchmark65 reference | 55PASS +10oczekiwanychunsupported,0AI/engine/schemaerrors |
+| test:ai:smoke / test:ai | 8PASS / 60PASS+10NOT_RUN |
+| test:ai:extended / test:report | 69PASS+1SKIP(H03),0FAIL / PASS;237prób,234PASS+3SKIP |
+| measure / measure:hardware / authoring-measure | PASS; metryki poniżej |
+| Playwright:6 istniejących przepływów na osobnym porcie4183 | 6/6 PASS,1,4min |
+| Export→parse→import8projektów v1/v2/v3 | PASS: zachowane serializacja, rzeczywiste części i cutlist |
+| Linki lokalne nowych/zmienionych dokumentów; diff --check | PASS |
+| Historia22PR / źródła bez zmian względem33958ef | PASS; ancestry i porównanie drzew |
+
+AI w powyższych skryptach to **reference**, nie pomiar zewnętrznego modelu.
+70scenariuszy i65historycznych przypadków zachowują własne fingerprinty.
+Roundtrip objął cabinet.json, cabinet-equipment.v2, cabinet-adjustable.v2,
+cabinet-interior.v3, cabinet-mounted-interior.v3, cabinet-section-doors.v3,
+cabinet-custom-fronts.v3 i front-fold-up.v3. Nie regenerowano golden/archiwów.
+
+Lokalnie i5-6300U,4wątki,23,4GiB RAM: initialJS188,42KiB gzip<500;
+1000części engine median8,727/p95 15,835ms,cutlist10,525/18,783ms.
+Hardware95produktów: loadp95 148,634ms,resizepipeline1,395ms,index0,018ms,SVG0,621ms.
+Authoring coldcompilep95 2,166ms,cached0,738ms,mount/technology10,644ms,
+pose/broadcollision2,505ms;productionReady:false.
+CI SwiftShader1000płyt:22,55FPS,framep95 116,6ms;pointer→Three bounds p95 21,4ms.
+To nie hardwareGPU, paint ani terenowy INP; nie potwierdza celu30FPS na sprzęcie.
+
+[Zrzuty i protokół oględzin](screenshots/repository-integration/README.md): agent obejrzał
+korpus, półkę/przegrodę oraz runtime/EN i Drawing/BOM/unknown. Testy przeglądarkowe
+sprawdziły wpust/zapis/odczyt, rozciąganie z jednym undo oraz PL/EN bez zmiany danych.
+Niewielki preview3D może przyciąć model po zmianie gabarytu; zachowano przycisk
+Dopasuj. To zastane ograniczenie #22, bez przebudowy renderera w konsolidacji.
+Pełne wymagane testy przeglądarkowe są w CI, lokalny wybór6 nie zastępuje90.
+
+Ostrzeżenia nie zostały ukryte: npm ci wskazuje niezatwierdzony install-script esbuild
+(npm exit0, wszystkie kontrole działają); Vite zgłasza istniejący
+INEFFECTIVE_DYNAMIC_IMPORT dla współdzielonego resolve.ts; Chromium ostrzega o
+NO_COLOR/FORCE_COLOR. Windows LF/CRLF nie tworzy zmiany treści wygenerowanych plików.
+Nie zmieniano zależności, install-policy ani testów dla wyciszenia ostrzeżeń.
 Manualny odbiór właściciela, realny ChatGPT, laicy, sprzętowe GPU i kwalifikacja
 produkcji NOT_RUN. Ruch nowych klap jest koncepcyjny. [Bramki frontów](FRONT_COMPLETE_IMPLEMENTATION.md)
 pozostają otwarte; konsolidacja nie rozpoczyna szuflad ani kolejnego modułu.
