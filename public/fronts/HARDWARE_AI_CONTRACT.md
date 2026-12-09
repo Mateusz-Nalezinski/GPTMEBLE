@@ -10,6 +10,10 @@ Operations are references to technical parameters; untrusted coordinates remain 
 
 Import from the front property panel (or existing Hardware Lab), validate and assign. Exact definition is embedded in frontVersion3.hardwareSystem; export/import/undo require no local library. A changed definition needs a new product version. Manual incompatibility is reported and never silently replaced. Automatic selection ranks compatibility, complete component references and known facts deterministically; a partial set is not ordering-ready.
 
+### Pełna geometria zawiasu / replacement hinge model (rigidModel.version:1)
+W istniejącej definicji hinge.cup@1 opcjonalne rigidModel zastępuje wszystkie bryły puszki, prowadnika i ramion. geometry musi wtedy być puste. Nie zmieniaj parametrów wierceń. Każda bryła ma member cup/plate/link-a/link-b, anchor cup (środek gniazda) / plate (środek mocowań prowadnika) / cup-pilot-0/1 / plate-pilot-0/1, size, offset (przesunięcie dolnego narożnika od rzeczywistej kotwy w zamkniętym układzie lewego zawiasu XYZ, mm) oraz opcjonalne rotationX/Y/Z (stopnie, kolejność X,Y,Z). Cylindry i tuby mają oś lokalną Y; rotationX:90 kieruje ją w +Z. Kontury polygon XY są znormalizowane; otwory nie są obróbką płyty. Jeśli okrągły otwór w metalu ma być dokładnie współosiowy z wkrętem, użyj tuby przy odpowiedniej kotwie pilot, z prawidłowym promieniem i osią. Wszystkie stanowiska powtarzają model; prawa strona jest lustrzana. Parametry i pozycje wkrętów nadal pochodzą z rzeczywistych operacji. Nieznane osadzenie = proxy, nie wymyślaj metalowej grubości. Model jest wizualny; bryły kontrolne pozostają niezakwalifikowane.
+linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,Z] względem środka gniazda puszki w stanie zamkniętym. plateDatum = [X,Y,Z] rzeczywistego środka prowadnika względem tego samego środka gniazda, w konfiguracji źródłowej (silnik sprawdza dopasowanie). sweepDeg oznacza kąt obrotu członu A-B, nie kąt frontu. Silnik rozwiązuje zamkniętą pętlę A-B-C-D, zachowuje długości i ciągłą gałąź rozwiązania, odrzuca pozycje osobliwe. Podaj rzeczywiste osie i źródło dokumentacji/pomiaru; jeśli nieznane, pomiń linkage i nie deklaruj link-a/link-b ani dokładnego ruchu. Czteropręt obsługuje tylko rzeczywistą zgodną topologię; nie zastępuje dowolnego wieloczłonu ani atestu producenta.
+
 ## Schema generated from current definitions
 
 ```json
@@ -1561,7 +1565,17 @@ Import from the front property panel (or existing Hardware Lab), validate and as
                     "minItems": 3,
                     "maxItems": 3
                   },
+                  "rotationX": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
                   "rotationY": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  "rotationZ": {
                     "type": "number",
                     "minimum": -180,
                     "maximum": 180

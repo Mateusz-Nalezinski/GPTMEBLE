@@ -25,6 +25,10 @@ Handle: pitch, wymiary i opcjonalne holeDiameter; nieznany gwint/zakotwienie nie
 ## Geometria i ograniczenia
 Szablony mają jawne proporcje wizualne, niezasilające technologii. Optional geometry to dodatki przypisane do komponentu, nie zastępują danych montażu. Prymitywy box/cylinder/tube/cone/L/U/polygon, do100 brył; max32 punkty konturu i8 kołowych otworów. Współrzędne polygon i otworów to znormalizowany kontur XY w [-0.5,0.5], wyciągnięcie w Z; cylinder/tube/cone mają ośY. size/origin w mm w lokalnej ramie istniejącego proxy komponentu; wall w mm. Żadnego CSG ani cięcia płyty z siatki. Repeat/mirror realizuj przez oddzielne ograniczone wpisy; nie ma wykonawczych instrukcji group/repeat. Klapy, dolne prowadnice i nowe topologie mechanizmów nie są obsługiwane w P0. Maksymalnie128 parametrów,256000 bajtów, głębokość24,10000 węzłów; geometria AST max16, wynik montażu max1000 brył na korpus.
 
+### Pełna geometria zawiasu / replacement hinge model (rigidModel.version:1)
+W istniejącej definicji hinge.cup@1 opcjonalne rigidModel zastępuje wszystkie bryły puszki, prowadnika i ramion. geometry musi wtedy być puste. Nie zmieniaj parametrów wierceń. Każda bryła ma member cup/plate/link-a/link-b, anchor cup (środek gniazda) / plate (środek mocowań prowadnika) / cup-pilot-0/1 / plate-pilot-0/1, size, offset (przesunięcie dolnego narożnika od rzeczywistej kotwy w zamkniętym układzie lewego zawiasu XYZ, mm) oraz opcjonalne rotationX/Y/Z (stopnie, kolejność X,Y,Z). Cylindry i tuby mają oś lokalną Y; rotationX:90 kieruje ją w +Z. Kontury polygon XY są znormalizowane; otwory nie są obróbką płyty. Jeśli okrągły otwór w metalu ma być dokładnie współosiowy z wkrętem, użyj tuby przy odpowiedniej kotwie pilot, z prawidłowym promieniem i osią. Wszystkie stanowiska powtarzają model; prawa strona jest lustrzana. Parametry i pozycje wkrętów nadal pochodzą z rzeczywistych operacji. Nieznane osadzenie = proxy, nie wymyślaj metalowej grubości. Model jest wizualny; bryły kontrolne pozostają niezakwalifikowane.
+linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,Z] względem środka gniazda puszki w stanie zamkniętym. plateDatum = [X,Y,Z] rzeczywistego środka prowadnika względem tego samego środka gniazda, w konfiguracji źródłowej (silnik sprawdza dopasowanie). sweepDeg oznacza kąt obrotu członu A-B, nie kąt frontu. Silnik rozwiązuje zamkniętą pętlę A-B-C-D, zachowuje długości i ciągłą gałąź rozwiązania, odrzuca pozycje osobliwe. Podaj rzeczywiste osie i źródło dokumentacji/pomiaru; jeśli nieznane, pomiń linkage i nie deklaruj link-a/link-b ani dokładnego ruchu. Czteropręt obsługuje tylko rzeczywistą zgodną topologię; nie zastępuje dowolnego wieloczłonu ani atestu producenta.
+
 ## Przykład referencyjny / source-backed example
 Dokumentacja SKU podaje H0/NF15/K4, front16–18, puszka35×12,45/9.5,37/32 i96deg. Długości wkrętów i osie są unknown. Pełny plik:
 ```json
@@ -991,7 +995,17 @@ Dokumentacja SKU podaje H0/NF15/K4, front16–18, puszka35×12,45/9.5,37/32 i96d
                 "minItems": 3,
                 "maxItems": 3
               },
+              "rotationX": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
               "rotationY": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "rotationZ": {
                 "type": "number",
                 "minimum": -180,
                 "maximum": 180

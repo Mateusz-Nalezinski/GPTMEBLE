@@ -1925,7 +1925,17 @@ Zmiana istniejącego projektu: zachowaj ID korpusów, modułów i frontów, wers
                             "minItems": 3,
                             "maxItems": 3
                           },
+                          "rotationX": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                          },
                           "rotationY": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                          },
+                          "rotationZ": {
                             "type": "number",
                             "minimum": -180,
                             "maximum": 180
@@ -6627,7 +6637,17 @@ Zmiana istniejącego projektu: zachowaj ID korpusów, modułów i frontów, wers
                                             "minItems": 3,
                                             "maxItems": 3
                                           },
+                                          "rotationX": {
+                                            "type": "number",
+                                            "minimum": -180,
+                                            "maximum": 180
+                                          },
                                           "rotationY": {
+                                            "type": "number",
+                                            "minimum": -180,
+                                            "maximum": 180
+                                          },
+                                          "rotationZ": {
                                             "type": "number",
                                             "minimum": -180,
                                             "maximum": 180
