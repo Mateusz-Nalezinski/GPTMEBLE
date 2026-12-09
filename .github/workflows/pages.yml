@@ -1,8 +1,5 @@
 name: GPTMEBLE Pages preview
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -19,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: feat/hardware-authoring-p0
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v7.2.0
         with:
