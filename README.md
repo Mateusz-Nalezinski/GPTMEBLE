@@ -6,10 +6,7 @@ kontekstowych kafelków w lewym panelu. Live 3D korzysta z tych samych formatek.
 Bez konta, backendu, obowiązkowego API OpenAI i telemetrii. PL/EN w nagłówku.
 Edytor klasyczny pozostaje pod `?legacy=1`.
 
-**Aktualny stan:** konsolidacja R0–R3 na `integration/consolidate-alpha`,
-[raport i mapa wszystkich PR](docs/REPOSITORY_INTEGRATION_REPORT.md).
-Main czeka na odbiór i nie zawiera jeszcze aktualnej aplikacji. To jeden kandydat
-integracyjny, bez scalenia, zmiany ustawień ani publicznego wdrożenia.
+**Aktualny stan:** aktualny kod znajduje się na `main` po scaleniu [PR #23](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/23). [CI main PASS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48313975126). Stare PR rozliczono bez utraty historii; usuwanie starych gałęzi pozostaje otwarte. [Pages](https://mateusz-nalezinski.github.io/GPTMEBLE/) według raportu lokalnego Codexa z 2026-12-09 16:50 CET odpowiada HTTP 200; SHA opublikowanej wersji wymaga potwierdzenia. [Bieżący rejestr](docs/IMPLEMENTATION_STATUS.md) i [historyczny raport integracji](docs/REPOSITORY_INTEGRATION_REPORT.md).
 [Stałe zasady repozytorium](docs/REPOSITORY_WORKFLOW.md) obowiązują przy każdym zadaniu.
 
 [PRODUCT UI 1.0](docs/PRODUCT_UI_IMPLEMENTATION.md) jest bieżącym interfejsem;
@@ -42,7 +39,7 @@ npm run build
 npm run preview
 ```
 
-Katalog `dist/` jest gotowy do dowolnego statycznego hostingu przez HTTPS, również w podkatalogu (`base: './'`). Nie uruchamiaj przez `file://`. Publikacja publiczna jest oddzielnym procesem: zachowany workflow Pages nadal wskazuje feat/hardware-authoring-p0 i reaguje na ręczne uruchomienie lub zmianę pages.yml na main. Nie uruchamiaj go bez zgody. Zastany publiczny adres zwracał404 — szczegóły i blokada odbioru są w [raporcie integracji](docs/REPOSITORY_INTEGRATION_REPORT.md). Po pobraniu zasobów aplikacja nie wysyła żądań do zewnętrznych usług; ponowne otwarcie bez sieci wymaga lokalnego serwera lub wcześniejszego dostarczenia zasobów (alfa nie instaluje service workera).
+Katalog `dist/` jest gotowy do dowolnego statycznego hostingu przez HTTPS, również w podkatalogu (`base: './'`). Nie uruchamiaj przez `file://`. Publikacja publiczna jest oddzielnym procesem: workflow `GPTMEBLE Pages preview` na main uruchamia się wyłącznie ręcznie (`workflow_dispatch`) i buduje SHA wybranej rewizji (`github.sha`), bez przypięcia do historycznej gałęzi. Publikuj tylko zatwierdzone main lub uzgodnioną rewizję po kontroli CI i za zgodą właściciela. Po publikacji sprawdź adres, rzeczywiste SHA wersji i główny przepływ Studio. Historyczny błąd 404 opisuje [raport integracji](docs/REPOSITORY_INTEGRATION_REPORT.md). Po pobraniu zasobów aplikacja nie wysyła żądań do zewnętrznych usług; ponowne otwarcie bez sieci wymaga lokalnego serwera lub wcześniejszego dostarczenia zasobów (alfa nie instaluje service workera).
 
 ## Pierwszy projekt w Studio
 

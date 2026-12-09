@@ -1,4 +1,4 @@
-# Instrukcje dla Codexa
+# Wspólne instrukcje dla agentów AI
 
 ## Obowiązkowy start każdej sesji
 
@@ -7,10 +7,7 @@ Te zasady Git, CI, odbioru i publikacji obowiązują przy każdym zadaniu.
 Sprawdź gałąź, SHA, worktree, remote, najnowsze commity, otwarte PR-y i CI.
 Kontynuuj istniejący PR tego samego tematu. Nie nadpisuj niezapisanej pracy.
 
-Przejściowo obowiązuje [REPOSITORY_RECOVERY_PLAN](docs/REPOSITORY_RECOVERY_PLAN.md).
-Bieżący audyt i mapę integracji zawiera [raport R0–R3](docs/REPOSITORY_INTEGRATION_REPORT.md).
-Main nie zawiera jeszcze aktualnej aplikacji. Nie zaczynaj funkcji na starej bazie.
-Usuń tę przejściową notę dopiero po osobno zaakceptowanym R4, zachowując workflow.
+Aktualną bazą jest origin/main po integracji #23. Historyczny [plan naprawy](docs/REPOSITORY_RECOVERY_PLAN.md) i [raport](docs/REPOSITORY_INTEGRATION_REPORT.md) nie są nowym zleceniem. Przed pracą sprawdź stan w aktualnym IMPLEMENTATION_STATUS.
 
 Przeczytaj [IMPLEMENTATION_STATUS](docs/IMPLEMENTATION_STATUS.md) i dokumenty zakresu.
 Przed zmianami kodu: README.md, docs/ARCHITECTURE.md, docs/API.md, docs/ALPHA.md,
@@ -18,11 +15,9 @@ examples/cabinet.json oraz lokalne AGENTS.md, jeśli istnieją.
 
 ## Aktualne zadanie i bramka
 
-Zlecenie 2026-12-09: zamrożenie funkcji i konsolidacja R0–R3, jeden PR integracyjny.
-Nie rozwijaj teraz frontów, szuflad, okuć ani AI; nie przebudowuj architektury.
-Bez scalenia do main, kasowania refs, zmiany ustawień i publicznego wdrożenia.
-Kopie backup i integracja na osobnej gałęzi są zlecone przez właściciela.
-Włączenie zasad #21 następuje w integracji, bez wcześniejszego merge do main.
+Integracja #23 i rozliczenie starych PR zakończone. R4 pozostaje PARTIAL do końcowego odbioru i bezpiecznego uporządkowania refs; R5 oznacza przyszły rozwój. Pages workflow jest ręczny; potwierdź wersję i działanie publicznego podglądu. Porządki nie stanowią zgody na rozwój nowych funkcji. Następny moduł tylko na polecenie właściciela; FRONT COMPLETE przed szufladami.
+
+Codex, Copilot, Antigravity i inni agenci stosują te same zasady. Jeden aktywny wykonawca na zadanie; nie zmieniaj architektury lub zakresu bez decyzji właściciela. Przy przekazaniu pracy zapisz branch, PR, SHA, pliki, testy, braki i jeden następny krok. Nie twórz drugiego PR dla tego samego zadania. Nie zakładaj dostępu do poprzedniego czatu. Jeżeli narzędzie nie odczytuje AGENTS.md automatycznie, właściciel poleca odczyt ręcznie przed startem.
 
 FRONT COMPLETE pozostaje **PARTIAL**. Wznowienie wyłącznie po osobnej akceptacji
 konsolidacji i nowym zleceniu, zgodnie z docs/FRONT_COMPLETE_PLAN.md oraz
