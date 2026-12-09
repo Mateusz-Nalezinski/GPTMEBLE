@@ -118,6 +118,41 @@ export function selectFrontHardware(
       const c = compileFrontSystem(d, adjusted),
         reasons: string[] = [],
         missing: string[] = [];
+      // A BASIC lift with fixed UV coordinates is a manual, exact-layout sample.
+      // Never silently reuse its drilling after editing the furniture.
+      if (c.facts.n("basicLiftPreview") === 1) {
+        const p = object.params, f = front.definition;
+        const g = c.facts.n("demoGap"), t = c.facts.n("demoThickness");
+        const b = c.facts.n("demoBackThickness");
+        const near = (a: number, x: number) => Math.abs(a - x) < 1e-6;
+        const folded = front.mechanism === "fold-up";
+        const ph = (p.height - (folded ? 3 : 2) * (g ?? 0)) / (folded ? 2 : 1);
+        const exact =
+          choice.mode === "manual" && f.target === "root" &&
+          !f.covers?.length && f.fit !== "inset" &&
+          ["fold-up", "up-over", "parallel-up", "lift-up"].includes(front.mechanism) &&
+          g !== undefined && t !== undefined && b !== undefined &&
+          near(p.width, c.facts.n("demoWidth") ?? -1) &&
+          near(p.height, c.facts.n("demoHeight") ?? -1) &&
+          near(p.depth, c.facts.n("demoDepth") ?? -1) &&
+          near(p.thickness, t) && near(p.backThickness, b) &&
+          (["left", "right", "top", "bottom", "between"] as const)
+            .every(k => near(f.gaps?.[k] ?? f.gap, g)) &&
+          front.panels.length === (folded ? 2 : 1) &&
+          front.panels.every((a, i) =>
+            near(a.x, g) && near(a.y, folded && i === 0 ? p.height - g - ph : g) &&
+            near(a.width, p.width - 2 * g) && near(a.height, ph) &&
+            near(a.thickness, t) && near(a.z, p.depth - t)) &&
+          description.supports.filter(s => s.edge === "left" || s.edge === "right")
+            .every(s => {
+              const side = parts.find(q => q.id === s.partId);
+              return side !== undefined && near(side.position[2], b) &&
+                near(side.position[1], 0) && near(side.width, p.depth - t - b) &&
+                near(side.height, p.height) && near(side.thickness, t);
+            });
+        if (!exact) reasons.push("BASIC_LIFT_SAMPLE_LAYOUT_MISMATCH");
+        missing.push("BASIC_LIFT_PROTOTYPE_NOT_QUALIFIED");
+      }
       if (!d.compatibility.mechanisms.includes(front.mechanism))
         reasons.push("MECHANISM_MISMATCH");
       if (!d.compatibility.openingModes.includes(front.definition.opening))
@@ -460,6 +495,27 @@ export function installFrontHardware(
         if (item.id === p.id) item.motionId = m.id;
     }
   }
+  const basicLift = compiled.facts.n("basicLiftPreview") === 1;
+  if (basicLift && !graphInstalled) {
+    const first = front.panels[0];
+    const main = scene.motions.find(m => m.partIds.includes(first.id));
+    const angle = compiled.facts.n("previewOpeningAngle");
+    if (main && angle !== undefined && angle > 0 && angle <= 180) {
+      main.max = angle;
+      if (front.mechanism === "up-over")
+        main.trajectory = {kind: "over", rise: 0.16 * first.height + 25,
+          reach: 0.12 * first.height, backtrack: 0.58 * first.height};
+    }
+    const lower = front.panels[1];
+    if (front.mechanism === "fold-up" && lower) {
+      const joint = scene.motions.find(m => m.partIds.includes(lower.id));
+      const fold = compiled.facts.n("previewFoldAngle");
+      if (joint && fold !== undefined && fold > 0 && fold <= 180) {
+        joint.max = fold;
+        joint.pivot = [joint.pivot[0], joint.pivot[1], lower.z];
+      }
+    }
+  }
   const motionFor = (part: Part) =>
     scene.motions.find((m) => m.partIds.includes(part.id))?.id;
   for (const g of d.geometry) {
@@ -504,6 +560,24 @@ export function installFrontHardware(
         motionId,
         confidence: "approximate",
       });
+  }
+  // Pair visual-only anchors; the existing link renderer follows the moving
+  // panel. Its varying length is a preview, NOT a rigid OEM linkage.
+  if (basicLift) for (const hand of ["left", "right"]) {
+    const fixed = scene.visual.find(v => v.id === owner + "/solid/lift-anchor-" + hand + "-base");
+    const moving = scene.visual.find(v => v.id === owner + "/solid/lift-anchor-" + hand + "-tip");
+    if (!fixed || !moving || !moving.motionId || fixed.motionId) continue;
+    const a = add(fixed.frame.origin, scale(fixed.size, 0.5));
+    const b = add(moving.frame.origin, scale(moving.size, 0.5));
+    const distance = Math.hypot(...b.map((v, i) => v - a[i]));
+    if (distance < 1e-6) continue;
+    scene.visual.push({
+      id: owner + "/solid/lift-arm-" + hand, ownerId: owner,
+      mountedPartId: moving.mountedPartId, shape: "box",
+      size: [8, distance, 16], frame: { ...identityFrame, origin: a },
+      representation: "authored-proxy",
+      linkageProxy: {fixed: a, moving: b, motionId: moving.motionId},
+    });
   }
   for (const op of d.operations) {
     const a = anchor(op.anchor);

@@ -37,7 +37,7 @@ export interface Motion {
   /** Optional bounded hierarchy; pivots are in the closed cabinet frame. */
   parentId?: string;
   driverId?: string;
-  trajectory?: { kind: "parallel" | "over"; rise: number; reach: number };
+  trajectory?: { kind: "parallel" | "over"; rise: number; reach: number; backtrack?: number };
   rigidHinge?: { linkage: FourBar; member: "cup" | "link-a" | "link-b"; origin: Vec; hand: 1 | -1 };
 }
 export interface MountedPrimitive extends Primitive {
