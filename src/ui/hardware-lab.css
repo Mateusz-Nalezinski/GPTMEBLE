@@ -1,0 +1,120 @@
+.hardware-lab {
+  max-width: 1600px;
+  margin: auto;
+  padding: 28px;
+  overflow: auto;
+  height: 100dvh;
+  background: #f4f6f1;
+  color: #20382e;
+}
+.hardware-lab header,
+.hardware-lab nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.hardware-lab h1 {
+  font-size: 30px;
+  margin: 0;
+}
+.hardware-lab h2 {
+  font-size: 18px;
+}
+.hardware-lab a {
+  color: #245e49;
+  text-decoration: underline;
+}
+.hardware-warning {
+  padding: 14px;
+  background: #fff0c8;
+  border-left: 4px solid #aa7927;
+}
+.hardware-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+}
+.hardware-lab section {
+  min-width: 0;
+}
+.hardware-canvas {
+  height: 480px;
+  background: #e8ede8;
+  border: 1px solid #bac8bc;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.hardware-lab textarea {
+  display: block;
+  width: 100%;
+  height: 330px;
+  font-family: monospace;
+  font-size: 12px;
+  padding: 12px;
+  margin: 8px 0;
+}
+.hardware-lab button {
+  margin: 6px 6px 6px 0;
+  padding: 10px 14px;
+  border: 1px solid #9aae9c;
+  background: white;
+  border-radius: 8px;
+  color: #20382e;
+}
+.hardware-lab input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+.hardware-diagnostics {
+  max-height: 240px;
+  overflow: auto;
+  padding-left: 22px;
+  font-size: 13px;
+}
+.hardware-diagnostics li {
+  margin: 8px 0;
+}
+.hardware-lab details {
+  padding: 18px;
+  background: white;
+  border: 1px solid #bac8bc;
+  margin-top: 24px;
+}
+.hardware-lab [role="alert"] {
+  color: #a32222;
+}
+@media (max-width: 850px) {
+  .hardware-grid {
+    grid-template-columns: 1fr;
+  }
+  .hardware-canvas {
+    height: 350px;
+  }
+  .hardware-lab {
+    padding: 16px;
+  }
+}
+.technology-panel {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 2px solid #728e7f;
+}
+.technology-drawing {
+  display: block;
+  width: 100%;
+  background: white;
+  margin: 12px 0;
+}
+.technology-panel select {
+  max-width: 100%;
+  padding: 6px;
+}
+.technology-panel details {
+  padding: 12px 0;
+}
+
+.hardware-authoring{max-width:1600px;margin:auto;padding:24px;color:#17212b;background:#f5f7fa}.hardware-authoring header,.hardware-authoring nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hardware-authoring header{justify-content:space-between}.hardware-authoring h1{font-size:24px}.hardware-authoring h2{font-size:18px;margin-top:24px}.hardware-authoring section{min-width:0}.hardware-authoring label{display:block;margin:10px 0}.hardware-authoring select,.hardware-authoring button,.hardware-authoring input:not([type=checkbox]){min-height:40px}.hardware-authoring button{border:1px solid #d8e0e8;background:white;border-radius:8px;padding:8px 12px;color:#17212b;cursor:pointer}.hardware-authoring button:hover{border-color:#1d4ed8}.hardware-authoring :focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}.hardware-authoring button:disabled{opacity:.5;cursor:not-allowed}.hardware-authoring textarea{width:100%;height:340px;font:12px ui-monospace,monospace}.hardware-authoring pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;background:white;padding:12px;border:1px solid #d8e0e8;border-radius:8px}.hardware-authoring .hardware-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}.hardware-authoring .authoring-canvas{height:480px;position:sticky;top:8px;border:1px solid #d8e0e8;border-radius:10px;overflow:hidden}.authoring-controls{display:flex;gap:12px;flex-wrap:wrap}.authoring-controls label{display:flex;gap:6px;align-items:center}.authoring-scroll{overflow:auto;max-height:240px}.authoring-scroll td{padding:8px;border-bottom:1px solid #d8e0e8;font-size:12px;overflow-wrap:anywhere}.authoring-drawings svg{width:100%;height:auto}.hardware-authoring .hardware-diagnostics{max-height:280px;overflow:auto}.hardware-authoring [role=alert]{color:#b91c1c}@media(max-width:850px){.hardware-authoring{padding:12px}.hardware-authoring .hardware-grid{grid-template-columns:1fr}.hardware-authoring .authoring-canvas{height:360px;position:relative}}

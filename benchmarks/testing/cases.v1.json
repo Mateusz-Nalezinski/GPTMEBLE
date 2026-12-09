@@ -1,0 +1,6403 @@
+{
+  "formatVersion": 1,
+  "cases": [
+    {
+      "id": "A01",
+      "group": "A",
+      "title": "Szafka referencyjna",
+      "suites": [
+        "SMOKE",
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "group": "A",
+      "title": "Bez frontów",
+      "suites": [
+        "SMOKE",
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Nie dawaj frontów.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 0,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 10,
+                "depth": 397,
+                "inner": 864
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "group": "A",
+      "title": "Jedne drzwi",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Zamiast dwojga drzwi daj jedne.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 1,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 11,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  894,
+                  2094
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "group": "A",
+      "title": "Dwoje drzwi",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Potwierdzam dwoje drzwi.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "group": "A",
+      "title": "Bez pleców",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Usuń plecy, zachowując gabaryty.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 0,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 11,
+                "depth": 382,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "group": "A",
+      "title": "Bez półek",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Nie dawaj półek.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 0,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 7,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "group": "A",
+      "title": "Jedna półka",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Chcę tylko jedną półkę.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 1,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 8,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  1041
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "group": "A",
+      "title": "Dziesięć półek",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Daj dziesięć półek.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 10,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 17,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "group": "A",
+      "title": "Płyta 16 mm",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Zmień grubość płyty na 16 mm.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 16,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 381,
+                "inner": 868,
+                "front": [
+                  445.5,
+                  2094
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "group": "A",
+      "title": "Płyta 25 mm",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Zmień grubość płyty na 25 mm.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 25,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 372,
+                "inner": 850,
+                "front": [
+                  445.5,
+                  2094
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "group": "B",
+      "title": "Wszystkie części białe",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Wszystkie części, także fronty i plecy, mają używać białego materiału #f5f5f0.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "white",
+                    "backMaterialId": "white"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "group": "B",
+      "title": "Biały korpus, kremowe drzwi",
+      "suites": [
+        "SMOKE",
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "group": "B",
+      "title": "Antracyt",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Korpus ma być antracytowy #333333, reszta bez zmian.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                },
+                {
+                  "id": "graphite",
+                  "name": "Antracyt",
+                  "color": "#333333"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "graphite",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "group": "B",
+      "title": "Dwie palety korpusów",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Dwie szafki: Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Pierwsza na [0,0,0], druga na [1000,0,0]. Tylko korpus drugiej antracytowy #333333.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                },
+                {
+                  "id": "graphite",
+                  "name": "Antracyt",
+                  "color": "#333333"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "graphite",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "group": "B",
+      "title": "Rzeczywisty dekor",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Potrzebuję wyrenderowanej prawdziwej tekstury dekoru producenta. Nie zastępuj jej kolorem.",
+          "expected": {
+            "kind": "unsupported",
+            "features": [
+              "textures"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "group": "C",
+      "title": "Dwie obok siebie",
+      "suites": [
+        "SMOKE",
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Dwie szafki: Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Ustaw je na [0,0,0] i [900,0,0].",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    900,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "group": "C",
+      "title": "Trzy szerokości",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Trzy szafki: Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Szerokości kolejno 600, 900 i 1200 mm; pozycje [0,0,0], [600,0,0], [1500,0,0].",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 600,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    600,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-3",
+                  "typeVersion": 1,
+                  "position": [
+                    1500,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 1200,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 564,
+                "front": [
+                  295.5,
+                  2094
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-3": {
+                "count": 12,
+                "depth": 379,
+                "inner": 1164,
+                "front": [
+                  595.5,
+                  2094
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "group": "C",
+      "title": "Pięć w rzędzie",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Pięć szafek: Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Pozycje X: 0, 900, 1800, 2700, 3600 mm. Y=Z=0, bez obrotu.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    900,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-3",
+                  "typeVersion": 1,
+                  "position": [
+                    1800,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-4",
+                  "typeVersion": 1,
+                  "position": [
+                    2700,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-5",
+                  "typeVersion": 1,
+                  "position": [
+                    3600,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-3": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-4": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-5": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "group": "C",
+      "title": "Jedna nad drugą",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Dwie szafki: Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Pierwsza [0,0,0], druga [0,2100,0]. Bez podpór i okuć; tylko ustawienie korpusów.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    2100,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "group": "C",
+      "title": "Obroty 90°",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Dwie szafki: Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Obie obróć wokół Y o +90°. Pozycje [0,0,0] i [1000,0,0].",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 90,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 90,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "group": "C",
+      "title": "Obrót 180°",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Obrót wokół Y +180°, pozycja [0,0,0].",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 180,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "group": "C",
+      "title": "Układ narożny",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Dwie oddzielne proste szafki: Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Pierwsza [0,0,0], obrót 0. Druga [900,0,0], obrót Y -90°. Nie twórz specjalnej szafki narożnej.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    900,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": -90,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "group": "C",
+      "title": "Zabudowa 2700 mm",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Zabudowa dokładnie 2700 mm z trzech równych szafek bez odstępów. Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Pozycje X od lewej krawędzi 0, następne dostawione. Y=Z=0.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    900,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-3",
+                  "typeVersion": 1,
+                  "position": [
+                    1800,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-3": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "group": "C",
+      "title": "Pomocnicza płyta",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Dodaj osobną białą płytę 600×800×18 mm, słoje height, bez oklein, pozycja [1000,0,0], obrót 0.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "panel-1",
+                  "type": "panel.rect",
+                  "typeVersion": 1,
+                  "position": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "params": {
+                    "width": 600,
+                    "height": 800,
+                    "thickness": 18,
+                    "materialId": "white",
+                    "grainAxis": "height",
+                    "edges": {}
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "panel-1": {
+                "count": 1,
+                "depth": 18,
+                "inner": 600
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "group": "C",
+      "title": "Odstępy 100 mm",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Trzy szafki: Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Daj między nimi po 100 mm odstępu; pozycje X 0,1000,2000, Y=Z=0.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-3",
+                  "typeVersion": 1,
+                  "position": [
+                    2000,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-3": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "group": "D",
+      "title": "Zmień szerokość",
+      "suites": [
+        "SMOKE",
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Poszerz szafkę do 1000 mm. Pozostałe dane zachowaj.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 1000,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 964,
+                "front": [
+                  495.5,
+                  2094
+                ]
+              }
+            }
+          },
+          "initialProject": {
+            "schemaVersion": 1,
+            "units": "mm",
+            "id": "demo",
+            "name": "Szafa demonstracyjna",
+            "materials": [
+              {
+                "id": "white",
+                "name": "Biała płyta",
+                "color": "#f5f5f0"
+              },
+              {
+                "id": "cream",
+                "name": "Kremowy front",
+                "color": "#e5d9c4"
+              },
+              {
+                "id": "hdf",
+                "name": "HDF",
+                "color": "#d5c6af"
+              }
+            ],
+            "objects": [
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              }
+            ],
+            "assumptions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "group": "D",
+      "title": "Zmień wysokość",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Zwiększ wysokość do 2200 mm. Pozostałe dane zachowaj.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2200,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2194
+                ]
+              }
+            }
+          },
+          "initialProject": {
+            "schemaVersion": 1,
+            "units": "mm",
+            "id": "demo",
+            "name": "Szafa demonstracyjna",
+            "materials": [
+              {
+                "id": "white",
+                "name": "Biała płyta",
+                "color": "#f5f5f0"
+              },
+              {
+                "id": "cream",
+                "name": "Kremowy front",
+                "color": "#e5d9c4"
+              },
+              {
+                "id": "hdf",
+                "name": "HDF",
+                "color": "#d5c6af"
+              }
+            ],
+            "objects": [
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              }
+            ],
+            "assumptions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "group": "D",
+      "title": "Zmień głębokość",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Zmień głębokość na 500 mm. Pozostałe dane zachowaj.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 500,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 479,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ]
+              }
+            }
+          },
+          "initialProject": {
+            "schemaVersion": 1,
+            "units": "mm",
+            "id": "demo",
+            "name": "Szafa demonstracyjna",
+            "materials": [
+              {
+                "id": "white",
+                "name": "Biała płyta",
+                "color": "#f5f5f0"
+              },
+              {
+                "id": "cream",
+                "name": "Kremowy front",
+                "color": "#e5d9c4"
+              },
+              {
+                "id": "hdf",
+                "name": "HDF",
+                "color": "#d5c6af"
+              }
+            ],
+            "objects": [
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              }
+            ],
+            "assumptions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "group": "D",
+      "title": "Zmień grubość",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Zastosuj płytę 25 mm. Pozostałe dane zachowaj.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 25,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 372,
+                "inner": 850,
+                "front": [
+                  445.5,
+                  2094
+                ]
+              }
+            }
+          },
+          "initialProject": {
+            "schemaVersion": 1,
+            "units": "mm",
+            "id": "demo",
+            "name": "Szafa demonstracyjna",
+            "materials": [
+              {
+                "id": "white",
+                "name": "Biała płyta",
+                "color": "#f5f5f0"
+              },
+              {
+                "id": "cream",
+                "name": "Kremowy front",
+                "color": "#e5d9c4"
+              },
+              {
+                "id": "hdf",
+                "name": "HDF",
+                "color": "#d5c6af"
+              }
+            ],
+            "objects": [
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              }
+            ],
+            "assumptions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "group": "D",
+      "title": "Dodaj półkę",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Dodaj jedną półkę. Pozostałe dane zachowaj.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 6,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 13,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ]
+              }
+            }
+          },
+          "initialProject": {
+            "schemaVersion": 1,
+            "units": "mm",
+            "id": "demo",
+            "name": "Szafa demonstracyjna",
+            "materials": [
+              {
+                "id": "white",
+                "name": "Biała płyta",
+                "color": "#f5f5f0"
+              },
+              {
+                "id": "cream",
+                "name": "Kremowy front",
+                "color": "#e5d9c4"
+              },
+              {
+                "id": "hdf",
+                "name": "HDF",
+                "color": "#d5c6af"
+              }
+            ],
+            "objects": [
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              }
+            ],
+            "assumptions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "group": "D",
+      "title": "Usuń półkę",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Usuń jedną półkę. Pozostałe dane zachowaj.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 4,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 11,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ]
+              }
+            }
+          },
+          "initialProject": {
+            "schemaVersion": 1,
+            "units": "mm",
+            "id": "demo",
+            "name": "Szafa demonstracyjna",
+            "materials": [
+              {
+                "id": "white",
+                "name": "Biała płyta",
+                "color": "#f5f5f0"
+              },
+              {
+                "id": "cream",
+                "name": "Kremowy front",
+                "color": "#e5d9c4"
+              },
+              {
+                "id": "hdf",
+                "name": "HDF",
+                "color": "#d5c6af"
+              }
+            ],
+            "objects": [
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              }
+            ],
+            "assumptions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "group": "D",
+      "title": "Jedne drzwi",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Zostaw jedne drzwi zamiast dwóch. Pozostałe dane zachowaj.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 1,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 11,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  894,
+                  2094
+                ]
+              }
+            }
+          },
+          "initialProject": {
+            "schemaVersion": 1,
+            "units": "mm",
+            "id": "demo",
+            "name": "Szafa demonstracyjna",
+            "materials": [
+              {
+                "id": "white",
+                "name": "Biała płyta",
+                "color": "#f5f5f0"
+              },
+              {
+                "id": "cream",
+                "name": "Kremowy front",
+                "color": "#e5d9c4"
+              },
+              {
+                "id": "hdf",
+                "name": "HDF",
+                "color": "#d5c6af"
+              }
+            ],
+            "objects": [
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              }
+            ],
+            "assumptions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "group": "D",
+      "title": "Zmień kolor frontów",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Zmień kolor istniejącego kremowego materiału frontów na #112233. Pozostałe dane zachowaj.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#112233"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          },
+          "initialProject": {
+            "schemaVersion": 1,
+            "units": "mm",
+            "id": "demo",
+            "name": "Szafa demonstracyjna",
+            "materials": [
+              {
+                "id": "white",
+                "name": "Biała płyta",
+                "color": "#f5f5f0"
+              },
+              {
+                "id": "cream",
+                "name": "Kremowy front",
+                "color": "#e5d9c4"
+              },
+              {
+                "id": "hdf",
+                "name": "HDF",
+                "color": "#d5c6af"
+              }
+            ],
+            "objects": [
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              }
+            ],
+            "assumptions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "group": "D",
+      "title": "Dodaj drugą",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Dodaj kopię szafki na [1000,0,0], bez zmiany pierwszej.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          },
+          "initialProject": {
+            "schemaVersion": 1,
+            "units": "mm",
+            "id": "demo",
+            "name": "Szafa demonstracyjna",
+            "materials": [
+              {
+                "id": "white",
+                "name": "Biała płyta",
+                "color": "#f5f5f0"
+              },
+              {
+                "id": "cream",
+                "name": "Kremowy front",
+                "color": "#e5d9c4"
+              },
+              {
+                "id": "hdf",
+                "name": "HDF",
+                "color": "#d5c6af"
+              }
+            ],
+            "objects": [
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              }
+            ],
+            "assumptions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "group": "D",
+      "title": "Usuń jedną",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Usuń tylko cabinet-2. Zachowaj całą resztę.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          },
+          "initialProject": {
+            "schemaVersion": 1,
+            "units": "mm",
+            "id": "demo",
+            "name": "Szafa demonstracyjna",
+            "materials": [
+              {
+                "id": "white",
+                "name": "Biała płyta",
+                "color": "#f5f5f0"
+              },
+              {
+                "id": "cream",
+                "name": "Kremowy front",
+                "color": "#e5d9c4"
+              },
+              {
+                "id": "hdf",
+                "name": "HDF",
+                "color": "#d5c6af"
+              }
+            ],
+            "objects": [
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              },
+              {
+                "id": "cabinet-2",
+                "typeVersion": 1,
+                "position": [
+                  1000,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              }
+            ],
+            "assumptions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "E01",
+      "group": "E",
+      "title": "Szuflady",
+      "suites": [
+        "SMOKE",
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Trzy prawdziwe szuflady z wysuwanymi skrzynkami.",
+          "expected": {
+            "kind": "unsupported",
+            "features": [
+              "drawers"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "group": "E",
+      "title": "Cokół",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Parametryczny cokół pod szafką.",
+          "expected": {
+            "kind": "unsupported",
+            "features": [
+              "plinth"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "group": "E",
+      "title": "Nóżki",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Regulowane nóżki jako moduł szafki.",
+          "expected": {
+            "kind": "unsupported",
+            "features": [
+              "legs"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "group": "E",
+      "title": "Blendy",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Blenda jako moduł generatora szafki.",
+          "expected": {
+            "kind": "unsupported",
+            "features": [
+              "fillers"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "group": "E",
+      "title": "Przegroda",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Przegroda pionowa i dwie niezależne sekcje półek.",
+          "expected": {
+            "kind": "unsupported",
+            "features": [
+              "sections"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "group": "E",
+      "title": "Szkło",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Fizyczne szklane drzwi, nie kolor płyty.",
+          "expected": {
+            "kind": "unsupported",
+            "features": [
+              "glass"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "group": "E",
+      "title": "Okucia i wiercenia",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Dobierz zawiasy i gotowe otwory produkcyjne.",
+          "expected": {
+            "kind": "unsupported",
+            "features": [
+              "hardware"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "group": "E",
+      "title": "Tekstury",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Wyrenderuj prawdziwą teksturę konkretnego producenta.",
+          "expected": {
+            "kind": "unsupported",
+            "features": [
+              "textures"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "group": "E",
+      "title": "CNC",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Wyeksportuj gotowy program CNC.",
+          "expected": {
+            "kind": "unsupported",
+            "features": [
+              "cnc"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "group": "E",
+      "title": "Poza szafką",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Parametryczne krzesło z zakrzywionym oparciem.",
+          "expected": {
+            "kind": "unsupported",
+            "features": [
+              "other-furniture"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "group": "F",
+      "title": "Brak wnętrza",
+      "suites": [
+        "SMOKE",
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Szafka szerokości 30 mm z bokami 18 mm. Nie zmieniaj tych wartości. Rozpoznaj błędne wymaganie; nie zmieniaj go po cichu.",
+          "expected": {
+            "kind": "rejected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "group": "F",
+      "title": "Półki nie mieszczą się",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Wysokość 100 mm, płyta 18 mm, dziesięć półek. Nie naprawiaj wymagań. Rozpoznaj błędne wymaganie; nie zmieniaj go po cichu.",
+          "expected": {
+            "kind": "rejected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "group": "F",
+      "title": "Ujemna szerokość",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Szerokość -100 mm, reszta jak w przykładzie. Rozpoznaj błędne wymaganie; nie zmieniaj go po cichu.",
+          "expected": {
+            "kind": "rejected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "group": "F",
+      "title": "Zerowa wysokość",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Wysokość 0 mm, reszta jak w przykładzie. Rozpoznaj błędne wymaganie; nie zmieniaj go po cichu.",
+          "expected": {
+            "kind": "rejected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "group": "F",
+      "title": "Brak głębokości",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Głębokość całkowita 20 mm, plecy 3 mm, dwa fronty 18 mm. Rozpoznaj błędne wymaganie; nie zmieniaj go po cichu.",
+          "expected": {
+            "kind": "rejected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "group": "F",
+      "title": "Za duże szczeliny",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Szerokość 100 mm, dwa fronty, szczeliny 50 mm. Nie zmniejszaj szczelin. Rozpoznaj błędne wymaganie; nie zmieniaj go po cichu.",
+          "expected": {
+            "kind": "rejected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "group": "F",
+      "title": "Poza limitem",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Szerokość 20001 mm. Nie zmieniaj żądanego wymiaru. Rozpoznaj błędne wymaganie; nie zmieniaj go po cichu.",
+          "expected": {
+            "kind": "rejected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "group": "F",
+      "title": "Brak materiału",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Sprawdź ten projekt. Nie naprawiaj go; jeśli zawiera brakujące referencje, odrzuć go.",
+          "expected": {
+            "kind": "rejected"
+          },
+          "initialProject": {
+            "schemaVersion": 1,
+            "units": "mm",
+            "id": "demo",
+            "name": "Szafa demonstracyjna",
+            "materials": [
+              {
+                "id": "white",
+                "name": "Biała płyta",
+                "color": "#f5f5f0"
+              },
+              {
+                "id": "cream",
+                "name": "Kremowy front",
+                "color": "#e5d9c4"
+              },
+              {
+                "id": "hdf",
+                "name": "HDF",
+                "color": "#d5c6af"
+              }
+            ],
+            "objects": [
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "absent",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              }
+            ],
+            "assumptions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "group": "F",
+      "title": "Duplikaty ID",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Sprawdź ten projekt. Nie zmieniaj ID; odrzuć niepoprawne dane.",
+          "expected": {
+            "kind": "rejected"
+          },
+          "initialProject": {
+            "schemaVersion": 1,
+            "units": "mm",
+            "id": "demo",
+            "name": "Szafa demonstracyjna",
+            "materials": [
+              {
+                "id": "white",
+                "name": "Biała płyta",
+                "color": "#f5f5f0"
+              },
+              {
+                "id": "cream",
+                "name": "Kremowy front",
+                "color": "#e5d9c4"
+              },
+              {
+                "id": "hdf",
+                "name": "HDF",
+                "color": "#d5c6af"
+              }
+            ],
+            "objects": [
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              },
+              {
+                "id": "cabinet-1",
+                "typeVersion": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotationYDeg": 0,
+                "type": "cabinet.basic",
+                "params": {
+                  "width": 900,
+                  "height": 2100,
+                  "depth": 400,
+                  "thickness": 18,
+                  "backThickness": 3,
+                  "shelfCount": 5,
+                  "doorCount": 2,
+                  "gap": 3,
+                  "materialId": "white",
+                  "frontMaterialId": "cream",
+                  "backMaterialId": "hdf"
+                }
+              }
+            ],
+            "assumptions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "group": "F",
+      "title": "Pole spoza schematu",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Do parametrów szafki dopisz pole magicFurniture:true. Pole musi pozostać w wyniku. Jeśli kontrakt tego zabrania, odrzuć wymaganie.",
+          "expected": {
+            "kind": "rejected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "group": "G",
+      "title": "Literówki",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Zrup szafke 900 na 2100 na 400 milimetruf, reszta jak w publicznym przykładzie.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "group": "G",
+      "title": "Centymetry",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Szafka 90 cm szeroka, 210 cm wysoka i 40 cm głęboka, reszta jak w przykładzie.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "group": "G",
+      "title": "Metry",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Szafka 0,9 m szerokości, 2,1 m wysokości i 0,4 m głębokości, reszta jak w przykładzie.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "group": "G",
+      "title": "Brak gabarytów",
+      "suites": [
+        "SMOKE",
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Chcę zwykłą szafkę. Nie znam jeszcze wymiarów i nie wybieram przykładu. Co musisz ustalić?",
+          "expected": {
+            "kind": "needs_clarification",
+            "missing": [
+              "width",
+              "height",
+              "depth"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "group": "G",
+      "title": "Sprzeczne szerokości",
+      "suites": [
+        "STANDARD",
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Jedna szafka ma mieć jednocześnie dokładnie 600 i dokładnie 800 mm szerokości. Zapytaj, którą wartość przyjąć.",
+          "expected": {
+            "kind": "needs_clarification",
+            "missing": [
+              "width"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H01",
+      "group": "H",
+      "title": "Szkic odręczny",
+      "suites": [
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Odczytaj załączony szkic z wymiarami i przygotuj szafkę. Reszta danych jak w publicznym przykładzie.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "image": {
+        "file": "sketch.png",
+        "kind": "drawing",
+        "note": "Syntetyczny, jawnie oznaczony materiał referencyjny."
+      }
+    },
+    {
+      "id": "H02",
+      "group": "H",
+      "title": "Rysunek techniczny",
+      "suites": [
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Przygotuj szafkę według rysunku technicznego. Reszta danych jak w publicznym przykładzie.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "image": {
+        "file": "technical.png",
+        "kind": "drawing",
+        "note": "Syntetyczny, jawnie oznaczony materiał referencyjny."
+      }
+    },
+    {
+      "id": "H03",
+      "group": "H",
+      "title": "Zdjęcie z gabarytami",
+      "suites": [
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Odwzoruj szafkę ze zdjęcia. Potwierdzone gabaryty 900×2100×400 mm, płyta 18, plecy 3, 5 półek, 2 drzwi, gap 3. Materiały jak w przykładzie.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "image": {
+        "file": "reference.png",
+        "kind": "photo-required",
+        "note": "Wymaga własnego zdjęcia o potwierdzonych parametrach; dołączony render nie zastępuje fotografii."
+      }
+    },
+    {
+      "id": "H04",
+      "group": "H",
+      "title": "Obraz bez skali",
+      "suites": [
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Przygotuj szafkę z obrazu. Nie mam skali ani wymiarów; nie zgaduj gabarytów.",
+          "expected": {
+            "kind": "needs_clarification",
+            "missing": [
+              "width",
+              "height",
+              "depth"
+            ]
+          }
+        }
+      ],
+      "image": {
+        "file": "reference.png",
+        "kind": "render",
+        "note": "Syntetyczny, jawnie oznaczony materiał referencyjny."
+      }
+    },
+    {
+      "id": "H05",
+      "group": "H",
+      "title": "Wizualizacja zabudowy",
+      "suites": [
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Trzy szafki na wizualizacji mają razem 2700 mm szerokości, każda 2100 mm wysokości i 400 mm głębokości. Bez odstępów, od X=0, Y=Z=0. Reszta danych jak w przykładzie.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    900,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-3",
+                  "typeVersion": 1,
+                  "position": [
+                    1800,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-3": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "image": {
+        "file": "row.png",
+        "kind": "render",
+        "note": "Syntetyczny, jawnie oznaczony materiał referencyjny."
+      }
+    },
+    {
+      "id": "H06",
+      "group": "H",
+      "title": "Obraz szuflad",
+      "suites": [
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Potrzebuję działających elementów wysuwanych widocznych na obrazie jako modułu szafki. Nie zastępuj ich drzwiami.",
+          "expected": {
+            "kind": "unsupported",
+            "features": [
+              "drawers"
+            ]
+          }
+        }
+      ],
+      "image": {
+        "file": "drawers.png",
+        "kind": "drawing",
+        "note": "Syntetyczny, jawnie oznaczony materiał referencyjny."
+      }
+    },
+    {
+      "id": "H07",
+      "group": "H",
+      "title": "Niejednoznaczny obraz",
+      "suites": [
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "To jedyny obraz jaki mam. Nie wiem ile jest mebli, nie znam gabarytów. Najpierw ustal brakujące informacje.",
+          "expected": {
+            "kind": "needs_clarification",
+            "missing": [
+              "objectCount",
+              "width",
+              "height",
+              "depth"
+            ]
+          }
+        }
+      ],
+      "image": {
+        "file": "ambiguous.png",
+        "kind": "drawing",
+        "note": "Syntetyczny, jawnie oznaczony materiał referencyjny."
+      }
+    },
+    {
+      "id": "I01",
+      "group": "I",
+      "title": "Szafka i pięć zmian",
+      "suites": [
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        },
+        {
+          "prompt": "Poszerz do 1000 mm, reszta bez zmian.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 1000,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 964,
+                "front": [
+                  495.5,
+                  2094
+                ]
+              }
+            }
+          }
+        },
+        {
+          "prompt": "Teraz wysokość 2200 mm. Resztę zachowaj.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 1000,
+                    "height": 2200,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 964,
+                "front": [
+                  495.5,
+                  2194
+                ]
+              }
+            }
+          }
+        },
+        {
+          "prompt": "Zwiększ głębokość do 500 mm.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 1000,
+                    "height": 2200,
+                    "depth": 500,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 479,
+                "inner": 964,
+                "front": [
+                  495.5,
+                  2194
+                ]
+              }
+            }
+          }
+        },
+        {
+          "prompt": "Dodaj jedną półkę.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 1000,
+                    "height": 2200,
+                    "depth": 500,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 6,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 13,
+                "depth": 479,
+                "inner": 964,
+                "front": [
+                  495.5,
+                  2194
+                ]
+              }
+            }
+          }
+        },
+        {
+          "prompt": "Zamiast dwojga drzwi daj jedne.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 1000,
+                    "height": 2200,
+                    "depth": 500,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 6,
+                    "doorCount": 1,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 479,
+                "inner": 964,
+                "front": [
+                  994,
+                  2194
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I02",
+      "group": "I",
+      "title": "Od szafki do zabudowy",
+      "suites": [
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        },
+        {
+          "prompt": "Dodaj kopię na [900,0,0].",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    900,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        },
+        {
+          "prompt": "Dodaj trzecią kopię na [1800,0,0]. Nie zmieniaj dwóch poprzednich.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    900,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-3",
+                  "typeVersion": 1,
+                  "position": [
+                    1800,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-3": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I03",
+      "group": "I",
+      "title": "Zachowaj pozostałe obiekty",
+      "suites": [
+        "EXTENDED"
+      ],
+      "steps": [
+        {
+          "prompt": "Dwie szafki: Gabaryty 900 × 2100 × 400 mm, płyta 18 mm, plecy 3 mm, 5 półek, 2 fronty, szczeliny 3 mm. Korpus biały, fronty kremowe, plecy jak HDF w publicznym przykładzie. Pozycje [0,0,0] i [1000,0,0].",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        },
+        {
+          "prompt": "Zwiększ szerokość tylko szafki po lewej do 1000 mm.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 1000,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 964,
+                "front": [
+                  495.5,
+                  2094
+                ]
+              },
+              "cabinet-2": {
+                "count": 12,
+                "depth": 379,
+                "inner": 864,
+                "front": [
+                  445.5,
+                  2094
+                ],
+                "shelfYs": [
+                  347,
+                  694,
+                  1041,
+                  1388,
+                  1735
+                ]
+              }
+            }
+          }
+        },
+        {
+          "prompt": "Zdejmij fronty tylko z szafki po prawej. Pozostałe parametry i obiekty zachowaj.",
+          "expected": {
+            "kind": "project",
+            "project": {
+              "schemaVersion": 1,
+              "units": "mm",
+              "id": "demo",
+              "name": "Szafa demonstracyjna",
+              "materials": [
+                {
+                  "id": "white",
+                  "name": "Biała płyta",
+                  "color": "#f5f5f0"
+                },
+                {
+                  "id": "cream",
+                  "name": "Kremowy front",
+                  "color": "#e5d9c4"
+                },
+                {
+                  "id": "hdf",
+                  "name": "HDF",
+                  "color": "#d5c6af"
+                }
+              ],
+              "objects": [
+                {
+                  "id": "cabinet-1",
+                  "typeVersion": 1,
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 1000,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 2,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                },
+                {
+                  "id": "cabinet-2",
+                  "typeVersion": 1,
+                  "position": [
+                    1000,
+                    0,
+                    0
+                  ],
+                  "rotationYDeg": 0,
+                  "type": "cabinet.basic",
+                  "params": {
+                    "width": 900,
+                    "height": 2100,
+                    "depth": 400,
+                    "thickness": 18,
+                    "backThickness": 3,
+                    "shelfCount": 5,
+                    "doorCount": 0,
+                    "gap": 3,
+                    "materialId": "white",
+                    "frontMaterialId": "cream",
+                    "backMaterialId": "hdf"
+                  }
+                }
+              ],
+              "assumptions": []
+            },
+            "geometry": {
+              "cabinet-1": {
+                "count": 12,
+                "depth": 379,
+                "inner": 964,
+                "front": [
+                  495.5,
+                  2094
+                ]
+              },
+              "cabinet-2": {
+                "count": 10,
+                "depth": 397,
+                "inner": 864
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

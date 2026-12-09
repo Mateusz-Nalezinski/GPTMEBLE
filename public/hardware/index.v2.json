@@ -1,0 +1,2032 @@
+{
+  "indexVersion": 2,
+  "catalogueVersion": "2.0.0",
+  "products": [
+    {
+      "manufacturer": "GTV",
+      "sku": "ZM-DCHCB09-3DBEO",
+      "version": 1,
+      "family": "hinge.cup",
+      "label": "DCHCB 3D H0 — nakładany",
+      "mounting": "overlay",
+      "boardThickness": {
+        "min": 16,
+        "max": 18
+      },
+      "angle": 105,
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 44
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PK-0-H45-450",
+      "version": 1,
+      "family": "slide.ball",
+      "label": "PRESTIGE H45 L450",
+      "length": 450,
+      "mounting": "side",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 30
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-G1-128-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "G1 — uchwyt 128 mm",
+      "length": 142,
+      "pitch": 128,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 26
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-D0416-001",
+      "version": 1,
+      "family": "fastener.screw",
+      "label": "Wkręt do drewna 4×16",
+      "length": 16,
+      "mounting": "joint",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 28
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-CF0750-01",
+      "version": 1,
+      "family": "fastener.confirmat",
+      "label": "Konfirmat 7×50",
+      "length": 50,
+      "mounting": "joint",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 27
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-G1-160-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-G1-160-05",
+      "length": 174,
+      "pitch": 160,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-G1-192-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-G1-192-05",
+      "length": 206,
+      "pitch": 192,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-G1-256-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-G1-256-05",
+      "length": 270,
+      "pitch": 256,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-G1-416-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-G1-416-05",
+      "length": 430,
+      "pitch": 416,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UA-00-347128",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UA-00-347128",
+      "length": 136,
+      "pitch": 128,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UA-00-347160",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UA-00-347160",
+      "length": 168,
+      "pitch": 160,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UA-00-347192",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UA-00-347192",
+      "length": 200,
+      "pitch": 192,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-GENUA128-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-GENUA128-05",
+      "length": 148,
+      "pitch": 128,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-GENUA160-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-GENUA160-05",
+      "length": 180,
+      "pitch": 160,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-01-096-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-01-096-05",
+      "length": 121,
+      "pitch": 96,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-01-128-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-01-128-05",
+      "length": 158,
+      "pitch": 128,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-05-096-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-05-096-05",
+      "length": 132,
+      "pitch": 96,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-05-128-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-05-128-05",
+      "length": 164,
+      "pitch": 128,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-06-128-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-06-128-05",
+      "length": 164,
+      "pitch": 128,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-07-096-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-07-096-05",
+      "length": 111,
+      "pitch": 96,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-Z10096-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-Z10096-05",
+      "length": 138,
+      "pitch": 96,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-Z10128-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-Z10128-05",
+      "length": 179,
+      "pitch": 128,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "UZ-13-096-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "UZ-13-096-05",
+      "length": 140,
+      "pitch": 96,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "RS-156096-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "Reling RS",
+      "length": 156,
+      "pitch": 96,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "RS-188128-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "Reling RS",
+      "length": 188,
+      "pitch": 128,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "RS-220160-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "Reling RS",
+      "length": 220,
+      "pitch": 160,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "RS-272192-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "Reling RS",
+      "length": 272,
+      "pitch": 192,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "RS-304224-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "Reling RS",
+      "length": 304,
+      "pitch": 224,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "RS-400320-05",
+      "version": 1,
+      "family": "handle.bar",
+      "label": "Reling RS",
+      "length": 400,
+      "pitch": 320,
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "GZ-CRPB20-01",
+      "version": 1,
+      "family": "knob",
+      "label": "GZ-CRPB20-01",
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "GZ-CRPB25-01",
+      "version": 1,
+      "family": "knob",
+      "label": "GZ-CRPB25-01",
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "GZ-CRPB30-01",
+      "version": 1,
+      "family": "knob",
+      "label": "GZ-CRPB30-01",
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "GZ-CRPB40-01",
+      "version": 1,
+      "family": "knob",
+      "label": "GZ-CRPB40-01",
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "GZ-ZH-011-01",
+      "version": 1,
+      "family": "knob",
+      "label": "GZ-ZH-011-01",
+      "mounting": "face",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PK-0-H45-250",
+      "version": 1,
+      "family": "slide.ball",
+      "label": "PRESTIGE H45 L250",
+      "length": 250,
+      "mounting": "side",
+      "features": [
+        "full-extension",
+        "paired"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PK-0-H45-300",
+      "version": 1,
+      "family": "slide.ball",
+      "label": "PRESTIGE H45 L300",
+      "length": 300,
+      "mounting": "side",
+      "features": [
+        "full-extension",
+        "paired"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PK-0-H45-350",
+      "version": 1,
+      "family": "slide.ball",
+      "label": "PRESTIGE H45 L350",
+      "length": 350,
+      "mounting": "side",
+      "features": [
+        "full-extension",
+        "paired"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PK-0-H45-400",
+      "version": 1,
+      "family": "slide.ball",
+      "label": "PRESTIGE H45 L400",
+      "length": 400,
+      "mounting": "side",
+      "features": [
+        "full-extension",
+        "paired"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PK-0-H45-500",
+      "version": 1,
+      "family": "slide.ball",
+      "label": "PRESTIGE H45 L500",
+      "length": 500,
+      "mounting": "side",
+      "features": [
+        "full-extension",
+        "paired"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PK-0-H45-550",
+      "version": 1,
+      "family": "slide.ball",
+      "label": "PRESTIGE H45 L550",
+      "length": 550,
+      "mounting": "side",
+      "features": [
+        "full-extension",
+        "paired"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PK-0-H45-600",
+      "version": 1,
+      "family": "slide.ball",
+      "label": "PRESTIGE H45 L600",
+      "length": 600,
+      "mounting": "side",
+      "features": [
+        "full-extension",
+        "paired"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PK-0-H45-700",
+      "version": 1,
+      "family": "slide.ball",
+      "label": "PRESTIGE H45 L700",
+      "length": 700,
+      "mounting": "side",
+      "features": [
+        "full-extension",
+        "paired"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PB-3D0SHX18-300-PRO",
+      "version": 1,
+      "family": "slide.undermount",
+      "label": "MODERN SLIDE PRO L300",
+      "length": 300,
+      "mounting": "under",
+      "boardThickness": {
+        "min": 16,
+        "max": 19
+      },
+      "features": [
+        "soft-close",
+        "full-extension",
+        "3d-adjustment",
+        "paired"
+      ],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 2,
+      "missingCount": 51
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PB-3D0SHX18-350-PRO",
+      "version": 1,
+      "family": "slide.undermount",
+      "label": "MODERN SLIDE PRO L350",
+      "length": 350,
+      "mounting": "under",
+      "boardThickness": {
+        "min": 16,
+        "max": 19
+      },
+      "features": [
+        "soft-close",
+        "full-extension",
+        "3d-adjustment",
+        "paired"
+      ],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 2,
+      "missingCount": 51
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PB-3D0SHX18-400-PRO",
+      "version": 1,
+      "family": "slide.undermount",
+      "label": "MODERN SLIDE PRO L400",
+      "length": 400,
+      "mounting": "under",
+      "boardThickness": {
+        "min": 16,
+        "max": 19
+      },
+      "features": [
+        "soft-close",
+        "full-extension",
+        "3d-adjustment",
+        "paired"
+      ],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 2,
+      "missingCount": 51
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PB-3D0SHX18-450-PRO",
+      "version": 1,
+      "family": "slide.undermount",
+      "label": "MODERN SLIDE PRO L450",
+      "length": 450,
+      "mounting": "under",
+      "boardThickness": {
+        "min": 16,
+        "max": 19
+      },
+      "features": [
+        "soft-close",
+        "full-extension",
+        "3d-adjustment",
+        "paired"
+      ],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 2,
+      "missingCount": 51
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PB-3D0SHX18-500-PRO",
+      "version": 1,
+      "family": "slide.undermount",
+      "label": "MODERN SLIDE PRO L500",
+      "length": 500,
+      "mounting": "under",
+      "boardThickness": {
+        "min": 16,
+        "max": 19
+      },
+      "features": [
+        "soft-close",
+        "full-extension",
+        "3d-adjustment",
+        "paired"
+      ],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 2,
+      "missingCount": 51
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PB-3D0SHX18-550-PRO",
+      "version": 1,
+      "family": "slide.undermount",
+      "label": "MODERN SLIDE PRO L550",
+      "length": 550,
+      "mounting": "under",
+      "boardThickness": {
+        "min": 16,
+        "max": 19
+      },
+      "features": [
+        "soft-close",
+        "full-extension",
+        "3d-adjustment",
+        "paired"
+      ],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 2,
+      "missingCount": 51
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "KOL-DREW-6X20",
+      "version": 1,
+      "family": "joint.dowel",
+      "label": "Kołek drewniany 6×20",
+      "length": 20,
+      "mounting": "joint",
+      "features": [
+        "wood"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 20
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "KOL-DREW-KG15-8X30",
+      "version": 1,
+      "family": "joint.dowel",
+      "label": "Kołek drewniany 8×30",
+      "length": 30,
+      "mounting": "joint",
+      "features": [
+        "wood"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 20
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "KOL-DREW-KG15-8X35",
+      "version": 1,
+      "family": "joint.dowel",
+      "label": "Kołek drewniany 8×35",
+      "length": 35,
+      "mounting": "joint",
+      "features": [
+        "wood"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 20
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "KOL-DREW-KG-8X40",
+      "version": 1,
+      "family": "joint.dowel",
+      "label": "Kołek drewniany 8×40",
+      "length": 40,
+      "mounting": "joint",
+      "features": [
+        "wood"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 20
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "KOL-DREW-8X50",
+      "version": 1,
+      "family": "joint.dowel",
+      "label": "Kołek drewniany 8×50",
+      "length": 50,
+      "mounting": "joint",
+      "features": [
+        "wood"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 20
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-D0320-001",
+      "version": 1,
+      "family": "fastener.screw",
+      "label": "Wkręt 3×20",
+      "length": 20,
+      "mounting": "joint",
+      "features": [
+        "wood"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-D0325-001",
+      "version": 1,
+      "family": "fastener.screw",
+      "label": "Wkręt 3×25",
+      "length": 25,
+      "mounting": "joint",
+      "features": [
+        "wood"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-D0330-001",
+      "version": 1,
+      "family": "fastener.screw",
+      "label": "Wkręt 3×30",
+      "length": 30,
+      "mounting": "joint",
+      "features": [
+        "wood"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-D0425-001",
+      "version": 1,
+      "family": "fastener.screw",
+      "label": "Wkręt 4×25",
+      "length": 25,
+      "mounting": "joint",
+      "features": [
+        "wood"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-CF6450-01",
+      "version": 1,
+      "family": "fastener.confirmat",
+      "label": "Konfirmat6,4×50",
+      "length": 50,
+      "mounting": "joint",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 29
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-CAM-12-10",
+      "version": 1,
+      "family": "joint.cam",
+      "label": "Mimośród Ø12×10",
+      "length": 12,
+      "mounting": "joint",
+      "boardThickness": {
+        "min": 12,
+        "max": 12
+      },
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-CAM-15-12-D",
+      "version": 1,
+      "family": "joint.cam",
+      "label": "Mimośród Ø15×12",
+      "length": 15,
+      "mounting": "joint",
+      "boardThickness": {
+        "min": 16,
+        "max": 16
+      },
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 32
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-CAM-15-13-D",
+      "version": 1,
+      "family": "joint.cam",
+      "label": "Mimośród Ø15×13",
+      "length": 15,
+      "mounting": "joint",
+      "boardThickness": {
+        "min": 18,
+        "max": 18
+      },
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 33
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-DOW63X45B-D",
+      "version": 1,
+      "family": "joint.cam-bolt",
+      "label": "Trzpień mimośrodu6,3×45",
+      "length": 45,
+      "mounting": "joint",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 22
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-DOW63X39-D",
+      "version": 1,
+      "family": "joint.cam-bolt",
+      "label": "Trzpień mimośrodu6,3×39",
+      "length": 39,
+      "mounting": "joint",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 22
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-DOW63X35B-D",
+      "version": 1,
+      "family": "joint.cam-bolt",
+      "label": "Trzpień mimośrodu6,3×35",
+      "length": 35,
+      "mounting": "joint",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 22
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "WK-DOW63X31G-D",
+      "version": 1,
+      "family": "joint.cam-bolt",
+      "label": "Trzpień mimośrodu6,3×31",
+      "length": 31,
+      "mounting": "joint",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 22
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PP-GL-DR5-01",
+      "version": 1,
+      "family": "support.shelf",
+      "label": "PP-GL-DR5-01",
+      "mounting": "pin",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 21
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PP-SPL001-01",
+      "version": 1,
+      "family": "support.shelf",
+      "label": "PP-SPL001-01",
+      "mounting": "pin",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 21
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "MR-TDL011-01",
+      "version": 1,
+      "family": "support.shelf",
+      "label": "MR-TDL011-01",
+      "mounting": "pin",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 21
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "MR-ZSL011-01",
+      "version": 1,
+      "family": "support.shelf",
+      "label": "MR-ZSL011-01",
+      "mounting": "pin",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 25
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PP-SMART-000",
+      "version": 1,
+      "family": "support.shelf",
+      "label": "SMART — wspornik półki",
+      "mounting": "bracket",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 37
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "NM-MLA-50-75",
+      "version": 1,
+      "family": "leg.adjustable",
+      "label": "MLA 50–75",
+      "length": 92,
+      "mounting": "bottom",
+      "features": [
+        "adjustable"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 32
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "NM-MLA-65-85",
+      "version": 1,
+      "family": "leg.adjustable",
+      "label": "MLA 65–85",
+      "length": 92,
+      "mounting": "bottom",
+      "features": [
+        "adjustable"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 32
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "NM-MLA-85-125",
+      "version": 1,
+      "family": "leg.adjustable",
+      "label": "MLA 85–125",
+      "length": 92,
+      "mounting": "bottom",
+      "features": [
+        "adjustable"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 1,
+      "missingCount": 32
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "NM-MLA-95-145",
+      "version": 1,
+      "family": "leg.adjustable",
+      "label": "MLA 95–145",
+      "length": 92,
+      "mounting": "bottom",
+      "features": [
+        "adjustable"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 32
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "NM-MLA-125-195",
+      "version": 1,
+      "family": "leg.adjustable",
+      "label": "MLA 125–195",
+      "length": 92,
+      "mounting": "bottom",
+      "features": [
+        "adjustable"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 32
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "ZK-ZAW-R0-10",
+      "version": 1,
+      "family": "hanger",
+      "label": "ZK-ZAW-R0-10",
+      "mounting": "wall",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 48
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "ZK-R1-KPL-10",
+      "version": 1,
+      "family": "hanger",
+      "label": "ZK-R1-KPL-10",
+      "mounting": "wall",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": true,
+        "coordinates": true,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 49
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "ZK-FORZA-ZAW-KPL",
+      "version": 1,
+      "family": "hanger",
+      "label": "ZK-FORZA-ZAW-KPL",
+      "mounting": "wall",
+      "features": [],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 51
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "AM-SVW-KR-MG-10",
+      "version": 1,
+      "family": "push",
+      "label": "SALTO NOVA",
+      "length": 50.3,
+      "mounting": "push-recessed",
+      "features": [
+        "push-to-open"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 23
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "AM-SVW-DL-MG-10",
+      "version": 1,
+      "family": "push",
+      "label": "SALTO NOVA",
+      "length": 69,
+      "mounting": "push-recessed",
+      "features": [
+        "push-to-open"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 23
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "AM-SVW-KR-GM-10",
+      "version": 1,
+      "family": "push",
+      "label": "SALTO NOVA",
+      "length": 50.3,
+      "mounting": "push-recessed",
+      "features": [
+        "push-to-open"
+      ],
+      "readiness": {
+        "visual": true,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 22
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "ZM-DCHC09-3DBEO",
+      "version": 1,
+      "family": "hinge.cup",
+      "label": "SOLID PLUS nakładany",
+      "mounting": "overlay",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 55
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "ZM-DCHC08-3DBEO",
+      "version": 1,
+      "family": "hinge.cup",
+      "label": "SOLID PLUS bliźniaczy",
+      "mounting": "half-overlay",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 55
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "ZM-DCHC07-3DBEO",
+      "version": 1,
+      "family": "hinge.cup",
+      "label": "SOLID PLUS wpuszczany",
+      "mounting": "inset",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 55
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "ZM-FCHC09BEO",
+      "version": 1,
+      "family": "hinge.cup",
+      "label": "FCHC nakładany",
+      "mounting": "overlay",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 55
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "ZM-FCHC08BEO",
+      "version": 1,
+      "family": "hinge.cup",
+      "label": "FCHC bliźniaczy",
+      "mounting": "half-overlay",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 55
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "ZM-FCHC07BEO",
+      "version": 1,
+      "family": "hinge.cup",
+      "label": "FCHC wpuszczany",
+      "mounting": "inset",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 55
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "ZP-CONL09-BE",
+      "version": 1,
+      "family": "hinge.cup",
+      "label": "CONL nakładany",
+      "mounting": "overlay",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 55
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "ZP-CONL08-BE",
+      "version": 1,
+      "family": "hinge.cup",
+      "label": "CONL bliźniaczy",
+      "mounting": "half-overlay",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 55
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "ZP-CONL07-BE",
+      "version": 1,
+      "family": "hinge.cup",
+      "label": "CONL wpuszczany",
+      "mounting": "inset",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": false
+      },
+      "conflicts": 0,
+      "missingCount": 55
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PZ-HCSL-H0-BEO",
+      "version": 1,
+      "family": "hinge.plate",
+      "label": "SILENTO PRO H0 krzyżowy",
+      "mounting": "cross-plate",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 39
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PZ-HCSL-H0-ZEO",
+      "version": 1,
+      "family": "hinge.plate",
+      "label": "SILENTO PRO H0 z wkrętami",
+      "mounting": "cross-plate",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 39
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PZ-HCSL3D-H0-BEO",
+      "version": 1,
+      "family": "hinge.plate",
+      "label": "SILENTO PRO H0 regulowany",
+      "mounting": "cross-plate",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 39
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PZ-HCSL3D-H0-M5",
+      "version": 1,
+      "family": "hinge.plate",
+      "label": "SILENTO PRO H0 regulowany + mufy",
+      "mounting": "cross-plate",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 39
+    },
+    {
+      "manufacturer": "GTV",
+      "sku": "PZ-HCSL-H0-M5",
+      "version": 1,
+      "family": "hinge.plate",
+      "label": "SILENTO PRO H0 + mufy",
+      "mounting": "cross-plate",
+      "features": [],
+      "readiness": {
+        "visual": false,
+        "placement": false,
+        "coordinates": false,
+        "drilling": false,
+        "fastenings": false,
+        "mechanics": true
+      },
+      "conflicts": 0,
+      "missingCount": 39
+    }
+  ]
+}

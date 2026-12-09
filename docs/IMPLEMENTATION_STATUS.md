@@ -1,0 +1,928 @@
+# Stan realizacji MASTER_PLAN
+
+## Bieżące zadanie — 2026-12-09: konsolidacja R0–R3
+
+Rozwój funkcji jest zamrożony. [Raport integracji](REPOSITORY_INTEGRATION_REPORT.md)
+i [audyt wszystkich22PR/refs](REPOSITORY_INTEGRATION_AUDIT.json) zastępują historyczny
+snapshot #21. Zasady [REPOSITORY_WORKFLOW](REPOSITORY_WORKFLOW.md) obowiązują stale.
+Main789bbe1 nie zawiera jeszcze aktualnej aplikacji; jeden kandydat integracyjny
+`integration/consolidate-alpha`, osobny worktree. Bez merge/deploy/usuwania/ustawień.
+
+R0/R1/R2 PASS: kopie26tagów remote, bundle z próbnym odtworzeniem/fsck, zachowane
+wszystkie głowy22PR, main, #10 i #21. Mergecommits5b3c129 (produkt33958ef),
+f36c139 (zasadyb2f5b06),a1aaaeb (UX1525819). Kod/testy/kontrakty/archiwa identyczne
+z33958ef; Pages aktywny blob main bez zmiany. R3 kontrole techniczne PASS; odbiór właściciela PENDING.
+[CI a94eaf0 SUCCESS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48236142139):525/525unit,90/90E2E,bezflaky.
+Lokalne schema/drift/lint/typecheck/build,103geometry/130hardware,benchmark65,
+AIreference8/60/69+H03SKIP,report,pomiary PASS; dodatkowe6/6przepływów przeglądarkowych
+na osobnym4183 i8roundtripów v1/v2/v3 PASS. [Dowody](screenshots/repository-integration/README.md).
+FRONT COMPLETE nadal PARTIAL; szczegółowe braki nie zmieniają się przez integrację.
+Pages zastane HTTP404 mimo success API deploy; checkout925abf0, nie eventSHA789bbe1.
+Nie zmieniono ustawień ani publikacji. Przywrócenie publicznego działania wymaga
+osobnego odbioru diagnozy/deploy. Wyniki poprzedniego produktu:525unit/90E2E,
+[pełne CI33958ef PASS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48180778066).
+
+**Następny krok:** odbiór [jednego PR integracyjnego #23](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/23),
+sprawdzenie CI końcowego SHA i osobna decyzja o zastanym Pages404.
+PR pozostaje draft do rozstrzygnięcia tej bramki; bez automatycznego merge/deploy.
+R4/R5 NOT_STARTED. Poniższe wpisy są historią realizacji; dawne „kolejne kroki”
+nie stanowią bieżącego zlecenia. Brak zgody na nowy moduł, main merge lub deploy.
+
+---
+
+**Aktualny kierunek od 2026-12-06: 2D-first, 3D-live, AI-ready.**
+Po [Studio P1](STUDIO_P1.md) użytkownik zlecił osobny widok korpusu oraz moduły
+półek i przegród. Aktualny przekrój P2 opisuje [STUDIO_INTERIOR.md](STUDIO_INTERIOR.md).
+Po jego akceptacji użytkownik zlecił [automatyczne mocowania półek stałych
+i przegród](INTERIOR_MOUNTING.md); ten mechanizm jest bieżącym zakresem.
+Zapisy E0/E1 i wcześniejsze punkty wznowienia poniżej są historyczne.
+Nie oznaczają kwalifikacji produkcyjnej ani zgody na kolejne moduły.
+Bieżący punkt wznowienia znajduje się na końcu rejestru.
+
+2026-12-05 | Plan: [MASTER_PLAN.md](MASTER_PLAN.md)
+
+Baza: PR #6, feat/gtv-machining-library, 0640238fd92de60e821d924ef2d33667b0a6975d. Plan zapisany w b95cc9f26bd4c66f295875611b50307453e9e636. Przed implementacją sprawdź nowsze commity.
+
+Raport PR #6: 95 konfiguracji/15 rodzin, 74 bryły poglądowe, zero SKU zatwierdzonych do produkcji, 307 Vitest, 25 E2E, 251,09 KiB gzip. Dane raportowane, nie niezależnie uruchomione przy tworzeniu tego planu. Nie zmieniano kodu aplikacji.
+
+| Etap | Status | Dowód / następne zadanie |
+|---|---|---|
+| E0 | PARTIAL | NF15 dla18/3 potwierdzone kartą FCHC090 H0/K4; brak pełnych mocowań, pasowań i warunków nośności |
+| E1 | PARTIAL | cabinet-core@1: drzwi, półki stałe/regulowane, siatki, połączenia, deterministyczny dobór, podgląd, BOM i SVG; brak kwalifikacji produkcyjnej, sekcji i indywidualnych poziomów półek |
+| E2 | PARTIAL | Wewnętrzny resolver i5 rzeczywistych płyt skrzynki w jednym generatorze; brak publicznego JSON/UI, wierceń i ruchu skrzynki |
+| E3 | NOT_RUN | Podstawa, nóżki i cokół |
+| E4 | NOT_RUN | Sekcje i przegrody |
+| E5 | NOT_RUN | Finalizacja pozostałych obecnych rodzin |
+| E6 | NOT_RUN | Odbiór, rzeczywiste AI i UX |
+
+## Blokady znane z PR #6
+Niekompletne dane montażowe, kinematyka przybliżona, brak rzeczywistych płyt szuflady i części baz montażowych, brak pełnego hierarchicznego kontraktu projektu. Weryfikuj każdą blokadę na aktualnym kodzie. Nie utożsamiaj reference/synthetic z realnym AI.
+
+## Wzór kolejnego wpisu
+Data, etap, commit bazowy/wynikowy, status DONE/PARTIAL/BLOCKED/NOT_RUN, wykonane zmiany, wyniki poleceń, dowody, decyzje i ograniczenia, następny krok. Nie usuwaj historii ani nie oznaczaj całego etapu DONE bez bramki jakości.
+
+## 2026-12-05 — E0 PARTIAL
+
+Baza kodu `0640238`, plan/instrukcje `c464964`. Audyt:
+[E0_AUDIT.md](E0_AUDIT.md). Zachowano wszystkie 95 konfiguracji i macierz ich
+rzeczywistej kompletności. Lint, typecheck i build PASS; Vitest 307/307,
+E2E 25/25, initial JS 251,09 KiB gzip. Szczegóły pomiarów i odtwarzalne braki
+w raporcie. Nie wykonano rzeczywistego AI.
+
+Blokada bramki: brak potwierdzonej konfiguracji NF=15 dla boku 18 mm i szczeliny
+3 mm; nie zmieniamy szczeliny ani tabeli producenta. Nieznane mocowania pozostają
+unknown. Następny krok: wdrożenie zapisywanej intencji wyposażenia, resolvera
+wymagań i technologii w głównym edytorze przez jawny projekt v2. Commit tego
+wpisu identyfikuje historia Git; kolejny wpis poda jego hash.
+
+## 2026-12-05 — E1 PARTIAL, działająca integracja
+
+Commit bazowy audytu: `441a1b753bc3c5e71d8a0132e0f7cdfae82b1b43`.
+Dokumentacja implementacji i wznowienia: [CABINET_E1.md](CABINET_E1.md).
+
+Wykonano kod, nie sam plan: jawny projekt v2 z krótkim wejściem AI, domyślnymi
+parametrami i przypiętą polityką/katalogiem; dziedziczenie i nadpisania drzwi;
+auto/manual/generic/none; wspólny dobór i montaż zawiasu; podobiekty i wymagania;
+integracja głównego inspektora i viewportu, wspólne SVG/Drawing DTO i BOM;
+migracja z podglądem ID, zapis/odczyt, import/eksport JSON/GLB/OBJ, undo/redo,
+duplikowanie i usuwanie wyposażonej szafki. Główne przyciski AI wybierają generowaną
+instrukcję dla wersji projektu. Nie dodano SKU, zależności runtime ani laboratorium.
+
+Decyzje: v1 walidatory/schematy/fingerprinty pozostają zamrożone; Supported obsługuje
+jawne wersje w aplikacji. ID płyt v1 zachowane, pełna przyszła hierarchia nie jest
+deklarowana jako wdrożona. Reguła basic-door@1 jest poglądowa/workshop z własnym
+źródłem; nie kwalifikuje materiału ani nośności. BOM nie udaje zatwierdzonego zamówienia.
+
+Rzeczywiste kontrole lokalne, Windows10/Node24.23.0/i5-6300U:
+
+- lint, typecheck, build: PASS; `git diff --check`: PASS.
+- Vitest: **329/329** (307 starych +22 nowych); geometria103/103, hardware130/130.
+- Przeglądarka: pełny zestaw **28/28**, następnie dodatkowy test eksportu v2
+  JSON/GLB **1/1**. Łącznie29 testów, 4 nowe. Zapis/reload, migracja/undo,
+  nadpisania, SVG/AI Markdown, rzeczywiste mesh okuć i jednostki GLB sprawdzone.
+- Benchmark65:55 pass +10 unsupported, bez błędów silnika/schematu. Golden50 i15
+  dodatkowych poleceń zachowane. Brak zmian archiwów/fingerprintów v1 w diff.
+- Referencje AI Testing Lab: SMOKE8/8; STANDARD60/60 (10 NOT_RUN w tym zestawie);
+  EXTENDED237 prób =234 PASS +3 SKIP H03;69 przypadków PASS,1 SKIP. Raport odtworzono
+  ze świeżej historii. **To reference, nie rzeczywiste AI.** Ścieżki lokalne:
+  `test-results/e1-20261205-202039-{smoke,standard,extended,extended-report}`.
+  Skrypt odmówił zajętego starego prefiksu; użyto nowych, niczego nie nadpisano.
+- Początkowy JS **253,46 KiB gzip** wobec251,09 w E0; budżet500 KiB zachowany.
+  1000 płyt: silnik mediana10,983 ms/p9522,780; formatki8,096/15,527 ms.
+  SwiftShader7,61 FPS/p95166,7 ms — brak potwierdzenia30 FPS na GPU.
+- Dotychczasowy pomiar Node hardware:95 produktów; load67,380/230,889 ms,
+  resize0,908/1,998 ms, indeks0,007/0,026 ms, SVG0,350/0,893 ms (mediana/p95).
+  To pomiar skryptu, nie czasu interakcji nowego użytkownika ani kwalifikacja GPU.
+
+Blokady: NF15 dla18/3, brak pełnych pilotów/mocowań/tolerancji/nośności; podparcie
+półki i połączenia korpusu nadal unknown. Ruch przybliżony; kontrola pojedynczej
+szafki, bez jednoczesnych ruchów i zewnętrznych ścian w JSON. Brak podglądu pełnego
+wpływu zmiany auto przed zatwierdzeniem. `productionReady:false` i
+`orderingReady:false`. E2–E6 pozostają NOT_RUN, nie atrapy ukończonych funkcji.
+
+**Punkt wznowienia:** najpierw zamknąć brak kompatybilnego zestawu18/3 z kartą
+K/H konkretnego istniejącego SKU; niezależnie wdrożyć wybór podparcia półki i
+połączeń korpusu przez obecne szablony. Potem podgląd wpływu doboru, a dopiero
+następnie rzeczywiste płyty szuflady E2 w modułach jednego generatora. Nie dodawać
+kolejnego laboratorium ani katalogu dla zwiększenia liczby pozycji. Rzeczywiste
+próby ChatGPT i obserwacja UX pozostają NOT_RUN. Hash commita implementacji i PR
+zostaną dopisane w kolejnym wpisie po zapisie Git; nie scalać automatycznie.
+
+## 2026-12-05 — zapis Git i przekazanie do przeglądu
+
+- E0: `441a1b753bc3c5e71d8a0132e0f7cdfae82b1b43`.
+- Implementacja E1 i raport kontroli: `ee5bdd9f2d88a4902a78b6b1cc00dfe5969e52a6`.
+- Wypchnięta gałąź: `feat/cabinet-functional-core`, baza planu `c464964`.
+- [Pull Request #8](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/8),
+  base `docs/master-plan-cabinet`; zależny od #7 i stanu #6. Bez scalania.
+- Powtórne generowanie po dodaniu do indeksu: brak driftu schematów, przykładów,
+  instrukcji AI i benchmarków; `git diff --cached --check` PASS. Po korekcie
+  końcowego znaku nowej linii generatora ponowiono build i22 testy E1: PASS.
+- [Bieżące GitHub Actions / Checks](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/8/checks)
+  przechowują wynik dla każdej rewizji PR; CI obejmuje również nowe artefakty v2,
+  22 testy jednostkowe i4 przeglądarkowe. Powyżej zapisano wyniki rzeczywiście
+  wykonane lokalnie, bez utożsamiania ich z przyszłym wynikiem zdalnego uruchomienia.
+
+Wznowienie: E1 PARTIAL według sekcji powyżej i docs/CABINET_E1.md; nie rozpoczynać
+od kolejnego audytu bez sprawdzenia nowszych commitów, nie oznaczać E2–E6 DONE.
+
+## 2026-12-05 — końcowa kontrola obrysu zawiasów
+
+Baza poprawki: `651d4b810a7b6c1946d0d537ab4d50e66b874cc4`.
+[GitHub Actions dla tej bazy](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47559822929)
+zakończyły się SUCCESS:329 Vitest i29 E2E, pozostałe kroki również PASS.
+
+W końcowym przeglądzie wykryto błąd kodu niezależny od nieznanych danych GTV:
+kontrola puszki nie obejmowała całej szerokości frontu i pionowego rozstawu
+punktów mocowania45 mm. Wspólne `resolveHingeFit` odrzuca zbyt wąski front;
+resolver układu i montaż ręczny sprawdzają również półrozstaw punktów, nie tylko
+promień puszki. Testy niezależnie obejmują wąskie dwoje drzwi, niski front oraz
+ręczny montaż z puszką mieszczącą się w płycie, lecz punktami poza jej obrysem.
+Nie dodano średnic pilotów ani nowych reguł nośności. Formatki i ID pozostają bez zmian.
+
+Instrukcja AI v2 zawiera teraz także reguły konstrukcyjne i zależności pobierane
+wprost z `cabinetConstraints` i `cabinetMetrics`, a nie osobną kopię formuł.
+
+Kontrole lokalne po poprawce: lint, typecheck, build PASS; pełny Vitest
+**330/330** (23 nowe). E2E:28/29 w powtórzeniu, jeden stary test AI Lab trafił
+w zimny import po reload i przekroczył domyślne5 s, przy widocznym „Ładowanie
+AI Lab…”. Dodano jawne oczekiwanie na zakończenie tego ładowania do15 s,
+bez zmiany sprawdzeń historii/odpowiedzi; ponowienie tego testu1/1 PASS.
+Wszystkie4 nowe testy głównego edytora ponowione:4/4 PASS. Po uzupełnieniu
+instrukcji ponowiono również23 testy E1:23/23 PASS. Bieżące pełne CI dla poprawki
+jest dostępne w Checks PR #8, niezależnie od opisanego wyżej wyniku dla bazy.
+
+Ostatni pomiar lokalny: initial JS253,47 KiB gzip, silnik1000 płyt8,310/15,355 ms,
+formatki7,786/12,956 ms (mediana/p95). Zmienność pomiarów nie jest dowodem
+przyspieszenia; budżet rozmiaru nadal zachowany. Status E1 i punkt wznowienia
+pozostają PARTIAL; ta poprawka nie uzupełnia brakujących mocowań ani zestawu18/3.
+
+## 2026-12-05 — kontynuacja konstrukcyjna E0/E1 i przygotowanie E2
+
+Baza `93ec27b054e72b3d780411116aa39bd08469473a`, sprawdzona przez fetch przed
+zmianami i ponownie przed publikacją: brak nowszej pracy. Nowa gałąź
+`feat/cabinet-shelves-joints` oparta na `feat/cabinet-functional-core` (PR#8 nadal
+otwarty). Szczegóły kodu, źródła, braki i instrukcja:
+[CABINET_E1_CONSTRUCTION.md](CABINET_E1_CONSTRUCTION.md). Zakres zlecenia zapisano
+w [CABINET_CONSTRUCTION_REQUEST.md](CABINET_CONSTRUCTION_REQUEST.md).
+
+Wykonano:
+
+- E0: wizualnie sprawdzono oficjalne karty FCHC090 i BICN; FCHC090BEO H0 ma
+  udokumentowane NF15/K4/front16–18. Dla boku18/szczeliny3 działa bez zmiany mebla.
+  Osobny SKU usuwa istotną lukę, nie jest aliasem starego FCHC09. Wersjonowany
+  katalog2.1.0 zachowuje95 wpisów2.0.0 i dodaje tylko nowy zawias oraz@2 istniejącej
+  podpórki:97 definicji,96 SKU. Prowadnik krzyżowy ma prawidłowe pionowe otwory32.
+- E1: półki stałe przez ten sam system joint co wieńce; regulowane przez4 podpórki,
+  siatkę32 mm i wiercenia obu rzeczywistych boków. Liczba otworów nie jest liczbą
+  podpórek. Nominalny styk MR-TDL@2 jest derived z rysunku, nie pomiarem fizycznym.
+  Wspólny generator stosuje luz półki także w rendererze, eksporcie i cutliście.
+- Korpus: confirmat/dowel/cam/none i auto/manual/generic/none, skoordynowane operacje
+  dwóch płyt, stabilne ID, BOM i istniejące Drawing DTO/SVG. Mimośród ma nadal
+  unknownUV i nieznany zgodny trzpień, bez wymyślonego montażu.
+- Deterministyczny ranking requirements-rank@1: bramki kompatybilności, preferencje,
+  konflikty, kompletność danych i stabilny klucz. Czytelny ślad, brak cichej zmiany
+  ręcznego SKU. Dawny basic-door@1 nie zmienia doboru. Podgląd API/UI poprzedza
+  zapis i blokuje nieaktualną rewizję; historia cofa kompletną transakcję.
+- Generowane Quick Start, pełny kontrakt2.1.0-alpha, dwa przykłady v2 i raport
+  braków nowego katalogu; CI sprawdza ich obecność i odtwarzalność.
+- E2: wewnętrzny resolver i5 rzeczywistych płyt skrzynki w jednym Cabinet,
+  wspólne resolveBallSlideFit zamiast kopii obliczeń, stabilne klucze, kontrola
+  starych rozwiązań i przecięć z półkami. Bez publicznego JSON/UI/technologii/ruchu
+  skrzynki — to przygotowanie, nie działająca kompletna szuflada.
+
+Rzeczywiście wykonane kontrole lokalne:
+
+- lint, typecheck, build: PASS. Końcowy Vitest **348/348**: wszystkie wcześniejsze330
+  oraz18 nowych (14 konstrukcja/kontrakt/historia,4 przygotowanie Drawer/render).
+- Pełny Playwright **32/32** (4,9 min): wcześniejsze29 i3 nowe. Zachowano ich
+  sprawdzenia; test włączenia wyposażenia wymaga teraz akceptacji podglądu i
+  sprawdza rzeczywisty FCHC090, a edycja nadpisania drzwi potwierdza podgląd.
+  Nowe testy: anulowanie/undo/rysunek, blokada starego podglądu, zachowanie ręcznej
+  niezgodnej podpórki/pobranie Quick Start. Po kosmetycznej aktualizacji wersji
+  kontraktu i głównego przykładu ponowiono build i348 jednostkowych: PASS.
+- Benchmark65:55 PASS,10 oczekiwanych unsupported,0 błędów AI/silnika/schematu.
+  Testy referencyjne AI: SMOKE8 PASS; STANDARD60 PASS/10 NOT_RUN;
+  EXTENDED234 PASS/3 SKIP w237 próbach (69 scenariuszy PASS, H03 SKIP bez zdjęcia).
+  To kontrola referencji, **nie pomiar ChatGPT**. Nie uruchomiono płatnego API.
+- Złoty fixture v1, publiczne schematy v1 mebla, dawne prompty i archiwa benchmarku
+  mają pusty diff. Nie regenerowano złotych oczekiwań nowym silnikiem.
+- Pomiar lokalny i5-6300U/4 wątki/23,4GiB/Node24: initial JS **258,79 KiB gzip**,
+  limit500 zachowany;1000 części8,737/15,498 ms i cutlist8,212/16,107 ms mediana/p95.
+  Programowy SwiftShader w E2E:7,36 FPS; nie jest potwierdzeniem celu30 FPS na GPU.
+  Vite nadal ostrzega o dużym nieskompresowanym chunku; budżet gzip jest spełniony.
+
+**E0/E1 nadal PARTIAL.** Braki: dokładne wkręty i piloty FCHC090, pasowanie i
+głębokość otworów podpórek, tolerancje/nośność i zabezpieczenie półki, kompletne
+reguły konfirmatów/kołków oraz zgodna para mimośrodu. Ruch i kolizje są przybliżone;
+unknown nie dowodzi prześwitu. Brak sekcji/przegród i indywidualnych poziomów półek
+pozostaje zakresem następnych etapów. Dokładna lista danych/pomiarów jest w raporcie.
+
+Punkt wznowienia: uzyskać wskazane dane producenta lub protokół pomiaru, uzupełnić
+wersjonowane konfiguracje i kwalifikację połączeń; E2 następnie wiąże istniejące5
+płyt z pionowymi bazami prowadnic, zewnętrznym frontem, operacjami i mechaniką,
+dopiero potem publicznym zapisem/UI. Bez drugiego generatora i bez kolejnego labu.
+Nie scalać automatycznie.
+
+Implementacja: `30d26fc52f7302ca6108444f0bb9b1fd1547a6bf`, wysłana na origin.
+Osobny [PR#9](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/9), baza
+`feat/cabinet-functional-core`, pozostaje zależny od otwartego PR#8. Po commicie
+ponowiono `npm run schema`: pusty diff (kontrola odtwarzalności PASS).
+Na końcowym buildzie ponowiono główny nowy przepływ przeglądarkowy:1/1 PASS;
+obejrzano zrzut edytora/rysunku, bez błędów układu. Dodatkowy pomiar starego
+katalogu95: load46,144/150,934 ms, resize0,736/1,723 ms,
+index0,003/0,012 ms, SVG0,253/0,656 ms (mediana/p95). To lokalny pomiar Node,
+nie porównywalna kwalifikacja GPU lub danych produkcyjnych.
+
+[GitHub Actions dla implementacji](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47566290508)
+uruchomiono; wynik zdalny jest niezależny od powyższych kontroli lokalnych.
+Aktualny wynik każdej rewizji znajduje się w
+[Checks PR#9](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/9/checks).
+
+## 2026-12-06 — Studio P1, zmiana priorytetu produktu
+
+Zlecenie użytkownika i strategia UX z PR#10 (`1525819`) zastępują wcześniejszą
+kolejność produktową. Nie kontynuowano E2 ani rozbudowy katalogu. Z origin
+pobrano aktualne gałęzie; najnowsza implementacja #9 pozostała `2387561`.
+Nowa gałąź `feat/studio-2d-carcass` bazuje na niej, bez resetu i scalania.
+Starsze moduły, JSON v1/v2 i ograniczenia produkcyjne pozostają zachowane.
+
+Wykonano rzeczywistą implementację: front SVG z części wspólnego silnika,
+klik/dodawanie/wybór/przesuwanie korpusu, osiem uchwytów resize z kotwicą,
+wymiary live i edycja liczb, pięć podstawowych właściwości, snap/Alt,
+zoom/pan/fit, zsynchronizowany istniejący Three, undo/redo i odczyt/zapis pliku.
+Preview ma wspólną walidację z commit, jedną operację historii na gest,
+anulowanie i ochronę nowszej rewizji API. UI startuje od800×1800×550/T18,
+bez zmiany defaults v1. Edytor wcześniejszy ma wejście `?legacy=1`.
+
+Kontrole lokalne: lint/typecheck/schema/build PASS; **363/363 Vitest**;
+**44/44 Playwright** (32 wcześniejsze +12 nowych,7,5 min). Po ostatniej
+zmianie wyświetlania wymiaru listy ponowiono lint/typecheck/build i wszystkie
+testy Studio: **12/12 PASS**,2,2 min. Benchmark65:55 PASS,10 oczekiwanych
+unsupported,0 błędów; to referencje, nie pomiar modelu AI. Generowane schematy,
+prompty, dawne odpowiedzi i złoty wzorzec v1 mają pusty diff.
+
+Oglądnięte rzeczywiste zrzuty desktop/live/telefon2D/telefon3D zapisano w Git.
+Poprawiono nachodzenie narzędzi na uchwyty, wyścig początkowej skali i testową
+synchronizację lazy klasycznego UI przed importem. Nie ukrywano pierwszych
+nieudanych/przerwanych przebiegów jako pozytywnych wyników.
+
+Pomiar i5-6300U/Windows10/Node24: początkowy JS118,56 KiB gzip, wraz z grafem
+automatycznego live3D259,77 KiB; limit500 zachowany. Sekwencyjnie1000 płyt:
+silnik9,085/20,208 ms, cutlist8,959/13,597 ms mediana/p95. SwiftShader/Chrome159:
+15 ruchów18,5/227,8 ms, powtórzenie19,3/195,8 ms do aktualizacji modelu3D.
+**Cel feedback p95<100 ms niepotwierdzony**;60 FPS/GPU/INP nie kwalifikowano.
+Zachowany test1000 płyt7,58 FPS w software. Pełny audyt, metodologia, reuse,
+reguły interakcji i ograniczenia: [STUDIO_P1.md](STUDIO_P1.md).
+
+Commity: `1cec3196cf5a300ec0cd85435d4532d62f3916e7` — wspólny preview/adaptery;
+`752ec3b` — główne Studio i testy przeglądarkowe. Raport/zrzuty w kolejnym
+commicie tej gałęzi. PR jest osobną nakładką na #9, bez automatycznego scalenia.
+
+**Punkt wznowienia: odbiór Studio P1 przez użytkownika, testy z początkującymi
+osobami i pomiar GPU; poprawki tego etapu według obserwacji. Nie przechodzić
+do P2 bez akceptacji.** Test5 osób, fizyczny dotyk, Firefox/Safari i pełny WCAG
+pozostają NOT_RUN. Historyczne E0/E1 nadal PARTIAL; ten etap nie jest
+kwalifikacją produkcyjną. Strategia w Git PR#10 została przeczytana mimo blokady
+jej lokalnej kopii przez Windows; nie modyfikowano zabezpieczeń systemowych.
+
+Przekazanie: implementacja i raport w `b44a802dab83b11496d7e5340349d5c70aa3fab9`
+zostały wysłane na origin; sprawdzenie synchronizacji pokazało0/0 rozbieżnych
+commitów. Otwarty [PR#11](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/11)
+ma bazę `feat/cabinet-shelves-joints` (#9). Bieżący wynik pełnej zdalnej regresji:
+[Checks PR#11](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/11/checks).
+Dotyczy on każdorazowo rewizji widocznej w Checks; lokalne wyniki i ograniczenia
+opisano wyżej. Bez automatycznego scalenia i bez rozpoczęcia P2.
+
+Zdalna weryfikacja `ae6078f`:
+[GitHub Actions SUCCESS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47686001021),
+wszystkie kroki pełnego workflow zakończone. Dodatkowy test wydajności bez
+wymuszenia SwiftShader:1/1 PASS,15 ruchów14,0/18,7 ms mediana/p95; renderer
+nadal SwiftShader, więc nie kwalifikuje GPU. Dokładna konfiguracja diagnostyki
+jest w STUDIO_P1; zachowano również wcześniejsze gorsze wyniki p95.
+
+## 2026-12-06 — Studio: widok korpusu, półki i przegrody (P2 PARTIAL)
+
+Zakres autoryzowany przez użytkownika: kliknięcie korpusu izoluje go, w jego
+wnętrzu dodaje się półki i przegrody. Baza `bc0d356`, oddzielna gałąź
+`feat/studio-cabinet-workspace`, zależna od PR#11. Fetch potwierdził brak nowszej
+pracy na bazie. Nie scalano ani nie zastępowano wcześniejszych implementacji.
+
+Commity implementacji: `1729d0d` — kontrakt i silnik; `04b2d5f` — Studio i E2E.
+Raport i zrzuty: [STUDIO_INTERIOR.md](STUDIO_INTERIOR.md).
+
+Wykonano: izolację właściciela w 2D/3D z powrotem do całości; wybór przestrzeni
+na rysunku i z listy; rzeczywiste zagnieżdżone półki/przegrody; przeciąganie,
+precyzyjny wpis, pozycję stałą/proporcjonalną, dziedziczenie/nadpisanie materiału;
+stabilne ID; ochronę zależnych dzieci; wspólny preview/commit, undo/redo i zapis
+całego projektu. Resolver przestrzeni jest wspólny dla walidacji, UI i jednego
+generatora Cabinet. Formatki, OBJ/GLB i live3D pochodzą z tych samych Part.
+
+Decyzja kontraktu: jawne v3/layoutVersion1, zamiast ukrytej zmiany v1/v2.
+Pierwsze dodanie modułu migruje transakcyjnie; adapter dawnych półek zachowuje
+ich geometrię i ID. v1/v2 nadal odczytywane, stare schematy, instrukcje AI,
+benchmarki i złoty fixture mają pusty diff. Nowe JSON Schema i przykład są w Git.
+Wyposażenie i układ tego samego korpusu są jawnie rozłączne; wyposażenie innych
+korpusów pozostaje działające w v3. Fronty/obroty blokują edycję wnętrza z powodem.
+Nie usuwamy danych ani nie udajemy poprawnie przeniesionych wierceń.
+
+Rzeczywiste kontrole lokalne Windows10/Node24.23.0/i5-6300U:
+
+- lint, typecheck, schema, build i `git diff --check`: PASS.
+- Vitest **381/381 PASS**, w tym18 nowych. Po końcowych poprawkach ponowiono
+  wszystkie18 testów wnętrza:18/18 PASS. Starych363 nie usunięto.
+- Pełny przebieg Playwright:50/51 PASS; wszystkie poprzednie44 PASS. Jedyny
+  błąd nowej asercji wynikał z porównania obwiedni o różnych grubościach linii.
+  Test zmieniono na współrzędne SVG. Końcowy zestaw **8/8 nowych PASS** obejmuje
+  przesuniętego właściciela, geometrię, drag/cancel/undo, materiał, import/eksport,
+  izolację, telefon i zachowanie starszego wyposażenia. To nie jest deklaracja
+  lokalnego pełnego52/52. Aktualny pełny wynik zdalny jest w Checks PR.
+- Oględziny zrzutów ujawniły błędny origin overlay przesuniętego korpusu mimo
+  wcześniejszych19/19 PASS. Poprawiono origin, dodano regresję rzeczywistych
+  współrzędnych i obejrzano ponowne zrzuty desktop/telefon zapisane w repo.
+- Benchmark65:55 PASS,10 oczekiwanych unsupported,0 błędów AI/silnika/schematu.
+  Są to referencje, nie rzeczywiste odpowiedzi modelu AI.
+- Początkowy JS **123,88 KiB gzip**, graf wraz z automatycznym live3D
+  **265,12 KiB gzip**; limit500 zachowany, bez nowych zależności.
+  1000 płyt: silnik8,132/20,486 ms, cutlist9,630/20,512 ms mediana/p95.
+  SwiftShader:15 ruchów20,9/157,4 ms;1000 płyt7,66 FPS. Nie kwalifikuje GPU,
+  60 FPS ani celu feedback p95<100 ms.
+
+CI rozszerzono o wymagany zapis nowych schematów/przykładu/raportu; pełny workflow
+nadal uruchamia stare i nowe testy, benchmarki, kontrolę odtwarzalności i budżetu.
+Dokładny wynik konkretnej rewizji podaje Checks, nie wyniki z wcześniejszego commitu.
+
+**Punkt wznowienia:** odbiór tego przepływu przez użytkownika i poprawki po
+obserwacjach. P2 pozostaje PARTIAL: brak drag/drop z biblioteki i kompletnego
+systemu modułów. Nowe płyty nie mają nowych podpórek, mocowań, wierceń ani
+kwalifikacji obciążeń. Pełny WCAG, fizyczny dotyk, test początkujących użytkowników
+i GPU pozostają NOT_RUN. Nie rozpoczynać frontów, szuflad, technologii ani AI bez
+kolejnego zlecenia. Nie scalać ani nie wdrażać automatycznie.
+
+Przekazanie: implementacja i raport `a293520` wysłane na origin; po commicie
+`npm run schema` nie zmieniło żadnego pliku. Otwarty [PR#12](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/12)
+ma bazę `feat/studio-2d-carcass` (#11), bez automatycznego scalenia.
+Pełna bieżąca zdalna regresja: [Checks PR#12](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/12/checks).
+Wynik dotyczy rewizji widocznej w Checks; wyniki lokalne opisano oddzielnie.
+
+## 2026-12-06 — automatyczne mocowania wnętrza, mechanizm wdrożony
+
+Użytkownik zaakceptował widok korpusu i zlecił domknięcie połączeń półek stałych
+oraz przegród na konfirmaty i klasyczne kołki. Zatwierdzony kierunek: wspólny
+szablon montażu wyprowadza bryły mocowań, operacje i oznaczenia; nie zgadujemy
+wiercenia przez odejmowanie meshów. Specyfikacja, obsługa, dokładne reguły i braki:
+[INTERIOR_MOUNTING.md](INTERIOR_MOUNTING.md). Baza `b9e833c`; fetch potwierdził
+brak nowszych zmian na gałęzi. Implementacja: **`9574cb9`**.
+
+Wykonano: rozpoznawanie styków rzeczywistych płyt i połączenia półka–bok,
+półka–przegroda oraz przegroda–półka/wieniec; automatyczny dobór i uzasadnienie,
+manual/generic/none, system mieszany i nadpisania modułu; skoordynowane operacje
+obu płyt, osobne osadzenie łba, BOM, źródła i ślad wyboru; nominalne modele3D,
+tryb przezroczystych płyt, rysunki UVN/A/B/krawędzie z powiększeniem i eksportem
+SVG/DTO/pełnego wyniku. Zachowano historię, zapis, duplikowanie, ID oraz geometrię
+płyt. Eksport OBJ/GLB korzysta z tej samej warstwy mocowań.
+
+Wspólny paired-mount wykorzystuje istniejące familyTemplates/instantiateTemplate
+oraz obsługuje też dotychczasowy joint technology v2 bez zmiany jego operacji.
+Nowy resolver nie tworzy drugiego Cabinet. Wersjonowany fixed-joints@1 zachowuje
+nominalne odległości jako jawne reguły warsztatowe. Auto może wybrać kołek przy
+zasłoniętym wejściu konfirmatu albo zbyt małym zasięgu geometrycznym. Konflikt
+ręcznego wyboru pozostaje widoczny. Deterministyczne przesunięcie stacji w Z
+aktualizuje obie płyty bez zmiany mebla i identyfikatorów. Nominalne kontakty
+obejmują tylko wskazane pary; pozostałe kolizje i przebicia są raportowane.
+
+Jawny **layoutVersion2 w projekcie3**. Dawny layout1 pozostaje geometryczny
+przy odczycie; ma jawną migrację. Kontrakty projektu v1/v2, stare prompty,
+benchmarki, katalogi, przykłady v2 i złoty fixture mają pusty diff. Nowy przykład
+`cabinet-mounted-interior.v3.json` i schematy są w Git. Nie dodano zależności,
+SKU, backendu, płatnego API ani laboratorium.
+
+Rozdzielono głębokość otworu kołka od jego osadzenia (`dowelHostInsertion`).
+Nieznanego osadzenia nie wyliczamy z otworu; podgląd jest wówczas przybliżony.
+Jawne własne parametry procesu mają oddzielne źródło warsztatowe. Brak pilota,
+tolerancji lub głębokości oznacza unknown/„?”, nie wymyśloną wartość GTV.
+Wszystkie wyniki pozostają **productionReady:false**. Mechanizm działa;
+kwalifikacja produkcyjna i fizyczne próby połączeń pozostają nieukończone.
+
+Rzeczywiste kontrole lokalne Windows10/Node24.23.0/i5-6300U:
+
+- lint, typecheck, schema/build i `git diff --check`: PASS.
+- **407/407 Vitest**, wszystkie18 plików;26 nowych testów montażu.
+  Osobne `test:hardware`: **130/130 PASS**, w tym regresja dawnego joint.
+- Pełny lokalny Playwright **58/58 PASS**,8,7 min (52 poprzednie +6 nowych).
+  Po końcowym rozdzieleniu osadzenia, obsłudze małych świateł i powiększaniu
+  rysunków zbudowano aplikację ponownie: **6/6 końcowych PASS**,54,2 s.
+  Pełny wynik konkretnej końcowej rewizji publikuje Checks PR#12.
+- Benchmark65:55 PASS,10 oczekiwanych unsupported;0 błędów AI/silnika/schematu.
+  To referencje, nie rzeczywiste próby modelu AI. Bez zmian archiwalnych hashy.
+- Początkowy JS **124,57 KiB gzip**, graf z automatycznym live3D **266,11 KiB**,
+  limit500 zachowany. Sekwencyjnie1000 płyt: silnik9,552/19,392 ms,
+  cutlist10,413/18,389 ms mediana/p95. Dotychczasowy katalog95: load46,509/125,713,
+  resize0,712/1,913, index0,005/0,018, SVG0,180/0,847 ms.
+- SwiftShader:1000 płyt7,22 FPS;15 ruchów16,6/170,3 ms mediana/p95.
+  Nie kwalifikuje GPU,60 FPS, p95<100 ms ani ergonomii początkujących użytkowników.
+
+Testy wykryły błędną podwójną konwersję kąta rysunku oraz zamykanie panelu
+konfliktów po przeliczeniu; poprawiono kod i regresje. Dwa testy dodatkowego
+uruchomienia jednostkowego przekroczyły5 s podczas równoległego E2E; pełne
+ponowienie bez przeglądarki dało407/407, bez podnoszenia timeoutów. Zachowano
+rzeczywiste wyniki zamiast przedstawiania nieudanych przebiegów jako PASS.
+
+Końcowe zrzuty desktop/3D/rysunek/telefon obejrzano i zapisano w Git. Dłuższy
+inspektor przewija się niezależnie od live3D; rysunek ma osobne powiększenie.
+CI wymaga zapisu nowej dokumentacji i przykładu, odtwarza schematy oraz wykonuje
+pełną dotychczasową regresję. Bieżące wyniki:
+[Checks PR#12](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/12/checks).
+
+**Punkt wznowienia:** odbiór automatycznego montażu przez użytkownika;
+uzyskanie brakujących parametrów i protokołów prób z dokładnej listy w raporcie.
+E0/E1 i pełne P2 nadal PARTIAL. Nie rozszerzać teraz półek regulowanych,
+zawiasów, szuflad ani pozostałych rodzin bez kolejnego zlecenia. Wspólny wzorzec
+jest przygotowany do dalszych okuć, ale ich nowe mocowania nie są wdrożone.
+Bez automatycznego scalenia i wdrożenia.
+
+
+## 2026-12-06 — Studio: drzwi przestrzeni, odbiór przekroju P3
+
+Baza7535ccf, gałąź `feat/studio-compartment-doors`, osobna nakładka na PR#12.
+Fetch potwierdził czysty stan i zgodność bazy. Użytkownik zlecił zaproponowane
+pojedyncze/podwójne drzwi przestrzeni. Nie scalano ani nie resetowano cudzej pracy.
+
+**Wdrożone:** niezależna warstwa Fronty, drzwi na liściu/przodku/całym korpusie,
+automatyczna strona przy skraju albo ręczne lewe/prawe, materiał/szczelina,
+uchwyt/chwyt krawędziowy, stabilne ID, generowane formatki w jednym Cabinet.
+Jawny layout3 w projekcie3, bez zmiany layout1/2 i publicznych v1/v2. Dodanie
+frontów zachowuje całkowite D, przelicza głębokości korpusu/modułów/mocowań.
+
+Wykorzystano istniejący resolveCabinetEquipment, resolveHingeFit, generatory
+rodzin, technologię i motion. Adapter przekazuje rzeczywiste podpory, ustawienia
+oraz klucze i uruchamia resolver całego zestawu raz. Typowy18/3 rozwiązuje
+FCHC090 H0/K4/NF15; prawa skrajna przestrzeń wybiera automatycznie prawy bok.
+Wspólna przegroda daje7,5 mm nałożenia — brak udokumentowanego K nie jest
+uzupełniany. Manual/generic/none zachowane. Piloty/mocowania bez danych pozostają
+unknown; nie dodano fikcyjnych wkrętów16 mm ani nowych produktów.
+
+Live3D i OBJ/GLB korzystają z tych samych płyt/proxy. Front/uchwyt/puszka mają
+wspólny ruch zastępczy, prowadnik nieruchomy. Komendy import/zapis, undo/redo,
+resize, kopia/usunięcie zachowują intencję. Query resolveSectionDoors jest
+powiązane z przechwyconą rewizją; mutable wejście nie używa cache.
+Wspólne rysunki łączą operacje drzwi i wnętrza, UVN/A/B/krawędzie, źródła i braki.
+Opcjonalne rozdzielone opisy SVG nie zmieniają starych generowanych rysunków.
+Analiza zakresu25 pozycji/konserwatywna obwiednia uwzględnia mocowania wnętrza
+i inne korpusy przy pozostałych frontach zamkniętych. Kolizje/proximity są
+konserwatywne, nie certyfikacją. Unknown wierceń pozostaje nierozstrzygnięte.
+
+**Kontrole kodu końcowego:** lint, typecheck (także tsc w build), schema/build
+PASS; **428/428 jednostkowych**,19 plików,55,55 s (407 poprzednich +21 nowych).
+Osobny test:hardware130/130 PASS przed ostatnim dopracowaniem opisów; końcowe
+428 zawierają ten komplet. Benchmark65:55 PASS +10 oczekiwanych unsupported,
+0 błędów; to referencje, **nie pomiar AI**. Stare schematy v1/v2, prompty,
+archiwa, katalogi, generowane SVG i golden mają pusty diff. Zależności i lockfile
+bez zmian. `git diff --check` PASS.
+
+**Pełny końcowy Playwright lokalnie:64/64 PASS,10,6 min**, w tym6 nowych,
+na kodzie3e40609. Zweryfikowano również rzeczywiste przeciąganie korpusu pod
+frontami z podglądem przed commit i dokładnie jednym krokiem undo, otwarty
+rysunek telefonu i duży dialog desktop. **CI tego samego commitu SUCCESS:**
+428/428 jednostkowych,103/103 geometrii,64/64 przeglądarkowych (2,7 min),
+wszystkie generatory, drift schematów, referencje AI, build i budżety PASS.
+[Run47708847932](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47708847932).
+Pierwsze próby ujawniły błędne selektory nowych testów (textbox zamiast
+spinbutton, dwa SVG i dwa alerty) oraz pojedynczy timeout zimnego lazy mount;
+nie są raportowane jako PASS. Oględziny obrazów wykryły zbyt mały dialog i
+nakładanie opisów skupionych otworów — poprawiono, dodano kontrolę rozmiaru
+okna i przepełnienia telefonu z otwartym rysunkiem. Tolerancja porównania
+transformacji90° wynosi1e-6 mm ze względu na sin/cos (72,00000000000003).
+
+Pomiar Windows10/i5-6300U/Node24: początkowy graf JS **126,77 KiB gzip**,
+z automatycznym live3D **268,49**, konserwatywny graf z wyposażeniem drzwi,
+inspektorami i ich importami **339,79**; limit500 zachowany. Suma unikalnych
+plików JS manifestu z `gzipSync`: statyczne importy entry, następnie Viewport,
+następnie klucze section-doors/SectionDoors/interior-mounts/InteriorMounting/equipment.
+Node1000 płyt: silnik8,680/20,835 ms, cutlist8,371/15,336 median/p95.
+Osobny pomiar starszego katalogu2.0.0 (95 konfiguracji): load52,522/112,021,
+resize0,701/1,849, indeks0,005/0,017, SVG0,242/0,691 ms. Nie jest to pomiar
+GPU, nowej całej sceny drzwi, fizycznego paint ani60 FPS. Test użytkowników,
+pełny WCAG, fizyczny montaż, GPU i realne AI pozostają NOT_RUN.
+
+**Ograniczenia / punkt wznowienia:** odbiór drzwi przez użytkownika. Nie
+rozpoczynać szuflad bez akceptacji. Potwierdzić K/H dla wspólnego nałożenia7,5,
+śruby/piloty/zakotwienie/nośność i rzeczywistą kinematykę dokładnych SKU.
+Brak migracji starych frontów/equipment do nowej nakładki, niezależnych kątów
+skrzydeł, kombinacji jednoczesnych ruchów, push/gałek/wpustu i custom resize
+frontu. E0/E1/pełne P2/P3 nadal PARTIAL; productionReady:false.
+Instrukcja, kontrakt, przykład, źródła i decyzje: [STUDIO_DOORS.md](STUDIO_DOORS.md).
+Bez automatycznego scalenia i wdrożenia. Implementacja: **3e406095a838477cbce9753be088e87ab396f56c**,
+[PR#13](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/13), baza PR#12.
+Zrzuty źródłowe w `docs/screenshots/doors/`, obejrzane: desktop, otwarte3D,
+rysunek z poprawionymi opisami oraz telefon. Raport/zrzuty w kolejnym commicie
+dokumentacyjnym tej gałęzi; kod i schematy pozostają zgodne z wynikiem powyższego CI.
+
+Końcowy pomiar przeglądarkowy (ten sam SwiftShader, nie GPU):1000 płyt7,18 FPS,
+mediana133,3/p95283,3 ms.15 ruchów prostego korpusu do aktualizacji Three:
+mediana15,2/p95121,7 ms. Cel p95<100 ms i60 FPS **niepotwierdzony**;
+nie są to pomiary fizycznego paint, INP ani nowej pełnej sceny drzwi.
+
+
+## 2026-12-06 — wspólne i niestandardowe fronty, wpust i klapy
+
+Baza `bd68e1c`/PR#13, gałąź `feat/studio-custom-fronts`. Fetch potwierdził czysty
+stan i brak nowszej pracy; CI bazy SUCCESS (run47710109649). Użytkownik zlecił
+front na kilka przestrzeni, wymiary przeciąganiem, wpust i otwieranie góra/dół.
+Specyfikacja z czatu, obsługa, kontrakt i decyzje zapisane w
+[STUDIO_CUSTOM_FRONTS.md](STUDIO_CUSTOM_FRONTS.md). Bez scalania i wdrożenia.
+
+**Implementacja:** wielokrotny wybór sąsiednich pól z listy; jeden prostokątny
+front bez usuwania podziałów. Osiem uchwytów resize, przesuwanie środkiem,
+dynamiczne wymiary, dokładny wpis na rysunku i w panelu, offset/reset i klawiatura.
+Wspólny preview/commit z expectedRevision, jeden gest = jeden krok historii.
+Wpust z rezerwą wnętrza, mieszane fronty nakładane/wpuszczane; klapy góra/dół,
+poziomy uchwyt, wspólny koncepcyjny Motion X dla3D/eksportu/kontroli kolizji.
+FrontVersion2 jest jawnym opt-in w projekcie3/layout3, stare fronty zachowują
+semantykę. Wersjonowane reguły section-fronts@2 i źródło warsztatowe.
+Nie powstał drugi generator, nowy SKU, zależność, backend ani laboratorium.
+
+Zawiasy nakładane nie są uznawane za rozwiązanie wpustu lub klapy. Wymagania
+pozostają incompatible/unknown/disabled zależnie od trybu; manual zachowany.
+Operacje uchwytu powstają na rzeczywistym froncie, bez zgadywania średnic śrub.
+Rysunki zawierają braki, a wynik pozostaje productionReady:false. Cofnięcie
+wszystkich modułów przy dowolnym wpuście jest jawną, konserwatywną regułą;
+brak lokalnej optymalizacji, niezależnych kątów frontów i dowolnych wieloboków.
+
+**Kontrole w toku:** pierwszy lint/build/typecheck PASS; pełny Vitest444/444
+(przed dodaniem testu nowego przykładu i końcowym oznaczeniem źródła v2).
+Pierwsze 12 E2E:8 PASS,4 FAIL — trzy zimne ładowania panelu przekroczyły5 s,
+jeden błędny warunek testu oczekiwał pionowego zamiast poziomego frontu przy90°.
+Trace potwierdził oczekujące requesty chunków, bez błędu JavaScript; helper czeka
+teraz do15 s na gotowy leniwy panel, bez zmiany asercji geometrycznych.
+Nie jest to potwierdzenie celu czasu reakcji UX. Końcowe kontrole będą poniżej.
+
+**Punkt wznowienia:** odbiór tego przekroju i potwierdzone zestawy do wpustu/klap
+(K/H, wiercenia, mocowania, zakres obciążenia i kinematyka). Fizyczne próby,
+nośność, GPU, pełny WCAG i test początkujących użytkowników nadal NOT_RUN.
+Nie oznaczać całego P3/E1 jako DONE i nie rozpoczynać szuflad bez zlecenia.
+
+
+Końcowy kod: lint, typecheck oraz schema/build PASS. Pełny **Vitest445/445**,
+20 plików,44,67 s (428 poprzednich +17 nowych, w tym walidacja przykładu przez
+AJV i API). Benchmark65:55 PASS +10 oczekiwanych unsupported,0 błędów; są to
+referencje, nie rzeczywiste próby modelu AI. Zestaw obu plików drzwi:
+**13/13 Playwright PASS,2,5 min** (7 nowych +6 wcześniejszych).
+Potwierdzono narożnik myszą694×1694, rzeczywiste bounds Three podczas preview,
+rewizję bez zmian przed up i pojedynczy commit, undo/redo/Escape/stale, wpis
+wymiaru, reset, wpust, up/down i ruch uchwytu, brak fikcyjnych puszek, zapis,
+telefon oraz klawiaturę niezależną od rozmiaru korpusu. Pełna regresja71 E2E
+została uruchomiona; jej końcowy wynik oraz zrzuty będą dopisane po zakończeniu.
+Stare schematy v1/v2, prompty, archiwa benchmarków, katalogi, golden i lockfile
+mają pusty diff. `git diff --check` PASS. Bez nowych zależności.
+
+
+Implementacja/interakcje zapisane i wysłane: **7c18cda67ca01d6ccce8c20eb88a0d33009a46bd**.
+[Osobny PR#14](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/14), baza
+`feat/studio-compartment-doors`/PR#13. Konserwatywny graf JS z manifestu
+(gzipSync, unikalne pliki): początkowy **128,33 KiB**, z live3D **270,06**,
+z drzwiami i inspektorami **342,83**; budżet500 KiB zachowany. Są to sumy
+plików, nie pomiar FPS/GPU ani czasu reakcji. Źródłowe zrzuty desktop/custom/
+up/down/mobile zapisano w `docs/screenshots/custom-fronts/` i obejrzano.
+Długa klapa wymaga dopasowania kadru3D; kamera nie skacze automatycznie.
+
+Przegląd wyniku znalazł dodatkową lukę prezentacji gotowości: pusty zestaw SKU
+mógł odziedziczyć mechanics:true z technologii statycznego uchwytu, mimo
+koncepcyjnego Motion. Doprecyzowanie ustawia mechanics:false, scene.productionReady:false
+i diagnostykę CONCEPTUAL_FRONT_MOTION dla koncepcji; nie zmienia geometrii,
+UI, danych produktów ani starych ruchów. Dodano asercje obu kierunków klapy.
+Końcowa regresja tego doprecyzowania zostanie dopisana po uruchomieniu.
+
+
+### Odbiór regresji 2026-12-07
+
+Pełny lokalny zestaw na implementacji `7c18cda`: **71/71 Playwright PASS,10,3 min**
+(64 wcześniejsze +7 nowych). Końcowe zrzuty obejmują też dopasowany powiększony3D
+klap; obejrzano desktop, resize, up/down i telefon. **GitHub Actions tego samego
+commitu SUCCESS**, pełne generowanie/drift, lint/typecheck,445 jednostkowych,
+benchmarki/referencje AI, build, budżety i71 E2E:
+[run47712964791](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47712964791).
+Nie utożsamiamy jego wyniku z późniejszym doprecyzowaniem gotowości bez kontroli.
+
+SwiftShader1000 płyt:7,53 FPS, mediana133,3/p95216,6 ms.15 ruchów prostego korpusu
+do zmiany bounds Three:17,4/57,9 ms mediana/p95. To nie pomiar fizycznego paint,
+INP, nowej całej sceny klap ani kwalifikacja GPU/60 FPS. Test użytkowników,
+pełny WCAG, fizyczny montaż i rzeczywiste AI pozostają NOT_RUN.
+
+
+Po doprecyzowaniu gotowości i dodaniu przypadku bez wszystkich SKU: lint,
+typecheck i pełny **Vitest446/446 PASS**,20 plików,54,99 s (18 nowych względem428).
+Nowy przypadek sprawdza brak fałszywego mechanics:true przy pustym planie okuć.
+Nie zmieniono geometrii/ruchu/interakcji po pełnym lokalnym przebiegu71 E2E.
+
+Końcowy schema/build PASS. Pomiar sekwencyjny po zakończeniu pełnego E2E:
+1000 płyt, Node24/i5-6300U — generateParts14,493/27,778 ms, cutlist13,516/15,845 ms
+(mediana/p95). Początkowy JS128,33 KiB gzip, live3D270,06, pełny graf inspektorów
+342,95; limit500 zachowany. Nie kwalifikuje GPU ani płynności wszystkich scen.
+Wygenerowane stare kontrakty, prompty, katalogi, benchmarki i golden nadal
+bez zmian, zależności/lockfile bez zmian; kontrola diff PASS.
+
+Końcowy build po doprecyzowaniu gotowości: **7/7 nowych E2E PASS,1,4 min**.
+Wszystkie nowe gesty, wpust/klapy, rzeczywiste bounds3D, historia, zapis i telefon
+przeszły ponownie. Pełny wcześniejszy zestaw71/71 i końcowy446/446 dotyczą
+opisanych wyżej rewizji, bez ukrywania pierwszych nieudanych przebiegów.
+
+Doprecyzowanie gotowości i test bez SKU: **3f84b775e1318bdcb808c45bbc68430679aa3c12**.
+Końcowy raport i5 zrzutów są następnym commitem dokumentacyjnym tej gałęzi.
+Kod gotowy do odbioru tego zakresu; P3/E1 nadal PARTIAL, brak zatwierdzenia
+produkcyjnego. PR#14 pozostaje osobny, bez scalenia lub wdrożenia.
+
+## 2026-12-07 — PRODUCT UI 1.0, implementacja / weryfikacja
+
+Baza po ponownym fetch: `origin/docs/product-ui-context-tiles` = `0b945ac7`,
+zawiera PR#14 (`2c530cb`); brak nowszej implementacji na jego gałęzi.
+Robocza gałąź `feat/product-ui-1-0`. Specyfikacja PR#15 zachowana.
+Raport i instrukcja: [PRODUCT_UI_IMPLEMENTATION.md](PRODUCT_UI_IMPLEMENTATION.md).
+
+Wdrożono stały panel kontekstowy, wspólny rejestr i własne SVG kafelków, parametry
+po lewej, osobny live3D, regulację/zwijanie paneli, telefon/tablet, wybór płyt,
+drag/drop istniejących modułów, podgląd skutków usuwania z kontrolą rewizji,
+anulowanie szkiców i reset kontekstu. Zachowano wszystkie istniejące generatory,
+komendy, fronty, wnętrza, mocowania i technologię. Brak nowych modułów/SKU/AI.
+PL/EN używa wspólnego adaptera, Intl, trwałej preferencji, document.lang,
+fallback i pseudolokalizacji. Oryginalne JSON/DTO i diagnostyki pozostają danymi.
+Enter zatwierdza szkic; blur/Escape anuluje. Klasyczny edytor/laby nadal dostępne.
+
+Kontrole wykonane przed pierwszym commitem implementacji:
+
+- Lint bez ostrzeżeń, typecheck oraz schema/build: PASS.
+- Vitest: **458/458 PASS, 21 plików, 45,45 s** (446 wcześniejszych +12).
+- Benchmark65:55 PASS +10 oczekiwanych unsupported,0 błędów/stale.
+- AI Testing reference70:60 PASS,0 FAIL,10 NOT_RUN. To referencje, nie wynik AI.
+- Node24.23.0, Windows10, i5-6300U,4 logiczne CPU,23,4 GiB RAM.
+  1000 płyt: generateParts mediana/p95 **8,393/15,268 ms**, cutlist
+  **8,511/16,200 ms**. Początkowy JS **165,05 KiB gzip**, budżet500 PASS.
+- Hardware95: cold load50,340/115,245 ms; pełny resize0,674/1,426 ms;
+  indeks0,005/0,020 ms; SVG0,189/0,591 ms (mediana/p95). To pomiar Node, nie GPU.
+- Brak zmian w publicznych schematach, przykładach, katalogach, benchmarkach,
+  historycznych fingerprintach, golden, engine/domain i zależnościach/lockfile.
+
+Wcześniejszy przekrój8 nowych E2E:7 PASS, jeden nietrafiony punkt testu przy
+narożniku poprawiono. Pierwsza regresja nowego Studio:37/47 PASS; wykryła stare
+selektory oraz rzeczywiste problemy podwójnego alertu i powrotu do starego panelu.
+Poprawiono kod i testy, bez pomijania scenariuszy lub przenoszenia ich do legacy.
+Nagrywanie Playwright przeniesiono do osobnego pliku zgodnie z wymaganym zakresem
+opcji video. **Pełne82 E2E są w trakcie ponownego przebiegu; nie mają jeszcze PASS.**
+
+Do zamknięcia w tej sesji: wynik82 E2E, oględziny końcowych PL/EN i telefonu,
+zapis filmu, raport końcowy, push i kontrola CI/PR. Identyfikator commitu kodu
+zostanie dopisany w następnym wpisie. Runda5 początkujących użytkowników,
+fizyczne urządzenia i pełny WCAG: NOT_RUN. Gotowość komercyjna/produkcyjna oraz
+techniczne E1/P3 nie są deklarowane. Następny etap wymaga odbioru użytkownika.
+
+### PRODUCT UI 1.0 — domknięcie interakcji
+
+Commit implementacji: **aca0df640db775888516f10f1f0ed408bc38db45**, PR#16.
+Pełny lokalny przebieg: **82/82 Playwright PASS,13,7 min**. Ten sam commit ma
+**GitHub Actions SUCCESS**: [run47874511219](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47874511219).
+15 ruchów prostego korpusu do aktualizacji bounds Three: mediana18,4/p9539,0 ms.
+1000 płyt w SwiftShader:6,65 FPS, mediana150/p95250 ms. Nie jest to fizyczny
+paint, INP ani potwierdzenie60 FPS na docelowym sprzęcie.
+
+Dodatkowo domknięto natywne przewijanie panelu palcem (kafelki dotykamy,
+przeciąganie pozostaje operacją myszy), reset przewinięcia po zmianie kontekstu
+oraz jedną deklarację locale w `ui/i18n/config.ts`, obejmującą też technologię.
+Nowy język nie wymaga warunków w komponentach. Intl obejmuje również jednostki;
+fallback ignoruje odziedziczone klucze obiektu. Parytet testowany dla wszystkich
+zadeklarowanych języków, nie tylko przez osobny warunek dla EN.
+
+Rozszerzony test wykrył rzeczywisty przypadek dodania modułu po Escape jeszcze
+nad kafelkiem. Naprawiono maskowanie końcowego kliknięcia; następny pointerdown
+oraz aktywacja klawiaturą/AT są osobnymi intencjami. Test obejmuje również brak
+ruchu przed Escape, krótki ruch, następne Enter, undo i niedragowalny kafelek.
+
+Po tych zmianach: lint/typecheck/schema/build PASS, **458 unit PASS,44,45 s**,
+**11/11 nowych E2E PASS,2,0 min**, osobny wzmocniony gest **1/1 PASS,CLI_EXIT=0**
+i rozszerzone nagranie ze zweryfikowanym frontem694×1694 w [3,103,532]
+**1/1 PASS,CLI_EXIT=0**. Najnowszy pomiar Node: engine8,111/14,244 ms,
+cutlist7,710/11,684 ms (mediana/p95), początkowy JS **165,08 KiB gzip**.
+Publiczne schematy, katalogi, przykłady, benchmarki, golden i zależności nadal
+bez zmian. Bieżące poprawki otrzymają pełny automatyczny przebieg CI po push.
+
+Kod domknięcia: **1eda00c6188baadec3accb8c960ac81206021da8**, wypchnięty do
+`origin/feat/product-ui-1-0`. Osobne końcowe1/1 testy gestu oraz nagrania mają
+jawny `CLI_EXIT=0`. Obejrzano desktop, PL/EN frontu i telefon; nagranie23,48 s
+1280×720 zostało odczytane i przewinięte do klatki w Chromium (readyState4).
+Końcowy commit dokumentacyjny dodaje12 rzeczywistych PNG, film, poprawioną
+instrukcję pierwszego projektu i raport. Nie zmienia kodu silnika/UI ani kontraktów.
+Pełny CI bieżącej rewizji jest publikowany w [Checks PR#16](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/16/checks).
+Stan: IMPLEMENTED / ODBIÓR UŻYTKOWNIKA OCZEKUJE; runda5 osób i pełny WCAG
+nadal NOT_RUN. Punkt wznowienia: odbiór tego interfejsu i zgłoszone uwagi,
+bez rozpoczynania następnego etapu lub nowych modułów.
+
+
+### PRODUCT UI 1.0 — korekta kontekstu po undo / finalny odbiór
+
+Commit materiałów: **a8d3ace593edb22d402f87fb7df61f533fd3fd03**.
+Pełne CI tego commitu i poprzedniego1eda00c: SUCCESS
+([run47883984949](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47883984949),
+[run47883140686](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47883140686)).
+
+Oględziny filmu wykryły nieaktualny panel po cofnięciu utworzenia zaznaczonej
+półki. Poprawiono klucz kontekstu i rozwiązywanie istniejącego zaznaczenia;
+undo wraca do kafelków korpusu bez błędu nieistniejącego elementu.
+Test filmu sprawdza teraz te przejścia. Geometria i publiczny kontrakt bez zmian.
+Po poprawce: lint/typecheck/schema/build PASS;10 pozostałych scenariuszy UI PASS,
+recorder początkowo FAIL tylko z powodu niejednoznacznego selektora Interior
+(kafelek i zakładka), po zawężeniu do zakładki **1/1 PASS,36,5 s,CLI_EXIT=0**.
+Pełna regresja jest uruchamiana ponownie w CI po push tej poprawki.
+
+Odświeżono film i zrzut modułu. Film **26,76 s,1280×720**, odczyt/seek Chromium
+readyState4 PASS; oględziny klatki PASS. Końcowy pomiar Node: engine
+**10,591/17,549 ms**, cutlist **14,553/21,444 ms** (mediana/p95,1000płyt);
+początkowy JS **165,10 KiB gzip**, limit500 PASS. Sprzęt jak wyżej.
+Kolejny krok: odbiór PR#16 przez użytkownika; runda5 osób/fizyczne urządzenia/
+pełny WCAG nadal NOT_RUN. Bez scalenia i rozpoczęcia następnego etapu.
+
+
+Końcowy kod: **99cb9b98a2631371f1092e1233d08ac0dea36c67**, push i synchronizacja
+z origin0/0 potwierdzone. Pełne GitHub Actions **SUCCESS**:
+[run47886292215](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47886292215).
+**458/458 unit,82/82 E2E (3,4 min)**; osobny test:geometry103/103 PASS
+(to podzbiór testów, nie dodatkowe103 do sumy458). Lint/typecheck/schema/build,
+benchmark65, referencyjne/syntetyczne testy AI, measure i measure:hardware PASS.
+Reference70:60 PASS/10 NOT_RUN; extended69 PASS,0 FAIL — nadal nie pomiar modelu AI.
+Budżet początkowego JS165,10 KiB gzip potwierdzony również w CI.
+Ostatni commit dokumentacyjny zapisuje ten wynik bez zmian zachowania.
+PR#16 pozostaje do odbioru; nie scalono ani nie wdrożono aplikacji.
+
+
+## Hardware Authoring System P0 — 2026-12-08
+
+Baza: PR#16 ce87edc + dokumentacja PR#17 8219ffd; gałąź
+`feat/hardware-authoring-p0`. Fetch potwierdził brak nowszego kodu na bazie;
+nie nadpisywano pracy i nie scalano gałęzi. Szczegóły kontraktu, źródeł,
+ograniczeń, metryk i materiałów: [raport P0](hardware/authoring/IMPLEMENTATION_REPORT.md).
+
+**Wdrożone:** ścisły JSON authoring v1, compiler do istniejącego Hardware Engine,
+trzy szablony (dokładne SKU GTV ZM-FCHC090BEO@2 + dwie referencje syntetyczne),
+paramRefs/AST/jednostki/proweniencja/unknown, limity, import runtime bez builda,
+lokalna biblioteka z blokadą konfliktu wersji, generowany pojedynczy kontrakt GPT,
+rozszerzenie istniejącego Hardware Lab PL/EN. Lekka geometria zawiasu z widocznymi
+wkrętami i konceptualnymi członami korzysta ze wspólnego poseAssembly w Lab/Studio.
+Montaż daje spójne BOM/UVN/rysunki rzeczywistych płyt; wizualne proxy nie tworzą
+fikcyjnych danych procesu. Jawny hardwareProjectVersion1 przenosi definicje i
+wersje w projekcie, zachowuje historię/resize/import w czystej przeglądarce.
+Publiczne kontrakty v1/v2/v3 oraz stare katalogi/golden/archiwa bez zmiany semantyki.
+
+**Kontrole lokalne:** lint/typecheck/schema/build PASS, **490/490 unit**,22pliki,
+**86/86 E2E**,15,9min,CLI_EXIT=0; poprzednie458unit/82E2E zachowane. Benchmark65:
+55PASS/10oczekiwanychunsupported,0błędów; to referencje, nie rzeczywisty AI.
+Measure/measure:hardware/authoring CPU PASS; początkowy JS181,22KiB gzip<500.
+W CI zachowano pełną dotychczasową regresję i dodano kontrolę generowanych
+artefaktów authoring/pomiar CPU. Wynik zdalnego uruchomienia będzie zapisany osobno.
+PNG przed/po, rysunki, prowadnica, uchwyt, PL/EN i Studio oraz film17,6s1280×720
+są w docs/screenshots/hardware-authoring; odczyt/seek filmu i oględziny PASS.
+
+**Decyzje i braki:** brak produkcyjnego solvera OEM bez osi, nieznane wkręty i
+parametry procesu pozostają unknown/proxy. Syntetyczne przykłady nie są produktami
+GTV. Prowadnica pozostaje w Lab, przypisanie do nieistniejącego Drawer blokowane.
+Nie zmieniono PRODUCT UI i nie dodano zależności. Nie deklarujemy produkcji/CNC,
+pełnej kontroli kolizji ani60FPS. Oryginały PDF/STEP/OBJ nie są publikowane.
+Niezależna próba użytkownik+zwykłyChatGPT+nowyPDF **NOT_RUN** — pakiet/protokół
+jest gotowy, lecz fixture nie zamyka tej bramki odbioru.
+
+**Kolejny krok:** odbiór PR P0 i zewnętrzna próba zgodnie z kontraktem. Nie zaczynać
+kolejnych modułów bez akceptacji. Implementacja: **825ff4de72ad45563f989387628061a83b2f7a08**,
+push i zgodność origin0/0 potwierdzone. [PR#18](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/18)
+otwarty, base `docs/hardware-authoring-system`, bez merge/deploy.
+Pełne [CI47993968013](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/47993968013)
+**SUCCESS**:490unit/86E2E (5,7min),103geometry jako podzbiór,
+lint/typecheck/schema drift/build/benchmark65/measure PASS. AI smoke8PASS,
+reference60PASS/10NOT_RUN, extended69PASS/1SKIP/0FAIL; referencje nie są pomiarem AI.
+Budżet JS181,24KiB gzip potwierdzony na Linux CI. Końcowy commit dokumentacyjny
+zapisuje ten wynik i punkt wznowienia, bez zmian zachowania.
+
+
+## Korekta głębokości płyt otaczających front — 2026-12-08
+
+Zgłoszenie użytkownika: półki/przegrody mogą pozostawać cofnięte we wnętrzu,
+ale te stanowiące obramowanie dodanego frontu mają dochodzić do tej samej
+płaszczyzny co korpus. Baza po fetch: `925abf0` na feat/hardware-authoring-p0
+(zachowano nowsze workflow Pages), osobna gałąź `fix/front-support-depth`.
+
+Przyczyna: obecność choć jednego wpustu cofała globalnie każdy moduł o grubość
+frontu. `resolveCabinetLayout` wyznacza teraz efektywne `depth` każdej płyty.
+Styki z rzeczywistym obrysem frontu wydłużają obramowanie; przecięcie XY z
+frontem wpuszczanym ma pierwszeństwo i zachowuje cofnięcie za jego tyłem.
+Pozostałe moduły utrzymują dawny wymiar. Bez przesuwania płyt w XY/dodawania płyt,
+nowych okuć lub danych produkcyjnych. To korekta layout3, nie nowy format pliku.
+ID, v1/v2, layout1/2 i złote fixture bez zmian. Part zasila jednocześnie
+renderer, formatki, połączenia i Drawing DTO; brak poprawki tylko w meshu.
+
+Specyfikacja i przykład: [STUDIO_CUSTOM_FRONTS](STUDIO_CUSTOM_FRONTS.md)
+i [cabinet-front-support.v3.json](../examples/cabinet-front-support.v3.json).
+Przykład zweryfikowany walidatorem/silnikiem: przegrodaZ532, półka za wpustemZ514,
+front wpuszczanyZ514–532, nakładanyZ532–550 mm.
+
+Kontrole: lint/typecheck/schema/build PASS; **495/495 unit**,22pliki,49,08s.
+Cztery nowe regresje przed poprawką FAIL, po poprawce PASS; łącznie dodano5 testów
+obejmujących pion/poziom, front na kilka pól, własny rozmiar, undo/import,
+zmianę grubości/głębokości, cutlist, Drawing DTO i rzeczywiste bounds Three.
+Regresja przeglądarkowa custom-fronts/section-doors/interior-mounts:19PASS/1FAIL
+(5,5min); nowy scenariusz błędnie przełączał warstwę po wyborze pola, wracając
+do całego korpusu. Aplikacja poprawnie odrzuciła nachodzący front. Po korekcie
+kolejności wyboru i oczekiwaniu na zapis, nowy scenariusz **1/1PASS,28,7s,CLI_EXIT=0**.
+Nie przedstawiamy pierwszego przebiegu jako20/20. Powtórzone lint/typecheck PASS.
+Opis reguły w głównym UI uaktualniono w PL/EN; oględziny zrzutu wykryły dawny
+nieaktualny opis globalnego cofnięcia. Zrzut rzeczywistej aplikacji:
+docs/screenshots/custom-fronts/front-support-depth.png. Po zmianie opisu PL/EN
+powtórzony build i nowy scenariusz1/1PASS,28,8s,CLI_EXIT=0; zrzut odświeżono.
+Pełna regresja jest uruchamiana automatycznie w PR; wynik CI pozostaje dostępny
+w kontrolach PR. Implementacja: **18101ce84cb1039d4ebc66a89e82c9caf156242c**; gałąź fix/front-support-depth.
+
+Ograniczenie: pojedyncza prostokątna płyta przechodząca za wpustem musi pozostać
+cofnięta na całym swoim obrysie, także jeżeli inny front dotyka jej innego odcinka.
+Nie powstają schodkowe/wcinane płyty ani nowe podziały. Własny front wiszący w
+środku światła nie tworzy automatycznie nieistniejącego obramowania.
+Następny krok: odbiór poprawki przez użytkownika; bez automatycznego merge/deploy.
+
+
+## 2026-12-08 — FRONT COMPLETE, rdzeń P0/P1 (PARTIAL)
+
+Baza: PR#20, `a53f73f78d52ad1233700d87c2f2e56fc5a8663a`; zawiera #19 i #18.
+Gałąź `feat/front-complete`, bez powrotu do main. Ponowny fetch potwierdził
+niezmienioną bazę PR#20. Hash implementacji zostanie dopisany po commicie.
+Raport i macierz: [FRONT_COMPLETE_IMPLEMENTATION.md](FRONT_COMPLETE_IMPLEMENTATION.md).
+
+Wdrożono jawny FrontAssembly3, dwie formatki HF-type ze wspólnym driverem,
+hierarchię i wspólny poseAssembly dla Three/kolizji; niezależne otwarcia,
+HS/HL jako różne trajektorie koncepcyjne, front stały bez ruchu. Grubości,
+indywidualne szczeliny/podziały/materiały/słoje/okleiny, masa jawna, uchwyt X/Y,
+kontrolowane wystawanie i jawne cofnięcie modułu layout3. Zachowano #19.
+
+Hardware Authoring2/front.system@1: walidowany JSON, wspólny evaluator i silnik,
+źródła/unknown, zakresy, BOM, kotwice UVN, graf i technologia. Import w panelu
+frontu oraz istniejącym Lab; dokładne definicje w przenośnym zapisie projektu,
+konflikty wersji, rollback, undo/redo. Auto/manual/generic/none z uzasadnieniem;
+niezgodny manual pozostaje zapisany. GTV090/080/070 dokładne NF/K bez interpolacji,
+A wpustu przeliczone między punktami odniesienia; częściowe referencje HK/HF top
+oraz GTV DESIGN. Nie dodano backendu, zależności ani nowych laboratoriów.
+Instrukcje AI generowane z kodu, w tym krótki Quick Start i pakiet tworzenia okuć.
+
+Zweryfikowano523/523 Vitest (24 pliki), lint i typecheck. Pełne90 E2E i pomiary
+trwają; końcowe wyniki, media i hash dopisze następny wpis. Historyczne schematy,
+prompty v1/v2, złote fixture i archiwa benchmarków nie zostały zmienione.
+
+Blokady: nowe klapy nie mają pełnej kinematyki OEM/zakwalifikowanych mocowań;
+HF top brakuje kompletnej pętli, osi, konfiguracji ramion i nośności; HS/HL,
+165°, stałe i push nie mają kompletnych referencji produkcyjnych. Push jest
+intencją i kontrolą zgodności, nie gotowym fizycznym zestawem. Braki NF7,5/NF−3
+nie zmieniają wymiarów mebla. Rzeczywisty ChatGPT3 próby oraz test laika NOT_RUN,
+z protokołem w raporcie. Nie oznaczono FRONT COMPLETE ani P0/P1 jako DONE.
+Następny krok: domknąć bieżące kontrole/PR, potem uzupełniać konkretne dane i
+bramki z listy raportu. Bez automatycznego scalenia, wdrożenia i szuflad.
+
+
+## 2026-12-08 — FRONT COMPLETE: zapis implementacji i odbiór przekroju
+
+Kod: `547a2f8bc3a783a1d374911e470f89c80c5d82e1` oraz
+`40ab527bf0efcbe1ca10901e8c93e0657acd4004` (wybór rzeczywistej płyty zakotwiczenia
+importowanego okucia w Three). [PR#22](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/22),
+baza docs/front-completion-plan. Stan całego FRONT COMPLETE nadal **PARTIAL**.
+
+Rzeczywiste kontrole:525/525 Vitest;90/90 E2E i ponowne3/3 nowego przepływu;
+lint/typecheck/schema/build PASS. Benchmark65 reference:55 pass +10 oczekiwanych
+unsupported,bez błędów; nie pomiar AI. Pakiet188,42KiB gzip przy limicie500.
+Silnik1000 płyt p95 15,674ms,formatki9,396ms,pointer→bounds26,1ms.
+SwiftShader orbit1000 płyt6,81FPS; sprzętowe GPU NOT_RUN.
+CI kodu547a2f8 [SUCCESS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48179037428).
+Bieżące statusy kolejnych commitów w PR; hash i wynik runu nie są mieszane.
+
+Pełna [macierz, źródła, ograniczenia i punkt wznowienia](FRONT_COMPLETE_IMPLEMENTATION.md),
+[zrzuty i dwa filmy](screenshots/front-complete/README.md), generowane instrukcje
+[frontów](FRONT_QUICK_START.md) i [okuć](hardware/authoring/FRONT_SYSTEM_AI_CONTRACT.md)
+są zapisane w repo. Wersje v1/v2 i stare golden/archiwa pozostają bez zmian.
+
+Rzeczywisty ChatGPT NOT_RUN: brak CLI browser-act, inicjalizacja wbudowanej
+przeglądarki zakończona błędem kernel assets/os error3. Brak sesji zewnętrznego
+modelu; nie odczytywano profilu/sekretów ani nie kupowano API. Test laika NOT_RUN.
+Wznowić od danych/mocowań/osi konkretnych HF/HK/dolnych oraz referencji P1
+HS/HL/165°/push/stałych/uchwytu1-punktowego, zgodnie z listą w raporcie.
+Nie zastępować braków ruchem koncepcyjnym. Nie rozpoczynać szuflad bez akceptacji
+FRONT COMPLETE przez użytkownika. Nie scalać ani wdrażać automatycznie.

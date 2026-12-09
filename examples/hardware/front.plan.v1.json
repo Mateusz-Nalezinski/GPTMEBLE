@@ -1,0 +1,45 @@
+{
+  "hardwareSchemaVersion": 1,
+  "cabinetId": "hardware-cabinet",
+  "intents": [
+    {
+      "id": "hinges",
+      "product": {
+        "manufacturer": "GTV",
+        "sku": "ZM-DCHCB09-3DBEO",
+        "version": 1
+      },
+      "sectionId": "root",
+      "kind": "hinge",
+      "doorId": "hardware-cabinet/root/door/d-0",
+      "sideId": "hardware-cabinet/root/side-left/main",
+      "hand": "left",
+      "mounts": [
+        {
+          "key": "lower",
+          "y": 100
+        },
+        {
+          "key": "upper",
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "handle",
+      "product": {
+        "manufacturer": "GTV",
+        "sku": "UZ-G1-128-05",
+        "version": 1
+      },
+      "sectionId": "root",
+      "kind": "handle",
+      "partId": "hardware-cabinet/root/door/d-0",
+      "center": [
+        398,
+        359
+      ],
+      "orientation": "vertical"
+    }
+  ]
+}

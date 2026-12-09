@@ -1,0 +1,48 @@
+{
+  "exampleVersion": 1,
+  "cabinet": {
+    "id": "hardware-cabinet",
+    "instance": {
+      "modules": {
+        "dimensions": {
+          "width": 450,
+          "height": 720,
+          "depth": 560
+        },
+        "shelves": {
+          "count": 0
+        },
+        "fronts": {
+          "count": 1,
+          "gap": 1
+        }
+      }
+    }
+  },
+  "plan": {
+    "hardwareSchemaVersion": 2,
+    "cabinetId": "hardware-cabinet",
+    "legacyIntents": [],
+    "mounts": [
+      {
+        "id": "row",
+        "product": {
+          "manufacturer": "GTV",
+          "sku": "MR-TDL011-01",
+          "version": 1
+        },
+        "kind": "row",
+        "partId": "hardware-cabinet/root/side-left/main",
+        "face": "B",
+        "start": 100,
+        "pitch": 32,
+        "count": 8,
+        "columns": [
+          37,
+          500
+        ]
+      }
+    ],
+    "workshopOperations": []
+  }
+}

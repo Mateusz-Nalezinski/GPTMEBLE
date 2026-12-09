@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "objects": [
+    {
+      "id": "cabinet",
+      "type": "cabinet.basic",
+      "params": {
+        "width": 600,
+        "height": 720,
+        "depth": 560,
+        "shelfCount": 1,
+        "doorCount": 1
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "cabinetId": "cabinet"
+    }
+  ]
+}

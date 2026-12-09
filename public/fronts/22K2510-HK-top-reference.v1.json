@@ -1,0 +1,113 @@
+{
+  "authoringVersion": 2,
+  "product": {
+    "manufacturer": "Blum",
+    "sku": "22K2510-HK-top-reference",
+    "version": 1,
+    "label": "AVENTOS HK top 22K2510 — partial planning reference"
+  },
+  "template": {
+    "id": "front.system",
+    "version": 1
+  },
+  "units": "mm",
+  "sources": [
+    {
+      "id": "blum-hk-top-p2",
+      "kind": "technical-sheet",
+      "title": "AVENTOS HK top technical data / PDF2 (Canadian English edition)",
+      "url": "https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",
+      "pdfPage": 2,
+      "sha256": "c6c83b864ec856b2ba21f65195b8694660371b718a88ae710f1da03c838e5e3e",
+      "checkedAt": "2026-12-08"
+    }
+  ],
+  "parameters": {
+    "minLF": {
+      "status": "documented",
+      "value": 930,
+      "unit": "kg-mm",
+      "source": "blum-hk-top-p2"
+    },
+    "maxLF": {
+      "status": "documented",
+      "value": 2800,
+      "unit": "kg-mm",
+      "source": "blum-hk-top-p2"
+    },
+    "maxMass": {
+      "status": "documented",
+      "value": 18,
+      "unit": "kg",
+      "source": "blum-hk-top-p2"
+    },
+    "two": {
+      "status": "documented",
+      "value": 2,
+      "unit": "count",
+      "source": "blum-hk-top-p2"
+    },
+    "unknownCount": {
+      "status": "unknown",
+      "reason": "Front fixing specification not yet resolved",
+      "unit": "count"
+    }
+  },
+  "compatibility": {
+    "mechanisms": [
+      "lift-up"
+    ],
+    "openingModes": [
+      "handle",
+      "edge"
+    ],
+    "fits": [
+      "full"
+    ],
+    "ranges": [
+      {
+        "field": "powerFactor",
+        "min": "minLF",
+        "max": "maxLF"
+      },
+      {
+        "field": "massKg",
+        "max": "maxMass"
+      }
+    ],
+    "powerFactor": "height-times-mass-plus-handle",
+    "symmetry": "any"
+  },
+  "components": [
+    {
+      "id": "lifts",
+      "product": {
+        "manufacturer": "Blum",
+        "sku": "22K2510",
+        "version": 1
+      },
+      "label": "Standard system-screw lift mechanisms — NOT TIP-ON version",
+      "quantity": "two",
+      "required": true,
+      "role": "mechanism"
+    },
+    {
+      "id": "fixings",
+      "label": "Matching front fixings, covers and fastenings unresolved",
+      "quantity": "unknownCount",
+      "required": true,
+      "role": "accessory"
+    }
+  ],
+  "mechanics": {
+    "mode": "unknown",
+    "note": "107 degree maximum is documented, not a measured axis graph. Conceptual preview only; not a qualified TIP-ON set.",
+    "joints": []
+  },
+  "geometry": [],
+  "operations": [],
+  "notes": [
+    "Power factor requires front mass INCLUDING DOUBLE handle weight. Total mass includes handle once; an additional explicit handleMassKg is required.",
+    "Ranges and side/front fixings remain to be qualified from the complete planning card; no invented drilling."
+  ]
+}

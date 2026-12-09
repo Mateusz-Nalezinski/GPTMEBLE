@@ -1,0 +1,448 @@
+import { createModel } from "../src/render/model";
+import { createEquipmentLayer } from "../src/render/equipment";
+import { describe, it, expect } from "vitest";
+import { createApi } from "../src/api";
+import { studioProject } from "../src/interaction/carcass";
+import {
+  addFrontAssembly,
+  updateSectionDoors,
+  removeSectionDoors,
+} from "../src/interaction/section-doors";
+import {
+  addInteriorModule,
+  updateInteriorModule,
+  workspaceForCabinet,
+} from "../src/interaction/interior";
+import { resolveSectionDoors } from "../src/engine/cabinet/section-doors";
+import { generateParts } from "../src/engine";
+import { frontReferences } from "../src/hardware/authoring/front-references";
+import {
+  compileFrontSystem,
+  acceptFrontSystem,
+  localFrontSystems,
+} from "../src/hardware/authoring/front-system";
+import { parseFrontSystem } from "../src/hardware/authoring/front-system-schema";
+import { selectFrontHardware } from "../src/engine/cabinet/front-hardware";
+import { valueOf } from "../src/hardware/schema";
+import { faceSpace } from "../src/hardware/technology/frames";
+import {
+  inspectMotionRange,
+  poseAssembly,
+  motionFrame,
+} from "../src/hardware/motion";
+import { syntheticFrontSystem } from "./fixtures/front-system";
+function setup(variant: Parameters<typeof addFrontAssembly>[3] = "left") {
+  const api = createApi(studioProject()),
+    project = () => api.getSnapshot().project;
+  api.execute({
+    op: "update_params",
+    payload: {
+      id: "corpus-1",
+      params: { width: 600, height: 700, depth: 350 },
+    },
+  });
+  const a = addFrontAssembly(project(), "corpus-1", "root", variant);
+  expect(api.execute(a.command).ok).toBe(true);
+  return {
+    api,
+    project,
+    id: a.frontId,
+    front: () => workspaceForCabinet(project(), "corpus-1").fronts[0],
+    set: (p: Parameters<typeof updateSectionDoors>[3]) =>
+      api.execute(updateSectionDoors(project(), "corpus-1", a.frontId, p)),
+    resolve: () => resolveSectionDoors(project(), "corpus-1"),
+  };
+}
+describe("front hardware authoring v2 in the shared assembly", () => {
+  it("compiles all source-backed reference sets without promoting unknown data", () => {
+    for (const d of frontReferences())
+      expect(compileFrontSystem(d).definition).toEqual(d);
+  });
+  it("selects exact NF15/K4 for18/3 and produces cup and plate operations on actual boards", () => {
+    const s = setup(),
+      r = s.resolve(),
+      h = r.frontHardware[0];
+    expect(h.selection.selected?.definition.product.sku).toBe("ZM-FCHC090BEO");
+    expect(h.operations.filter((o) => o.kind === "cup")).toHaveLength(2);
+    expect(
+      h.operations
+        .filter((o) => o.templateKey.startsWith("cup-pilot"))
+        .every((o) => o.diameter.state === "unknown"),
+    ).toBe(true);
+    expect(new Set(h.operations.map((o) => o.partId))).toEqual(
+      new Set([s.front().panels[0].id, "corpus-1/side-left/0"]),
+    );
+    expect(h.selection.selected?.components[0].quantity).toBe(2);
+    expect(h.selection.selected?.missing).toContain(
+      "MANUFACTURER_LOAD_RULE_REQUIRED",
+    );
+    expect(r.productionReady).toBe(false);
+  });
+  it("does not interpolate absent inset NF-3; NF-2 uses the documented A datum", () => {
+    const s = setup();
+    expect(s.set({ fit: "inset" }).ok).toBe(true);
+    expect(s.resolve().frontHardware[0].selection.selected).toBeNull();
+    s.set({ gap: 2 });
+    const r = s.resolve(),
+      h = r.frontHardware[0];
+    expect(h.selection.selected?.definition.product.sku).toBe("ZM-FCHC070BEO");
+    const plate = h.operations.find(
+        (o) => o.partId === "corpus-1/side-left/0",
+      )!,
+      side = r.parts.find((p) => p.id === plate.partId)!;
+    expect(valueOf(plate.entry)![2]).toBeCloseTo(
+      side.position[2] + side.width - (37 + 18 + 1.5),
+      8,
+    );
+  });
+  it("keeps incompatible manual choice and diagnoses thickness instead of changing furniture", () => {
+    const s = setup(),
+      definition = frontReferences()[0];
+    s.set({ hardwareSystem: { mode: "manual", definition }, thickness: 22 });
+    const h = s.resolve().frontHardware[0];
+    expect(h.selection.manualPreserved).toBe(true);
+    expect(h.selection.selected).toBeNull();
+    expect(h.selection.candidates[0].reasons).toContain(
+      "NF_K_OR_THICKNESS_UNCONFIRMED",
+    );
+    expect(s.front().definition.hardwareSystem?.definition).toEqual(definition);
+    expect(s.front().panels[0].thickness).toBe(22);
+  });
+  it("rejects HF height/mass/symmetry limits and marks incomplete BOM", () => {
+    const s = setup("fold-up");
+    s.set({ massKg: 5 });
+    expect(
+      s.resolve().frontHardware[0].selection.selected?.definition.product
+        .manufacturer,
+    ).toBe("Blum");
+    expect(s.resolve().frontHardware[0].selection.selected?.missing).toContain(
+      "INCOMPLETE_SET",
+    );
+    s.set({ division: 0.4 });
+    expect(s.resolve().frontHardware[0].selection.selected).toBeNull();
+    s.set({ division: 0.5, massKg: 40 });
+    expect(
+      s
+        .resolve()
+        .frontHardware[0].selection.candidates.find((c) =>
+          c.key.includes("Blum"),
+        )?.reasons,
+    ).toContain("OUT_OF_RANGE:powerFactor");
+  });
+  it("ranks deterministically independent of catalogue order; generic/none generate no substituted SKU", () => {
+    const s = setup(),
+      o = s.project().objects[0];
+    if (o.type !== "cabinet.basic") throw Error();
+    const parts = generateParts(s.project());
+    const a = selectFrontHardware(s.front(), o, parts),
+      b = selectFrontHardware(s.front(), o, parts, frontReferences().reverse());
+    expect(a).toEqual(b);
+    for (const mode of ["generic", "none"] as const) {
+      s.set({ hardwareSystem: { mode } });
+      expect(s.resolve().frontHardware[0].selection.selected).toBeNull();
+      expect(s.resolve().frontHardware[0].operations).toEqual([]);
+    }
+  });
+  it("imports an unseen declarative family into geometry, joints, fasteners, UVN and drawings", () => {
+    const s = setup("fold-up"),
+      definition = syntheticFrontSystem();
+    expect(s.set({ hardwareSystem: { mode: "manual", definition } }).ok).toBe(
+      true,
+    );
+    const r = s.resolve(),
+      h = r.frontHardware[0];
+    expect(h.operations).toHaveLength(2);
+    const op = h.operations[0],
+      part = r.parts.find((p) => p.id === op.partId)!;
+    expect(valueOf(op.entry)).toEqual(
+      faceSpace(part, op.face, valueOf(op.uv)!).entry,
+    );
+    expect(
+      r.drawings
+        .find((d) => d.partId === part.id)
+        ?.operations.some((o) => o.id === op.id),
+    ).toBe(true);
+    expect(
+      r.technology.scene.visual.some(
+        (v) => v.id.includes("/fastener/") && v.id.endsWith("/head"),
+      ),
+    ).toBe(true);
+    const graph = r.technology.scene.motions;
+    expect(
+      graph.filter((m) => m.id.includes("/hardware-system/joint/")),
+    ).toHaveLength(2);
+    for (let n = 0; n <= 20; n++) {
+      const pose = poseAssembly(
+        r.technology.scene,
+        Object.fromEntries(graph.map((m) => [m.id, n / 20])),
+      );
+      expect(
+        pose.visual.every((v) => v.frame.origin.every(Number.isFinite)),
+      ).toBe(true);
+    }
+  });
+  it("preserves embedded definitions in clean import, resize, duplicate, delete, undo and redo", () => {
+    const s = setup("fold-up"),
+      definition = syntheticFrontSystem();
+    s.set({ hardwareSystem: { mode: "manual", definition } });
+    const copy = createApi(JSON.parse(s.api.serializeProject()));
+    expect(copy.serializeProject()).toBe(s.api.serializeProject());
+    const ids = s.resolve().frontHardware[0].operations.map((o) => o.id);
+    s.api.execute({
+      op: "update_params",
+      payload: { id: "corpus-1", params: { width: 650 } },
+    });
+    expect(s.resolve().frontHardware[0].operations.map((o) => o.id)).toEqual(
+      ids,
+    );
+    expect(
+      s.api.execute({
+        op: "duplicate_object",
+        payload: { id: "corpus-1", newId: "duplicate" },
+      }).ok,
+    ).toBe(true);
+    s.api.execute(removeSectionDoors(s.project(), "corpus-1", s.id));
+    expect(s.resolve().frontHardware).toEqual([]);
+    s.api.execute({ op: "undo", payload: {} });
+    expect(s.resolve().frontHardware[0].selection.selected?.definition).toEqual(
+      definition,
+    );
+    s.api.execute({ op: "redo", payload: {} });
+    expect(s.resolve().frontHardware).toEqual([]);
+  });
+  it("rejects cyclic graph, bad references, units and prototype keys atomically", () => {
+    for (const mutate of [
+      (d: ReturnType<typeof syntheticFrontSystem>) => {
+        d.mechanics.joints[0].parent = "lower";
+      },
+      (d: ReturnType<typeof syntheticFrontSystem>) => {
+        d.operations[0].diameter = "absent";
+      },
+      (d: ReturnType<typeof syntheticFrontSystem>) => {
+        d.parameters.d.unit = "kg";
+      },
+      (d: ReturnType<typeof syntheticFrontSystem>) => {
+        d.operations[0].anchor.uvn[2] = 2;
+      },
+    ]) {
+      const d = syntheticFrontSystem();
+      mutate(d);
+      expect(() => compileFrontSystem(d)).toThrow();
+      const s = setup();
+      const before = s.api.serializeProject();
+      expect(
+        s.set({ hardwareSystem: { mode: "manual", definition: d } }).ok,
+      ).toBe(false);
+      expect(s.api.serializeProject()).toBe(before);
+    }
+    expect(() => parseFrontSystem('{"__proto__":{}}')).toThrow();
+    const wall = syntheticFrontSystem();
+    wall.geometry[0].wall = 10;
+    expect(() => compileFrontSystem(wall)).toThrow();
+    const head = syntheticFrontSystem();
+    head.parameters.head = {
+      status: "workshop",
+      value: 1,
+      unit: "mm",
+      source: "synthetic",
+    };
+    expect(() => compileFrontSystem(head)).toThrow();
+  });
+  it("uses atomic version conflicts in local library and needs no library to reopen a document", () => {
+    const map = new Map<string, string>(),
+      storage = {
+        getItem: (k: string) => map.get(k) ?? null,
+        setItem: (k: string, v: string) => {
+          map.set(k, v);
+        },
+        removeItem: (k: string) => {
+          map.delete(k);
+        },
+        clear: () => map.clear(),
+        key: (n: number) => [...map.keys()][n] ?? null,
+        get length() {
+          return map.size;
+        },
+      } satisfies Storage,
+      d = syntheticFrontSystem();
+    acceptFrontSystem(d, storage);
+    const original = JSON.stringify([...map]);
+    const changed = structuredClone(d);
+    changed.notes.push("changed");
+    expect(() => acceptFrontSystem(changed, storage)).toThrow();
+    expect(JSON.stringify([...map])).toBe(original);
+    expect(localFrontSystems(storage)).toEqual([d]);
+  });
+  it("keeps unknown pilot dimensions unknown and detects a specified fastener breakthrough", () => {
+    const s = setup("fold-up"),
+      d = syntheticFrontSystem();
+    d.parameters.boreDepth = {
+      status: "unknown",
+      reason: "Not documented",
+      unit: "mm",
+    };
+    d.parameters.length = {
+      status: "workshop",
+      value: 40,
+      unit: "mm",
+      source: "synthetic",
+    };
+    s.set({ hardwareSystem: { mode: "manual", definition: d } });
+    const r = s.resolve();
+    expect(r.frontHardware[0].operations[0].depth.state).toBe("unknown");
+    expect(
+      r.technology.diagnostics.some((d) => d.code === "FASTENER_BREAKTHROUGH"),
+    ).toBe(true);
+    expect(r.productionReady).toBe(false);
+  });
+  it("applies explicit shelf setback without changing unrelated plates, IDs or legacy layouts", () => {
+    const s = setup("fold-up"),
+      add = addInteriorModule(s.project(), "corpus-1", "root", "shelf");
+    s.api.execute(add.command);
+    const before = generateParts(s.project());
+    expect(
+      s.api.execute(
+        updateInteriorModule(s.project(), "corpus-1", add.moduleId, {
+          frontSetback: 55,
+        }),
+      ).ok,
+    ).toBe(true);
+    const after = generateParts(s.project()),
+      id = `corpus-1/interior/${add.moduleId}`;
+    expect(after.map((p) => p.id)).toEqual(before.map((p) => p.id));
+    expect(after.find((p) => p.id === id)!.size[2]).toBeLessThan(
+      before.find((p) => p.id === id)!.size[2],
+    );
+    expect(after.find((p) => p.id === "corpus-1/side-left/0")).toEqual(
+      before.find((p) => p.id === "corpus-1/side-left/0"),
+    );
+  });
+  it("reports a bounded whole graph motion envelope without certifying clearance", () => {
+    const s = setup("fold-up"),
+      r = s.resolve(),
+      m = r.technology.scene.motions[0];
+    const inspection = inspectMotionRange(r.technology.scene, m.id, [], 8);
+    expect(inspection.clearanceCertified).toBe(false);
+    expect(inspection.samples.length).toBeGreaterThanOrEqual(9);
+    expect(inspection.samples.length).toBeLessThanOrEqual(33);
+    expect(inspection.swept.length).toBeGreaterThan(0);
+  });
+  it("mounts twin hinges on both physical faces of one stable partition without interpolating NF", () => {
+    const s = setup();
+    s.api.execute(removeSectionDoors(s.project(), "corpus-1", s.id));
+    const partition = addInteriorModule(
+      s.project(),
+      "corpus-1",
+      "root",
+      "partition",
+    );
+    s.api.execute(partition.command);
+    for (const [target, hand] of [
+      [`${partition.moduleId}.left`, "right"],
+      [`${partition.moduleId}.right`, "left"],
+    ] as const) {
+      const a = addFrontAssembly(s.project(), "corpus-1", target, hand);
+      s.api.execute(a.command);
+      s.api.execute(
+        updateSectionDoors(s.project(), "corpus-1", a.frontId, { gap: 4 }),
+      );
+    }
+    const r = s.resolve(),
+      part = r.parts.find((p) => p.role === "partition")!;
+    expect(
+      r.frontHardware.map((h) => h.selection.selected?.definition.product.sku),
+    ).toEqual(["ZM-FCHC080BEO", "ZM-FCHC080BEO"]);
+    const ops = r.frontHardware
+      .flatMap((h) => h.operations)
+      .filter((o) => o.partId === part.id);
+    expect(new Set(ops.map((o) => o.face))).toEqual(new Set(["A", "B"]));
+    expect(new Set(ops.map((o) => valueOf(o.entry)![0]))).toEqual(
+      new Set([part.position[0], part.position[0] + part.thickness]),
+    );
+  });
+  it("does not assign a standard sprung reference to push-to-open", () => {
+    const s = setup();
+    s.set({ opening: "push" });
+    const r = s.resolve().frontHardware[0];
+    expect(r.selection.selected).toBeNull();
+    expect(
+      r.selection.candidates.every((c) =>
+        c.reasons.includes("OPENING_MODE_UNCONFIRMED"),
+      ),
+    ).toBe(true);
+  });
+  it("uses the separate double-handle HK formula and never substitutes it for HF mass", () => {
+    const s = setup("lift-up");
+    s.set({ massKg: 3, handleMassKg: 0.2 });
+    const c = s
+      .resolve()
+      .frontHardware[0].selection.candidates.find((c) =>
+        c.key.includes("22K2510"),
+      )!;
+    expect(c.powerFactor).toBe(700 * 3.2);
+    expect(c.missing).toContain("INCOMPLETE_SET");
+    s.set({ handleMassKg: undefined });
+    expect(
+      s
+        .resolve()
+        .frontHardware[0].selection.candidates.find((c) =>
+          c.key.includes("22K2510"),
+        )!.missing,
+    ).toContain("RANGE_UNKNOWN:powerFactor");
+  });
+  it("supports a declared prismatic hardware member without pretending it is a hinge", () => {
+    const d = syntheticFrontSystem();
+    d.parameters.stroke = {
+      status: "workshop",
+      value: 12,
+      unit: "mm",
+      source: "synthetic",
+    };
+    d.mechanics.joints.push({
+      id: "plunger",
+      kind: "prismatic",
+      axis: "z",
+      pivot: { role: "support.left", face: "B", uvn: [20, 40, 0] },
+      angle: "stroke",
+      direction: -1,
+    });
+    expect(compileFrontSystem(d).definition.mechanics.joints[2].kind).toBe(
+      "prismatic",
+    );
+    expect(
+      motionFrame(
+        {
+          id: "slide",
+          kind: "slide",
+          max: 12,
+          pivot: [0, 0, 0],
+          direction: -1,
+          partIds: [],
+          approximate: true,
+        },
+        0.5,
+      ).origin,
+    ).toEqual([0, 0, -6]);
+    d.mechanics.joints[2].axis = "x";
+    expect(() => compileFrontSystem(d)).toThrow();
+  });
+  it("picks the real anchor plate for runtime solids and fasteners in the shared Three layer", () => {
+    const s = setup("fold-up");
+    s.set({
+      hardwareSystem: { mode: "manual", definition: syntheticFrontSystem() },
+    });
+    const r = s.resolve(),
+      model = createModel(s.project()),
+      layer = createEquipmentLayer(model, [r]);
+    expect(
+      model.meshes.find((m) => m.name.endsWith("/solid/member"))!.userData
+        .partId,
+    ).toBe(s.front().panels[1].id);
+    expect(
+      model.meshes.find((m) => m.name.endsWith("/fastener/pilot-1"))!.userData
+        .partId,
+    ).toBe("corpus-1/side-left/0");
+    layer.dispose();
+    model.dispose();
+  });
+});

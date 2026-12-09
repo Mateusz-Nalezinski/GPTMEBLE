@@ -1,0 +1,59 @@
+name: Alpha checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run schema
+      - run: git ls-files --error-unmatch public/schema/project.v3.json public/schema/command.v3.json examples/cabinet-interior.v3.json examples/cabinet-mounted-interior.v3.json docs/STUDIO_INTERIOR.md docs/INTERIOR_MOUNTING.md docs/STUDIO_DOORS.md examples/cabinet-section-doors.v3.json docs/STUDIO_CUSTOM_FRONTS.md examples/cabinet-custom-fronts.v3.json
+      - run: git ls-files --error-unmatch docs/CHATGPT_PROMPT.txt docs/AI_CONTRACT.md benchmarks/cases.v1.json benchmarks/contract.v1.json benchmarks/response.schema.json benchmarks/responses/reference.v1.json benchmarks/reports/reference.v1.json benchmarks/reports/reference.v1.md benchmarks/CASES.md
+      - run: git ls-files --error-unmatch benchmarks/testing/cases.v1.json benchmarks/testing/manifest.json benchmarks/testing/history.schema.json public/testing-assets/sketch.png public/testing-assets/raster-sources.json docs/TEST_CASES.md
+      - run: git ls-files --error-unmatch public/hardware/gtv.v1.json public/hardware/AI_GUIDE.md public/hardware/library.v1.schema.json public/hardware/model.v1.schema.json public/hardware/plan.v1.schema.json docs/hardware/MISSING_DATA.md docs/hardware/catalogue-audit.json examples/hardware/front.plan.v1.json
+      - run: git ls-files --error-unmatch public/hardware/gtv.v2.json public/hardware/index.v2.json public/hardware/catalogue.v2.schema.json public/hardware/operation.v2.schema.json public/hardware/plan.v2.schema.json public/hardware/drawing.v1.schema.json docs/hardware/CATALOGUE_COMPLETENESS.md examples/hardware/drawings/edge-drill.svg public/hardware/ai/knob.md
+      - run: git ls-files --error-unmatch public/schema/project.v2.json public/schema/command.v2.json docs/AI_CONTRACT_V2.md examples/cabinet-equipment.v2.json
+      - run: git ls-files --error-unmatch docs/CHATGPT_QUICK_START.md docs/hardware/CORE_COMPLETENESS.md public/hardware/gtv.2.1.0.json examples/cabinet-adjustable.v2.json examples/cabinet-fixed.v2.json
+      - run: git diff --exit-code docs/CHATGPT_QUICK_START.md docs/hardware/CORE_COMPLETENESS.md public/hardware/gtv.2.1.0.json examples/cabinet-adjustable.v2.json examples/cabinet-fixed.v2.json
+      - run: git diff --exit-code public/hardware examples/hardware examples/cabinet-equipment.v2.json docs/hardware/MISSING_DATA.md docs/hardware/CATALOGUE_COMPLETENESS.md public/schema public/testing-assets docs/CHATGPT_PROMPT.txt docs/AI_CONTRACT.md docs/AI_CONTRACT_V2.md docs/TEST_CASES.md benchmarks
+      - run: git ls-files --error-unmatch docs/PRODUCT_UI_1_0.md docs/PRODUCT_UI_IMPLEMENTATION.md src/ui/studio/context-registry.ts src/ui/i18n/locales.ts tests/product-ui.test.ts tests/browser/product-ui.spec.ts
+      - run: git ls-files --error-unmatch public/hardware/authoring/definition.v1.schema.json docs/hardware/authoring/HARDWARE_AI_CONTRACT.md docs/hardware/authoring/IMPLEMENTATION_REPORT.md examples/hardware/authoring/gtv-fchc090.json
+      - run: git diff --exit-code public/hardware/authoring examples/hardware/authoring docs/hardware/authoring/HARDWARE_AI_CONTRACT.md docs/hardware/authoring/PACKAGE_METRICS.json
+      - run: git ls-files --error-unmatch public/schema/hardware-front-system.v2.json public/fronts/AI_CONTRACT.md public/fronts/HARDWARE_AI_CONTRACT.md docs/FRONT_COMPLETE_IMPLEMENTATION.md
+      - run: git diff --exit-code public/fronts docs/FRONT_AI_CONTRACT.md docs/hardware/authoring/FRONT_SYSTEM_AI_CONTRACT.md examples/front-*.v3.json
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run benchmark -- --out test-results/benchmark-report
+      - run: npm run test:geometry
+      - run: npm run test:ai:smoke
+      - run: npm run test:ai -- --out test-results/ai-testing
+      - run: npm run test:ai:extended
+      - run: npm run test:report -- --responses test-results/ai-extended.history.json --out test-results/ai-extended-report
+      - run: npm run build
+      - run: npm run measure
+      - run: npm run measure:hardware
+      - run: npx tsx scripts/authoring-measure.ts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: playwright-results
+          path: |
+            playwright-report/
+            test-results/
+            docs/screenshots/product-ui/
+            docs/screenshots/hardware-authoring/
+            docs/screenshots/front-complete/
+          if-no-files-found: ignore

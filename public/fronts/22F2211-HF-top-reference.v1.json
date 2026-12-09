@@ -1,0 +1,144 @@
+{
+  "authoringVersion": 2,
+  "product": {
+    "manufacturer": "Blum",
+    "sku": "22F2211-HF-top-reference",
+    "version": 1,
+    "label": "AVENTOS HF top 22F2211 — partial planning reference"
+  },
+  "template": {
+    "id": "front.system",
+    "version": 1
+  },
+  "units": "mm",
+  "sources": [
+    {
+      "id": "blum-hf-top-td142-p2",
+      "kind": "technical-sheet",
+      "title": "TD-142/3 EN/06.26 AVENTOS HF top, planning PDF2",
+      "url": "https://www.blum.com/file/me55579279_td_dok_bau?country=eu&language=en",
+      "pdfPage": 2,
+      "sha256": "ac034abc5ebddc3f2fcd42b352165d802e464e84446259c32aa7ee4c004f5615",
+      "checkedAt": "2026-12-08"
+    }
+  ],
+  "parameters": {
+    "minHeight": {
+      "status": "documented",
+      "value": 480,
+      "unit": "mm",
+      "source": "blum-hf-top-td142-p2"
+    },
+    "maxHeight": {
+      "status": "documented",
+      "value": 1200,
+      "unit": "mm",
+      "source": "blum-hf-top-td142-p2"
+    },
+    "maxWidth": {
+      "status": "documented",
+      "value": 1800,
+      "unit": "mm",
+      "source": "blum-hf-top-td142-p2"
+    },
+    "minLF": {
+      "status": "documented",
+      "value": 1350,
+      "unit": "kg-mm",
+      "source": "blum-hf-top-td142-p2"
+    },
+    "maxLF": {
+      "status": "documented",
+      "value": 6750,
+      "unit": "kg-mm",
+      "source": "blum-hf-top-td142-p2"
+    },
+    "two": {
+      "status": "documented",
+      "value": 2,
+      "unit": "count",
+      "source": "blum-hf-top-td142-p2"
+    },
+    "unknownCount": {
+      "status": "unknown",
+      "reason": "Threshold rule and mounting plate selection require full configuration",
+      "unit": "count"
+    }
+  },
+  "compatibility": {
+    "mechanisms": [
+      "fold-up"
+    ],
+    "openingModes": [
+      "handle",
+      "edge"
+    ],
+    "fits": [
+      "full"
+    ],
+    "ranges": [
+      {
+        "field": "height",
+        "min": "minHeight",
+        "max": "maxHeight"
+      },
+      {
+        "field": "width",
+        "max": "maxWidth"
+      },
+      {
+        "field": "powerFactor",
+        "min": "minLF",
+        "max": "maxLF"
+      }
+    ],
+    "powerFactor": "twice-upper-height-times-total-mass",
+    "symmetry": "upper-at-least-lower"
+  },
+  "components": [
+    {
+      "id": "lifts",
+      "product": {
+        "manufacturer": "Blum",
+        "sku": "22F2211",
+        "version": 1
+      },
+      "label": "Lift mechanisms (system screw variant)",
+      "quantity": "two",
+      "required": true,
+      "role": "mechanism"
+    },
+    {
+      "id": "arms",
+      "label": "22F3201 / 22F3501 / 22F3901 according to KH — selection not yet qualified",
+      "quantity": "two",
+      "required": true,
+      "role": "arm"
+    },
+    {
+      "id": "upper",
+      "label": "70T5550.TL + matching plates; count/load must be resolved",
+      "quantity": "unknownCount",
+      "required": true,
+      "role": "hinge"
+    },
+    {
+      "id": "middle",
+      "label": "78Z5500T + 175H3100; count/load must be resolved",
+      "quantity": "unknownCount",
+      "required": true,
+      "role": "middle-hinge"
+    }
+  ],
+  "mechanics": {
+    "mode": "unknown",
+    "note": "Missing full OEM axis graph, arm mounting positions, fastening stack and verified closed-loop solution. Uses explicitly conceptual board motion only.",
+    "joints": []
+  },
+  "geometry": [],
+  "operations": [],
+  "notes": [
+    "Internal depth >=264 mm is a separate unresolved check (usable internal depth, not nominal cabinet depth).",
+    "LF = KH * total front mass including handle; asymmetric TKH = 2*upper height + gaps. Upper panel must not be smaller."
+  ]
+}
