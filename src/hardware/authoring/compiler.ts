@@ -1,5 +1,5 @@
 import { resolveAuthoringFacts } from "./facts";
-import { solveFourBar } from "./rigid-hinge";
+import { validateFourBar } from "./rigid-hinge";
 import { z } from "zod";
 import { productSchema, known, unknown } from "../schema";
 import {
@@ -252,7 +252,7 @@ function compileUncached(input: unknown) {
           !model.solids.some((g) => g.member === "link-b"))
         reject("rigidModel.solids", "LINKS", "both rigid arms");
       try {
-        for (let i=0;i<=180;i++) solveFourBar(model.linkage,i/180);
+        validateFourBar(model.linkage);
       } catch {
         reject("rigidModel.linkage", "KINEMATICS", "nonsingular reachable path");
       }

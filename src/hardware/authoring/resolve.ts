@@ -39,7 +39,7 @@ import {
 } from "./compiler";
 import { reject, type HardwareBundle } from "./schema";
 import { checkCollisions } from "../collision";
-import { rotateY } from "../math";
+import { rigidSolidFrame } from "./rigid-hinge";
 export interface FasteningInstance {
   id: string;
   partId: string;
@@ -206,18 +206,14 @@ export function authorAssembly(
           for (const g of replacement.solids) {
             const at = entries.get(g.anchor);
             if (!at) reject("rigidModel.solids." + g.id,"ANCHOR","actual drilling entry");
-            const rotation = rotateY([0,0,0],hand*(g.rotationY ?? 0));
-            // Low corner in left-hand reference. Mirror across the station X
-            // plane while preserving a right-handed local frame.
-            const offset:Vec=[hand*g.offset[0],g.offset[1],g.offset[2]];
-            const origin=add(at,offset);
-            const frame={...rotation,origin:hand===1?origin:add(origin,scale(rotation.x,-g.size[0]))};
+            const frame = rigidSolidFrame(g, at, hand);
             const motion = g.member === "cup" ? owner : g.member === "plate" ? undefined : mount+"/"+g.member;
             const v=addSolid(scene,mount+"/model/"+g.id,mount,
               ["cylinder","tube","cone"].includes(g.shape)?"cylinder":"box",
               g.size,frame,motion,{kind:g.shape,wall:g.wall,points:g.points,holes:g.holes,...(hand===-1?{mirrorX:true}:{})});
             v.mountedPartId=g.member==="cup"?intent.doorId:intent.sideId;
           }
+          report("RIGID_MODEL_CONTROL_PROXY_UNQUALIFIED", mount);
           if (!replacement.linkage) report("RIGID_MODEL_MOTION_UNKNOWN",mount);
           continue;
         }

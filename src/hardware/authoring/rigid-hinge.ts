@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { localKey, type Vec } from "../schema";
-import { add, scale, rotateY, point, type Frame } from "../math";
+import { add, scale, rotateY, point, compose, type Frame } from "../math";
 
 const coord = z.number().finite().min(-2000).max(2000);
 const vector = z.tuple([coord, coord, coord]);
@@ -16,7 +16,9 @@ export const rigidHingeModelSchema = z.strictObject({
     shape: z.enum(["box", "cylinder", "tube", "cone", "L", "U", "polygon"]),
     size: z.tuple([z.number().positive().max(2000), z.number().positive().max(2000), z.number().positive().max(2000)]),
     offset: vector,
+    rotationX: z.number().min(-180).max(180).optional(),
     rotationY: z.number().min(-180).max(180).optional(),
+    rotationZ: z.number().min(-180).max(180).optional(),
     wall: z.number().positive().max(50).optional(),
     points: z.array(z.tuple([z.number().min(-0.5).max(0.5), z.number().min(-0.5).max(0.5)])).min(3).max(32).optional(),
     holes: z.array(z.strictObject({
@@ -68,4 +70,43 @@ export function fourBarFrame(f: FourBar, member: "cup"|"link-a"|"link-b", origin
   const world=(v:P):Vec=>add(origin,[hand*v[0],0,v[1]]);
   const rotation=rotateY([0,0,0],-hand*angle*180/Math.PI);
   return {...rotation,origin:add(world(from),scale(point(rotation,world(start)),-1))};
+}
+
+// Local axes of a solid are rotated X, Y, Z in that order. Offset is the
+// unrotated cabinet-space anchor displacement, not a second manufacturing datum.
+export function rigidSolidFrame(
+  g: RigidHingeModel["solids"][number],
+  anchor: Vec,
+  hand: 1 | -1,
+): Frame {
+  const x = (g.rotationX ?? 0) * Math.PI / 180;
+  const z = (g.rotationZ ?? 0) * Math.PI / 180;
+  const rx: Frame = { origin: [0,0,0], x:[1,0,0],
+    y:[0,Math.cos(x),Math.sin(x)], z:[0,-Math.sin(x),Math.cos(x)] };
+  const rz: Frame = { origin:[0,0,0], x:[Math.cos(z),Math.sin(z),0],
+    y:[-Math.sin(z),Math.cos(z),0], z:[0,0,1] };
+  const rotation=compose(rz,compose(rotateY([0,0,0],g.rotationY ?? 0),rx));
+  const mirror=(v:Vec):Vec=>[hand*v[0],v[1],v[2]];
+  const origin=add(anchor,mirror(g.offset));
+  if (hand===1) return {...rotation,origin};
+  const axis=scale(mirror(rotation.x),-1);
+  return {origin:add(origin,scale(axis,-g.size[0])),x:axis,
+    y:mirror(rotation.y),z:mirror(rotation.z)};
+}
+
+/** Check the extremal circle-center distances analytically, including those
+ * between animation samples. The assembly branch cannot switch without
+ * passing through a rejected tangent/singular position. */
+export function validateFourBar(f: FourBar) {
+  solveFourBar(f,0);
+  solveFourBar(f,1);
+  const a=sub(f.b,f.a), d=sub(f.d,f.a);
+  const start=Math.atan2(a[1],a[0]);
+  const sweep=f.sweepDeg*Math.PI/180;
+  const end=start+sweep, lo=Math.min(start,end), hi=Math.max(start,end);
+  const base=Math.atan2(d[1],d[0]);
+  for(let k=-3;k<=3;k++){
+    const angle=base+k*Math.PI;
+    if(angle>lo && angle<hi) solveFourBar(f,(angle-start)/sweep);
+  }
 }

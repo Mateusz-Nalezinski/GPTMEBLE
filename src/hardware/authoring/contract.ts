@@ -1,4 +1,5 @@
 import { definitionSchema, templateParameters } from "./compiler";
+import { rigidHingeGuide } from "./rigid-hinge-guide";
 import {
   hingeDefinition,
   syntheticDefinition,
@@ -36,6 +37,8 @@ Handle: pitch, wymiary i opcjonalne holeDiameter; nieznany gwint/zakotwienie nie
 
 ## Geometria i ograniczenia
 Szablony mają jawne proporcje wizualne, niezasilające technologii. Optional geometry to dodatki przypisane do komponentu, nie zastępują danych montażu. Prymitywy box/cylinder/tube/cone/L/U/polygon, do100 brył; max32 punkty konturu i8 kołowych otworów. Współrzędne polygon i otworów to znormalizowany kontur XY w [-0.5,0.5], wyciągnięcie w Z; cylinder/tube/cone mają ośY. size/origin w mm w lokalnej ramie istniejącego proxy komponentu; wall w mm. Żadnego CSG ani cięcia płyty z siatki. Repeat/mirror realizuj przez oddzielne ograniczone wpisy; nie ma wykonawczych instrukcji group/repeat. Klapy, dolne prowadnice i nowe topologie mechanizmów nie są obsługiwane w P0. Maksymalnie128 parametrów,256000 bajtów, głębokość24,10000 węzłów; geometria AST max16, wynik montażu max1000 brył na korpus.
+
+${rigidHingeGuide}
 
 ## Przykład referencyjny / source-backed example
 Dokumentacja SKU podaje H0/NF15/K4, front16–18, puszka35×12,45/9.5,37/32 i96deg. Długości wkrętów i osie są unknown. Pełny plik:

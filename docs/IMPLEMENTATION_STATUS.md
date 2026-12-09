@@ -4,7 +4,7 @@
 
 Dodano opcjonalny `rigidModel.version:1` dla zawiasu: zastępowanie brył,
 kotwy z rzeczywistych operacji cup/plate/pilot, odbicie strony, obroty Y i
-solver czteroczłonu z zamknięciem pętli. Brak danych osi Blum nadal blokuje
+solver czteroczłonu z zamknięciem pętli, walidacją ekstremów ciągłej drogi i obrotami XYZ. Dodano test integracyjny kotew i ruchu. Brak danych osi Blum nadal blokuje
 wierny ruch tego SKU. Testy syntetyczne nie są odbiorem producenta. Kontrakty
 generowane muszą zostać odświeżone poleceniem npm run schema; lokalny checkout
 niedostępny w ChatGPT. Nie zmieniano main ani publikacji.
