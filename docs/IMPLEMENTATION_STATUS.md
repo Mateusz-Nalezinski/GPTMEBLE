@@ -1,5 +1,27 @@
 # Stan realizacji MASTER_PLAN
 
+## 2026-12-09 — FRONT HARDWARE CORE, pierwszy przekrój (PARTIAL)
+
+Baza: main `9a93f350d70453b1f011800fccd9572a9a25cd93`, PR #24 scalony,
+[CI main PASS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48345238994).
+R4 DONE operacyjnie: main jedyna zdalna gałąź przed zadaniem, 0 otwartych PR,
+26 tagów backup, ochrona main potwierdzona; stan lokalnych worktree i bundle
+według raportu właściciela/Codexa. Pages 3a57dcc, HTTP200 według raportu.
+Poniższy wcześniejszy snapshot R4 jest historyczny.
+
+Nowe zlecenie właściciela: tylko geometria z kart katalogowych, poprawny ruch
+i mocowanie wkrętów. Bez drugiego silnika, pełnego CAD, szuflad i masowego katalogu.
+Ten przekrój poprawia powielanie dodatków geometrii na stanowiskach zawiasu,
+lustrzany kontur prawego zawiasu, przypisanie wkrętów do rzeczywistej płyty,
+walidację wymiarów mocowania i wykorzystanie znanego kąta zawiasu w Studio.
+Nadal ruch koncepcyjny, nie rozwiązanie czteroprętu producenta. Kontrakt JSON
+bez zmiany, dotychczasowe rysunki/otwory pozostają źródłem mocowań.
+Nie wykonano lokalnego npm/Playwright z powodu braku checkout i sieci do GitHub
+w kontenerze. Dodano regresje; wynik CI dla nowego head wymaga sprawdzenia.
+Kolejna bramka: jawna wersjonowana definicja pełnego zastępczego kształtu na
+lokalnych kotwach, z udokumentowanym grafem sztywnych członów i przegubów.
+Nie ogłaszać FRONT COMPLETE. Szczegóły: [zakres](hardware/authoring/GEOMETRY_MOTION_MOUNTING.md).
+
 ## Bieżące zadanie — 2026-12-09: po integracji R4
 
 [PR #23](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/23) scalono za zgodą właściciela metodą merge commit. Aktualna baza produktu: `main`, commit integracji `7a2bced2a233386ce34df4411801093bbf62f4d3`. [CI main](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48313975126) SUCCESS (lint, typecheck, unit, build, E2E i pozostałe kroki). R0–R3 PASS; R4 PARTIAL: merge i rozliczenie PR PASS, sprzątanie refs i końcowy odbiór pozostają otwarte. Pozostałe 19 otwartych wcześniejszych PR zamknięto po porównaniu ich head z main (behind=0, merge-base=head); po operacji nie było otwartych PR. Zamknięcie PR nie oznacza odbioru funkcji PARTIAL. Audyt 23 starych zdalnych gałęzi: każdy head jest przodkiem main; nie wykryto unikalnych commitów poza main. Gałęzie nie zostały usunięte; połączenie ChatGPT nie obsługuje tej operacji. R5 (przyszły rozwój) nie rozpoczęto. Według raportu lokalnego Codexa z 2026-12-09 16:50 CET zachowano 26 tagów backup, lokalny katalog jest czysty na starszej gałęzi integracyjnej, Pages odpowiada HTTP 200, a main nie ma ochrony. Są to wyniki raportowane, nie samodzielny odczyt lokalnego komputera/ustawień przez ChatGPT. Pages workflow od commitu `3a57dcc` jest ręczny i buduje github.sha zamiast starej gałęzi (potwierdzono odczytem main). SHA publicznego builda i ręczny odbiór Studio pozostają do potwierdzenia. ChatGPT nie zmieniał ustawień ani nie uruchamiał deploy.

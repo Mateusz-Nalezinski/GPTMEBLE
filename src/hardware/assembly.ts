@@ -47,6 +47,8 @@ export interface MountedPrimitive extends Primitive {
     points?: [number, number][];
     holes?: { center: [number, number]; radius: number }[];
     proxy?: boolean;
+    /** Mirror asymmetric local contours without a negative-determinant frame. */
+    mirrorX?: boolean;
   };
   linkageProxy?: { fixed: Vec; moving: Vec; motionId: string };
   motionId?: string;

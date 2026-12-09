@@ -346,13 +346,26 @@ export function installFrontHardware(
       [cup],
       parts,
     );
+    // Keep the shared front driver and conceptual pivot, but use the
+    // documented product limit, not the generic 90-degree preview limit.
+    const opening = cup.values.get("openingAngle");
+    if (opening?.trusted && opening.value !== undefined &&
+        opening.value > 0 && opening.value <= 180) {
+      for (const intent of intents) {
+        const target = scene.motions.find((m) =>
+          m.partIds.includes(intent.doorId),
+        );
+        if (target?.kind === "hinge") target.max = opening.value;
+      }
+    }
     for (const item of [
       ...authored.scene.visual,
       ...authored.scene.colliders,
     ]) {
-      const intent = intents.find((i) =>
-        item.ownerId.startsWith(`${object.id}/hardware/${i.id}`),
-      );
+      const intent = intents.find((i) => {
+        const root = `${object.id}/hardware/${i.id}`;
+        return item.ownerId === root || item.ownerId.startsWith(root + "/");
+      });
       if (intent) {
         const target = scene.motions.find((m) =>
           m.partIds.includes(intent.doorId),
@@ -396,11 +409,11 @@ export function installFrontHardware(
     });
   }
   // Incomplete declared graphs never partially replace a working conceptual graph.
-  if (
+  const graphInstalled =
     graph.length === d.mechanics.joints.length &&
     front.panels.every((p) => graph.some((m) => m.partIds.includes(p.id))) &&
-    d.mechanics.mode !== "unknown"
-  ) {
+    d.mechanics.mode !== "unknown";
+  if (graphInstalled) {
     const previous = scene.motions.filter((m) =>
       m.partIds.some((id) => front.panels.some((p) => p.id === id)),
     );
@@ -410,6 +423,16 @@ export function installFrontHardware(
           old &&
           graph.find((m) => m.partIds.some((id) => old.partIds.includes(id)));
       if (next) item.motionId = next.id;
+      if ("linkageProxy" in item && item.linkageProxy) {
+        const link = item.linkageProxy;
+        const previousMotion = previous.find((m) => m.id === link.motionId);
+        const replacement =
+          previousMotion &&
+          graph.find((m) =>
+            m.partIds.some((id) => previousMotion.partIds.includes(id)),
+          );
+        if (replacement) link.motionId = replacement.id;
+      }
     }
     scene.motions = scene.motions.filter((m) => !previous.includes(m));
     scene.motions.push(...graph);
@@ -424,6 +447,15 @@ export function installFrontHardware(
   for (const g of d.geometry) {
     const a = anchor(g.anchor);
     if (!a) continue;
+    if (g.motion && !graphInstalled) {
+      scene.diagnostics.push({
+        id: owner + "/solid/" + g.id,
+        code: "MOTION_ANCHOR_UNRESOLVED",
+        message: "The declared joint graph is incomplete; moving solid omitted",
+        severity: "unknown",
+      });
+      continue;
+    }
     const size = g.size.map((e) => compiled.facts.evaluate(e).value!) as Vec,
       frame = { ...identityFrame, origin: a.point },
       motionId = g.motion

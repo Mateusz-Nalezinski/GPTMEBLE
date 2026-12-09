@@ -52,11 +52,21 @@ export function hardwareGeometry(v: MountedPrimitive) {
             [-0.5 + wall, 0.5],
             [-0.5, 0.5],
           ]);
-  points.forEach(([x, y], i) => (i ? shape.lineTo(x, y) : shape.moveTo(x, y)));
+  const contour = g?.mirrorX
+    ? points.map(([x, y]) => [-x, y]).reverse()
+    : points;
+  contour.forEach(([x, y], i) => (i ? shape.lineTo(x, y) : shape.moveTo(x, y)));
   shape.closePath();
   for (const h of g?.holes ?? []) {
     const path = new THREE.Path();
-    path.absarc(h.center[0], h.center[1], h.radius, 0, Math.PI * 2, true);
+    path.absarc(
+      g?.mirrorX ? -h.center[0] : h.center[0],
+      h.center[1],
+      h.radius,
+      0,
+      Math.PI * 2,
+      true,
+    );
     shape.holes.push(path);
   }
   const geo = new THREE.ExtrudeGeometry(shape, {

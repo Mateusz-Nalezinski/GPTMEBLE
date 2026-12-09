@@ -78,6 +78,16 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     );
     expect(r.productionReady).toBe(false);
   });
+  it("uses the documented hinge limit without claiming exact OEM motion", () => {
+    const s = setup();
+    const r = s.resolve();
+    const motion = r.technology.scene.motions.find((m) =>
+      m.partIds.includes(s.front().panels[0].id),
+    )!;
+    expect(motion.max).toBe(96);
+    expect(motion.conceptual).toBe(true);
+    expect(r.productionReady).toBe(false);
+  });
   it("does not interpolate absent inset NF-3; NF-2 uses the documented A datum", () => {
     const s = setup();
     expect(s.set({ fit: "inset" }).ok).toBe(true);

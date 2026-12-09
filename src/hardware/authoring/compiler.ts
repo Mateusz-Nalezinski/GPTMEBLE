@@ -54,6 +54,36 @@ function compileUncached(input: unknown) {
         if (resolve(ref).unit !== "mm")
           reject("fastenings." + key, "UNIT", "mm");
       }
+  for (const f of definition.fastenings) {
+    const positive = [
+      f.diameter,
+      f.length,
+      f.headDiameter,
+      f.headHeight,
+      f.pilotDiameter,
+      f.pilotDepth,
+    ];
+    const nonnegative = [f.hardwareThickness, f.seatingDepth, f.minimumAnchorage];
+    const resolved = (key?: string) => (key ? n(key) : undefined);
+    const dia = resolved(f.diameter),
+      head = resolved(f.headDiameter),
+      len = resolved(f.length),
+      hh = resolved(f.headHeight);
+    if (
+      positive.some((key) => (resolved(key) ?? 1) <= 0) ||
+      nonnegative.some((key) => (resolved(key) ?? 0) < 0) ||
+      (dia !== undefined && head !== undefined && head < dia) ||
+      (f.lengthConvention === "including-head" &&
+        len !== undefined &&
+        hh !== undefined &&
+        len <= hh)
+    )
+      reject(
+        "fastenings." + f.mount,
+        "SIZE",
+        "positive screw and pilot dimensions, nonnegative seating and stack",
+      );
+  }
   for (const g of definition.geometry) {
     for (const x of [
       ...g.size,
