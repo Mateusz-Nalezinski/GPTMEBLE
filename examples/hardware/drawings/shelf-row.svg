@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1613" role="img" aria-labelledby="title description"><title id="title">Bok lewy — technologia</title><desc id="description">Lokalne współrzędne UVN w mm. Widok B jest lustrzanym widokiem fizycznej tylnej powierzchni. Dane produkcyjne nie są zatwierdzone.</desc><style>text{font-family:Arial,sans-serif;font-size:12px;fill:#173c35} .heading{font-size:20px;font-weight:bold}.small{font-size:10px}.dimension{stroke:#71857c;stroke-width:.7}.hole{stroke:#164e85;fill:none;stroke-width:1}.unknown{stroke:#b36d00;fill:none;stroke-dasharray:3 2}.board{stroke:#173c35;fill:#f4f3e8;stroke-width:1}.warn{fill:#934400}.grain{stroke:#557750;stroke-width:1}</style><rect width="100%" height="100%" fill="white"/>
+<text x="28" y="30" class="heading">Bok lewy — hardware-cabinet/root/side-left/main</text>
+<text x="28" y="53" class="">W×L×T: 539×720×18 mm | materiał: white | słoje: height</text>
+<text x="28" y="75" class="warn">PODGLĄD • NIE ZATWIERDZONO DO WYKONANIA • brakujące dane: ?</text>
+<text x="60" y="89" class="">Powierzchnia A</text>
+<rect class="board" x="60" y="104" width="254.528" height="340"/>
+<text x="60" y="460" class="small">0 → 539 mm</text>
+<line class="grain" x1="296.528" y1="122" x2="296.528" y2="147"/>
+<text x="256.528" y="117" class="small">słoje</text>
+<text x="600" y="89" class="">Powierzchnia B — widok odwrócony</text>
+<rect class="board" x="600" y="104" width="254.528" height="340"/>
+<text x="600" y="460" class="small">0 → 539 mm (0 po prawej)</text>
+<text x="600" y="474" class="small">Rozstawy: U=463; U=463; U=463; U=463; U=463; U=463; U=463; U=463</text>
+<line class="unknown" x1="833.056" y1="396.778" x2="841.056" y2="396.778"/>
+<line class="unknown" x1="837.056" y1="392.778" x2="837.056" y2="400.778"/>
+<text x="843.056" y="391.778" class="small">1: blind Ø? /?</text>
+<line class="dimension" x1="837.056" y1="396.778" x2="837.056" y2="444"/>
+<line class="dimension" x1="837.056" y1="396.778" x2="854.528" y2="396.778"/>
+<text x="845.792" y="441" class="small">37</text>
+<text x="857.528" y="420.389" class="small">100</text>
+<line class="unknown" x1="833.056" y1="381.667" x2="841.056" y2="381.667"/>
+<line class="unknown" x1="837.056" y1="377.667" x2="837.056" y2="385.667"/>
+<text x="843.056" y="376.667" class="small">2: blind Ø? /?</text>
+<line class="dimension" x1="837.056" y1="381.667" x2="837.056" y2="444"/>
+<line class="dimension" x1="837.056" y1="381.667" x2="854.528" y2="381.667"/>
+<text x="845.792" y="441" class="small">37</text>
+<text x="857.528" y="412.833" class="small">132</text>
+<line class="unknown" x1="833.056" y1="366.556" x2="841.056" y2="366.556"/>
+<line class="unknown" x1="837.056" y1="362.556" x2="837.056" y2="370.556"/>
+<text x="843.056" y="361.556" class="small">3: blind Ø? /?</text>
+<line class="dimension" x1="837.056" y1="366.556" x2="837.056" y2="444"/>
+<line class="dimension" x1="837.056" y1="366.556" x2="854.528" y2="366.556"/>
+<text x="845.792" y="441" class="small">37</text>
+<text x="857.528" y="405.278" class="small">164</text>
+<line class="unknown" x1="833.056" y1="351.444" x2="841.056" y2="351.444"/>
+<line class="unknown" x1="837.056" y1="347.444" x2="837.056" y2="355.444"/>
+<text x="843.056" y="346.444" class="small">4: blind Ø? /?</text>
+<line class="dimension" x1="837.056" y1="351.444" x2="837.056" y2="444"/>
+<line class="dimension" x1="837.056" y1="351.444" x2="854.528" y2="351.444"/>
+<text x="845.792" y="441" class="small">37</text>
+<text x="857.528" y="397.722" class="small">196</text>
+<line class="unknown" x1="833.056" y1="336.333" x2="841.056" y2="336.333"/>
+<line class="unknown" x1="837.056" y1="332.333" x2="837.056" y2="340.333"/>
+<text x="843.056" y="331.333" class="small">5: blind Ø? /?</text>
+<line class="dimension" x1="837.056" y1="336.333" x2="837.056" y2="444"/>
+<line class="dimension" x1="837.056" y1="336.333" x2="854.528" y2="336.333"/>
+<text x="845.792" y="441" class="small">37</text>
+<text x="857.528" y="390.167" class="small">228</text>
+<line class="unknown" x1="833.056" y1="321.222" x2="841.056" y2="321.222"/>
+<line class="unknown" x1="837.056" y1="317.222" x2="837.056" y2="325.222"/>
+<text x="843.056" y="316.222" class="small">6: blind Ø? /?</text>
+<line class="dimension" x1="837.056" y1="321.222" x2="837.056" y2="444"/>
+<line class="dimension" x1="837.056" y1="321.222" x2="854.528" y2="321.222"/>
+<text x="845.792" y="441" class="small">37</text>
+<text x="857.528" y="382.611" class="small">260</text>
+<line class="unknown" x1="833.056" y1="306.111" x2="841.056" y2="306.111"/>
+<line class="unknown" x1="837.056" y1="302.111" x2="837.056" y2="310.111"/>
+<text x="843.056" y="301.111" class="small">7: blind Ø? /?</text>
+<line class="dimension" x1="837.056" y1="306.111" x2="837.056" y2="444"/>
+<line class="dimension" x1="837.056" y1="306.111" x2="854.528" y2="306.111"/>
+<text x="845.792" y="441" class="small">37</text>
+<text x="857.528" y="375.056" class="small">292</text>
+<line class="unknown" x1="833.056" y1="291" x2="841.056" y2="291"/>
+<line class="unknown" x1="837.056" y1="287" x2="837.056" y2="295"/>
+<text x="843.056" y="286" class="small">8: blind Ø? /?</text>
+<line class="dimension" x1="837.056" y1="291" x2="837.056" y2="444"/>
+<line class="dimension" x1="837.056" y1="291" x2="854.528" y2="291"/>
+<text x="845.792" y="441" class="small">37</text>
+<text x="857.528" y="367.5" class="small">324</text>
+<line class="unknown" x1="614.417" y1="396.778" x2="622.417" y2="396.778"/>
+<line class="unknown" x1="618.417" y1="392.778" x2="618.417" y2="400.778"/>
+<text x="624.417" y="391.778" class="small">9: blind Ø? /?</text>
+<line class="dimension" x1="618.417" y1="396.778" x2="618.417" y2="444"/>
+<line class="dimension" x1="618.417" y1="396.778" x2="854.528" y2="396.778"/>
+<text x="736.472" y="441" class="small">500</text>
+<text x="857.528" y="420.389" class="small">100</text>
+<line class="unknown" x1="614.417" y1="381.667" x2="622.417" y2="381.667"/>
+<line class="unknown" x1="618.417" y1="377.667" x2="618.417" y2="385.667"/>
+<text x="624.417" y="376.667" class="small">10: blind Ø? /?</text>
+<line class="dimension" x1="618.417" y1="381.667" x2="618.417" y2="444"/>
+<line class="dimension" x1="618.417" y1="381.667" x2="854.528" y2="381.667"/>
+<text x="736.472" y="441" class="small">500</text>
+<text x="857.528" y="412.833" class="small">132</text>
+<line class="unknown" x1="614.417" y1="366.556" x2="622.417" y2="366.556"/>
+<line class="unknown" x1="618.417" y1="362.556" x2="618.417" y2="370.556"/>
+<text x="624.417" y="361.556" class="small">11: blind Ø? /?</text>
+<line class="dimension" x1="618.417" y1="366.556" x2="618.417" y2="444"/>
+<line class="dimension" x1="618.417" y1="366.556" x2="854.528" y2="366.556"/>
+<text x="736.472" y="441" class="small">500</text>
+<text x="857.528" y="405.278" class="small">164</text>
+<line class="unknown" x1="614.417" y1="351.444" x2="622.417" y2="351.444"/>
+<line class="unknown" x1="618.417" y1="347.444" x2="618.417" y2="355.444"/>
+<text x="624.417" y="346.444" class="small">12: blind Ø? /?</text>
+<line class="dimension" x1="618.417" y1="351.444" x2="618.417" y2="444"/>
+<line class="dimension" x1="618.417" y1="351.444" x2="854.528" y2="351.444"/>
+<text x="736.472" y="441" class="small">500</text>
+<text x="857.528" y="397.722" class="small">196</text>
+<line class="unknown" x1="614.417" y1="336.333" x2="622.417" y2="336.333"/>
+<line class="unknown" x1="618.417" y1="332.333" x2="618.417" y2="340.333"/>
+<text x="624.417" y="331.333" class="small">13: blind Ø? /?</text>
+<line class="dimension" x1="618.417" y1="336.333" x2="618.417" y2="444"/>
+<line class="dimension" x1="618.417" y1="336.333" x2="854.528" y2="336.333"/>
+<text x="736.472" y="441" class="small">500</text>
+<text x="857.528" y="390.167" class="small">228</text>
+<line class="unknown" x1="614.417" y1="321.222" x2="622.417" y2="321.222"/>
+<line class="unknown" x1="618.417" y1="317.222" x2="618.417" y2="325.222"/>
+<text x="624.417" y="316.222" class="small">14: blind Ø? /?</text>
+<line class="dimension" x1="618.417" y1="321.222" x2="618.417" y2="444"/>
+<line class="dimension" x1="618.417" y1="321.222" x2="854.528" y2="321.222"/>
+<text x="736.472" y="441" class="small">500</text>
+<text x="857.528" y="382.611" class="small">260</text>
+<line class="unknown" x1="614.417" y1="306.111" x2="622.417" y2="306.111"/>
+<line class="unknown" x1="618.417" y1="302.111" x2="618.417" y2="310.111"/>
+<text x="624.417" y="301.111" class="small">15: blind Ø? /?</text>
+<line class="dimension" x1="618.417" y1="306.111" x2="618.417" y2="444"/>
+<line class="dimension" x1="618.417" y1="306.111" x2="854.528" y2="306.111"/>
+<text x="736.472" y="441" class="small">500</text>
+<text x="857.528" y="375.056" class="small">292</text>
+<line class="unknown" x1="614.417" y1="291" x2="622.417" y2="291"/>
+<line class="unknown" x1="618.417" y1="287" x2="618.417" y2="295"/>
+<text x="624.417" y="286" class="small">16: blind Ø? /?</text>
+<line class="dimension" x1="618.417" y1="291" x2="618.417" y2="444"/>
+<line class="dimension" x1="618.417" y1="291" x2="854.528" y2="291"/>
+<text x="736.472" y="441" class="small">500</text>
+<text x="857.528" y="367.5" class="small">324</text>
+<line class="grain" x1="836.528" y1="122" x2="836.528" y2="147"/>
+<text x="796.528" y="117" class="small">słoje</text>
+<text x="36" y="531" class="">Powierzchnia U0 — widok odwrócony</text>
+<rect class="board" x="36" y="546" width="220" height="5.5"/>
+<text x="36" y="567.5" class="small">0 → 720 mm (0 po prawej)</text>
+<text x="306" y="531" class="">Powierzchnia U1</text>
+<rect class="board" x="306" y="546" width="220" height="5.5"/>
+<text x="306" y="567.5" class="small">0 → 720 mm</text>
+<text x="576" y="531" class="">Powierzchnia V0</text>
+<rect class="board" x="576" y="546" width="220" height="7.347"/>
+<text x="576" y="569.347" class="small">0 → 539 mm</text>
+<text x="846" y="531" class="">Powierzchnia V1 — widok odwrócony</text>
+<rect class="board" x="846" y="546" width="220" height="7.347"/>
+<text x="846" y="569.347" class="small">0 → 539 mm (0 po prawej)</text>
+<text x="28" y="664" class="">Operacje: 16 | okleiny: U0=—, U1=ABS 1 mm, V0=—, V1=—</text>
+<text x="28" y="684" class="">Nr | ID operacji / okucia | strona | U, V [mm] | średnica / głębokość | status</text>
+<text x="28" y="706" class="small">1 | row/c0/r0/pin | B | 37, 100 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="726" class="small">2 | row/c0/r1/pin | B | 37, 132 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="746" class="small">3 | row/c0/r2/pin | B | 37, 164 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="766" class="small">4 | row/c0/r3/pin | B | 37, 196 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="786" class="small">5 | row/c0/r4/pin | B | 37, 228 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="806" class="small">6 | row/c0/r5/pin | B | 37, 260 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="826" class="small">7 | row/c0/r6/pin | B | 37, 292 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="846" class="small">8 | row/c0/r7/pin | B | 37, 324 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="866" class="small">9 | row/c1/r0/pin | B | 500, 100 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="886" class="small">10 | row/c1/r1/pin | B | 500, 132 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="906" class="small">11 | row/c1/r2/pin | B | 500, 164 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="926" class="small">12 | row/c1/r3/pin | B | 500, 196 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="946" class="small">13 | row/c1/r4/pin | B | 500, 228 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="966" class="small">14 | row/c1/r5/pin | B | 500, 260 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="986" class="small">15 | row/c1/r6/pin | B | 500, 292 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="1006" class="small">16 | row/c1/r7/pin | B | 500, 324 | Ø? / ? | NIEKOMPLETNE / BŁĄD</text>
+<text x="28" y="1049" class="small">Okucie: row/c0/r0 | mocowania: unknown</text>
+<text x="28" y="1066" class="small">Okucie: row/c0/r1 | mocowania: unknown</text>
+<text x="28" y="1083" class="small">Okucie: row/c0/r2 | mocowania: unknown</text>
+<text x="28" y="1100" class="small">Okucie: row/c0/r3 | mocowania: unknown</text>
+<text x="28" y="1117" class="small">Okucie: row/c0/r4 | mocowania: unknown</text>
+<text x="28" y="1134" class="small">Okucie: row/c0/r5 | mocowania: unknown</text>
+<text x="28" y="1151" class="small">Okucie: row/c0/r6 | mocowania: unknown</text>
+<text x="28" y="1168" class="small">Okucie: row/c0/r7 | mocowania: unknown</text>
+<text x="28" y="1185" class="small">Okucie: row/c1/r0 | mocowania: unknown</text>
+<text x="28" y="1202" class="small">Okucie: row/c1/r1 | mocowania: unknown</text>
+<text x="28" y="1219" class="small">Okucie: row/c1/r2 | mocowania: unknown</text>
+<text x="28" y="1236" class="small">Okucie: row/c1/r3 | mocowania: unknown</text>
+<text x="28" y="1253" class="small">Okucie: row/c1/r4 | mocowania: unknown</text>
+<text x="28" y="1270" class="small">Okucie: row/c1/r5 | mocowania: unknown</text>
+<text x="28" y="1287" class="small">Okucie: row/c1/r6 | mocowania: unknown</text>
+<text x="28" y="1304" class="small">Okucie: row/c1/r7 | mocowania: unknown</text>
+<text x="28" y="1341" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1358" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1375" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1392" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1409" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1426" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1443" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1460" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1477" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1494" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1511" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1528" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1545" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1562" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1579" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+<text x="28" y="1596" class="small">MISSING_PROCESS_DATA: Niepełne albo przybliżone dane procesu. Rysunek nie jest zatwierdzony do wykonania.</text>
+</svg>

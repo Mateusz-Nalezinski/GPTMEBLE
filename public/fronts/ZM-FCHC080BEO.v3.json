@@ -1,0 +1,253 @@
+{
+  "authoringVersion": 2,
+  "product": {
+    "manufacturer": "GTV",
+    "sku": "ZM-FCHC080BEO",
+    "version": 3,
+    "label": "ZM-FCHC080BEO H0 / NF7 K5"
+  },
+  "template": {
+    "id": "front.system",
+    "version": 1
+  },
+  "units": "mm",
+  "sources": [
+    {
+      "id": "authoring-fchc090-p2",
+      "kind": "technical-sheet",
+      "title": "GTV ZM-FCHC090/080/070BEO — planning and mounting, PDF2",
+      "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/ZM-FCHC_zawias_puszkowy_instrukcja_5.pdf",
+      "pdfPage": 2,
+      "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "parameters": {
+    "nf0": {
+      "status": "documented",
+      "value": 5,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "edgeK0": {
+      "status": "documented",
+      "value": 3,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "nf1": {
+      "status": "documented",
+      "value": 6,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "edgeK1": {
+      "status": "documented",
+      "value": 4,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "nf2": {
+      "status": "documented",
+      "value": 7,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "edgeK2": {
+      "status": "documented",
+      "value": 5,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "one": {
+      "status": "documented",
+      "value": 1,
+      "unit": "count",
+      "source": "authoring-fchc090-p2"
+    }
+  },
+  "compatibility": {
+    "mechanisms": [
+      "swing"
+    ],
+    "openingModes": [
+      "handle",
+      "edge"
+    ],
+    "fits": [
+      "partial"
+    ],
+    "ranges": [],
+    "powerFactor": "none",
+    "symmetry": "any"
+  },
+  "components": [
+    {
+      "id": "set",
+      "product": {
+        "manufacturer": "GTV",
+        "sku": "ZM-FCHC080BEO",
+        "version": 3
+      },
+      "label": "Hinge with H0 mounting plate; screws not included",
+      "quantity": "one",
+      "required": true,
+      "role": "hinge"
+    }
+  ],
+  "mechanics": {
+    "mode": "conceptual",
+    "note": "OEM linkage axes and load selection are not documented. NF/K row is exact; it does not certify motion.",
+    "joints": []
+  },
+  "geometry": [],
+  "operations": [],
+  "hinge": {
+    "authoringVersion": 1,
+    "product": {
+      "manufacturer": "GTV",
+      "sku": "ZM-FCHC080BEO",
+      "version": 3,
+      "label": "ZM-FCHC080BEO H0 / NF7 K5"
+    },
+    "template": {
+      "id": "hinge.cup",
+      "version": 1
+    },
+    "units": "mm",
+    "sources": [
+      {
+        "id": "authoring-fchc090-p2",
+        "kind": "technical-sheet",
+        "title": "GTV ZM-FCHC090/080/070BEO — planning and mounting, PDF2",
+        "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/ZM-FCHC_zawias_puszkowy_instrukcja_5.pdf",
+        "pdfPage": 2,
+        "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "parameters": {
+      "cupDiameter": {
+        "status": "documented",
+        "value": 35,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupDepth": {
+        "status": "documented",
+        "value": 12,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupPitch": {
+        "status": "documented",
+        "value": 45,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupScrewOffset": {
+        "status": "documented",
+        "value": 9.5,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "plateHeight": {
+        "status": "documented",
+        "value": 0,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "plateSetback": {
+        "status": "documented",
+        "value": 37,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "platePitch": {
+        "status": "documented",
+        "value": 32,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "overlay": {
+        "status": "documented",
+        "value": 7,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "k": {
+        "status": "documented",
+        "value": 5,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "frontMin": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "frontMax": {
+        "status": "documented",
+        "value": 18,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupPilotDiameter": {
+        "status": "unknown",
+        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
+        "unit": "mm"
+      },
+      "platePilotDiameter": {
+        "status": "documented",
+        "value": 2,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "openingAngle": {
+        "status": "documented",
+        "value": 97,
+        "unit": "deg",
+        "source": "authoring-fchc090-p2"
+      }
+    },
+    "motion": {
+      "mode": "conceptual",
+      "note": "OEM linkage axes are not documented. Connector glyphs telescope; not rigid OEM links. Cup and screws follow front; plate stays on side."
+    },
+    "fastenings": [
+      {
+        "mount": "cup",
+        "pilotDiameter": "cupPilotDiameter",
+        "lengthConvention": "unknown"
+      },
+      {
+        "mount": "plate",
+        "pilotDiameter": "platePilotDiameter",
+        "lengthConvention": "unknown"
+      }
+    ],
+    "geometry": [],
+    "notes": [
+      "Definition revision2 is separate from historical catalogue@1; not a new OEM variant.",
+      "Screw length, diameter, pilots depth, load, linkage axes and tolerances unknown. No production qualification."
+    ]
+  },
+  "hingeRows": [
+    {
+      "overlay": "nf0",
+      "k": "edgeK0"
+    },
+    {
+      "overlay": "nf1",
+      "k": "edgeK1"
+    },
+    {
+      "overlay": "nf2",
+      "k": "edgeK2"
+    }
+  ],
+  "notes": [
+    "PDF2: exact table row; no interpolation. Pilot depths, fasteners, load rule and tolerances unknown."
+  ]
+}

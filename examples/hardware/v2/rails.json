@@ -1,0 +1,46 @@
+{
+  "exampleVersion": 1,
+  "cabinet": {
+    "id": "hardware-cabinet",
+    "instance": {
+      "modules": {
+        "dimensions": {
+          "width": 450,
+          "height": 720,
+          "depth": 560
+        },
+        "shelves": {
+          "count": 0
+        },
+        "fronts": {
+          "enabled": false,
+          "count": 0
+        }
+      }
+    }
+  },
+  "plan": {
+    "hardwareSchemaVersion": 2,
+    "cabinetId": "hardware-cabinet",
+    "legacyIntents": [
+      {
+        "id": "drawer",
+        "product": {
+          "manufacturer": "GTV",
+          "sku": "PK-0-H45-450",
+          "version": 1
+        },
+        "sectionId": "root",
+        "kind": "slide",
+        "leftId": "hardware-cabinet/root/side-left/main",
+        "rightId": "hardware-cabinet/root/side-right/main",
+        "height": 100,
+        "frontSetback": 10,
+        "drawerWall": 16,
+        "drawerHeight": 150
+      }
+    ],
+    "mounts": [],
+    "workshopOperations": []
+  }
+}

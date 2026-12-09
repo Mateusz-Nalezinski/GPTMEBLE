@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 3,
+  "id": "studio",
+  "name": "Wspólny front wpuszczany — klapa",
+  "units": "mm",
+  "materials": [
+    {
+      "id": "white",
+      "name": "Biała płyta",
+      "color": "#f5f5f0"
+    },
+    {
+      "id": "cream",
+      "name": "Kremowy front",
+      "color": "#e5d9c4"
+    },
+    {
+      "id": "hdf",
+      "name": "HDF",
+      "color": "#d5c6af"
+    },
+    {
+      "id": "oak",
+      "name": "Dąb przykładowy",
+      "color": "#b88a55"
+    }
+  ],
+  "objects": [
+    {
+      "id": "corpus-1",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 800,
+        "height": 1800,
+        "depth": 550,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "cream",
+        "backMaterialId": "hdf"
+      }
+    }
+  ],
+  "assumptions": [],
+  "equipment": [],
+  "layouts": [
+    {
+      "layoutVersion": 3,
+      "cabinetId": "corpus-1",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [
+        {
+          "id": "shelf-1",
+          "kind": "shelf",
+          "target": "root"
+        },
+        {
+          "id": "shelf-2",
+          "kind": "shelf",
+          "target": "shelf-1.above"
+        }
+      ],
+      "fronts": [
+        {
+          "id": "upper-front",
+          "frontVersion": 2,
+          "target": "shelf-2.below",
+          "covers": [
+            "shelf-2.above"
+          ],
+          "fit": "inset",
+          "hand": "up",
+          "size": {
+            "offsetX": 10,
+            "offsetY": 10,
+            "width": 700,
+            "height": 800
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+import { describe, expect, it } from "vitest";
+import { resolveCabinet } from "../src/engine/cabinet";
+import { generateResolvedCabinet } from "../src/engine/cabinet/generate";
+import { resolveDrawer } from "../src/engine/cabinet/modules/drawers";
+import { gtvLibrary } from "../src/hardware/gtv";
+import { resolveHardware } from "../src/hardware/assembly";
+import { createModel } from "../src/render/model";
+import { coreEquipmentProjectExamples } from "../src/ai/equipment-contract";
+import { createApi } from "../src/api";
+const slide = gtvLibrary.products.find((p) => p.family === "slide.ball")!;
+const cabinet = (width = 450) =>
+  resolveCabinet({
+    id: "cab",
+    profile: { id: "base", version: 1 },
+    instance: {
+      modules: {
+        dimensions: { width },
+        shelves: { count: 0 },
+        fronts: { enabled: false },
+      },
+    },
+  });
+describe("E2 preparation: actual box module inside one cabinet", () => {
+  it("generates five actual plates and shares slide fit with the hardware resolver", () => {
+    const c = cabinet(),
+      d = resolveDrawer(c, { key: "socks", floorY: 40 }, slide);
+    const parts = generateResolvedCabinet(c, 0, [d]);
+    expect(parts.filter((p) => p.role.startsWith("drawer-"))).toHaveLength(5);
+    expect(d.fit.outerWidth).toBeCloseTo(388.6);
+    expect(d.fit.innerWidth).toBeCloseTo(356.6);
+    const hardware = resolveHardware(c, {
+      hardwareSchemaVersion: 1,
+      cabinetId: c.id,
+      intents: [
+        {
+          id: "rail",
+          product: {
+            manufacturer: slide.manufacturer,
+            sku: slide.sku,
+            version: slide.version,
+          },
+          kind: "slide",
+          sectionId: "root",
+          leftId: "cab/root/side-left/main",
+          rightId: "cab/root/side-right/main",
+          drawerWall: 16,
+          drawerHeight: 150,
+          height: 40,
+          frontSetback: 0,
+        },
+      ],
+    });
+    expect(hardware.drawers[0].outerWidth).toBe(d.fit.outerWidth);
+    expect(hardware.drawers[0].innerWidth).toBe(d.fit.innerWidth);
+    expect(d.productionReady).toBe(false);
+    expect(d.limitations.join(" ")).toContain("pionowe");
+  });
+  it("preserves drawer IDs on resize and rejects stale resolutions", () => {
+    const a = cabinet(),
+      b = cabinet(460),
+      d = resolveDrawer(a, { key: "socks", floorY: 40 }, slide);
+    expect(() => generateResolvedCabinet(b, 0, [d])).toThrow("Przelicz");
+    const updated = resolveDrawer(b, { key: "socks", floorY: 40 }, slide);
+    const first = generateResolvedCabinet(a, 0, [d]),
+      second = generateResolvedCabinet(b, 0, [updated]);
+    expect(first.map((p) => p.id)).toEqual(second.map((p) => p.id));
+    expect(
+      second.find((p) => p.role === "drawer-bottom")!.width -
+        first.find((p) => p.role === "drawer-bottom")!.width,
+    ).toBeCloseTo(10);
+  });
+  it("rejects collisions with shelves, duplicate keys and oversize rail application", () => {
+    const c = cabinet(),
+      d = resolveDrawer(c, { key: "socks", floorY: 40 }, slide);
+    expect(() => generateResolvedCabinet(c, 0, [d, d])).toThrow("Powtórzony");
+    expect(() =>
+      resolveDrawer(cabinet(900), { key: "wide", floorY: 40 }, slide),
+    ).toThrow("Szerokość");
+    const withShelf = resolveCabinet({
+      id: "cab",
+      profile: { id: "base", version: 1 },
+      instance: {
+        modules: { dimensions: { width: 450 }, fronts: { enabled: false } },
+      },
+    });
+    const box = resolveDrawer(
+      withShelf,
+      { key: "tall", floorY: 200, height: 200 },
+      slide,
+    );
+    expect(() => generateResolvedCabinet(withShelf, 0, [box])).toThrow(
+      "koliduje",
+    );
+  });
+  it("renders the same shelf geometry as the cutlist after a core intent import", () => {
+    const project = createApi(coreEquipmentProjectExamples[0]).getSnapshot()
+      .project;
+    const model = createModel(project, 1);
+    const shelf = model.partMeshes.get("cabinet/shelf/0")!;
+    expect(shelf.scale.x).toBe(562);
+    model.dispose();
+  });
+});

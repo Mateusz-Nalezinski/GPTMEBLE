@@ -1,0 +1,99 @@
+{
+  "authoringVersion": 2,
+  "product": {
+    "manufacturer": "GTV",
+    "sku": "PD-GPD03-005-reference",
+    "version": 1,
+    "label": "GTV DESIGN PD-GPD03-005 — partial stay reference"
+  },
+  "template": {
+    "id": "front.system",
+    "version": 1
+  },
+  "units": "mm",
+  "sources": [
+    {
+      "id": "gtv-gpd-p1",
+      "kind": "technical-sheet",
+      "title": "GTV DESIGN mechanical stay / PDF1 printed80",
+      "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/Karta_techniczna_2020_82-85.pdf",
+      "pdfPage": 1,
+      "printedPage": 80,
+      "sha256": "c6ed699005ca28c26f0f56829189e0d280d426c8a45bafb0576aae3f601655cc",
+      "checkedAt": "2026-12-08"
+    }
+  ],
+  "parameters": {
+    "one": {
+      "status": "documented",
+      "value": 1,
+      "unit": "count",
+      "source": "gtv-gpd-p1"
+    },
+    "screwDiameter": {
+      "status": "documented",
+      "value": 4,
+      "unit": "mm",
+      "source": "gtv-gpd-p1"
+    },
+    "screwLength": {
+      "status": "documented",
+      "value": 16,
+      "unit": "mm",
+      "source": "gtv-gpd-p1"
+    },
+    "hingeCount": {
+      "status": "unknown",
+      "reason": "Compatible flap hinge and load/count rule required",
+      "unit": "count"
+    }
+  },
+  "compatibility": {
+    "mechanisms": [
+      "lift-up",
+      "drop-down"
+    ],
+    "openingModes": [
+      "handle",
+      "edge"
+    ],
+    "fits": [
+      "full"
+    ],
+    "ranges": [],
+    "powerFactor": "none",
+    "symmetry": "any"
+  },
+  "components": [
+    {
+      "id": "stay",
+      "product": {
+        "manufacturer": "GTV",
+        "sku": "PD-GPD03-005",
+        "version": 1
+      },
+      "label": "Stay, two mountings, 4x4x16 screws and Allen key included",
+      "quantity": "one",
+      "required": true,
+      "role": "mechanism"
+    },
+    {
+      "id": "hinge",
+      "label": "Separate compatible flap hinge required",
+      "quantity": "hingeCount",
+      "required": true,
+      "role": "hinge"
+    }
+  ],
+  "mechanics": {
+    "mode": "unknown",
+    "note": "Mechanical stay requires a separate hinge. Approximate angle depends on that hinge; internal axes and exact fastener heads unknown. No invented rigid arm or gas spring.",
+    "joints": []
+  },
+  "geometry": [],
+  "operations": [],
+  "notes": [
+    "Manufacturer technical sheet PDF2/printed81: up75/90/100deg, down90deg; H/L and minimum dimensions have separate mounting diagrams. Not converted to drilling before datum validation.",
+    "Load graph is approximate; no numeric load interpolation or extrapolation. Screws4x16 do not establish pilot depth, head dimensions or under-head convention."
+  ]
+}

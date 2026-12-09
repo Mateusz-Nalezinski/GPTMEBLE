@@ -1,0 +1,60 @@
+{
+  "exampleVersion": 1,
+  "cabinet": {
+    "id": "hardware-cabinet",
+    "instance": {
+      "modules": {
+        "dimensions": {
+          "width": 450,
+          "height": 720,
+          "depth": 560
+        },
+        "shelves": {
+          "count": 0
+        },
+        "fronts": {
+          "count": 1,
+          "gap": 1
+        }
+      }
+    }
+  },
+  "plan": {
+    "hardwareSchemaVersion": 2,
+    "cabinetId": "hardware-cabinet",
+    "legacyIntents": [],
+    "mounts": [
+      {
+        "id": "cam",
+        "product": {
+          "manufacturer": "GTV",
+          "sku": "WK-CAM-15-13-D",
+          "version": 1
+        },
+        "kind": "joint",
+        "sideId": "hardware-cabinet/root/side-left/main",
+        "crossId": "hardware-cabinet/root/bottom/main",
+        "stations": [
+          80,
+          450
+        ]
+      },
+      {
+        "id": "dowel",
+        "product": {
+          "manufacturer": "GTV",
+          "sku": "KOL-DREW-KG15-8X30",
+          "version": 1
+        },
+        "kind": "joint",
+        "sideId": "hardware-cabinet/root/side-left/main",
+        "crossId": "hardware-cabinet/root/bottom/main",
+        "stations": [
+          120,
+          410
+        ]
+      }
+    ],
+    "workshopOperations": []
+  }
+}

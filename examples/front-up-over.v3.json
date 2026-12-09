@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 3,
+  "objects": [
+    {
+      "id": "cabinet",
+      "type": "cabinet.basic",
+      "params": {
+        "width": 600,
+        "height": 700,
+        "depth": 350,
+        "shelfCount": 0,
+        "doorCount": 0
+      }
+    }
+  ],
+  "layouts": [
+    {
+      "layoutVersion": 3,
+      "cabinetId": "cabinet",
+      "modules": [],
+      "fronts": [
+        {
+          "id": "front",
+          "frontVersion": 3,
+          "mechanism": "up-over",
+          "hardwareSystem": {
+            "mode": "auto"
+          },
+          "kind": "single",
+          "target": "root"
+        }
+      ]
+    }
+  ]
+}

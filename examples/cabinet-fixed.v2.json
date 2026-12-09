@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "objects": [
+    {
+      "id": "cabinet",
+      "type": "cabinet.basic",
+      "params": {
+        "width": 600,
+        "height": 720,
+        "depth": 560,
+        "shelfCount": 1,
+        "doorCount": 1
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "cabinetId": "cabinet",
+      "policy": "cabinet-core@1",
+      "catalogueVersion": "2.1.0",
+      "shelves": {
+        "kind": "fixed"
+      },
+      "carcass": {
+        "system": "confirmat"
+      }
+    }
+  ]
+}

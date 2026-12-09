@@ -1,0 +1,20 @@
+# Generated contract files and the frozen pre-P1 regression snapshot: expand when reviewing data.
+public/schema/*.json linguist-generated=true
+docs/AI_CONTRACT.md linguist-generated=true
+docs/CHATGPT_PROMPT.txt linguist-generated=true
+benchmarks/cases.v1.json linguist-generated=true
+benchmarks/contract.v1.json linguist-generated=true
+benchmarks/response.schema.json linguist-generated=true
+benchmarks/CASES.md linguist-generated=true
+benchmarks/responses/reference.v1.json linguist-generated=true
+benchmarks/reports/reference.v1.* linguist-generated=true
+tests/fixtures/cabinet-v1.golden.json linguist-generated=true
+# Image provenance hashes must survive Windows/Linux checkout unchanged.
+public/testing-assets/*.svg text eol=lf
+public/testing-assets/*.png binary
+benchmarks/testing/cases.v1.json linguist-generated=true
+benchmarks/testing/manifest.json linguist-generated=true
+benchmarks/testing/history.schema.json linguist-generated=true
+docs/TEST_CASES.md linguist-generated=true
+docs/AI_CONTRACT.md text eol=lf
+docs/CHATGPT_PROMPT.txt text eol=lf

@@ -1,0 +1,89 @@
+.testing-lab {
+  overflow: auto;
+}
+.testing-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.testing-stats > div {
+  border: 1px solid #d5dfce;
+  background: #edf2e8;
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.testing-stats strong {
+  font-size: 26px;
+}
+.testing-check {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 0;
+}
+.testing-check input {
+  width: auto;
+}
+.testing-link {
+  display: block;
+  margin: 12px 0;
+  color: #204e3f;
+}
+.testing-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: contain;
+  background: #fff;
+  margin: 12px 0;
+}
+.testing-previews {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.testing-previews .viewport {
+  height: 420px;
+  min-height: 320px;
+}
+.testing-lab textarea {
+  min-height: 230px;
+}
+.testing-lab pre {
+  max-height: 500px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.testing-lab .lab-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.testing-lab .lab-metadata {
+  margin: 18px 0;
+}
+.testing-lab .table-scroll {
+  overflow: auto;
+}
+.testing-lab th,
+.testing-lab td {
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .testing-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .testing-previews {
+    grid-template-columns: 1fr;
+  }
+  .testing-lab .lab-columns {
+    grid-template-columns: 1fr;
+  }
+}

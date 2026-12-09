@@ -1,0 +1,69 @@
+{
+  "authoringVersion": 1,
+  "product": {
+    "manufacturer": "DEMO",
+    "sku": "TEST-SLIDE-250",
+    "version": 1,
+    "label": "SYNTHETIC — slide.ball"
+  },
+  "template": {
+    "id": "slide.ball",
+    "version": 1
+  },
+  "units": "mm",
+  "sources": [
+    {
+      "id": "synthetic-authoring",
+      "kind": "workshop",
+      "title": "Synthetic authored dimensions and test process, not a sale product",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "parameters": {
+    "length": {
+      "value": 250,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "width": {
+      "value": 13,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "height": {
+      "value": 45,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "segments": {
+      "value": 3,
+      "unit": "count",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "sideClearance": {
+      "value": 13,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    },
+    "extensionLoss": {
+      "value": 0,
+      "unit": "mm",
+      "source": "synthetic-authoring",
+      "status": "workshop"
+    }
+  },
+  "motion": {
+    "mode": "conceptual",
+    "note": "Authored proportions and segment synchronization; not manufacturer data"
+  },
+  "fastenings": [],
+  "geometry": [],
+  "notes": [
+    "Synthetic fixture only; not production data."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "measurement": "UTF-8 bytes; not token estimate",
+  "contractBytes": 28419,
+  "schemaBytes": 15327,
+  "exampleBytes": {
+    "gtv-fchc090": 3272,
+    "synthetic-extended": 2114,
+    "synthetic-slide": 1497,
+    "synthetic-handle": 1358
+  },
+  "errorReportBytes": 106,
+  "externalChatGptTest": "NOT_RUN"
+}

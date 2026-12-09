@@ -1,0 +1,28 @@
+/* Language-only SVG captions. No geometry, IDs or manufacturing values. */
+export const drawingEn: Readonly<Record<string, string>> = {
+  "Lokalne współrzędne UVN w mm. Widok B jest lustrzanym widokiem fizycznej tylnej powierzchni. Dane produkcyjne nie są zatwierdzone.":
+    "Local UVN coordinates in mm. View B mirrors the physical back face. Production data is not approved.",
+  "Dalsze oznaczenia: tabela operacji": "Further callouts: operation table",
+  "NIEKOMPLETNE / BŁĄD": "INCOMPLETE / ERROR",
+  "zweryfikowana geometria": "verified geometry",
+  "Nie istnieje wskazana formatka.": "The specified panel does not exist.",
+  "Operacja poza obrysem formatki.": "Operation outside the panel boundary.",
+  "Powierzchnia ": "Face ",
+  "Operacje: ": "Operations: ",
+  "Okucie: ": "Hardware: ",
+  " | mocowania: ": " | fastenings: ",
+  " | okleiny: ": " | edge bands: ",
+  " | materiał: ": " | material: ",
+  " | słoje: ": " | grain: ",
+  " — technologia": " — technology",
+  przelot: "through",
+  "Lewy bok": "Left side",
+  "Prawy bok": "Right side",
+  "Wieniec górny": "Top panel",
+  "Wieniec dolny": "Bottom panel",
+  Plecy: "Back panel",
+  Półka: "Shelf",
+  Przegroda: "Divider",
+  Drzwi: "Doors",
+  Front: "Front",
+};

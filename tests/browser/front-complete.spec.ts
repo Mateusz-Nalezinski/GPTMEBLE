@@ -1,0 +1,231 @@
+import { syntheticFrontSystem } from "../fixtures/front-system";
+import { test, expect } from "@playwright/test";
+import { enter, details } from "./product-ui-helpers";
+import { mkdir } from "node:fs/promises";
+test.use({ video: { mode: "on", size: { width: 1280, height: 720 } } });
+const out = "docs/screenshots/front-complete";
+async function create(page: import("@playwright/test").Page, variant: string) {
+  await enter(page);
+  await details(page, "doors");
+  await page.locator(`[data-front-variant="${variant}"]`).click();
+  await details(page, "more");
+  const upgrade = page.getByRole("button", {
+    name: "Włącz pełne ustawienia zespołu frontu",
+    exact: true,
+  });
+  await expect(
+    page.getByRole("region", { name: "Drzwi i ich mocowania", exact: true }),
+  ).toHaveAttribute("data-door-ready", "true", { timeout: 45000 });
+  if (await upgrade.count()) await upgrade.click();
+}
+const bounds = (page: import("@playwright/test").Page) =>
+  page
+    .locator(".studio-live-host .canvas-host")
+    .getAttribute("data-door-bounds")
+    .then(
+      (t) =>
+        JSON.parse(t ?? "{}") as Record<
+          string,
+          { min: number[]; max: number[] }
+        >,
+    );
+test("folding front is two real panels with coupled live motion, thickness, history and JSON", async ({
+  page,
+}) => {
+  await mkdir(out, { recursive: true });
+  await create(page, "fold-up");
+  const project = await page.evaluate(
+    () => window.gptmeble.getSnapshot().project,
+  );
+  expect(project.schemaVersion).toBe(3);
+  const ids = Object.keys(await bounds(page));
+  expect(ids).toHaveLength(2);
+  const panel = page.getByRole("region", {
+    name: "Drzwi i ich mocowania",
+    exact: true,
+  });
+  await expect(panel).toContainText("Ruch koncepcyjny");
+  await page.screenshot({ path: out + "/hf-closed.png", fullPage: true });
+  const slider = page.getByRole("slider", {
+    name: "Otwieranie niezależne Otwórz cały zespół",
+    exact: true,
+  });
+  await slider.fill("50");
+  await expect
+    .poll(async () => {
+      const b = await bounds(page);
+      return Math.max(...Object.values(b).map((v) => v.max[2]));
+    })
+    .toBeGreaterThan(0.7);
+  await page.screenshot({ path: out + "/hf-mid.png", fullPage: true });
+  const mid = await bounds(page);
+  await slider.fill("100");
+  await expect
+    .poll(async () => JSON.stringify(await bounds(page)))
+    .not.toBe(JSON.stringify(mid));
+  await page.screenshot({ path: out + "/hf-open.png", fullPage: true });
+  await panel.getByText("Wymiary, podział i masa", { exact: true }).click();
+  const thickness = page.getByRole("spinbutton", {
+    name: "Grubość frontu",
+    exact: true,
+  });
+  await thickness.fill("22");
+  await thickness.press("Enter");
+  const r = await page.evaluate(() =>
+    window.gptmeble.query({ op: "get_parts" }),
+  );
+  expect(
+    r.ok &&
+      r.data.filter((p) => p.role === "door").every((p) => p.thickness === 22),
+  ).toBe(true);
+  await page.getByRole("button", { name: "Cofnij", exact: true }).click();
+  expect(
+    await page.evaluate(() => {
+      const r = window.gptmeble.query({ op: "get_parts" });
+      return (
+        r.ok &&
+        r.data.filter((p) => p.role === "door").every((p) => p.thickness === 18)
+      );
+    }),
+  ).toBe(true);
+  const saved = await page.evaluate(() => window.gptmeble.serializeProject());
+  expect(JSON.parse(saved).layouts[0].fronts[0]).toMatchObject({
+    frontVersion: 3,
+    mechanism: "fold-up",
+  });
+  await page.reload();
+  await expect(page.locator(".studio-canvas > svg")).toHaveAttribute(
+    "data-view-ready",
+    "true",
+  );
+  expect(Object.keys(await bounds(page))).toEqual(ids);
+});
+test("double leaves open independently; parallel lift, up-over and fixed are distinct, also in English", async ({
+  page,
+}) => {
+  await create(page, "double");
+  const before = await bounds(page),
+    ids = Object.keys(before);
+  await page
+    .getByRole("slider", { name: "Otwieranie niezależne Człon 1", exact: true })
+    .fill("100");
+  await expect
+    .poll(async () => {
+      const b = await bounds(page);
+      return b[ids[0]].max[2];
+    })
+    .toBeGreaterThan(0.7);
+  expect((await bounds(page))[ids[1]]).toEqual(before[ids[1]]);
+  await page.getByLabel("Język", { exact: true }).selectOption("en");
+  const mechanism = page.getByRole("combobox", {
+    name: "Front mechanism",
+    exact: true,
+  });
+  for (const variant of ["parallel-up", "up-over", "fixed"]) {
+    await mechanism.selectOption(variant);
+    await expect
+      .poll(async () => Object.keys(await bounds(page)).length)
+      .toBe(1);
+    if (variant === "fixed") {
+      await expect(
+        page
+          .locator(".studio-format-note")
+          .filter({ hasText: "A fixed front has no motion." }),
+      ).toBeVisible();
+      continue;
+    }
+    const slider = page.getByRole("slider", {
+      name: "Independent opening Panel 1",
+      exact: true,
+    });
+    await slider.fill("100");
+    await expect
+      .poll(async () => {
+        const b = Object.values(await bounds(page))[0];
+        return b.max[1];
+      })
+      .toBeGreaterThan(1.8);
+    await page.screenshot({ path: out + `/${variant}.png`, fullPage: true });
+  }
+});
+
+test("runtime front set imports atomically from Studio and reopens without a local library", async ({
+  page,
+  browser,
+}) => {
+  await create(page, "fold-up");
+  await page.getByText("Okucia zespołu", { exact: true }).click();
+  const definition = syntheticFrontSystem(),
+    json = page.getByRole("textbox", {
+      name: "Definicja zestawu okuć JSON",
+      exact: true,
+    });
+  await page
+    .getByText("Importuj zestaw JSON", { exact: true })
+    .filter({ hasNot: page.locator("input") })
+    .click();
+  await json.fill(JSON.stringify(definition));
+  await page
+    .getByRole("button", { name: "Sprawdź i przypisz do frontu", exact: true })
+    .click();
+  await expect(
+    page.getByRole("combobox", { name: "Dobór zestawu", exact: true }),
+  ).toHaveValue("SYNTHETIC/TEST-FOLD-SET@1");
+  const saved = await page.evaluate(() => window.gptmeble.serializeProject());
+  const resolved = await page.evaluate(async () => {
+    const r = await window.gptmeble.resolveSectionDoors("corpus-1");
+    if (!r.ok) throw Error(JSON.stringify(r.errors));
+    return r.data;
+  });
+  expect(resolved.frontHardware[0].operations).toHaveLength(2);
+  expect(
+    resolved.technology.scene.visual.some(
+      (v) => v.id.includes("/fastener/") && v.id.endsWith("/head"),
+    ),
+  ).toBe(true);
+  const slider = page.getByRole("slider", {
+    name: "Otwieranie niezależne Otwórz cały zespół",
+    exact: true,
+  });
+  await slider.fill("65");
+  await page.screenshot({
+    path: out + "/runtime-authored-set.png",
+    fullPage: true,
+  });
+  await json.fill('{"authoringVersion":999}');
+  await page
+    .getByRole("button", { name: "Sprawdź i przypisz do frontu", exact: true })
+    .click();
+  await expect(
+    page.getByRole("alert").filter({ hasText: "authoringVersion" }),
+  ).toBeVisible();
+  expect(await page.evaluate(() => window.gptmeble.serializeProject())).toBe(
+    saved,
+  );
+  const fresh = await browser.newContext({ locale: "en-GB" }),
+    restored = await fresh.newPage();
+  await restored.goto("/");
+  expect(
+    await restored.evaluate(() =>
+      localStorage.getItem("gptmeble.front-systems.v2"),
+    ),
+  ).toBeNull();
+  await restored.getByLabel("Project file", { exact: true }).setInputFiles({
+    name: "front-system.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(saved),
+  });
+  await restored
+    .getByRole("button", { name: "Open this project", exact: true })
+    .click();
+  await expect(restored.locator(".canvas-host")).toHaveAttribute(
+    "data-door-bounds",
+    /fronts/,
+  );
+  expect(
+    JSON.parse(
+      await restored.evaluate(() => window.gptmeble.serializeProject()),
+    ).layouts[0].fronts[0].hardwareSystem.definition,
+  ).toEqual(definition);
+  await fresh.close();
+});
