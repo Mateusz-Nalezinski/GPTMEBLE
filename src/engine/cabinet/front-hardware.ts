@@ -565,6 +565,19 @@ export function installFrontHardware(
       }
       visualAnchor={...g.anchor,uvn:[Math.max(0,Math.min(part.width-extentU,uvn[0]+du)),Math.max(0,Math.min(part.height-extentV,uvn[1]+dv)),uvn[2]]};
     }
+    // The preview bracket and arm tip follow the calculated screw axis, not the sample location.
+    if(basicMode===3) {
+      const match=g.id.match(/^(plate|lift-anchor)-(left|right)(?:-tip)?$/);
+      if(match && !g.anchor.role.startsWith("support.")) {
+        const positions=activeOperations.filter(o=>o.id.startsWith(match[2]+"-front-"));
+        if(positions.length) {
+          const uv=positions.map(o=>o.anchor.uvn.map(q=>compiled.facts.evaluate(q).value!));
+          const size=g.size.map(q=>compiled.facts.evaluate(q).value!);
+          const ys=uv.map(q=>q[1]);
+          visualAnchor={...visualAnchor,uvn:[uv[0][0]-size[0]/2,(Math.min(...ys)+Math.max(...ys)-size[1])/2,visualAnchor.uvn[2]]};
+        }
+      }
+    }
     const a = anchor(visualAnchor);
     if (!a) continue;
     if (g.motion && !graphInstalled) {

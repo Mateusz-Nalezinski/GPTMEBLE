@@ -30,6 +30,11 @@ export function aventosPlanningSources(family: string): D["sources"] {
     {id:"hf-plate",kind:"catalog",title:"Blum straight mounting plate 175H3100, 20/32",url:"https://publications.blum.com/2026/catalogue/en/144/",checkedAt:"2026-12-09"},
     {id:"hf-stations",kind:"workshop",title:"GPTMEBLE equal station spacing, 100 mm edge inset; not OEM station coordinates",checkedAt:"2026-12-09"},
   );
+  if(family==="HKS") sources.push(
+    {id:"hks-pins",kind:"technical-sheet",title:"Blum AVENTOS HK-S standard assembly – locating pins",url:"https://d2.blum.com/services/BEC003/kla0006-md-006_md_dok_bau_%24sall_%24aof_%24v2.pdf",pdfPage:3,checkedAt:"2026-12-09"},
+    {id:"hks-front",kind:"technical-sheet",title:"Blum AVENTOS HK-S standard assembly – front fixing",url:"https://d2.blum.com/services/BEC003/kla0006-md-006_md_dok_bau_%24sall_%24aof_%24v2.pdf",pdfPage:6,checkedAt:"2026-12-09"},
+    {id:"hks-screws",kind:"technical-sheet",title:"Blum AVENTOS HK-S standard assembly – mechanism fasteners",url:"https://d2.blum.com/services/BEC003/kla0006-md-006_md_dok_bau_%24sall_%24aof_%24v2.pdf",pdfPage:4,checkedAt:"2026-12-09"},
+  );
   if(family==="HK") sources.push({id:"hk-drill",kind:"technical-sheet",title:"Blum TD-113/1 EN-CA – planning, system screws",url:"https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",pdfPage:4,checkedAt:"2026-12-09"});
   if(family==="HL") sources.push(
     {id:"hl-order",kind:"technical-sheet",title:"Blum TD-145/3 EN 04.26 – order",url:"https://d2.blum.com/services/BEC003/me55579287_td_dok_bau_%24sen_%24aof_%24v3.pdf",pdfPage:2,checkedAt:"2026-12-09"},
@@ -106,15 +111,16 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
   if(fg!==null&&!liftSku)blockers.push("AVENTOS_LOAD_OUT_OF_RANGE");
   if(family==="HF"||family==="HKXS")warnings.push("AVENTOS_HINGE_STATIONS_WORKSHOP");
   if(family==="HKI")warnings.push("AVENTOS_HKI_MILLING_UNQUALIFIED");
-  if(family==="HS"||family==="HKS"||family==="HKXS")warnings.push("AVENTOS_DRILLING_NOT_YET_QUALIFIED");
+  if(family==="HS"||family==="HKXS")warnings.push("AVENTOS_DRILLING_NOT_YET_QUALIFIED");
+  if(family==="HKS")warnings.push("AVENTOS_HKS_SIDE_SCREW_AXES_PENDING");
   if(family==="HF")warnings.push("AVENTOS_HF_FULL_HINGE_SET_PENDING");
   if(family==="HL")warnings.push("AVENTOS_HL_STABILISER_CLEARANCE_PENDING");
   // Only for the explicitly supported standard board construction; no extrapolation of
   // fixed samples, no guessing pilot diameter or depth for chipboard screws.
   const push=(id:string,role:Hole["anchor"]["role"],face:Hole["anchor"]["face"],u:number,v:number,source:string,kind:Hole["kind"]="pilot",diameter="pilotDiameter",depth="pilotDepth")=>{
     const board=role==="panel.a"?parts.find(q=>q.id===a.id):role==="panel.b"?parts.find(q=>q.id===b?.id):part(role.split(".")[1]);
-    const radius=kind==="cup"?17.5:kind==="blind"?2.5:0;
-    if(!board||u<radius||v<radius||u>board.width-radius||v>board.height-radius||(kind==="cup"&&board.thickness<12.6)||(kind==="blind"&&board.thickness<11.5)){
+    const radius=kind==="cup"?17.5:kind==="blind"||kind==="dowel"?2.5:0;
+    if(!board||u<radius||v<radius||u>board.width-radius||v>board.height-radius||(kind==="cup"&&board.thickness<12.6)||(kind==="blind"&&board.thickness<11.5)||(kind==="dowel"&&board.thickness<5)){
       warnings.push("AVENTOS_DRILL_OUTSIDE_BOARD");return;
     }
     operations.push({id,anchor:{role,face,uvn:[u,v,0]},kind,diameter,depth,through:false,source});
@@ -157,6 +163,15 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
           for(const [j,dist] of [20,52].entries())push("middle-plate-"+i+"-"+j,"panel.a","B",x,dist,"hf-stations");
         }
       }
+    }
+  }
+  if(!blockers.length&&family==="HKS") {
+    for(const hand of ["left","right"] as const) {
+      const side=hand==="left"?left!:right!,role=hand==="left"?"support.left":"support.right",face=hand==="left"?"B":"A";
+      const topY=top!.position[1]+top!.thickness-side.position[1];
+      for(const [i,z] of [37,101].entries())push(hand+"-pin-"+i,role,face,side.width-z,topY-74,"hks-pins","dowel","locatingDiameter","locatingDepth");
+      const x=hand==="left"?overlay("left")+12.5:a.width-overlay("right")-12.5;
+      for(let i=0;i<2;i++)push(hand+"-front-"+i,"panel.a","B",x,a.height-(78-gap("top"))-32*i,"hks-front");
     }
   }
   // Withhold the entire calculated pattern on any invalid point, not just the offending hole.

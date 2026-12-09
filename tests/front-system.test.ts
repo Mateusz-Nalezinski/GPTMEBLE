@@ -518,6 +518,18 @@ describe("front hardware authoring v2 in the shared assembly", () => {
       expect(plan.operations.find(o=>o.id===prefix+"-cup-screw-0-1")!.anchor.uvn).toEqual([x+22.5,y-9.5,0]);
     }
   });
+  it("distinguishes HK-S locating dowels from front screw axes",()=>{
+    const s=setup("lift-up"),d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HKS")!;
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:300,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
+    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",massKg:2,handleMassKg:0.1}).ok).toBe(true);
+    const h=s.resolve().frontHardware[0],plan=h.selection.selected!.planning!;
+    expect(plan.blockers).toEqual([]);
+    expect(plan.liftSku).toBe("20K2C00.06");
+    expect(h.operations).toHaveLength(8);
+    expect(h.operations.filter(o=>o.kind==="dowel"&&o.partId==="corpus-1/side-left/0").map(o=>valueOf(o.entry))).toEqual([[18,226,295],[18,226,231]]);
+    expect(plan.operations.filter(o=>o.id.startsWith("left-front-")).map(o=>o.anchor.uvn)).toEqual([[27.5,219,0],[27.5,187,0]]);
+    expect(plan.warnings).toContain("AVENTOS_HKS_SIDE_SCREW_AXES_PENDING");
+  });
   it("supports a declared prismatic hardware member without pretending it is a hinge", () => {
     const d = syntheticFrontSystem();
     d.parameters.stroke = {

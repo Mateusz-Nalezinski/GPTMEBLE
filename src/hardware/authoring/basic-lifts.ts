@@ -117,6 +117,15 @@ export function basicLiftReferences(): D[] {
       d.parameters.systemDiameter={status:"documented",value:5,unit:"mm",source};
       d.parameters.systemDepth={status:"documented",value:11.5,unit:"mm",source,note:"HF/HL minimum, HK specified; not CNC approval"};
     }
+    if(key==="HKS"){
+      d.parameters.locatingDiameter={status:"documented",value:5,unit:"mm",source:"hks-pins"};
+      d.parameters.locatingDepth={status:"documented",value:5,unit:"mm",source:"hks-pins",note:"Minimum locating pin hole depth"};
+      d.parameters.frontScrewDiameter={status:"documented",value:3.5,unit:"mm",source:"hks-front"};
+      d.parameters.frontScrewLength={status:"documented",value:15,unit:"mm",source:"hks-front"};
+      d.parameters.caseScrewDiameter={status:"documented",value:4,unit:"mm",source:"hks-screws"};
+      d.parameters.caseScrewLength={status:"documented",value:35,unit:"mm",source:"hks-screws"};
+      d.parameters.caseScrewCount={status:"documented",value:3,unit:"count",source:"hks-screws",note:"Per mechanism; exact screw axes pending"};
+    }
     if(key==="HF"){
       d.parameters.cupDiameter={status:"documented",value:35,unit:"mm",source:"hf-front"};
       d.parameters.cupDepthMin={status:"documented",value:12.6,unit:"mm",source:"hf-front"};
