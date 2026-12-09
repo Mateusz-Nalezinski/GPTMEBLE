@@ -1,6 +1,12 @@
 # Stan realizacji MASTER_PLAN
 
-## Bieżące zadanie — 2026-12-09: konsolidacja R0–R3
+## Bieżące zadanie — 2026-12-09: po integracji R4
+
+[PR #23](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/23) scalono za zgodą właściciela metodą merge commit. Aktualna baza produktu: `main`, commit integracji `7a2bced2a233386ce34df4411801093bbf62f4d3`. [CI main](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48313975126) SUCCESS (lint, typecheck, unit, build, E2E i pozostałe kroki). R0–R3 PASS; R4: merge i rozliczenie PR PASS. Pozostałe 19 otwartych wcześniejszych PR zamknięto po porównaniu ich head z main (behind=0, merge-base=head); po operacji nie było otwartych PR. Zamknięcie PR nie oznacza odbioru funkcji PARTIAL. R5 PARTIAL: stare gałęzie i tagi zachowane; brak operacji usuwania ref w używanym połączeniu, brak potwierdzenia stanu lokalnych worktree. Nie zmieniano ustawień repo ani nie uruchamiano deploy. Pages workflow od commitu `3a57dcc` jest ręczny i buduje github.sha zamiast starej gałęzi; publiczny URL niezweryfikowany.
+
+**Następny krok:** dokończyć bezpieczne usunięcie scalonych gałęzi po kontroli lokalnych worktree, zweryfikować Pages i uzyskać nowe zlecenie właściciela na FRONT COMPLETE. Nie rozpoczynać szuflad bez odbioru frontów. Praca od świeżego main, jeden aktywny temat/agent i PR. Raporty R0–R3 poniżej są historyczne.
+
+## Historyczny snapshot — 2026-12-09: konsolidacja R0–R3 (przed merge)
 
 Rozwój funkcji jest zamrożony. [Raport integracji](REPOSITORY_INTEGRATION_REPORT.md)
 i [audyt wszystkich22PR/refs](REPOSITORY_INTEGRATION_AUDIT.json) zastępują historyczny
