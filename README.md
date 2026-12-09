@@ -6,10 +6,7 @@ kontekstowych kafelków w lewym panelu. Live 3D korzysta z tych samych formatek.
 Bez konta, backendu, obowiązkowego API OpenAI i telemetrii. PL/EN w nagłówku.
 Edytor klasyczny pozostaje pod `?legacy=1`.
 
-**Aktualny stan:** konsolidacja R0–R3 na `integration/consolidate-alpha`,
-[raport i mapa wszystkich PR](docs/REPOSITORY_INTEGRATION_REPORT.md).
-Main czeka na odbiór i nie zawiera jeszcze aktualnej aplikacji. To jeden kandydat
-integracyjny, bez scalenia, zmiany ustawień ani publicznego wdrożenia.
+**Aktualny stan:** aktualny kod znajduje się na `main` po scaleniu [PR #23](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/23). [CI main PASS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48313975126). Stare PR rozliczono bez utraty historii; usuwanie starych gałęzi i weryfikacja publicznego Pages pozostają otwarte. [Bieżący rejestr](docs/IMPLEMENTATION_STATUS.md) i [historyczny raport integracji](docs/REPOSITORY_INTEGRATION_REPORT.md).
 [Stałe zasady repozytorium](docs/REPOSITORY_WORKFLOW.md) obowiązują przy każdym zadaniu.
 
 [PRODUCT UI 1.0](docs/PRODUCT_UI_IMPLEMENTATION.md) jest bieżącym interfejsem;
