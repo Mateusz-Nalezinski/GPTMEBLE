@@ -469,7 +469,9 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     const height = d.parameters.demoHeight;
     if (!("value" in height)) throw Error("missing sample height");
     expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:height.value,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
-    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",division:0.5}).ok).toBe(true);
+    expect(()=>compileFrontSystem(d)).not.toThrow();
+    const assigned = s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",division:0.5});
+    expect(assigned.ok, JSON.stringify(assigned)).toBe(true);
     const exact=s.resolve();
     expect(exact.frontHardware[0].selection.selected?.definition.product.sku).toBe(d.product.sku);
     expect(exact.frontHardware[0].operations).toHaveLength(d.operations.length);
