@@ -1,5 +1,7 @@
 # Konsolidacja GPTMEBLE — raport R0–R3
 
+> Historyczny raport sprzed scalenia. PR #23 został scalony do main `7a2bced`, CI main PASS; późniejsze rozliczenie PR i aktualne ograniczenia opisuje [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md). Nie interpretować poniższych historycznych statusów jako bieżących.
+
 Audyt: 2026-12-09 (Europe/Warsaw). Zlecenie właściciela obejmuje kopie i integrację,
 bez main merge, kasowania refs, ustawień i deploy. Specyfikacja: PR #21,
 `b2f5b0685e0c1f4af3a1a40852b8aad01f057505`. [Dane audytu](REPOSITORY_INTEGRATION_AUDIT.json).
