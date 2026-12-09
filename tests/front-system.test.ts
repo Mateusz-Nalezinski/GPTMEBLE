@@ -433,6 +433,36 @@ describe("front hardware authoring v2 in the shared assembly", () => {
         )!.missing,
     ).toContain("RANGE_UNKNOWN:powerFactor");
   });
+  it("keeps a BASIC lift manual, preserves the fold hinge axis and rejects changed gaps", () => {
+    const s = setup("fold-up");
+    expect(s.api.execute({
+      op: "update_params",
+      payload: {id:"corpus-1", params:{width:600,height:700,depth:350,thickness:18,backThickness:3}},
+    }).ok).toBe(true);
+    const d = syntheticFrontSystem();
+    d.mechanics.joints = [];
+    for (const [key,value] of Object.entries({
+      basicLiftPreview:1,demoWidth:600,demoHeight:700,demoDepth:350,
+      demoThickness:18,demoBackThickness:3,demoGap:3,previewOpeningAngle:116,previewFoldAngle:150,
+    }))
+      d.parameters[key] = {status:"workshop",value,unit:key==="basicLiftPreview"?"scalar":key.startsWith("preview")?"deg":"mm",source:"synthetic"};
+    d.geometry.push(
+      {id:"lift-anchor-left-base",anchor:{role:"support.left",face:"B",uvn:[100,550,0]},shape:"box",size:[12,12,12],control:false,accuracy:"visual"},
+      {id:"lift-anchor-left-tip",anchor:{role:"panel.b",face:"B",uvn:[25,100,-4]},shape:"box",size:[12,12,4],control:false,accuracy:"visual"},
+    );
+    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",division:0.5}).ok).toBe(true);
+    const r = s.resolve();
+    expect(r.frontHardware[0].selection.selected).not.toBeNull();
+    const lower = s.front().panels[1];
+    const motion = r.technology.scene.motions.find(m=>m.partIds.includes(lower.id));
+    expect(motion?.max).toBe(150);
+    expect(motion?.pivot[2]).toBe(lower.z);
+    const arm = r.technology.scene.visual.find(v=>v.id.endsWith("/solid/lift-arm-left"));
+    expect(arm?.linkageProxy?.motionId).toBe(motion?.id);
+    expect(r.productionReady).toBe(false);
+    expect(s.set({gap:4}).ok).toBe(true);
+    expect(s.resolve().frontHardware[0].selection.selected).toBeNull();
+  });
   it("supports a declared prismatic hardware member without pretending it is a hinge", () => {
     const d = syntheticFrontSystem();
     d.parameters.stroke = {
