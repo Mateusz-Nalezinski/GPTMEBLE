@@ -1,6 +1,6 @@
 # Plan naprawy struktury Git — GPTMEBLE
 
-> Aktualny audyt R0–R3: [REPOSITORY_INTEGRATION_REPORT.md](REPOSITORY_INTEGRATION_REPORT.md), 2026-12-09. Liczby i SHA z sekcji 0 poniżej są historycznym snapshotem; bieżący tip to PR #22. Zakaz main merge/deploy/usuwania pozostaje w mocy.
+> HISTORYCZNY PLAN: PR #23 scalono do main `7a2bced`, CI main PASS, stare PR rozliczono. R5 (usunięcie refs po kontroli lokalnej) i publiczne Pages pozostają otwarte. Aktualny stan i dalsze kroki: [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md). Poniższe zakazy i liczby opisują stan przed zaakceptowanym merge, nie zastępują bieżących zasad workflow.
 
 Audyt 2026-12-08, plan do wykonania po akceptacji. Zmiany organizacyjne, nie rozwój frontów. Nie wykonywać merge/deploy/usuwania bez zgody. [Stałe zasady](REPOSITORY_WORKFLOW.md).
 
