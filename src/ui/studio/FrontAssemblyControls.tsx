@@ -74,6 +74,7 @@ export function FrontAssemblyControls({
           ))}
           <optgroup label="AVENTOS BASIC">
             {basicLifts.map(d=><option key={productIdentity(d.product)} value={productIdentity(d.product)}>{d.product.label}</option>)}
+            {f.hardwareSystem?.definition && isBasicLift(f.hardwareSystem.definition) && f.hardwareSystem.definition.product.version===2 && <option value={productIdentity(f.hardwareSystem.definition.product)}>{f.hardwareSystem.definition.product.label} v2</option>}
           </optgroup>
         </select>
       </label>

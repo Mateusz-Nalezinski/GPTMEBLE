@@ -464,7 +464,7 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(s.set({gap:4}).ok).toBe(true);
     expect(s.resolve().frontHardware[0].selection.selected).toBeNull();
   });
-  it.each(basicLiftReferences())("installs built-in $product.sku and withholds fixed drilling after resize", (d) => {
+  it.each(basicLiftReferences())("installs built-in $product.sku and recalculates partial drilling after resize", (d) => {
     const s = setup(d.compatibility.mechanisms[0]);
     const height = d.parameters.demoHeight;
     if (!("value" in height)) throw Error("missing sample height");
@@ -474,13 +474,13 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(assigned.ok, JSON.stringify(assigned)).toBe(true);
     const exact=s.resolve();
     expect(exact.frontHardware[0].selection.selected?.definition.product.sku).toBe(d.product.sku);
-    expect(exact.frontHardware[0].operations).toHaveLength(d.operations.length);
+    expect(exact.frontHardware[0].operations).toHaveLength(exact.frontHardware[0].selection.selected!.planning!.operations.length);
     expect(exact.technology.scene.visual.filter(v=>v.id.includes("/solid/lift-arm-"))).toHaveLength(2);
     expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:720,depth:380}}}).ok).toBe(true);
     const resized=s.resolve();
     expect(resized.frontHardware[0].selection.selected?.definition.product.sku).toBe(d.product.sku);
-    expect(resized.frontHardware[0].selection.selected?.missing).toContain("BASIC_LIFT_VISUAL_ONLY_NO_DRILLING");
-    expect(resized.frontHardware[0].operations).toHaveLength(0);
+    expect(resized.frontHardware[0].selection.selected?.planning?.kb).toBe(720);
+    expect(resized.frontHardware[0].operations).toHaveLength(resized.frontHardware[0].selection.selected!.planning!.operations.length);
     expect(resized.technology.scene.visual.filter(v=>v.id.includes("/solid/lift-arm-"))).toHaveLength(2);
     expect(resized.productionReady).toBe(false);
   });

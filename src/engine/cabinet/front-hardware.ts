@@ -6,6 +6,7 @@ import {
   type FrontContext,
 } from "../../hardware/authoring/front-system";
 import { frontReferences } from "../../hardware/authoring/front-references";
+import { planAventos } from "../../hardware/authoring/aventos-planning";
 import type { FrontSystemDefinition } from "../../hardware/authoring/front-system-schema";
 import {
   compileDefinition,
@@ -160,7 +161,7 @@ export function selectFrontHardware(
       // A BASIC lift with fixed UV coordinates is a manual, exact-layout sample.
       // Never silently reuse its drilling after editing the furniture.
       const basicMode = c.facts.n("basicLiftPreview");
-      if (basicMode === 1 || basicMode === 2) {
+      if (basicMode === 1 || basicMode === 2 || basicMode === 3) {
         const exact = exactBasicLiftLayout(front, object, parts, c.facts);
         if (choice.mode !== "manual" || (basicMode === 1 && !exact))
           reasons.push("BASIC_LIFT_SAMPLE_LAYOUT_MISMATCH");
@@ -168,6 +169,8 @@ export function selectFrontHardware(
           missing.push("BASIC_LIFT_VISUAL_ONLY_NO_DRILLING");
         missing.push("BASIC_LIFT_PROTOTYPE_NOT_QUALIFIED");
       }
+      const planning = planAventos(d,front,object,parts);
+      if(planning) missing.push(...planning.blockers,...planning.warnings);
       if (!d.compatibility.mechanisms.includes(front.mechanism))
         reasons.push("MECHANISM_MISMATCH");
       if (!d.compatibility.openingModes.includes(front.definition.opening))
@@ -285,7 +288,8 @@ export function selectFrontHardware(
           components.filter((k) => k.product && k.quantity !== null).length *
             10 -
           missing.length,
-        powerFactor: adjusted.powerFactor,
+        powerFactor: planning?.lf ?? adjusted.powerFactor,
+        planning,
       };
     })
     .sort(
@@ -511,9 +515,9 @@ export function installFrontHardware(
     }
   }
   const basicMode = compiled.facts.n("basicLiftPreview");
-  const basicLift = basicMode === 1 || basicMode === 2;
-  const adaptive = basicMode === 2 && !exactBasicLiftLayout(front, object, parts, compiled.facts);
-  const activeOperations = adaptive ? [] : d.operations;
+  const basicLift = basicMode === 1 || basicMode === 2 || basicMode === 3;
+  const adaptive = (basicMode === 2 || basicMode === 3) && !exactBasicLiftLayout(front, object, parts, compiled.facts);
+  const activeOperations = basicMode===3 ? selected.planning?.operations??[] : adaptive ? [] : d.operations;
   if (basicLift && !graphInstalled) {
     const first = front.panels[0];
     const main = scene.motions.find(m => m.partIds.includes(first.id));

@@ -1,5 +1,6 @@
 import { frontSystemSchema, type FrontSystemDefinition as D } from "./front-system-schema";
 import type { Vec } from "../schema";
+import { aventosPlanningSources } from "./aventos-planning";
 
 /** Reconstruct the previously authored BASIC samples, not manufacturer CAD.
  * The samples keep their drilling only at the exact test layout.
@@ -106,9 +107,31 @@ function make(family: Family, row: Row): D {
   });
 }
 export function basicLiftReferences(): D[] {
-  return (Object.keys(rows) as Family[]).map(key=>make(key,rows[key]));
+  return (Object.keys(rows) as Family[]).map(key=>{
+    const d=make(key,rows[key]);
+    d.product.version=3;
+    d.sources.push(...aventosPlanningSources(key));
+    d.parameters.basicLiftPreview={status:"visual",value:3,unit:"scalar",source:"visual"};
+    const source=key==="HF"?"hf-side":key==="HL"?"hl-side":key==="HK"?"hk-drill":undefined;
+    if(source){
+      d.parameters.systemDiameter={status:"documented",value:5,unit:"mm",source};
+      d.parameters.systemDepth={status:"documented",value:11.5,unit:"mm",source,note:"HF/HL minimum, HK specified; not CNC approval"};
+    }
+    if(key==="HF"){
+      d.parameters.cupDiameter={status:"documented",value:35,unit:"mm",source:"hf-front"};
+      d.parameters.cupDepthMin={status:"documented",value:12.6,unit:"mm",source:"hf-front"};
+      d.parameters.cupPitch={status:"documented",value:45,unit:"mm",source:"hf-upper-hinge"};
+      d.parameters.cupOffset={status:"documented",value:9.5,unit:"mm",source:"hf-upper-hinge"};
+      d.parameters.platePitch={status:"documented",value:32,unit:"mm",source:"hf-plate"};
+      d.parameters.plateSetback={status:"documented",value:20,unit:"mm",source:"hf-plate"};
+    }
+    d.operations=[]; // Runtime pattern is derived from actual boards, never the old sample.
+    d.components=d.components.map(k=>({...k,product:undefined}));
+    d.notes=["Version 3: documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.","Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."];
+    return frontSystemSchema.parse(d);
+  });
 }
 export function isBasicLift(d: D | undefined) {
   return d?.product.manufacturer==="GPTMEBLE" && d.product.sku.startsWith("AVENTOS-BASIC-") &&
-    d.product.version===2;
+    (d.product.version===2||d.product.version===3);
 }

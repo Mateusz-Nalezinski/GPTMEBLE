@@ -1,5 +1,8 @@
 export const frontsPl = {
-  "front.basicLiftNote": "AVENTOS BASIC — podgląd ruchu, bez kwalifikacji produkcyjnej. Wiercenia próbki tylko w jej oryginalnym wymiarze.",
+  "front.basicLiftNote": "AVENTOS BASIC — podgląd ruchu i częściowa technologia. Nie jest zatwierdzony do produkcji.",
+  "front.aventosPlanning":"Planowanie katalogowe AVENTOS",
+  "front.aventosCandidate":"Kandydat katalogowy (nie komplet zamówienia)",
+  "front.aventosDrillCount":"Wyznaczone punkty montażowe",
   "front.shelfSetback": "Minimalne cofnięcie od czoła korpusu",
   "front.handleMass": "Masa samego uchwytu (kg, dodatkowe wejście reguły HK)",
   "front.overhang": "Dopuszczalne wystawanie poza korpus",
@@ -77,7 +80,10 @@ export const frontsPl = {
   "front.aiContract": "Instrukcja frontów dla ChatGPT",
 } as const;
 export const frontsEn: Record<keyof typeof frontsPl, string> = {
-  "front.basicLiftNote": "AVENTOS BASIC — motion preview, not production qualified. Sample drilling only at the original dimensions.",
+  "front.basicLiftNote": "AVENTOS BASIC — motion preview and partial machining data. Not production qualified.",
+  "front.aventosPlanning":"AVENTOS catalogue planning",
+  "front.aventosCandidate":"Catalogue candidate (not a complete order)",
+  "front.aventosDrillCount":"Resolved mounting points",
   "front.shelfSetback": "Minimum setback from carcass front",
   "front.handleMass": "Handle-only mass (kg, additional HK rule input)",
   "front.overhang": "Allowed carcass overhang",

@@ -113,6 +113,16 @@ export function FrontHardwareControls({
               </li>
             ))}
           </ul>
+          {selection.selected?.planning && (
+            <div className="studio-format-note">
+              <strong>{t("front.aventosPlanning")}</strong>
+              <p>KH {selection.selected.planning.kh.toFixed(1)} mm · KB {selection.selected.planning.kb.toFixed(1)} mm · LT {selection.selected.planning.lt.toFixed(1)} mm</p>
+              <p>LF {selection.selected.planning.lf?.toFixed(0)??"?"} · FG {selection.selected.planning.fg?.toFixed(2)??"?"} kg</p>
+              <p>{t("front.aventosCandidate")}: {selection.selected.planning.liftSku??"?"} {selection.selected.planning.armSku??""}</p>
+              <p>{t("front.aventosDrillCount")}: {selection.selected.planning.operations.length}</p>
+              <p>{[...selection.selected.planning.blockers,...selection.selected.planning.warnings].join(", ")}</p>
+            </div>
+          )}
           {selection.selected && (
             <ul>
               {selection.selected.components.map((c) => (

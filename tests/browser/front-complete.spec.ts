@@ -235,8 +235,8 @@ test("built-in AVENTOS presets are selectable in Studio without importing a file
   const mechanism = page.getByRole("combobox", { name: "Mechanizm frontu", exact: true });
   const types = ["HF", "HS", "HL", "HK", "HKS", "HKXS", "HKI"];
   for (const type of types) {
-    await mechanism.selectOption("GPTMEBLE/AVENTOS-BASIC-" + type + "@2");
-    await expect(mechanism).toHaveValue("GPTMEBLE/AVENTOS-BASIC-" + type + "@2");
+    await mechanism.selectOption("GPTMEBLE/AVENTOS-BASIC-" + type + "@3");
+    await expect(mechanism).toHaveValue("GPTMEBLE/AVENTOS-BASIC-" + type + "@3");
     const saved = JSON.parse(await page.evaluate(() => window.gptmeble.serializeProject()));
     expect(saved.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("AVENTOS-BASIC-" + type);
     const resolved = await page.evaluate(async () => {
@@ -248,7 +248,7 @@ test("built-in AVENTOS presets are selectable in Studio without importing a file
     expect(resolved.technology.scene.visual.some(v=>v.id.includes("/solid/lift-arm-"))).toBe(true);
     expect(resolved.productionReady).toBe(false);
   }
-  await mechanism.selectOption("GPTMEBLE/AVENTOS-BASIC-HF@2");
+  await mechanism.selectOption("GPTMEBLE/AVENTOS-BASIC-HF@3");
   await expect.poll(async()=>Object.keys(await bounds(page)).length).toBe(2);
   const closed=await bounds(page);
   await page.getByRole("slider",{name:"Otwieranie niezależne Otwórz cały zespół",exact:true}).fill("75");
