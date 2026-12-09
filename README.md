@@ -42,7 +42,7 @@ npm run build
 npm run preview
 ```
 
-Katalog `dist/` jest gotowy do dowolnego statycznego hostingu przez HTTPS, również w podkatalogu (`base: './'`). Nie uruchamiaj przez `file://`. Nie ma automatycznego publicznego wdrożenia. Po pobraniu zasobów aplikacja nie wysyła żądań do zewnętrznych usług; ponowne otwarcie bez sieci wymaga lokalnego serwera lub wcześniejszego dostarczenia zasobów (alfa nie instaluje service workera).
+Katalog `dist/` jest gotowy do dowolnego statycznego hostingu przez HTTPS, również w podkatalogu (`base: './'`). Nie uruchamiaj przez `file://`. Publikacja publiczna jest oddzielnym procesem: zachowany workflow Pages nadal wskazuje feat/hardware-authoring-p0 i reaguje na ręczne uruchomienie lub zmianę pages.yml na main. Nie uruchamiaj go bez zgody. Zastany publiczny adres zwracał404 — szczegóły i blokada odbioru są w [raporcie integracji](docs/REPOSITORY_INTEGRATION_REPORT.md). Po pobraniu zasobów aplikacja nie wysyła żądań do zewnętrznych usług; ponowne otwarcie bez sieci wymaga lokalnego serwera lub wcześniejszego dostarczenia zasobów (alfa nie instaluje service workera).
 
 ## Pierwszy projekt w Studio
 
@@ -106,13 +106,13 @@ Pełny opis formatu, raportowania i powtarzania po zmianie schematu: [benchmarks
 
 [Raport wdrożenia Cabinet Engine + GPT Benchmark](docs/CABINET_BENCHMARK_REPORT.md) zawiera wyniki testów, ograniczenia i kolejne etapy.
 
-[Działający rdzeń P1](docs/CABINET_P1.md), [raport wdrożenia P1](docs/CABINET_P1_REPORT.md) oraz [plan osobnego benchmarku wizualnego](benchmarks/VISUAL_PLAN.md) opisują bieżący etap. Profile i nadpisania P1 są interfejsem wewnętrznym TypeScript; nie należy dopisywać ich do JSON v1.
+[Działający rdzeń P1](docs/CABINET_P1.md), [raport wdrożenia P1](docs/CABINET_P1_REPORT.md) oraz [plan osobnego benchmarku wizualnego](benchmarks/VISUAL_PLAN.md) opisują historyczny etap P1. Profile i nadpisania P1 są interfejsem wewnętrznym TypeScript; nie należy dopisywać ich do JSON v1.
 
 Zmiany projektu zapisują się automatycznie po 350 ms. „Zapisz lokalnie” zapisuje od razu. Pamięć jest związana z przeglądarką i adresem witryny; JSON jest przenośną kopią zapasową. Historia do 100 operacji działa w bieżącej sesji i nie jest zapisywana po odświeżeniu. Błędy pamięci lokalnej są sygnalizowane; eksport pliku nadal działa.
 
 ## Testy i pomiary
 
-Nowe [AI Testing Lab](docs/AI_TESTING.md) udostępnia 70 scenariuszy/79 kroków, ręczne odpowiedzi konsumenckiego ChatGPT, historię IndexedDB/JSON, porównania i raporty HTML. Wejście: `?aiLab=1` → AI Lab → AI Testing Lab. [Chrome Mateusz — konfiguracja i stan dostępu](docs/BROWSER_SETUP.md), [architektura pięciu warstw](docs/TESTING_ARCHITECTURE.md), [katalog](docs/TEST_CASES.md), [raport wdrożenia](docs/AI_TESTING_REPORT.md).
+Opcjonalne [AI Testing Lab](docs/AI_TESTING.md) udostępnia 70 scenariuszy/79 kroków, ręczne odpowiedzi konsumenckiego ChatGPT, historię IndexedDB/JSON, porównania i raporty HTML. Wejście: `?aiLab=1` → AI Lab → AI Testing Lab. [Chrome Mateusz — konfiguracja i stan dostępu](docs/BROWSER_SETUP.md), [architektura pięciu warstw](docs/TESTING_ARCHITECTURE.md), [katalog](docs/TEST_CASES.md), [raport wdrożenia](docs/AI_TESTING_REPORT.md).
 
 `npm run test:geometry`, `npm run test:e2e`, `npm run test:ai`, `npm run test:ai:smoke`, `npm run test:ai:extended`, `npm run test:report` uruchamiają odpowiednie warstwy. Domyślne `test:ai` sprawdza **referencje, nie rzeczywisty model**. Oficjalne płatne API wymaga osobnej świadomej konfiguracji kosztów, lokalnego klucza i flagi `--allow-paid`; nie jest funkcją wymaganą przez aplikację ani CI. Wyniki lokalnych uruchomień są w ignorowanym `test-results/`; istotny raport i materiały odtworzenia są w Git.
 
@@ -128,7 +128,7 @@ npm run measure
 npm run benchmark
 ```
 
-Na Linuxie instalacja przeglądarki na potrzeby CI: `npx playwright install --with-deps chromium`. Testy E2E uruchamiają zbudowaną aplikację przez `preview`. GitHub Actions wykonuje komplet kontroli bez sekretów i bez wdrożenia. `npm run schema` aktualizuje schematy, oba pliki instrukcji AI, katalog, manifest i referencje benchmarku. CI odrzuca rozbieżności wygenerowanych plików i uruchamia benchmark referencyjny. `npm run measure` mierzy silnik dla 1000 części i początkowy JS gzip. Test przeglądarkowy zapisuje pomiar 60 klatek interakcji i informacje o rendererze. Wynik sprzętowy 30 FPS wymaga weryfikacji na docelowym komputerze z akceleracją.
+Na Linuxie instalacja przeglądarki na potrzeby CI: `npx playwright install --with-deps chromium`. Testy E2E uruchamiają zbudowaną aplikację przez `preview`. Workflow Alpha checks wykonuje komplet kontroli bez sekretów i bez wdrożenia; publikację obsługuje osobny workflow Pages opisany powyżej. `npm run schema` aktualizuje schematy, oba pliki instrukcji AI, katalog, manifest i referencje benchmarku. CI odrzuca rozbieżności wygenerowanych plików i uruchamia benchmark referencyjny. `npm run measure` mierzy silnik dla 1000 części i początkowy JS gzip. Test przeglądarkowy zapisuje pomiar 60 klatek interakcji i informacje o rendererze. Wynik sprzętowy 30 FPS wymaga weryfikacji na docelowym komputerze z akceleracją.
 
 ## Architektura i API
 

@@ -189,5 +189,10 @@ Manualny odbiór właściciela, realny ChatGPT, laicy, sprzętowe GPU i kwalifik
 produkcji NOT_RUN. Ruch nowych klap jest koncepcyjny. [Bramki frontów](FRONT_COMPLETE_IMPLEMENTATION.md)
 pozostają otwarte; konsolidacja nie rozpoczyna szuflad ani kolejnego modułu.
 
+Końcowy aktywny checkout jest w `E:/gptmeble` na `integration/consolidate-alpha`;
+worktree użyte do integracji pozostało jako detached punkt dowodowy. Oba drzewa
+były czyste; branch/origin zsynchronizowano0/0. Reguły workflow są więc dostępne
+również przy kolejnym zadaniu w podstawowym katalogu projektu. Sprawdzono74linki lokalne.
+
 Następny krok po PASS kontroli: przegląd jednego PR integracyjnego do main.
 Zatrzymać się przed merge, branch cleanup, ustawieniami i publicznym wdrożeniem.
