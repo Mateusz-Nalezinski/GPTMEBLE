@@ -30,6 +30,11 @@ export function aventosPlanningSources(family: string): D["sources"] {
     {id:"hf-plate",kind:"catalog",title:"Blum straight mounting plate 175H3100, 20/32",url:"https://publications.blum.com/2026/catalogue/en/144/",checkedAt:"2026-12-09"},
     {id:"hf-stations",kind:"workshop",title:"GPTMEBLE equal station spacing, 100 mm edge inset; not OEM station coordinates",checkedAt:"2026-12-09"},
   );
+  if(family==="HS") sources.push(
+    {id:"hs-order",kind:"technical-sheet",title:"Blum TD-144/4 EN 04.26 – system screw mechanisms and lever arms",url:"https://d2.blum.com/services/BEC003/me55579283_td_dok_bau_%24sen_%24aof_%24v4.pdf",pdfPage:2,checkedAt:"2026-12-09"},
+    {id:"hs-side",kind:"technical-sheet",title:"Blum TD-144/4 EN 04.26 – side drilling",url:"https://d2.blum.com/services/BEC003/me55579283_td_dok_bau_%24sen_%24aof_%24v4.pdf",pdfPage:5,checkedAt:"2026-12-09"},
+    {id:"hs-front",kind:"technical-sheet",title:"Blum TD-144/4 EN 04.26 – front fixing",url:"https://d2.blum.com/services/BEC003/me55579283_td_dok_bau_%24sen_%24aof_%24v4.pdf",pdfPage:6,checkedAt:"2026-12-09"},
+  );
   if(family==="HKS") sources.push(
     {id:"hks-pins",kind:"technical-sheet",title:"Blum AVENTOS HK-S standard assembly – locating pins",url:"https://d2.blum.com/services/BEC003/kla0006-md-006_md_dok_bau_%24sall_%24aof_%24v2.pdf",pdfPage:3,checkedAt:"2026-12-09"},
     {id:"hks-front",kind:"technical-sheet",title:"Blum AVENTOS HK-S standard assembly – front fixing",url:"https://d2.blum.com/services/BEC003/kla0006-md-006_md_dok_bau_%24sall_%24aof_%24v2.pdf",pdfPage:6,checkedAt:"2026-12-09"},
@@ -62,7 +67,7 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
   const kb=front.space.width+(left?.thickness??0)+(right?.thickness??0);
   const lt=Math.min(left?.width??0,right?.width??0), lh=front.space.height;
   const mass=report.mass.kg;
-  const doubled=family!=="HF"&&family!=="HL";
+  const doubled=family!=="HF"&&family!=="HL"&&family!=="HS";
   const fg=mass===null|| (doubled&&f.handleMassKg===undefined) ? null : mass+(doubled?f.handleMassKg!:0);
   const tkh=family==="HF"&&b?2*a.height+gap("top")+gap("between")+gap("bottom"):kh;
   const lf=fg===null?null:fg*tkh;
@@ -75,6 +80,7 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
   if(f.fit==="inset"||f.opening==="push")blockers.push("AVENTOS_STANDARD_OVERLAY_ONLY");
   if(a.thickness<16||a.thickness>28|| (b&&(b.thickness<16||b.thickness>28)))blockers.push("AVENTOS_BOARD_THICKNESS_UNQUALIFIED");
   if(family==="HF" && (!b||a.height+1e-6<b.height||tkh>1200))blockers.push("AVENTOS_HF_PANEL_RATIO");
+  if(family==="HS"&&lh<307)blockers.push("AVENTOS_HS_INTERNAL_HEIGHT");
   if(family==="HK"&&(lh<173||overlay("top")>25.4))blockers.push("AVENTOS_HK_TOP_CLEARANCE");
   if(family==="HKS"&&(lh<150||(top?.thickness??100)>22))blockers.push("AVENTOS_HKS_CLEARANCE");
   if(family==="HKI"&&[left,right].some(q=>!q||q.thickness<16||q.thickness>25))blockers.push("AVENTOS_HKI_SIDE_THICKNESS");
@@ -89,8 +95,9 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
     liftSku=row?.[2]??null;
   }
   if(family==="HS"&&fg!==null) {
-    // Catalogue 2027/28 p26 uses set SKUs, not individual TD codes.
-    const options=[[350,450,2,11.5,"22S2210"],[450,540,2.5,12.5,"22S2210"],[480,660,2.75,15.25,"22S2510"],[650,800,3.5,18.5,"22S2810"]] as const;
+    // TD-144/4: individual system screw mechanisms, two pieces required.
+    const options=[[350,450,2,11.5,"22S2211"],[450,540,2.5,12.5,"22S2211"],[480,660,2.75,15.25,"22S2511"],[650,800,3.5,18.5,"22S2811"]] as const;
+    armSku="22S3501";
     liftSku=options.filter(([lo,hi,mn,mx])=>kh>=lo&&kh<=hi&&fg>=mn&&fg<=mx).at(-1)?.[4]??null;
   }
   if(family==="HF"){
@@ -111,7 +118,8 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
   if(fg!==null&&!liftSku)blockers.push("AVENTOS_LOAD_OUT_OF_RANGE");
   if(family==="HF"||family==="HKXS")warnings.push("AVENTOS_HINGE_STATIONS_WORKSHOP");
   if(family==="HKI")warnings.push("AVENTOS_HKI_MILLING_UNQUALIFIED");
-  if(family==="HS"||family==="HKXS")warnings.push("AVENTOS_DRILLING_NOT_YET_QUALIFIED");
+  if(family==="HS")warnings.push("AVENTOS_HS_WALL_GAP_CHECK");
+  if(family==="HKXS")warnings.push("AVENTOS_DRILLING_NOT_YET_QUALIFIED");
   if(family==="HKS")warnings.push("AVENTOS_HKS_SIDE_SCREW_AXES_PENDING");
   if(family==="HF")warnings.push("AVENTOS_HF_FULL_HINGE_SET_PENDING");
   if(family==="HL")warnings.push("AVENTOS_HL_STABILISER_CLEARANCE_PENDING");
@@ -125,21 +133,21 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
     }
     operations.push({id,anchor:{role,face,uvn:[u,v,0]},kind,diameter,depth,through:false,source});
   };
-  if(!blockers.length && (family==="HF"||family==="HL"||family==="HK")) {
+  if(!blockers.length && (family==="HF"||family==="HL"||family==="HK"||family==="HS")) {
     for(const hand of ["left","right"] as const){
       const side=hand==="left"?left!:right!,role=hand==="left"?"support.left":"support.right",face=hand==="left"?"B":"A";
       const topY=top!.position[1]+top!.thickness-side.position[1];
-      const source=family==="HF"?"hf-side":family==="HL"?"hl-side":"hk-drill";
+      const source=family==="HF"?"hf-side":family==="HL"?"hl-side":family==="HS"?"hs-side":"hk-drill";
       const drops=family==="HK"?[36]:family==="HF"?[kh<520?93.5:116,(kh<520?93.5:116)+64]:[63,127];
       const setbacks=family==="HK"?[37,69,133,165]:[101,229];
       for(const [i,dist] of setbacks.entries())for(const [j,drop] of drops.entries())
         push(hand+"-system-"+i+"-"+j,role,face,side.width-dist,topY-drop,source,"blind","systemDiameter","systemDepth");
       const panel=family==="HF"?b!:a, panelRole=family==="HF"?"panel.b":"panel.a";
       const x=hand==="left"?overlay("left")+12.5:panel.width-overlay("right")-12.5;
-      const z=family==="HF"?(kh<520?170:189):family==="HK"?62+overlay("top"):armOffset===null?null:armOffset+overlay("top");
+      const z=family==="HF"?(kh<520?170:189):family==="HK"?62+overlay("top"):family==="HS"?195+overlay("top"):armOffset===null?null:armOffset+overlay("top");
       if(family==="HF" && z!==null && panel.height-z-32<17+overlay("bottom")) warnings.push("AVENTOS_DRILL_OUTSIDE_BOARD");
       if(z!==null)for(let i=0;i<(family==="HF"?2:4);i++)
-        push(hand+"-front-"+i,panelRole,"B",x,panel.height-z-32*i,family==="HF"?"hf-front":family==="HL"?"hl-front":"hk-drill");
+        push(hand+"-front-"+i,panelRole,"B",x,panel.height-z-32*i,family==="HF"?"hf-front":family==="HL"?"hl-front":family==="HS"?"hs-front":"hk-drill");
     }
     if(family==="HF"&&b&&hingeCount!==null&&a.width>=240){
       const tb=overlay("top")-11, middleTb=9-gap("between");

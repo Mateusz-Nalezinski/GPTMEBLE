@@ -530,6 +530,19 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(plan.operations.filter(o=>o.id.startsWith("left-front-")).map(o=>o.anchor.uvn)).toEqual([[27.5,219,0],[27.5,187,0]]);
     expect(plan.warnings).toContain("AVENTOS_HKS_SIDE_SCREW_AXES_PENDING");
   });
+  it("uses HS top TD-144/4 individual mechanisms and single handle mass",()=>{
+    const s=setup("up-over"),d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HS")!;
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:600,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
+    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",massKg:5,handleMassKg:0.5}).ok).toBe(true);
+    const h=s.resolve().frontHardware[0],plan=h.selection.selected!.planning!;
+    expect(plan.blockers).toEqual([]);
+    expect(plan.fg).toBe(5);
+    expect(plan.liftSku).toBe("22S2511");
+    expect(plan.armSku).toBe("22S3501");
+    expect(h.operations).toHaveLength(16);
+    expect(h.operations.filter(o=>o.partId==="corpus-1/side-left/0").map(o=>valueOf(o.entry))).toEqual([[18,537,231],[18,473,231],[18,537,103],[18,473,103]]);
+    expect(plan.operations.filter(o=>o.id.startsWith("left-front-")).map(o=>o.anchor.uvn)).toEqual([0,1,2,3].map(i=>[27.5,384-32*i,0]));
+  });
   it("supports a declared prismatic hardware member without pretending it is a hinge", () => {
     const d = syntheticFrontSystem();
     d.parameters.stroke = {

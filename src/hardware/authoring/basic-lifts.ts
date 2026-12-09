@@ -112,10 +112,10 @@ export function basicLiftReferences(): D[] {
     d.product.version=3;
     d.sources.push(...aventosPlanningSources(key));
     d.parameters.basicLiftPreview={status:"visual",value:3,unit:"scalar",source:"visual"};
-    const source=key==="HF"?"hf-side":key==="HL"?"hl-side":key==="HK"?"hk-drill":undefined;
+    const source=key==="HF"?"hf-side":key==="HL"?"hl-side":key==="HK"?"hk-drill":key==="HS"?"hs-side":undefined;
     if(source){
       d.parameters.systemDiameter={status:"documented",value:5,unit:"mm",source};
-      d.parameters.systemDepth={status:"documented",value:11.5,unit:"mm",source,note:"HF/HL minimum, HK specified; not CNC approval"};
+      d.parameters.systemDepth={status:"documented",value:11.5,unit:"mm",source,note:"HF/HL/HS minimum, HK specified; not CNC approval"};
     }
     if(key==="HKS"){
       d.parameters.locatingDiameter={status:"documented",value:5,unit:"mm",source:"hks-pins"};
