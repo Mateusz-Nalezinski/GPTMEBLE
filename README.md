@@ -138,7 +138,7 @@ Na Linuxie instalacja przeglądarki na potrzeby CI: `npx playwright install --wi
 
 Publiczny punkt wejścia TypeScript: `import { createApi } from './src/api'`. W konsoli aplikacji ta sama instancja jest dostępna jako `window.gptmeble`. Kontrakt funkcji ma wersję `1.0.0`, dane `schemaVersion: 1`, aplikacja `0.1.0-alpha`. Przyszłe REST/MCP mogą wywoływać tę samą fasadę; alfa nie uruchamia serwera API.
 
-Dokumentacja: [architektura](docs/ARCHITECTURE.md), [API i geometria](docs/API.md), [kryteria alfa](docs/ALPHA.md), [decyzje](docs/DECISIONS.md), [raport wykonania i ograniczenia](docs/IMPLEMENTATION_REPORT.md), [instrukcje agentów](AGENTS.md).
+Dokumentacja: [architektura](docs/ARCHITECTURE.md), [API i geometria](docs/API.md), [kryteria alfa](docs/ALPHA.md), [decyzje](docs/DECISIONS.md), [raport wykonania i ograniczenia](docs/IMPLEMENTATION_REPORT.md), [instrukcje agentów](AGENTS.md), [wieloagentowy workflow](docs/MULTI_AGENT_WORKFLOW.md) i [konfiguracja narzędzi na Windows](docs/AGENT_ENVIRONMENT.md).
 
 Kod, dokumentacja, prompty AI i przykłady są na bieżąco wersjonowane i wysyłane do GitHuba. Każde zakończone zadanie obejmuje aktualizację potrzebnej dokumentacji, commit i push na gałąź roboczą. Pełne zasady zapisu i synchronizacji opisuje [AGENTS.md](AGENTS.md).
 
