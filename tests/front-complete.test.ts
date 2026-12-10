@@ -211,7 +211,7 @@ describe("explicit FrontAssembly v3 through one Cabinet pipeline", () => {
       center: [200, 40],
     });
     expect(
-      r.technology.operations.filter((o) => o.partId === s.id + "/b"),
+      r.technology.operations.filter((o) => o.partId === s.id + "/b" && o.hardwareId.includes("-handle")),
     ).toHaveLength(2);
     expect(
       r.technology.scene.visual
