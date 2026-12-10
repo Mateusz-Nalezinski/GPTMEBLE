@@ -1,4 +1,5 @@
 import { FrontHardwareControls } from "./FrontHardwareControls";
+import { isBasicLift } from "../../hardware/authoring/basic-lifts";
 import type { Project } from "../../domain/schema";
 import type {
   ResolvedSectionFront,
@@ -24,7 +25,8 @@ export function FrontAssemblyControls({
 }) {
   const f = front.definition,
     id = front.panels[0].id.slice(0, -2),
-    a = result?.frontAssemblies.find((a) => a.id === id);
+    a = result?.frontAssemblies.find((a) => a.id === id),
+    selection = result?.frontHardware.find(h=>h.frontId===f.id)?.selection;
   return (
     <>
       {f.frontVersion !== 3 && (
@@ -42,14 +44,16 @@ export function FrontAssemblyControls({
         <select
           aria-label={t("front.system")}
           value={front.mechanism}
-          onChange={(e) =>
+          onChange={(e) => {
             onUpdate({
               frontVersion: 3,
               mechanism: e.target.value as SectionFront["mechanism"],
               kind: e.target.value === "swing" ? f.kind : "single",
               hand: "auto",
-            })
-          }
+              hardwareSystem: {mode:"auto"},
+              hinges: {mode:"auto"},
+            });
+          }}
         >
           {(
             [
@@ -77,6 +81,17 @@ export function FrontAssemblyControls({
                 : "front.conceptual",
             )}
           </p>
+          {selection?.mode==="auto" && front.mechanism!=="fixed" && (
+            <p className="studio-format-note" data-ui-group="opening" data-front-auto-hardware={selection.selected?.definition.product.sku??"unresolved"}>
+              {t("front.autoAssigned")}: {selection.selected?.definition.product.label??t("front.autoUnresolved")}
+              {selection.selected?.planning?.blockers.length ? " — "+t("front.autoBlocked") : ""}
+            </p>
+          )}
+          {isBasicLift(selection?.selected?.definition ?? f.hardwareSystem?.definition) && (
+            <p className="studio-format-note" data-ui-group="opening">
+              {t("front.basicLiftNote")}
+            </p>
+          )}
           {front.mechanism !== "fixed" && (
             <div data-ui-group="opening">
               <strong>{t("front.independent")}</strong>

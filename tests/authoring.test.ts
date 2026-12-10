@@ -271,6 +271,102 @@ describe("shared mounting, movement, UVN and BOM", () => {
       expect(r.readiness.production).toBe(false);
     },
   );
+  it.each(["left", "right"] as const)(
+    "replicates asymmetric geometry and keeps four screws per station for %s hinges",
+    (hand) => {
+      const d = hingeDefinition();
+      d.geometry = [
+        {
+          id: "contour",
+          component: "cup",
+          shape: "polygon",
+          size: [3, 2, 4],
+          origin: [5, -2, 1],
+          points: [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5]],
+          accuracy: "visual",
+        },
+        {
+          id: "rail",
+          component: "plate",
+          shape: "box",
+          size: [3, 2, 4],
+          origin: [5, 0, 1],
+          accuracy: "visual",
+        },
+      ];
+      const example = authoringExample(d, hand),
+        plan = structuredClone(example.plan),
+        intent = plan.intents[0];
+      if (intent.kind !== "hinge") throw Error("Expected hinge");
+      intent.mounts = [
+        { key: "lower", y: 100 },
+        { key: "upper", y: 260 },
+      ];
+      const r = resolveAuthored(
+          example.cabinet,
+          plan,
+          [compileDefinition(d)],
+          generateResolvedCabinet(example.cabinet),
+        ),
+        visual = r.scene.visual,
+        motion = r.scene.motions[0];
+      const details = visual.filter((v) => v.id.includes("/custom/"));
+      expect(details).toHaveLength(4);
+      expect(new Set(details.map((v) => v.id)).size).toBe(4);
+      expect(r.operations).toHaveLength(10);
+      expect(r.fastenings).toHaveLength(8);
+      for (const station of intent.mounts) {
+        const cup = r.operations.find(
+          (o) => o.kind === "cup" && o.hardwareId.endsWith("/" + station.key),
+        )!;
+        const detail = details.find(
+          (v) => v.id.endsWith("/" + station.key + "/custom/contour"),
+        )!;
+        const plate = details.find(
+          (v) => v.id.endsWith("/" + station.key + "/fixed/custom/rail"),
+        )!;
+        expect(detail.frame.origin[0] - valueOf(cup.entry)![0]).toBeCloseTo(
+          hand === "left" ? -12.5 : 9.5,
+        );
+        expect(Boolean(detail.authoringGeometry?.mirrorX)).toBe(hand === "right");
+        expect(detail.mountedPartId).toBe(intent.doorId);
+        expect(plate.mountedPartId).toBe(intent.sideId);
+        expect(detail.motionId).toBe(motion.id);
+        expect(plate.motionId).toBeUndefined();
+      }
+      const open = poseAssembly(r.scene, { [motion.id]: 1 });
+      for (const screw of r.fastenings) {
+        const closedHead = visual.find((v) => v.id === screw.id + "/head")!;
+        const openHead = open.visual.find((v) => v.id === closedHead.id)!;
+        expect(closedHead.mountedPartId).toBe(screw.partId);
+        expect(visual.find((v) => v.id === screw.id + "/shaft")?.mountedPartId)
+          .toBe(screw.partId);
+        expect(visual.find((v) => v.id === screw.id + "/tip")?.mountedPartId)
+          .toBe(screw.partId);
+        if (screw.partId === intent.sideId)
+          near(openHead.frame.origin, closedHead.frame.origin);
+        else expect(openHead.frame.origin).not.toEqual(closedHead.frame.origin);
+      }
+      expect(r.readiness.production).toBe(false);
+    },
+  );
+  it("rejects physically impossible fastening dimensions without promoting unknown data", () => {
+    const d = hingeDefinition();
+    d.parameters.invalidLength = {
+      status: "documented",
+      value: -1,
+      unit: "mm",
+      source: d.sources[0].id,
+    };
+    d.fastenings[0].length = "invalidLength";
+    expect(() => compileDefinition(d)).toThrow(/SIZE/);
+    d.parameters.invalidLength = {
+      status: "unknown",
+      unit: "mm",
+      reason: "Not dimensioned",
+    };
+    expect(() => compileDefinition(d)).not.toThrow();
+  });
   it("draws actual A/B faces and stable operation ids without creating pilot depths", () => {
     const a = authoringExample(hingeDefinition()),
       b = authoringExample(hingeDefinition());

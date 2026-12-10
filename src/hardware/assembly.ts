@@ -1,4 +1,5 @@
 import { resolveBallSlideFit } from "./slide-fit";
+import type { FourBar } from "./authoring/rigid-hinge";
 import { resolveHingeFit } from "./hinge-fit";
 import {
   generateResolvedCabinet,
@@ -36,7 +37,8 @@ export interface Motion {
   /** Optional bounded hierarchy; pivots are in the closed cabinet frame. */
   parentId?: string;
   driverId?: string;
-  trajectory?: { kind: "parallel" | "over"; rise: number; reach: number };
+  trajectory?: { kind: "parallel" | "over"; rise: number; reach: number; backtrack?: number };
+  rigidHinge?: { linkage: FourBar; member: "cup" | "link-a" | "link-b"; origin: Vec; hand: 1 | -1 };
 }
 export interface MountedPrimitive extends Primitive {
   /** Stable board owning a runtime authored solid; also drives UI picking. */
@@ -47,6 +49,8 @@ export interface MountedPrimitive extends Primitive {
     points?: [number, number][];
     holes?: { center: [number, number]; radius: number }[];
     proxy?: boolean;
+    /** Mirror asymmetric local contours without a negative-determinant frame. */
+    mirrorX?: boolean;
   };
   linkageProxy?: { fixed: Vec; moving: Vec; motionId: string };
   motionId?: string;
@@ -359,7 +363,9 @@ export function resolveHardware(
               intent.hand === "left" ? "front" : "back",
               derived(
                 [
-                  door.position[2] + pos[2] - side.position[2],
+                  Math.max(door.position[2] - side.position[2], 0) < side.width
+                    ? door.position[2] + pos[2] - side.position[2]
+                    : side.width + pos[2],
                   mount.y + pos[1] - side.position[1],
                 ],
                 source,
@@ -399,7 +405,7 @@ export function resolveHardware(
                 (hand === 1 ? side.thickness : 0) +
                 hand * plateHeight,
               mount.y,
-              door.position[2] - setback,
+              Math.min(door.position[2], side.position[2] + side.width) - setback,
             ],
           },
           undefined,

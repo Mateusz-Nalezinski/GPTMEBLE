@@ -1,4 +1,5 @@
 import type { Assembly, Motion, MountedCollider } from "./assembly";
+import { fourBarFrame } from "./authoring/rigid-hinge";
 import {
   add,
   scale,
@@ -31,6 +32,10 @@ export function motionFrame(m: Motion, progress: number, stage = 1): Frame {
     stage > 1
   )
     throw new Error("Postęp ruchu musi należeć do 0..1.");
+  if (m.rigidHinge) {
+    const { linkage, member, origin, hand } = m.rigidHinge;
+    return fourBarFrame(linkage, member, origin, hand, progress);
+  }
   if (m.kind === "slide")
     return {
       ...identityFrame,
@@ -63,6 +68,11 @@ export function motionFrame(m: Motion, progress: number, stage = 1): Frame {
       (m.trajectory?.reach ?? 0) * Math.sin((Math.PI * progress) / 2),
   ];
   translation[1] = (m.trajectory?.rise ?? 0) * progress;
+  if (m.trajectory?.kind === "over" && m.trajectory.backtrack !== undefined) {
+    translation[2] =
+      m.trajectory.reach * Math.sin(Math.PI * progress) -
+      m.trajectory.backtrack * Math.max(0, (progress - 0.82) / 0.18) ** 2;
+  }
   return {
     ...rotation,
     origin: add(add(m.pivot, translation), scale(point(rotation, m.pivot), -1)),

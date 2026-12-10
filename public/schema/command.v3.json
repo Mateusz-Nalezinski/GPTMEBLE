@@ -2384,12 +2384,76 @@
                         "$ref": "#/$defs/__schema82"
                       }
                     },
+                    "rigidModel": {
+                      "type": "object",
+                      "properties": {
+                        "version": {
+                          "type": "number",
+                          "const": 1
+                        },
+                        "source": {
+                          "$ref": "#/$defs/__schema67"
+                        },
+                        "solids": {
+                          "minItems": 2,
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/$defs/__schema85"
+                          }
+                        },
+                        "linkage": {
+                          "type": "object",
+                          "properties": {
+                            "a": {
+                              "$ref": "#/$defs/__schema90"
+                            },
+                            "b": {
+                              "$ref": "#/$defs/__schema90"
+                            },
+                            "c": {
+                              "$ref": "#/$defs/__schema90"
+                            },
+                            "d": {
+                              "$ref": "#/$defs/__schema90"
+                            },
+                            "sweepDeg": {
+                              "type": "number",
+                              "minimum": -180,
+                              "maximum": 180
+                            },
+                            "plateDatum": {
+                              "$ref": "#/$defs/__schema86"
+                            },
+                            "source": {
+                              "$ref": "#/$defs/__schema67"
+                            }
+                          },
+                          "required": [
+                            "a",
+                            "b",
+                            "c",
+                            "d",
+                            "sweepDeg",
+                            "plateDatum",
+                            "source"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "version",
+                        "source",
+                        "solids"
+                      ],
+                      "additionalProperties": false
+                    },
                     "notes": {
                       "default": [],
                       "maxItems": 20,
                       "type": "array",
                       "items": {
-                        "$ref": "#/$defs/__schema85"
+                        "$ref": "#/$defs/__schema91"
                       }
                     }
                   },
@@ -2408,14 +2472,14 @@
                   "maxItems": 30,
                   "type": "array",
                   "items": {
-                    "$ref": "#/$defs/__schema86"
+                    "$ref": "#/$defs/__schema92"
                   }
                 },
                 "notes": {
                   "maxItems": 30,
                   "type": "array",
                   "items": {
-                    "$ref": "#/$defs/__schema87"
+                    "$ref": "#/$defs/__schema93"
                   }
                 }
               },
@@ -2681,7 +2745,7 @@
           "maxItems": 100,
           "type": "array",
           "items": {
-            "$ref": "#/$defs/__schema88"
+            "$ref": "#/$defs/__schema94"
           }
         },
         "fit": {
@@ -3466,10 +3530,207 @@
       "additionalProperties": false
     },
     "__schema85": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema67"
+        },
+        "member": {
+          "type": "string",
+          "enum": [
+            "cup",
+            "plate",
+            "link-a",
+            "link-b"
+          ]
+        },
+        "anchor": {
+          "type": "string",
+          "enum": [
+            "cup",
+            "plate",
+            "cup-pilot-0",
+            "cup-pilot-1",
+            "plate-pilot-0",
+            "plate-pilot-1"
+          ]
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "box",
+            "cylinder",
+            "tube",
+            "cone",
+            "L",
+            "U",
+            "polygon"
+          ]
+        },
+        "size": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 2000
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 2000
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 2000
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "offset": {
+          "$ref": "#/$defs/__schema86"
+        },
+        "rotationX": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "rotationY": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "rotationZ": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "wall": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 50
+        },
+        "points": {
+          "minItems": 3,
+          "maxItems": 32,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema88"
+          }
+        },
+        "holes": {
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema89"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "member",
+        "anchor",
+        "shape",
+        "size",
+        "offset"
+      ],
+      "additionalProperties": false
+    },
+    "__schema86": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/__schema87"
+        },
+        {
+          "$ref": "#/$defs/__schema87"
+        },
+        {
+          "$ref": "#/$defs/__schema87"
+        }
+      ],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "__schema87": {
+      "type": "number",
+      "minimum": -2000,
+      "maximum": 2000
+    },
+    "__schema88": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.5
+        },
+        {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.5
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "__schema89": {
+      "type": "object",
+      "properties": {
+        "center": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -0.5,
+              "maximum": 0.5
+            },
+            {
+              "type": "number",
+              "minimum": -0.5,
+              "maximum": 0.5
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.5
+        }
+      },
+      "required": [
+        "center",
+        "radius"
+      ],
+      "additionalProperties": false
+    },
+    "__schema90": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/__schema87"
+        },
+        {
+          "$ref": "#/$defs/__schema87"
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "__schema91": {
       "type": "string",
       "maxLength": 500
     },
-    "__schema86": {
+    "__schema92": {
       "type": "object",
       "properties": {
         "overlay": {
@@ -3485,11 +3746,11 @@
       ],
       "additionalProperties": false
     },
-    "__schema87": {
+    "__schema93": {
       "type": "string",
       "maxLength": 1000
     },
-    "__schema88": {
+    "__schema94": {
       "type": "string",
       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,85}$"
     }

@@ -15,7 +15,7 @@ examples/cabinet.json oraz lokalne AGENTS.md, jeśli istnieją.
 
 ## Aktualne zadanie i bramka
 
-Integracja #23 i rozliczenie starych PR zakończone. R4 pozostaje PARTIAL do końcowego odbioru i bezpiecznego uporządkowania refs; R5 oznacza przyszły rozwój. Pages workflow jest ręczny; potwierdź wersję i działanie publicznego podglądu. Porządki nie stanowią zgody na rozwój nowych funkcji. Następny moduł tylko na polecenie właściciela; FRONT COMPLETE przed szufladami.
+Integracja #23/#24 i porządki R4 DONE operacyjnie, stan i źródła w IMPLEMENTATION_STATUS.md. R5 rozpoczęto na polecenie właściciela w zakresie FRONT HARDWARE CORE: geometria z kart katalogowych, poprawny ruch i kotwy/wkręty, bez pełnego CAD. Pages workflow jest ręczny; potwierdź wersję i działanie przed odbiorem. FRONT COMPLETE pozostaje PARTIAL; nie rozpoczynać szuflad.
 
 Codex, Copilot, Antigravity i inni agenci stosują te same zasady. Jeden aktywny wykonawca na zadanie; nie zmieniaj architektury lub zakresu bez decyzji właściciela. Przy przekazaniu pracy zapisz branch, PR, SHA, pliki, testy, braki i jeden następny krok. Nie twórz drugiego PR dla tego samego zadania. Nie zakładaj dostępu do poprzedniego czatu. Jeżeli narzędzie nie odczytuje AGENTS.md automatycznie, właściciel poleca odczyt ręcznie przed startem.
 

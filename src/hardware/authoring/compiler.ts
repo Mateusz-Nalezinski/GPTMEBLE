@@ -1,4 +1,6 @@
 import { resolveAuthoringFacts } from "./facts";
+import { validateFourBar } from "./rigid-hinge";
+import { hingeStandOff } from "./stand-off";
 import { z } from "zod";
 import { productSchema, known, unknown } from "../schema";
 import {
@@ -54,6 +56,36 @@ function compileUncached(input: unknown) {
         if (resolve(ref).unit !== "mm")
           reject("fastenings." + key, "UNIT", "mm");
       }
+  for (const f of definition.fastenings) {
+    const positive = [
+      f.diameter,
+      f.length,
+      f.headDiameter,
+      f.headHeight,
+      f.pilotDiameter,
+      f.pilotDepth,
+    ];
+    const nonnegative = [f.hardwareThickness, f.seatingDepth, f.minimumAnchorage];
+    const resolved = (key?: string) => (key ? n(key) : undefined);
+    const dia = resolved(f.diameter),
+      head = resolved(f.headDiameter),
+      len = resolved(f.length),
+      hh = resolved(f.headHeight);
+    if (
+      positive.some((key) => (resolved(key) ?? 1) <= 0) ||
+      nonnegative.some((key) => (resolved(key) ?? 0) < 0) ||
+      (dia !== undefined && head !== undefined && head < dia) ||
+      (f.lengthConvention === "including-head" &&
+        len !== undefined &&
+        hh !== undefined &&
+        len <= hh)
+    )
+      reject(
+        "fastenings." + f.mount,
+        "SIZE",
+        "positive screw and pilot dimensions, nonnegative seating and stack",
+      );
+  }
   for (const g of definition.geometry) {
     for (const x of [
       ...g.size,
@@ -195,6 +227,39 @@ function compileUncached(input: unknown) {
               threadEngagement: u(),
             },
   });
+  hingeStandOff(definition);
+  const model = definition.rigidModel;
+  if (model) {
+    if (family !== "hinge.cup" || definition.geometry.length)
+      reject("rigidModel", "TEMPLATE", "hinge.cup with replacement solids only");
+    if (!definition.sources.some((s) => s.id === model.source))
+      reject("rigidModel.source", "SOURCE", "existing source");
+    if (new Set(model.solids.map((g) => g.id)).size !== model.solids.length ||
+        !model.solids.some((g) => g.member === "cup") ||
+        !model.solids.some((g) => g.member === "plate"))
+      reject("rigidModel.solids", "COMPONENTS", "unique IDs and cup/plate");
+    for (const g of model.solids) {
+      if ((g.shape === "polygon" && !g.points) ||
+          (g.holes?.length && g.shape !== "polygon") ||
+          g.holes?.some((h) => h.center.some((v) => Math.abs(v)+h.radius>0.5)) ||
+          (g.wall !== undefined && g.wall >= Math.min(...g.size)/2) ||
+          (!model.linkage && (g.member === "link-a" || g.member === "link-b")))
+        reject("rigidModel.solids." + g.id, "GEOMETRY", "valid contour, wall and moving member");
+    }
+    if (model.linkage) {
+      const source = definition.sources.find((s) => s.id === model.linkage!.source);
+      if (!source || !["technical-sheet","catalog","measurement","workshop"].includes(source.kind))
+        reject("rigidModel.linkage.source", "SOURCE", "technical or measured/workshop evidence");
+      if (!model.solids.some((g) => g.member === "link-a") ||
+          !model.solids.some((g) => g.member === "link-b"))
+        reject("rigidModel.solids", "LINKS", "both rigid arms");
+      try {
+        validateFourBar(model.linkage);
+      } catch {
+        reject("rigidModel.linkage", "KINEMATICS", "nonsingular reachable path");
+      }
+    }
+  }
   const missing = Object.entries(templateParameters[family])
     .filter(([key]) => n(key) === undefined)
     .map(([key]) => key);

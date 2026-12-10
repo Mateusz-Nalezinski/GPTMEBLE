@@ -4,6 +4,7 @@ import { deriveCabinet } from "./cabinet";
 import {
   sectionFrontSchema,
   resolveSectionFronts,
+  sectionFrontStandOff,
   type ResolvedSectionFront,
 } from "./section-fronts";
 import {
@@ -340,12 +341,12 @@ export function cabinetLayoutParams(
             ...layout.fronts
               .filter((f) => f.fit !== "inset")
               .flatMap((f) => [
-                f.panelOverrides?.a?.thickness ?? f.thickness ?? p.thickness,
+                (f.panelOverrides?.a?.thickness ?? f.thickness ?? p.thickness) + sectionFrontStandOff(f),
                 ...(f.kind === "double" || f.mechanism === "fold-up"
                   ? [
-                      f.panelOverrides?.b?.thickness ??
+                      (f.panelOverrides?.b?.thickness ??
                         f.thickness ??
-                        p.thickness,
+                        p.thickness) + sectionFrontStandOff(f),
                     ]
                   : []),
               ]),

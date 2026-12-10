@@ -123,7 +123,26 @@ export function updateSectionDoors(
     throw Error(
       "Nieprawidłowe ustawienia drzwi. Szczelina: 0–20 mm; liczba zawiasów: 2–6; wymiary muszą być dodatnie, materiał i tryb poprawne.",
     );
-  layout.fronts[index] = parsed.data;
+  const previous = layout.fronts[index], next = parsed.data;
+  // Type/fit is a deliberate user action; retain manual choices on ordinary
+  // dimension changes (and diagnose mismatch), but never carry a different
+  // family into a new front type. Explicit new hardware always wins.
+  if (next.frontVersion === 3 && previous.hardwareSystem?.mode === "manual" &&
+      patch.hardwareSystem === undefined && patch.hinges === undefined) {
+    const mechanism = (f: SectionFront) => f.mechanism ??
+      (f.hand === "up" ? "lift-up" : f.hand === "down" ? "drop-down" : "swing");
+    const definition = previous.hardwareSystem.definition;
+    const typeChanged = mechanism(previous) !== mechanism(next);
+    const fitChanged = (previous.fit ?? "overlay") !== (next.fit ?? "overlay");
+    const fitCompatible = next.fit === "inset"
+      ? definition?.compatibility.fits.includes("inset")
+      : definition?.compatibility.fits.some(f => f === "full" || f === "partial");
+    if (definition && ((typeChanged && !definition.compatibility.mechanisms.includes(mechanism(next))) ||
+        (fitChanged && !fitCompatible))) {
+      next.hardwareSystem = {mode:"auto"};
+    }
+  }
+  layout.fronts[index] = next;
   return layoutCommand(project, layout);
 }
 export function removeSectionDoors(

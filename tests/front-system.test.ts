@@ -15,7 +15,9 @@ import {
 } from "../src/interaction/interior";
 import { resolveSectionDoors } from "../src/engine/cabinet/section-doors";
 import { generateParts } from "../src/engine";
-import { frontReferences } from "../src/hardware/authoring/front-references";
+import { frontReferences, automaticFrontReferences } from "../src/hardware/authoring/front-references";
+import { basicLiftReferences } from "../src/hardware/authoring/basic-lifts";
+import { basicHingeReferences } from "../src/hardware/authoring/basic-hinges";
 import {
   compileFrontSystem,
   acceptFrontSystem,
@@ -78,14 +80,57 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     );
     expect(r.productionReady).toBe(false);
   });
-  it("does not interpolate absent inset NF-3; NF-2 uses the documented A datum", () => {
+  it.each(["left", "right", "double"] as const)(
+    "reserves an explicit hinge stand-off without changing the catalogue mounting setback (%s)",
+    (variant) => {
+      const s = setup(variant);
+      const d = structuredClone(frontReferences().find(
+        (x) => x.product.sku === "ZM-FCHC090BEO",
+      )!);
+      d.product.sku = "TEST-STANDOFF";
+      const h = d.hinge!;
+      h.product.sku = "TEST-STANDOFF-HINGE";
+      h.sources.push({id:"workshop-standoff",kind:"workshop",title:"Synthetic fixture, not GTV evidence",checkedAt:"2026-12-09"});
+      h.parameters.frontStandOff = {status:"workshop",value:4.5,unit:"mm",source:"workshop-standoff"};
+      h.rigidModel = {version:1,source:"workshop-standoff",solids:[
+        {id:"cup",member:"cup",anchor:"cup",shape:"tube",size:[35,12,35],offset:[-17.5,17.5,0],rotationX:90,wall:1},
+        {id:"plate",member:"plate",anchor:"plate",shape:"box",size:[2,44,20],offset:[0,-22,-10]},
+      ]};
+      expect(s.set({hardwareSystem:{mode:"manual",definition:d}}).ok).toBe(true);
+      const r=s.resolve();
+      const parts=r.parts;
+      for(const panel of s.front().panels) {
+        const door=parts.find(p=>p.id===panel.id)!;
+        const side=parts.find(p=>p.role===(panel.hand==="left"?"side-left":"side-right"))!;
+        const bodyFace=side.position[2]+side.width;
+        expect(door.position[2]-bodyFace).toBeCloseTo(4.5);
+        expect(door.position[2]+door.thickness).toBeCloseTo(350);
+        const ops=r.frontHardware[0].operations.filter(o=>o.partId===side.id&&o.templateKey.startsWith("plate-pilot"));
+        expect(ops).toHaveLength(4);
+        for(const op of ops) expect(bodyFace-valueOf(op.entry)![2]).toBeCloseTo(37);
+      }
+      expect(r.frontHardware[0].operations.filter(o=>o.kind==="cup")).toHaveLength(s.front().panels.length*2);
+      expect(r.productionReady).toBe(false);
+    },
+  );
+  it("uses the documented hinge limit without claiming exact OEM motion", () => {
+    const s = setup();
+    const r = s.resolve();
+    const motion = r.technology.scene.motions.find((m) =>
+      m.partIds.includes(s.front().panels[0].id),
+    )!;
+    expect(motion.max).toBe(96);
+    expect(motion.conceptual).toBe(true);
+    expect(r.productionReady).toBe(false);
+  });
+  it("automatically selects the inset Blum row at NF-3 and NF-2; preserves documented A datum", () => {
     const s = setup();
     expect(s.set({ fit: "inset" }).ok).toBe(true);
-    expect(s.resolve().frontHardware[0].selection.selected).toBeNull();
+    expect(s.resolve().frontHardware[0].selection.selected?.definition.product.sku).toBe("71B3750");
     s.set({ gap: 2 });
     const r = s.resolve(),
       h = r.frontHardware[0];
-    expect(h.selection.selected?.definition.product.sku).toBe("ZM-FCHC070BEO");
+    expect(h.selection.selected?.definition.product.sku).toBe("71B3750");
     const plate = h.operations.find(
         (o) => o.partId === "corpus-1/side-left/0",
       )!,
@@ -108,26 +153,19 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(s.front().definition.hardwareSystem?.definition).toEqual(definition);
     expect(s.front().panels[0].thickness).toBe(22);
   });
-  it("rejects HF height/mass/symmetry limits and marks incomplete BOM", () => {
+  it("chooses HF family automatically, but withholds drilling and SKU for invalid ratio or load", () => {
     const s = setup("fold-up");
     s.set({ massKg: 5 });
-    expect(
-      s.resolve().frontHardware[0].selection.selected?.definition.product
-        .manufacturer,
-    ).toBe("Blum");
-    expect(s.resolve().frontHardware[0].selection.selected?.missing).toContain(
-      "INCOMPLETE_SET",
-    );
+    const chosen=()=>s.resolve().frontHardware[0].selection.selected!;
+    expect(chosen().definition.product.sku).toBe("AVENTOS-BASIC-HF");
+    expect(chosen().missing).toContain("INCOMPLETE_SET");
     s.set({ division: 0.4 });
-    expect(s.resolve().frontHardware[0].selection.selected).toBeNull();
+    expect(chosen().planning?.blockers).toContain("AVENTOS_HF_PANEL_RATIO");
+    expect(chosen().planning?.liftSku).toBeNull();
+    expect(s.resolve().frontHardware[0].operations).toEqual([]);
     s.set({ division: 0.5, massKg: 40 });
-    expect(
-      s
-        .resolve()
-        .frontHardware[0].selection.candidates.find((c) =>
-          c.key.includes("Blum"),
-        )?.reasons,
-    ).toContain("OUT_OF_RANGE:powerFactor");
+    expect(chosen().planning?.blockers).toContain("AVENTOS_LOAD_OUT_OF_RANGE");
+    expect(s.resolve().frontHardware[0].operations).toEqual([]);
   });
   it("ranks deterministically independent of catalogue order; generic/none generate no substituted SKU", () => {
     const s = setup(),
@@ -135,7 +173,7 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     if (o.type !== "cabinet.basic") throw Error();
     const parts = generateParts(s.project());
     const a = selectFrontHardware(s.front(), o, parts),
-      b = selectFrontHardware(s.front(), o, parts, frontReferences().reverse());
+      b = selectFrontHardware(s.front(), o, parts, automaticFrontReferences().reverse());
     expect(a).toEqual(b);
     for (const mode of ["generic", "none"] as const) {
       s.set({ hardwareSystem: { mode } });
@@ -371,24 +409,187 @@ describe("front hardware authoring v2 in the shared assembly", () => {
       ),
     ).toBe(true);
   });
-  it("uses the separate double-handle HK formula and never substitutes it for HF mass", () => {
+  it("uses the separate double-handle HK formula in automatic selection", () => {
     const s = setup("lift-up");
     s.set({ massKg: 3, handleMassKg: 0.2 });
-    const c = s
-      .resolve()
-      .frontHardware[0].selection.candidates.find((c) =>
-        c.key.includes("22K2510"),
-      )!;
-    expect(c.powerFactor).toBe(700 * 3.2);
-    expect(c.missing).toContain("INCOMPLETE_SET");
+    const chosen=()=>s.resolve().frontHardware[0].selection.selected!;
+    expect(chosen().definition.product.sku).toBe("AVENTOS-BASIC-HK");
+    expect(chosen().powerFactor).toBe(700 * 3.2);
+    expect(chosen().missing).toContain("INCOMPLETE_SET");
     s.set({ handleMassKg: undefined });
-    expect(
-      s
-        .resolve()
-        .frontHardware[0].selection.candidates.find((c) =>
-          c.key.includes("22K2510"),
-        )!.missing,
-    ).toContain("RANGE_UNKNOWN:powerFactor");
+    expect(chosen().planning?.lf).toBeNull();
+    expect(chosen().missing).toContain("AVENTOS_MASS_OR_HANDLE_UNKNOWN");
+  });
+  it.each([
+    ["lift-up","HK",400],["fold-up","HF",600],["up-over","HS",600],["parallel-up","HL",400],
+  ] as const)("assigns the correct default lift for %s without importing a set", (mechanism, family, height)=>{
+    const s=setup(mechanism);
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{height}}}).ok).toBe(true);
+    expect(s.front().definition.hardwareSystem).toEqual({mode:"auto"});
+    const r=s.resolve(),h=r.frontHardware[0];
+    expect(h.selection.selected?.definition.product.sku).toBe("AVENTOS-BASIC-"+family);
+    expect(r.technology.scene.visual.filter(v=>v.id.includes("/solid/lift-arm-"))).toHaveLength(2);
+    expect(r.productionReady).toBe(false);
+  });
+  it("automatically follows overlay/inset/type changes, retaining a valid manual wide choice on resize",()=>{
+    const s=setup(), sku=()=>s.resolve().frontHardware[0].selection.selected?.definition.product.sku;
+    expect(sku()).toBe("ZM-FCHC090BEO");
+    expect(s.set({fit:"inset"}).ok).toBe(true);
+    expect(sku()).toBe("71B3750");
+    expect(s.set({fit:"overlay"}).ok).toBe(true);
+    expect(sku()).toBe("ZM-FCHC090BEO");
+    const wide=basicHingeReferences().find(d=>d.product.sku==="71B7550")!;
+    expect(s.set({hardwareSystem:{mode:"manual",definition:wide}}).ok).toBe(true);
+    expect(sku()).toBe("71B7550");
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:720}}}).ok).toBe(true);
+    expect(sku()).toBe("71B7550");
+    expect(s.set({mechanism:"fold-up",hand:"auto"}).ok).toBe(true);
+    expect(s.front().definition.hardwareSystem).toEqual({mode:"auto"});
+    expect(sku()).toBe("AVENTOS-BASIC-HF");
+    expect(s.set({mechanism:"swing",hand:"left"}).ok).toBe(true);
+    expect(sku()).toBe("ZM-FCHC090BEO");
+    expect(s.set({hardwareSystem:{mode:"manual",definition:wide}}).ok).toBe(true);
+    expect(s.set({fit:"inset"}).ok).toBe(true);
+    expect(sku()).toBe("71B3750");
+  });
+  it("keeps a BASIC lift manual, preserves the fold hinge axis and rejects changed gaps", () => {
+    const s = setup("fold-up");
+    expect(s.api.execute({
+      op: "update_params",
+      payload: {id:"corpus-1", params:{width:600,height:700,depth:350,thickness:18,backThickness:3}},
+    }).ok).toBe(true);
+    const d = syntheticFrontSystem();
+    d.mechanics.joints = [];
+    for (const [key,value] of Object.entries({
+      basicLiftPreview:1,demoWidth:600,demoHeight:700,demoDepth:350,
+      demoThickness:18,demoBackThickness:3,demoGap:3,previewOpeningAngle:116,previewFoldAngle:150,
+    }))
+      d.parameters[key] = {status:"workshop",value,unit:key==="basicLiftPreview"?"scalar":key.startsWith("preview")?"deg":"mm",source:"synthetic"};
+    d.geometry.push(
+      {id:"lift-anchor-left-base",anchor:{role:"support.left",face:"B",uvn:[100,550,0]},shape:"box",size:[12,12,12],control:false,accuracy:"visual"},
+      {id:"lift-anchor-left-tip",anchor:{role:"panel.b",face:"B",uvn:[25,100,-4]},shape:"box",size:[12,12,4],control:false,accuracy:"visual"},
+    );
+    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",division:0.5}).ok).toBe(true);
+    const r = s.resolve();
+    expect(r.frontHardware[0].selection.selected).not.toBeNull();
+    const lower = s.front().panels[1];
+    const motion = r.technology.scene.motions.find(m=>m.partIds.includes(lower.id));
+    expect(motion?.max).toBe(150);
+    expect(motion?.pivot[2]).toBe(lower.z);
+    const arm = r.technology.scene.visual.find(v=>v.id.endsWith("/solid/lift-arm-left"));
+    expect(arm?.linkageProxy?.motionId).toBe(motion?.id);
+    expect(r.productionReady).toBe(false);
+    expect(s.set({gap:4}).ok).toBe(true);
+    expect(s.resolve().frontHardware[0].selection.selected).toBeNull();
+  });
+  it.each(basicLiftReferences())("installs built-in $product.sku and recalculates partial drilling after resize", (d) => {
+    const s = setup(d.compatibility.mechanisms[0]);
+    const height = d.parameters.demoHeight;
+    if (!("value" in height)) throw Error("missing sample height");
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:height.value,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
+    expect(()=>compileFrontSystem(d)).not.toThrow();
+    const assigned = s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",division:0.5});
+    expect(assigned.ok, JSON.stringify(assigned)).toBe(true);
+    const exact=s.resolve();
+    expect(exact.frontHardware[0].selection.selected?.definition.product.sku).toBe(d.product.sku);
+    expect(exact.frontHardware[0].operations).toHaveLength(exact.frontHardware[0].selection.selected!.planning!.operations.length);
+    expect(exact.technology.scene.visual.filter(v=>v.id.includes("/solid/lift-arm-"))).toHaveLength(2);
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:720,depth:380}}}).ok).toBe(true);
+    const resized=s.resolve();
+    expect(resized.frontHardware[0].selection.selected?.definition.product.sku).toBe(d.product.sku);
+    expect(resized.frontHardware[0].selection.selected?.planning?.kb).toBe(720);
+    expect(resized.frontHardware[0].operations).toHaveLength(resized.frontHardware[0].selection.selected!.planning!.operations.length);
+    expect(resized.technology.scene.visual.filter(v=>v.id.includes("/solid/lift-arm-"))).toHaveLength(2);
+    expect(resized.productionReady).toBe(false);
+  });
+  it("recalculates the HK top system-screw and front coordinates on real resized boards", () => {
+    const s=setup("lift-up"), d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HK")!;
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:400,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
+    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",massKg:3,handleMassKg:0.2}).ok).toBe(true);
+    for(const [width,height,depth] of [[600,400,350],[720,500,380]]) {
+      expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width,height,depth}}}).ok).toBe(true);
+      const h=s.resolve().frontHardware[0], plan=h.selection.selected!.planning!;
+      expect(plan.blockers).toEqual([]);
+      expect(plan.lf).toBeCloseTo(height*3.2);
+      expect(plan.liftSku).toBe("22K2510");
+      expect(h.operations).toHaveLength(16);
+      const side=h.operations.filter(o=>o.partId==="corpus-1/side-left/0");
+      expect(side).toHaveLength(4);
+      expect(side.map(o=>valueOf(o.entry))).toEqual([37,69,133,165].map(z=>[18,height-36,depth-18-z]));
+      expect(side.every(o=>valueOf(o.diameter)===5&&valueOf(o.depth)===11.5)).toBe(true);
+      const front=plan.operations.filter(o=>o.id.startsWith("left-front-"));
+      expect(front.map(o=>o.anchor.uvn)).toEqual([0,1,2,3].map(i=>[27.5,height-6-77-i*32,0]));
+    }
+  });
+  it("keeps the HF top cup and screw offsets tied to the panel top and adds the separate middle hinges", () => {
+    const s=setup("fold-up"),d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HF")!;
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:600,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
+    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",massKg:5,division:0.5}).ok).toBe(true);
+    const plan=s.resolve().frontHardware[0].selection.selected!.planning!;
+    expect(plan.blockers).toEqual([]);
+    expect(plan.hingeCount).toBe(2);
+    expect(plan.operations).toHaveLength(32);
+    for(const prefix of ["upper","middle"]){
+      const cup=plan.operations.find(o=>o.id===prefix+"-cup-0")!;
+      const [x,y]=cup.anchor.uvn as number[];
+      expect(plan.operations.find(o=>o.id===prefix+"-cup-screw-0-0")!.anchor.uvn).toEqual([x-22.5,y-9.5,0]);
+      expect(plan.operations.find(o=>o.id===prefix+"-cup-screw-0-1")!.anchor.uvn).toEqual([x+22.5,y-9.5,0]);
+    }
+  });
+  it("distinguishes HK-S locating dowels from front screw axes",()=>{
+    const s=setup("lift-up"),d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HKS")!;
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:300,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
+    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",massKg:2,handleMassKg:0.1}).ok).toBe(true);
+    const h=s.resolve().frontHardware[0],plan=h.selection.selected!.planning!;
+    expect(plan.blockers).toEqual([]);
+    expect(plan.liftSku).toBe("20K2C00.06");
+    expect(h.operations).toHaveLength(8);
+    expect(h.operations.filter(o=>o.kind==="dowel"&&o.partId==="corpus-1/side-left/0").map(o=>valueOf(o.entry))).toEqual([[18,226,295],[18,226,231]]);
+    expect(plan.operations.filter(o=>o.id.startsWith("left-front-")).map(o=>o.anchor.uvn)).toEqual([[27.5,219,0],[27.5,187,0]]);
+    expect(plan.warnings).toContain("AVENTOS_HKS_SIDE_SCREW_AXES_PENDING");
+  });
+  it("uses HS top TD-144/4 individual mechanisms and single handle mass",()=>{
+    const s=setup("up-over"),d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HS")!;
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:600,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
+    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",massKg:5,handleMassKg:0.5}).ok).toBe(true);
+    const h=s.resolve().frontHardware[0],plan=h.selection.selected!.planning!;
+    expect(plan.blockers).toEqual([]);
+    expect(plan.fg).toBe(5);
+    expect(plan.liftSku).toBe("22S2511");
+    expect(plan.armSku).toBe("22S3501");
+    expect(h.operations).toHaveLength(16);
+    expect(h.operations.filter(o=>o.partId==="corpus-1/side-left/0").map(o=>valueOf(o.entry))).toEqual([[18,537,231],[18,473,231],[18,537,103],[18,473,103]]);
+    expect(plan.operations.filter(o=>o.id.startsWith("left-front-")).map(o=>o.anchor.uvn)).toEqual([0,1,2,3].map(i=>[27.5,384-32*i,0]));
+  });
+  it.each(["left","right"] as const)("BASIC inset and wide hinges use exact cup, screw and plate coordinates (%s)",hand=>{
+    for(const d of basicHingeReferences()){
+      const s=setup(hand),inset=d.product.sku==="71B3750";
+      expect(()=>compileFrontSystem(d)).not.toThrow();
+      const assigned=s.set({hardwareSystem:{mode:"manual",definition:d},fit:inset?"inset":"overlay",gap:3});
+      expect(assigned.ok,JSON.stringify(assigned)).toBe(true);
+      const r=s.resolve(),h=r.frontHardware[0];
+      expect(h.selection.selected?.definition.product.sku).toBe(d.product.sku);
+      const cups=h.operations.filter(o=>o.kind==="cup");
+      expect(cups).toHaveLength(2);
+      const door=r.parts.find(p=>p.id===s.front().panels[0].id)!;
+      const side=r.parts.find(p=>p.role==="side-"+hand)!;
+      const cup=cups[0],entry=valueOf(cup.entry)!;
+      expect(valueOf(cup.diameter)).toBe(35);
+      expect(valueOf(cup.depth)).toBe(inset?13:11.7);
+      expect(entry[0]).toBe(door.position[0]+(hand==="left"?21.5:door.width-21.5));
+      const pilots=h.operations.filter(o=>o.hardwareId===cup.hardwareId&&o.templateKey.startsWith("cup-pilot"));
+      expect(pilots.map(o=>valueOf(o.entry))).toEqual([-22.5,22.5].map(y=>[entry[0]+(hand==="left"?-9.5:9.5),entry[1]+y,entry[2]]));
+      const plates=h.operations.filter(o=>o.hardwareId===cup.hardwareId&&o.templateKey.startsWith("plate-pilot"));
+      expect(plates).toHaveLength(2);
+      expect(plates.map(o=>valueOf(o.entry)![2])).toEqual([1,1].map(()=>side.position[2]+side.width-(inset?56.5:37)));
+      expect(plates.map(o=>valueOf(o.entry)![1])).toEqual([entry[1]-16,entry[1]+16]);
+      expect(pilots.every(o=>o.diameter.state==="unknown")).toBe(true);
+      const motion=r.technology.scene.motions.find(m=>m.partIds.includes(door.id));
+      expect(motion?.max).toBe(inset?110:155);
+      expect(motion?.pivot[2]).toBe(door.position[2]+18);
+      expect(r.productionReady).toBe(false);
+      if(!inset)expect(h.selection.selected?.missing).toContain("WIDE_HINGE_ADDITIONAL_PLATE_SCREW_REQUIRED");
+    }
   });
   it("supports a declared prismatic hardware member without pretending it is a hinge", () => {
     const d = syntheticFrontSystem();

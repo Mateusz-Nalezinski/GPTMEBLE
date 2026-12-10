@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { rigidHingeModelSchema } from "./rigid-hinge";
 import { localKey, productRef } from "../schema";
 export const AUTHORING_LIMITS = {
   bytes: 256000,
@@ -159,6 +160,7 @@ export const authoringSchema = z.strictObject({
     )
     .max(AUTHORING_LIMITS.solids)
     .default([]),
+  rigidModel: rigidHingeModelSchema.optional(),
   notes: z.array(z.string().max(500)).max(20).default([]),
 });
 export type HardwareDefinition = z.infer<typeof authoringSchema>;

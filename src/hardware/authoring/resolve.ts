@@ -39,6 +39,7 @@ import {
 } from "./compiler";
 import { reject, type HardwareBundle } from "./schema";
 import { checkCollisions } from "../collision";
+import { rigidSolidFrame } from "./rigid-hinge";
 export interface FasteningInstance {
   id: string;
   partId: string;
@@ -163,6 +164,7 @@ export function authorAssembly(
       severity: "unknown" | "error" = "unknown",
     ) => scene.diagnostics.push({ code, id, message: code, severity });
     if (intent.kind === "hinge") {
+      const firstVisual = scene.visual.length;
       const cupOps = operations.filter(
         (o) => o.hardwareId.startsWith(owner + "/") && o.kind === "cup",
       );
@@ -173,6 +175,48 @@ export function authorAssembly(
         const d = n("cupDiameter")!,
           depth = n("cupDepth")!,
           motionId = owner;
+        const replacement = c.definition.rigidModel;
+        if (replacement) {
+          const stationOps = operations.filter((o) => o.hardwareId === mount);
+          const entries = new Map(stationOps.flatMap((o) => {
+            const p = valueOf(o.entry);
+            return p ? [[o.templateKey,p] as const] : [];
+          }));
+          const p0 = entries.get("plate-pilot-0"), p1 = entries.get("plate-pilot-1");
+          if (!p0 || !p1) reject("rigidModel", "ANCHOR", "both plate holes");
+          const plateCenter = scale(add(p0,p1),0.5);
+          entries.set("plate",plateCenter);
+          const hand = intent.hand === "left" ? 1 : -1;
+          const driver = scene.motions.find((m) => m.id === owner)!;
+          if (replacement.linkage) {
+            const f = replacement.linkage;
+            const expected = add(base,[hand*f.plateDatum[0],f.plateDatum[1],f.plateDatum[2]]);
+            if (length(add(expected,scale(plateCenter,-1))) > 0.05)
+              reject("rigidModel.linkage.plateDatum","FIT","matches actual mounting plate");
+            driver.rigidHinge ??= {linkage:f,member:"cup",origin:base,hand};
+            driver.driverId = owner;
+            for (const member of ["link-a","link-b"] as const)
+              scene.motions.push({
+                id: mount + "/" + member, kind:"hinge", max:driver.max,
+                pivot:base, direction:hand, partIds:[], driverId:owner,
+                approximate:true, conceptual:true,
+                rigidHinge:{linkage:f,member,origin:base,hand},
+              });
+          }
+          for (const g of replacement.solids) {
+            const at = entries.get(g.anchor);
+            if (!at) reject("rigidModel.solids." + g.id,"ANCHOR","actual drilling entry");
+            const frame = rigidSolidFrame(g, at, hand);
+            const motion = g.member === "cup" ? owner : g.member === "plate" ? undefined : mount+"/"+g.member;
+            const v=addSolid(scene,mount+"/model/"+g.id,mount,
+              ["cylinder","tube","cone"].includes(g.shape)?"cylinder":"box",
+              g.size,frame,motion,{kind:g.shape,wall:g.wall,points:g.points,holes:g.holes,...(hand===-1?{mirrorX:true}:{})});
+            v.mountedPartId=g.member==="cup"?intent.doorId:intent.sideId;
+          }
+          report("RIGID_MODEL_CONTROL_PROXY_UNQUALIFIED", mount);
+          if (!replacement.linkage) report("RIGID_MODEL_MOTION_UNKNOWN",mount);
+          continue;
+        }
         cylinder(
           scene,
           mount + "/cup-shell",
@@ -262,7 +306,8 @@ export function authorAssembly(
           );
           const moving = add(base, scale(axis, -3)),
             fixed = add(center, scale(normal, 8));
-          for (const [i, offset] of [-5, 5].entries()) {
+          const basic = n("basicHingePreview");
+          for (const [i, offset] of (basic===2?[-8,8]:[-5, 5]).entries()) {
             const start = add(fixed, [0, offset, 0]),
               end = add(moving, [0, offset, 0]);
             const link = addSolid(
@@ -270,7 +315,7 @@ export function authorAssembly(
               mount + "/concept-link-" + i,
               mount,
               "box",
-              [4, 20, 3],
+              basic===2?[9,20,5]:basic===1?[6,20,3]:[4, 20, 3],
               identityFrame,
             );
             link.linkageProxy = { fixed: start, moving: end, motionId };
@@ -304,14 +349,17 @@ export function authorAssembly(
             mount + "/arm-channel",
             mount,
             "box",
-            [10, 7, 24],
+            basic===2?[16,10,40]:basic===1?[12,11,24]:[10, 7, 24],
             armFrame,
             undefined,
             { kind: "U", wall: 1.5 },
           );
         } else report("PLATE_ANCHORS_UNKNOWN", mount);
       }
-      report("CONCEPT_LINKS_NOT_RIGID_KINEMATICS", owner);
+      for (const v of scene.visual.slice(firstVisual))
+        v.mountedPartId ??= v.motionId === owner ? intent.doorId : intent.sideId;
+      if (!c.definition.rigidModel)
+        report("CONCEPT_LINKS_NOT_RIGID_KINEMATICS", owner);
     } else if (intent.kind === "slide") {
       for (const v of old) {
         scene.visual.push({
@@ -326,31 +374,43 @@ export function authorAssembly(
     } else {
       scene.visual.push(...old);
     }
-    // Optional visual-only additions: never create technology or mounting anchors.
+    // A hinge definition describes one left-hand station. Instantiate its
+    // visual details for EVERY matching host, preserving the actual mount frame.
+    // These are display-only additions: the drill operations remain authoritative.
     for (const g of c.definition.geometry) {
-      const host = old.find(
+      const matching = old.filter(
         (v) => g.component === "handle" || v.id.endsWith("/" + g.component),
       );
-      if (!host) continue;
-      const size = g.size.map((x) => c.evaluate(x).value!) as Vec,
-        origin = g.origin.map((x) => c.evaluate(x).value ?? 0) as Vec;
-      addSolid(
-        scene,
-        owner + "/custom/" + g.id,
-        owner,
-        g.shape === "cylinder" || g.shape === "tube" || g.shape === "cone"
-          ? "cylinder"
-          : "box",
-        size,
-        compose(host.frame, { ...identityFrame, origin }),
-        host.motionId,
-        {
-          kind: g.shape,
-          wall: g.wall === undefined ? undefined : c.evaluate(g.wall).value,
-          points: g.points,
-          holes: g.holes,
-        },
-      );
+      const hosts = intent.kind === "hinge" ? matching : matching.slice(0, 1);
+      const size = g.size.map((x) => c.evaluate(x).value!) as Vec;
+      for (const host of hosts) {
+        const origin = g.origin.map((x) => c.evaluate(x).value ?? 0) as Vec,
+          mirrored = intent.kind === "hinge" && intent.hand === "right";
+        if (mirrored) origin[0] = host.size[0] - origin[0] - size[0];
+        const hostOwner = intent.kind === "hinge" ? host.ownerId : owner;
+        const visual = addSolid(
+          scene,
+          hostOwner + "/custom/" + g.id,
+          hostOwner,
+          g.shape === "cylinder" || g.shape === "tube" || g.shape === "cone"
+            ? "cylinder"
+            : "box",
+          size,
+          compose(host.frame, { ...identityFrame, origin }),
+          host.motionId,
+          {
+            kind: g.shape,
+            wall: g.wall === undefined ? undefined : c.evaluate(g.wall).value,
+            points: g.points,
+            holes: g.holes,
+            ...(mirrored ? { mirrorX: true } : {}),
+          },
+        );
+        if (intent.kind === "hinge")
+          visual.mountedPartId =
+            g.component === "plate" ? intent.sideId : intent.doorId;
+        else if (intent.kind === "handle") visual.mountedPartId = intent.partId;
+      }
     }
     for (const op of operations.filter(
       (o) =>
@@ -432,7 +492,8 @@ export function authorAssembly(
         motionId,
         { kind: "cylinder", proxy: !fullyKnown },
       );
-      cylinder(
+      shaft.mountedPartId = part.id;
+      const headVisual = cylinder(
         scene,
         id + "/head",
         op.hardwareId,
@@ -443,7 +504,8 @@ export function authorAssembly(
         motionId,
         { kind: "cylinder", proxy: !fullyKnown },
       );
-      cylinder(
+      headVisual.mountedPartId = part.id;
+      const tipVisual = cylinder(
         scene,
         id + "/tip",
         op.hardwareId,
@@ -454,6 +516,7 @@ export function authorAssembly(
         motionId,
         { kind: "cone", proxy: !fullyKnown },
       );
+      tipVisual.mountedPartId = part.id;
       scene.colliders.push({
         id: id + "/body",
         ownerId: op.hardwareId,

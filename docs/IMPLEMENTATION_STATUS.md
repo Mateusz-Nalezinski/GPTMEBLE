@@ -1,4 +1,39 @@
+## R5 hinge fit correction (PARTIAL)
+
+Manual replacement cup definitions may specify an explicit workshop/documented/measured `frontStandOff` (0..10 mm). Closed front stays at the requested total cabinet depth, body is shortened accordingly. Plate setback is measured from the real support face, not the rear of the moving front. Lab uses the same explicit offset. Historical definitions without the fact are unchanged. This is not a manufacturer clearance recommendation. Regression tests cover left/right/double. R5 synthetic prototype still requires full application and mechanical/fastener qualification. CI pending.
+
 # Stan realizacji MASTER_PLAN
+
+## FRONT HARDWARE CORE — drugi przekrój (PARTIAL, weryfikacja w toku)
+
+Dodano opcjonalny `rigidModel.version:1` dla zawiasu: zastępowanie brył,
+kotwy z rzeczywistych operacji cup/plate/pilot, odbicie strony, obroty Y i
+solver czteroczłonu z zamknięciem pętli, walidacją ekstremów ciągłej drogi i obrotami XYZ. Dodano test integracyjny kotew i ruchu. Brak danych osi Blum nadal blokuje
+wierny ruch tego SKU. Testy syntetyczne nie są odbiorem producenta. Kontrakty
+generowane muszą zostać odświeżone poleceniem npm run schema; lokalny checkout
+niedostępny w ChatGPT. Nie zmieniano main ani publikacji.
+
+## 2026-12-09 — FRONT HARDWARE CORE, pierwszy przekrój (PARTIAL)
+
+Baza: main `9a93f350d70453b1f011800fccd9572a9a25cd93`, PR #24 scalony,
+[CI main PASS](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/48345238994).
+R4 DONE operacyjnie: main jedyna zdalna gałąź przed zadaniem, 0 otwartych PR,
+26 tagów backup, ochrona main potwierdzona; stan lokalnych worktree i bundle
+według raportu właściciela/Codexa. Pages 3a57dcc, HTTP200 według raportu.
+Poniższy wcześniejszy snapshot R4 jest historyczny.
+
+Nowe zlecenie właściciela: tylko geometria z kart katalogowych, poprawny ruch
+i mocowanie wkrętów. Bez drugiego silnika, pełnego CAD, szuflad i masowego katalogu.
+Ten przekrój poprawia powielanie dodatków geometrii na stanowiskach zawiasu,
+lustrzany kontur prawego zawiasu, przypisanie wkrętów do rzeczywistej płyty,
+walidację wymiarów mocowania i wykorzystanie znanego kąta zawiasu w Studio.
+Nadal ruch koncepcyjny, nie rozwiązanie czteroprętu producenta. Kontrakt JSON
+bez zmiany, dotychczasowe rysunki/otwory pozostają źródłem mocowań.
+Nie wykonano lokalnego npm/Playwright z powodu braku checkout i sieci do GitHub
+w kontenerze. Dodano regresje; wynik CI dla nowego head wymaga sprawdzenia.
+Kolejna bramka: jawna wersjonowana definicja pełnego zastępczego kształtu na
+lokalnych kotwach, z udokumentowanym grafem sztywnych członów i przegubów.
+Nie ogłaszać FRONT COMPLETE. Szczegóły: [zakres](hardware/authoring/GEOMETRY_MOTION_MOUNTING.md).
 
 ## Bieżące zadanie — 2026-12-09: po integracji R4
 

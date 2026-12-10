@@ -2,6 +2,8 @@ import { useState } from "react";
 import type { SectionFront } from "../../domain/section-fronts";
 import type { SectionDoorResult } from "../../engine/cabinet/section-doors";
 import { frontReferences } from "../../hardware/authoring/front-references";
+import { basicLiftReferences, isBasicLift } from "../../hardware/authoring/basic-lifts";
+import { basicHingeReferences, basicHingeKind } from "../../hardware/authoring/basic-hinges";
 import {
   localFrontSystems,
   acceptFrontSystem,
@@ -28,7 +30,7 @@ export function FrontHardwareControls({
     }),
     [json, setJson] = useState("");
   const current = front.hardwareSystem,
-    definitions = [...frontReferences(), ...library],
+    definitions = [...frontReferences(), ...basicHingeReferences(), ...basicLiftReferences(), ...library],
     selection = result?.frontHardware.find(
       (h) => h.frontId === front.id,
     )?.selection;
@@ -71,8 +73,11 @@ export function FrontHardwareControls({
           }
           onChange={(e) => {
             const definition = options.get(e.target.value);
+            const hingeKind = basicHingeKind(definition);
             onUpdate({
               frontVersion: 3,
+              ...(definition && isBasicLift(definition) ? {mechanism:definition.compatibility.mechanisms[0],kind:"single",hand:"auto",hinges:{mode:"auto"}} as const : {}),
+              ...(hingeKind ? {mechanism:"swing",fit:hingeKind==="inset"?"inset":"overlay",hand:front.hand==="left"||front.hand==="right"?front.hand:"auto",hinges:{mode:"auto"}} as const : {}),
               hardwareSystem:
                 e.target.value === "legacy"
                   ? undefined
@@ -111,6 +116,16 @@ export function FrontHardwareControls({
               </li>
             ))}
           </ul>
+          {selection.selected?.planning && (
+            <div className="studio-format-note">
+              <strong>{t("front.aventosPlanning")}</strong>
+              <p>KH {selection.selected.planning.kh.toFixed(1)} mm · KB {selection.selected.planning.kb.toFixed(1)} mm · LT {selection.selected.planning.lt.toFixed(1)} mm</p>
+              <p>LF {selection.selected.planning.lf?.toFixed(0)??"?"} · FG {selection.selected.planning.fg?.toFixed(2)??"?"} kg</p>
+              <p>{t("front.aventosCandidate")}: {selection.selected.planning.liftSku??"?"} {selection.selected.planning.armSku??""}</p>
+              <p>{t("front.aventosDrillCount")}: {selection.selected.planning.operations.length}</p>
+              <p>{[...selection.selected.planning.blockers,...selection.selected.planning.warnings].join(", ")}</p>
+            </div>
+          )}
           {selection.selected && (
             <ul>
               {selection.selected.components.map((c) => (

@@ -5,7 +5,9 @@ import {
   compileFrontSystem,
   type FrontContext,
 } from "../../hardware/authoring/front-system";
-import { frontReferences } from "../../hardware/authoring/front-references";
+import { automaticFrontReferences } from "../../hardware/authoring/front-references";
+import { catalogLiftFamily, planAventos } from "../../hardware/authoring/aventos-planning";
+import { basicHingeKind } from "../../hardware/authoring/basic-hinges";
 import type { FrontSystemDefinition } from "../../hardware/authoring/front-system-schema";
 import {
   compileDefinition,
@@ -26,7 +28,10 @@ import {
 } from "../../hardware/technology/schema";
 import { add, scale, identityFrame } from "../../hardware/math";
 import { BASIC_DOOR_POLICY } from "../../domain/equipment-policy";
-const refs = frontReferences();
+const refs = automaticFrontReferences();
+const defaultLifts: Partial<Record<ResolvedSectionFront["mechanism"], string>> = {
+  "lift-up": "HK", "fold-up": "HF", "up-over": "HS", "parallel-up": "HL",
+};
 function context(
   front: ResolvedSectionFront,
   object: Cabinet,
@@ -82,6 +87,45 @@ function cupDefinition(d: FrontSystemDefinition) {
     },
   };
 }
+/** Original BASIC sample gate: never reuse fixed UV outside its exact layout. */
+function exactBasicLiftLayout(
+  front: ResolvedSectionFront, object: Cabinet, parts: Part[],
+  facts: ReturnType<typeof compileFrontSystem>["facts"],
+) {
+  const description = describeFrontAssembly(front, parts);
+        const p = object.params, f = front.definition;
+        const g = facts.n("demoGap"), t = facts.n("demoThickness");
+        const b = facts.n("demoBackThickness");
+        const near = (a: number, x: number) => Math.abs(a - x) < 1e-6;
+        const folded = front.mechanism === "fold-up";
+        const ph = (p.height - (folded ? 3 : 2) * (g ?? 0)) / (folded ? 2 : 1);
+        const exact =
+          f.target === "root" &&
+          !f.covers?.length && f.fit !== "inset" &&
+          ["fold-up", "up-over", "parallel-up", "lift-up"].includes(front.mechanism) &&
+          g !== undefined && t !== undefined && b !== undefined &&
+          near(p.width, facts.n("demoWidth") ?? -1) &&
+          near(p.height, facts.n("demoHeight") ?? -1) &&
+          near(p.depth, facts.n("demoDepth") ?? -1) &&
+          near(p.thickness, t) && near(p.backThickness, b) &&
+          (["left", "right", "top", "bottom", "between"] as const)
+            .every(k => near(f.gaps?.[k] ?? f.gap, g)) &&
+          front.panels.length === (folded ? 2 : 1) &&
+          front.panels.every((a, i) =>
+            near(a.x, g) && near(a.y, folded && i === 0 ? p.height - g - ph : g) &&
+            near(a.width, p.width - 2 * g) && near(a.height, ph) &&
+            near(a.thickness, t) && near(a.z, p.depth - t)) &&
+          description.supports.filter(s => s.edge === "left" || s.edge === "right")
+            .every(s => {
+              const side = parts.find(q => q.id === s.partId);
+              return side !== undefined && near(side.position[2], b) &&
+                near(side.position[1], 0) && near(side.width, p.depth - t - b) &&
+                near(side.height, p.height) && near(side.thickness, t);
+            });
+
+  return exact;
+}
+
 export function selectFrontHardware(
   front: ResolvedSectionFront,
   object: Cabinet,
@@ -91,12 +135,19 @@ export function selectFrontHardware(
   const choice = front.definition.hardwareSystem ?? { mode: "auto" as const },
     description = describeFrontAssembly(front, parts),
     ctx = context(front, object, parts);
+  const family = defaultLifts[front.mechanism];
   const source =
     choice.mode === "manual"
       ? choice.definition
         ? [choice.definition]
         : []
-      : available;
+      : available.filter(d => {
+          // A front type chooses a family, not a random highest scoring SKU.
+          // HK-S/HK-XS/HKi and wide-angle remain explicit manual alternatives.
+          const lift = catalogLiftFamily(d);
+          if (family) return lift === family;
+          return lift === undefined && basicHingeKind(d) !== "wide";
+        });
   const candidates = source
     .map((d) => {
       const adjusted = { ...ctx };
@@ -118,6 +169,23 @@ export function selectFrontHardware(
       const c = compileFrontSystem(d, adjusted),
         reasons: string[] = [],
         missing: string[] = [];
+      // A BASIC lift with fixed UV coordinates is a manual, exact-layout sample.
+      // Never silently reuse its drilling after editing the furniture.
+      const basicMode = c.facts.n("basicLiftPreview");
+      if (basicMode === 1 || basicMode === 2 || basicMode === 3) {
+        const exact = exactBasicLiftLayout(front, object, parts, c.facts);
+        if ((basicMode !== 3 && choice.mode !== "manual") || (basicMode === 1 && !exact))
+          reasons.push("BASIC_LIFT_SAMPLE_LAYOUT_MISMATCH");
+        if (basicMode === 2 && !exact)
+          missing.push("BASIC_LIFT_VISUAL_ONLY_NO_DRILLING");
+        missing.push("BASIC_LIFT_PROTOTYPE_NOT_QUALIFIED");
+      }
+      const planning = planAventos(d,front,object,parts);
+      if(planning) {
+        missing.push(...planning.blockers,...planning.warnings);
+        // Keep the correct family preview, even outside the catalog range.
+        // planAventos already withholds drilling and SKU on blockers.
+      }
       if (!d.compatibility.mechanisms.includes(front.mechanism))
         reasons.push("MECHANISM_MISMATCH");
       if (!d.compatibility.openingModes.includes(front.definition.opening))
@@ -181,6 +249,13 @@ export function selectFrontHardware(
         )
       )
         missing.push("MANUFACTURER_LOAD_RULE_REQUIRED");
+      const basicHinge = basicHingeKind(d);
+      if(basicHinge) {
+        missing.push("BASIC_HINGE_APPROXIMATE_TRAJECTORY");
+        if(basicHinge==="wide")missing.push("WIDE_HINGE_ADDITIONAL_PLATE_SCREW_REQUIRED");
+        if(front.panels.some(p=>p.thickness!==18))reasons.push("BASIC_HINGE_18MM_SCOPE");
+        if(basicHinge==="inset" && Math.min(front.definition.gaps?.left??front.definition.gap,front.definition.gaps?.right??front.definition.gap)<1) reasons.push("BASIC_INSET_MINIMUM_GAP");
+      }
       const cup = cupDefinition(d);
       if (cup)
         for (const panel of front.panels) {
@@ -235,7 +310,8 @@ export function selectFrontHardware(
           components.filter((k) => k.product && k.quantity !== null).length *
             10 -
           missing.length,
-        powerFactor: adjusted.powerFactor,
+        powerFactor: planning?.lf ?? adjusted.powerFactor,
+        planning,
       };
     })
     .sort(
@@ -346,18 +422,58 @@ export function installFrontHardware(
       [cup],
       parts,
     );
+    // Preserve the rigid station graph when supplied; never remap its arms
+    // to the front transform. The front, handles and screws share the cup pose.
+    const rigidDrivers = authored.scene.motions.filter(
+      (m) => m.rigidHinge && m.partIds.length > 0,
+    );
+    for (const driver of rigidDrivers) {
+      const target = scene.motions.find((m) => m.partIds.some((id) => driver.partIds.includes(id)));
+      if (!target) continue;
+      target.rigidHinge = driver.rigidHinge;
+      for (const link of authored.scene.motions.filter(
+        (m) => m.rigidHinge && m.driverId === driver.id && m.id !== driver.id,
+      )) {
+        scene.motions.push({...link,driverId:target.driverId ?? target.id});
+      }
+    }
+    // Keep the shared front driver and conceptual pivot, but use the
+    // documented product limit, not the generic 90-degree preview limit.
+    const opening = cup.values.get("openingAngle");
+    if (opening?.trusted && opening.value !== undefined &&
+        opening.value > 0 && opening.value <= 180) {
+      for (const intent of intents) {
+        const target = scene.motions.find((m) =>
+          m.partIds.includes(intent.doorId),
+        );
+        if (target?.kind === "hinge") {
+          target.max = opening.value;
+          if(basicHingeKind(d)) {
+            // Approximate safe outer-face pivot for square 18mm boards. Do not
+            // change actual drilling or assert OEM zero protrusion.
+            const door=parts.find(p=>p.id===intent.doorId)!;
+            const edge=intent.hand==="left"?door.position[0]:door.position[0]+door.width;
+            target.pivot=[edge,target.pivot[1],door.position[2]+door.thickness];
+            target.conceptual=true;
+          }
+        }
+      }
+    }
     for (const item of [
       ...authored.scene.visual,
       ...authored.scene.colliders,
     ]) {
-      const intent = intents.find((i) =>
-        item.ownerId.startsWith(`${object.id}/hardware/${i.id}`),
-      );
+      const intent = intents.find((i) => {
+        const root = `${object.id}/hardware/${i.id}`;
+        return item.ownerId === root || item.ownerId.startsWith(root + "/");
+      });
       if (intent) {
         const target = scene.motions.find((m) =>
           m.partIds.includes(intent.doorId),
         )?.id;
-        if (item.motionId) item.motionId = target;
+        if (item.motionId && !authored.scene.motions.some(
+          (m) => m.id === item.motionId && m.rigidHinge && m.partIds.length === 0,
+        )) item.motionId = target;
         if ("linkageProxy" in item && item.linkageProxy && target)
           item.linkageProxy.motionId = target;
       }
@@ -396,11 +512,12 @@ export function installFrontHardware(
     });
   }
   // Incomplete declared graphs never partially replace a working conceptual graph.
-  if (
+  const graphInstalled =
+    !cup?.definition.rigidModel?.linkage &&
     graph.length === d.mechanics.joints.length &&
     front.panels.every((p) => graph.some((m) => m.partIds.includes(p.id))) &&
-    d.mechanics.mode !== "unknown"
-  ) {
+    d.mechanics.mode !== "unknown";
+  if (graphInstalled) {
     const previous = scene.motions.filter((m) =>
       m.partIds.some((id) => front.panels.some((p) => p.id === id)),
     );
@@ -410,6 +527,16 @@ export function installFrontHardware(
           old &&
           graph.find((m) => m.partIds.some((id) => old.partIds.includes(id)));
       if (next) item.motionId = next.id;
+      if ("linkageProxy" in item && item.linkageProxy) {
+        const link = item.linkageProxy;
+        const previousMotion = previous.find((m) => m.id === link.motionId);
+        const replacement =
+          previousMotion &&
+          graph.find((m) =>
+            m.partIds.some((id) => previousMotion.partIds.includes(id)),
+          );
+        if (replacement) link.motionId = replacement.id;
+      }
     }
     scene.motions = scene.motions.filter((m) => !previous.includes(m));
     scene.motions.push(...graph);
@@ -419,11 +546,81 @@ export function installFrontHardware(
         if (item.id === p.id) item.motionId = m.id;
     }
   }
+  const basicMode = compiled.facts.n("basicLiftPreview");
+  const basicLift = basicMode === 1 || basicMode === 2 || basicMode === 3;
+  const adaptive = (basicMode === 2 || basicMode === 3) && !exactBasicLiftLayout(front, object, parts, compiled.facts);
+  const activeOperations = basicMode===3 ? selected.planning?.operations??[] : adaptive ? [] : d.operations;
+  if (basicLift && !graphInstalled) {
+    const first = front.panels[0];
+    const main = scene.motions.find(m => m.partIds.includes(first.id));
+    const angle = compiled.facts.n("previewOpeningAngle");
+    if (main && angle !== undefined && angle > 0 && angle <= 180) {
+      main.max = angle;
+      if (front.mechanism === "up-over")
+        main.trajectory = {kind: "over", rise: 0.16 * first.height + 25,
+          reach: 0.12 * first.height, backtrack: 0.58 * first.height};
+    }
+    const lower = front.panels[1];
+    if (front.mechanism === "fold-up" && lower) {
+      const joint = scene.motions.find(m => m.partIds.includes(lower.id));
+      const fold = compiled.facts.n("previewFoldAngle");
+      if (joint && fold !== undefined && fold > 0 && fold <= 180) {
+        joint.max = fold;
+        joint.pivot = [joint.pivot[0], joint.pivot[1], lower.z];
+      }
+    }
+  }
   const motionFor = (part: Part) =>
     scene.motions.find((m) => m.partIds.includes(part.id))?.id;
   for (const g of d.geometry) {
-    const a = anchor(g.anchor);
+    // At other dimensions, adapt only the visual origin. Never rescale a
+    // manufacturer's drilling or pretend a fixed sample fits a new cabinet.
+    let visualAnchor = g.anchor;
+    if (adaptive) {
+      const part = role(g.anchor.role);
+      if (!part || g.control) continue;
+      const uvn = g.anchor.uvn.map(e=>compiled.facts.evaluate(e).value!) as Vec;
+      const size = g.size.map(e=>compiled.facts.evaluate(e).value!) as Vec;
+      const side = g.anchor.role.startsWith("support.");
+      const demoWidth = compiled.facts.n("demoWidth")!;
+      const demoHeight = compiled.facts.n("demoHeight")!;
+      const demoGap = compiled.facts.n("demoGap")!;
+      const demoDepth = compiled.facts.n("demoDepth")! - compiled.facts.n("demoThickness")! - compiled.facts.n("demoBackThickness")!;
+      const ph = (demoHeight - (front.mechanism==="fold-up"?3:2)*demoGap)/(front.mechanism==="fold-up"?2:1);
+      const width = demoWidth - 2*demoGap;
+      const du = side ? part.width-demoDepth : uvn[0]>width/2 ? part.width-width : 0;
+      const dv = side ? front.bounds.y+front.bounds.height+(front.definition.gaps?.top??front.definition.gap)-part.position[1]-demoHeight : uvn[1]>ph/2 ? part.height-ph : 0;
+      const extentU = side ? size[2] : size[0], extentV = size[1];
+      if (extentU > part.width || extentV > part.height || (side && extentV > front.bounds.height)) {
+        scene.diagnostics.push({id:owner+"/solid/"+g.id,code:"BASIC_LIFT_VISUAL_NO_SPACE",message:"Preview solid omitted: insufficient space",severity:"unknown"});
+        continue;
+      }
+      visualAnchor={...g.anchor,uvn:[Math.max(0,Math.min(part.width-extentU,uvn[0]+du)),Math.max(0,Math.min(part.height-extentV,uvn[1]+dv)),uvn[2]]};
+    }
+    // The preview bracket and arm tip follow the calculated screw axis, not the sample location.
+    if(basicMode===3) {
+      const match=g.id.match(/^(plate|lift-anchor)-(left|right)(?:-tip)?$/);
+      if(match && !g.anchor.role.startsWith("support.")) {
+        const positions=activeOperations.filter(o=>o.id.startsWith(match[2]+"-front-"));
+        if(positions.length) {
+          const uv=positions.map(o=>o.anchor.uvn.map(q=>compiled.facts.evaluate(q).value!));
+          const size=g.size.map(q=>compiled.facts.evaluate(q).value!);
+          const ys=uv.map(q=>q[1]);
+          visualAnchor={...visualAnchor,uvn:[uv[0][0]-size[0]/2,(Math.min(...ys)+Math.max(...ys)-size[1])/2,visualAnchor.uvn[2]]};
+        }
+      }
+    }
+    const a = anchor(visualAnchor);
     if (!a) continue;
+    if (g.motion && !graphInstalled) {
+      scene.diagnostics.push({
+        id: owner + "/solid/" + g.id,
+        code: "MOTION_ANCHOR_UNRESOLVED",
+        message: "The declared joint graph is incomplete; moving solid omitted",
+        severity: "unknown",
+      });
+      continue;
+    }
     const size = g.size.map((e) => compiled.facts.evaluate(e).value!) as Vec,
       frame = { ...identityFrame, origin: a.point },
       motionId = g.motion
@@ -455,7 +652,25 @@ export function installFrontHardware(
         confidence: "approximate",
       });
   }
-  for (const op of d.operations) {
+  // Pair visual-only anchors; the existing link renderer follows the moving
+  // panel. Its varying length is a preview, NOT a rigid OEM linkage.
+  if (basicLift) for (const hand of ["left", "right"]) {
+    const fixed = scene.visual.find(v => v.id === owner + "/solid/lift-anchor-" + hand + "-base");
+    const moving = scene.visual.find(v => v.id === owner + "/solid/lift-anchor-" + hand + "-tip");
+    if (!fixed || !moving || !moving.motionId || fixed.motionId) continue;
+    const a = add(fixed.frame.origin, scale(fixed.size, 0.5));
+    const b = add(moving.frame.origin, scale(moving.size, 0.5));
+    const distance = Math.hypot(...b.map((v, i) => v - a[i]));
+    if (distance < 1e-6) continue;
+    scene.visual.push({
+      id: owner + "/solid/lift-arm-" + hand, ownerId: owner,
+      mountedPartId: moving.mountedPartId, shape: "box",
+      size: [8, distance, 16], frame: { ...identityFrame, origin: a },
+      representation: "authored-proxy",
+      linkageProxy: {fixed: a, moving: b, motionId: moving.motionId},
+    });
+  }
+  for (const op of activeOperations) {
     const a = anchor(op.anchor);
     if (!a) continue;
     const source = d.sources.find((s) => s.id === op.source)!,
@@ -595,7 +810,7 @@ export function installFrontHardware(
         ])
       : []),
   ];
-  const fastenings = d.operations
+  const fastenings = activeOperations
     .filter((o) => o.fastener)
     .map((o) => ({
       id: owner + "/fastener/" + o.id,
