@@ -15,6 +15,14 @@ Weryfikacja Copilot: `copilot instruction list` wykrył oba repozytoryjne pliki 
 
 Weryfikacja Antigravity: CLI w trybie planowym wykonało read-only smoke test i poprawnie wskazało współdzielone wejścia oraz zasady izolacji. Nie wykonano testu UI przez Antigravity Browser: lokalny executor zablokował uruchomienie Chrome z portem remote-debugging, a CUA nie uruchomił się z powodu błędu środowiska. Nie obchodzono tych ograniczeń. Niezależnie, produkcyjny build z bazy `5100762` zakończył się powodzeniem, a test Playwright `product-ui.spec.ts` „tile drop previews geometry...” przeszedł (1/1). Vite i Playwright wymagają tu użycia istniejącego przenośnego Node 24; systemowy Node 18.14 jest za stary. Nie uznawaj testu Playwright za test Antigravity.
 
+Aby dokończyć ręczny test w Antigravity App (konto osobiste, wbudowana przeglądarka), uruchom lokalnie `npm run dev`, otwórz `E:\gptmeble-test-agent-smoke` w App i w oknie rozmowy wklej:
+
+```text
+/browser Otwórz http://127.0.0.1:5173/. Sprawdź rzeczywisty widok 2D i zsynchronizowany podgląd 3D. Dodaj półkę w projekcie testowym, zmień szerokość korpusu polem wymiaru i potwierdź, że aktualizują się widok 2D oraz 3D. Sprawdź błędy konsoli, wykonaj zrzut ekranu i zaraportuj wynik. Nie zmieniaj ani nie zapisuj plików źródłowych.
+```
+
+Antigravity App v2.30+ na osobistym koncie używa wbudowanej przeglądarki; w tym trybie nie jest potrzebny zewnętrzny Chrome remote-debugging. Jeśli model nie może wykonać tej czynności bez płatnych kredytów, zakończ próbę i nie włączaj rozliczeń.
+
 Smoke test worktree: skrypt utworzył `test/agent-smoke` z `origin/main` SHA `5100762e84f63a591a5ac562876ed5c45ea4a4c7`; raport statusu wyświetlił wszystkie worktree’y bez zmian w main. Worktree pozostaje lokalny jako przykład izolacji.
 
 ## Instalacja lub aktualizacja
