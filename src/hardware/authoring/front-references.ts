@@ -1,4 +1,6 @@
 import { hingeDefinition } from "./examples";
+import { basicHingeReferences } from "./basic-hinges";
+import { basicLiftReferences } from "./basic-lifts";
 import {
   frontSystemSchema,
   type FrontSystemDefinition,
@@ -416,5 +418,15 @@ export function frontReferences() {
     hf(),
     hk(),
     dropStay(),
+  ];
+}
+
+/** Auto uses the standard cup reference, never a wide angle unless requested.
+ * Lift variants are filtered by the front intent in the resolver. */
+export function automaticFrontReferences() {
+  return [
+    ...frontReferences(),
+    ...basicHingeReferences().filter(d=>d.product.sku==="71B3750"),
+    ...basicLiftReferences(),
   ];
 }

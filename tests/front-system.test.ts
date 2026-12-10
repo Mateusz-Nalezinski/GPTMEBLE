@@ -15,7 +15,7 @@ import {
 } from "../src/interaction/interior";
 import { resolveSectionDoors } from "../src/engine/cabinet/section-doors";
 import { generateParts } from "../src/engine";
-import { frontReferences } from "../src/hardware/authoring/front-references";
+import { frontReferences, automaticFrontReferences } from "../src/hardware/authoring/front-references";
 import { basicLiftReferences } from "../src/hardware/authoring/basic-lifts";
 import { basicHingeReferences } from "../src/hardware/authoring/basic-hinges";
 import {
@@ -123,14 +123,14 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(motion.conceptual).toBe(true);
     expect(r.productionReady).toBe(false);
   });
-  it("does not interpolate absent inset NF-3; NF-2 uses the documented A datum", () => {
+  it("automatically selects the inset Blum row at NF-3 and NF-2; preserves documented A datum", () => {
     const s = setup();
     expect(s.set({ fit: "inset" }).ok).toBe(true);
-    expect(s.resolve().frontHardware[0].selection.selected).toBeNull();
+    expect(s.resolve().frontHardware[0].selection.selected?.definition.product.sku).toBe("71B3750");
     s.set({ gap: 2 });
     const r = s.resolve(),
       h = r.frontHardware[0];
-    expect(h.selection.selected?.definition.product.sku).toBe("ZM-FCHC070BEO");
+    expect(h.selection.selected?.definition.product.sku).toBe("71B3750");
     const plate = h.operations.find(
         (o) => o.partId === "corpus-1/side-left/0",
       )!,
@@ -153,26 +153,19 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(s.front().definition.hardwareSystem?.definition).toEqual(definition);
     expect(s.front().panels[0].thickness).toBe(22);
   });
-  it("rejects HF height/mass/symmetry limits and marks incomplete BOM", () => {
+  it("chooses HF family automatically, but withholds drilling and SKU for invalid ratio or load", () => {
     const s = setup("fold-up");
     s.set({ massKg: 5 });
-    expect(
-      s.resolve().frontHardware[0].selection.selected?.definition.product
-        .manufacturer,
-    ).toBe("Blum");
-    expect(s.resolve().frontHardware[0].selection.selected?.missing).toContain(
-      "INCOMPLETE_SET",
-    );
+    const chosen=()=>s.resolve().frontHardware[0].selection.selected!;
+    expect(chosen().definition.product.sku).toBe("AVENTOS-BASIC-HF");
+    expect(chosen().missing).toContain("INCOMPLETE_SET");
     s.set({ division: 0.4 });
-    expect(s.resolve().frontHardware[0].selection.selected).toBeNull();
+    expect(chosen().planning?.blockers).toContain("AVENTOS_HF_PANEL_RATIO");
+    expect(chosen().planning?.liftSku).toBeNull();
+    expect(s.resolve().frontHardware[0].operations).toEqual([]);
     s.set({ division: 0.5, massKg: 40 });
-    expect(
-      s
-        .resolve()
-        .frontHardware[0].selection.candidates.find((c) =>
-          c.key.includes("Blum"),
-        )?.reasons,
-    ).toContain("OUT_OF_RANGE:powerFactor");
+    expect(chosen().planning?.blockers).toContain("AVENTOS_LOAD_OUT_OF_RANGE");
+    expect(s.resolve().frontHardware[0].operations).toEqual([]);
   });
   it("ranks deterministically independent of catalogue order; generic/none generate no substituted SKU", () => {
     const s = setup(),
@@ -180,7 +173,7 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     if (o.type !== "cabinet.basic") throw Error();
     const parts = generateParts(s.project());
     const a = selectFrontHardware(s.front(), o, parts),
-      b = selectFrontHardware(s.front(), o, parts, frontReferences().reverse());
+      b = selectFrontHardware(s.front(), o, parts, automaticFrontReferences().reverse());
     expect(a).toEqual(b);
     for (const mode of ["generic", "none"] as const) {
       s.set({ hardwareSystem: { mode } });
@@ -416,24 +409,48 @@ describe("front hardware authoring v2 in the shared assembly", () => {
       ),
     ).toBe(true);
   });
-  it("uses the separate double-handle HK formula and never substitutes it for HF mass", () => {
+  it("uses the separate double-handle HK formula in automatic selection", () => {
     const s = setup("lift-up");
     s.set({ massKg: 3, handleMassKg: 0.2 });
-    const c = s
-      .resolve()
-      .frontHardware[0].selection.candidates.find((c) =>
-        c.key.includes("22K2510"),
-      )!;
-    expect(c.powerFactor).toBe(700 * 3.2);
-    expect(c.missing).toContain("INCOMPLETE_SET");
+    const chosen=()=>s.resolve().frontHardware[0].selection.selected!;
+    expect(chosen().definition.product.sku).toBe("AVENTOS-BASIC-HK");
+    expect(chosen().powerFactor).toBe(700 * 3.2);
+    expect(chosen().missing).toContain("INCOMPLETE_SET");
     s.set({ handleMassKg: undefined });
-    expect(
-      s
-        .resolve()
-        .frontHardware[0].selection.candidates.find((c) =>
-          c.key.includes("22K2510"),
-        )!.missing,
-    ).toContain("RANGE_UNKNOWN:powerFactor");
+    expect(chosen().planning?.lf).toBeNull();
+    expect(chosen().missing).toContain("AVENTOS_MASS_OR_HANDLE_UNKNOWN");
+  });
+  it.each([
+    ["lift-up","HK",400],["fold-up","HF",600],["up-over","HS",600],["parallel-up","HL",400],
+  ] as const)("assigns the correct default lift for %s without importing a set", (mechanism, family, height)=>{
+    const s=setup(mechanism);
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{height}}}).ok).toBe(true);
+    expect(s.front().definition.hardwareSystem).toEqual({mode:"auto"});
+    const r=s.resolve(),h=r.frontHardware[0];
+    expect(h.selection.selected?.definition.product.sku).toBe("AVENTOS-BASIC-"+family);
+    expect(r.technology.scene.visual.filter(v=>v.id.includes("/solid/lift-arm-"))).toHaveLength(2);
+    expect(r.productionReady).toBe(false);
+  });
+  it("automatically follows overlay/inset/type changes, retaining a valid manual wide choice on resize",()=>{
+    const s=setup(), sku=()=>s.resolve().frontHardware[0].selection.selected?.definition.product.sku;
+    expect(sku()).toBe("ZM-FCHC090BEO");
+    expect(s.set({fit:"inset"}).ok).toBe(true);
+    expect(sku()).toBe("71B3750");
+    expect(s.set({fit:"overlay"}).ok).toBe(true);
+    expect(sku()).toBe("ZM-FCHC090BEO");
+    const wide=basicHingeReferences().find(d=>d.product.sku==="71B7550")!;
+    expect(s.set({hardwareSystem:{mode:"manual",definition:wide}}).ok).toBe(true);
+    expect(sku()).toBe("71B7550");
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:720}}}).ok).toBe(true);
+    expect(sku()).toBe("71B7550");
+    expect(s.set({mechanism:"fold-up",hand:"auto"}).ok).toBe(true);
+    expect(s.front().definition.hardwareSystem).toEqual({mode:"auto"});
+    expect(sku()).toBe("AVENTOS-BASIC-HF");
+    expect(s.set({mechanism:"swing",hand:"left"}).ok).toBe(true);
+    expect(sku()).toBe("ZM-FCHC090BEO");
+    expect(s.set({hardwareSystem:{mode:"manual",definition:wide}}).ok).toBe(true);
+    expect(s.set({fit:"inset"}).ok).toBe(true);
+    expect(sku()).toBe("71B3750");
   });
   it("keeps a BASIC lift manual, preserves the fold hinge axis and rejects changed gaps", () => {
     const s = setup("fold-up");

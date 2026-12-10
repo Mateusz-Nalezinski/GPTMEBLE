@@ -5,8 +5,8 @@ import {
   compileFrontSystem,
   type FrontContext,
 } from "../../hardware/authoring/front-system";
-import { frontReferences } from "../../hardware/authoring/front-references";
-import { planAventos } from "../../hardware/authoring/aventos-planning";
+import { automaticFrontReferences } from "../../hardware/authoring/front-references";
+import { catalogLiftFamily, planAventos } from "../../hardware/authoring/aventos-planning";
 import { basicHingeKind } from "../../hardware/authoring/basic-hinges";
 import type { FrontSystemDefinition } from "../../hardware/authoring/front-system-schema";
 import {
@@ -28,7 +28,10 @@ import {
 } from "../../hardware/technology/schema";
 import { add, scale, identityFrame } from "../../hardware/math";
 import { BASIC_DOOR_POLICY } from "../../domain/equipment-policy";
-const refs = frontReferences();
+const refs = automaticFrontReferences();
+const defaultLifts: Partial<Record<ResolvedSectionFront["mechanism"], string>> = {
+  "lift-up": "HK", "fold-up": "HF", "up-over": "HS", "parallel-up": "HL",
+};
 function context(
   front: ResolvedSectionFront,
   object: Cabinet,
@@ -132,12 +135,19 @@ export function selectFrontHardware(
   const choice = front.definition.hardwareSystem ?? { mode: "auto" as const },
     description = describeFrontAssembly(front, parts),
     ctx = context(front, object, parts);
+  const family = defaultLifts[front.mechanism];
   const source =
     choice.mode === "manual"
       ? choice.definition
         ? [choice.definition]
         : []
-      : available;
+      : available.filter(d => {
+          // A front type chooses a family, not a random highest scoring SKU.
+          // HK-S/HK-XS/HKi and wide-angle remain explicit manual alternatives.
+          const lift = catalogLiftFamily(d);
+          if (family) return lift === family;
+          return lift === undefined && basicHingeKind(d) !== "wide";
+        });
   const candidates = source
     .map((d) => {
       const adjusted = { ...ctx };
@@ -164,14 +174,18 @@ export function selectFrontHardware(
       const basicMode = c.facts.n("basicLiftPreview");
       if (basicMode === 1 || basicMode === 2 || basicMode === 3) {
         const exact = exactBasicLiftLayout(front, object, parts, c.facts);
-        if (choice.mode !== "manual" || (basicMode === 1 && !exact))
+        if ((basicMode !== 3 && choice.mode !== "manual") || (basicMode === 1 && !exact))
           reasons.push("BASIC_LIFT_SAMPLE_LAYOUT_MISMATCH");
         if (basicMode === 2 && !exact)
           missing.push("BASIC_LIFT_VISUAL_ONLY_NO_DRILLING");
         missing.push("BASIC_LIFT_PROTOTYPE_NOT_QUALIFIED");
       }
       const planning = planAventos(d,front,object,parts);
-      if(planning) missing.push(...planning.blockers,...planning.warnings);
+      if(planning) {
+        missing.push(...planning.blockers,...planning.warnings);
+        // Keep the correct family preview, even outside the catalog range.
+        // planAventos already withholds drilling and SKU on blockers.
+      }
       if (!d.compatibility.mechanisms.includes(front.mechanism))
         reasons.push("MECHANISM_MISMATCH");
       if (!d.compatibility.openingModes.includes(front.definition.opening))
