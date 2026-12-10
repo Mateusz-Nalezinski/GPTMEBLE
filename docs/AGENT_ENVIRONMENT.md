@@ -9,9 +9,13 @@ Instrukcja dotyczy Windows 10/11 i repozytorium `E:\gptmeble`. Została sprawdzo
 - Oficjalna wtyczka VS Code `Google.google-antigravity` `1.14.0`. Instalacja marketplace wymagała jednorazowego `NODE_OPTIONS=--use-system-ca` z powodu lokalnego łańcucha CA. Nie ustawiono tej zmiennej trwale.
 - Antigravity App `2.39.0` i samodzielne Antigravity IDE `2.10.0` są oddzielnymi programami. Instalatory pobieraj wyłącznie z oficjalnej strony i przed uruchomieniem sprawdzaj podpis Google LLC.
 
-Copilot OAuth zakończył się pomyślnie. Antigravity App, CLI i wtyczka współdzielą lokalne logowanie; `agy login --status` potwierdził zalogowaną sesję OAuth Google. Zapytałem o pozostały bezpłatny limit, który wynosił 100%; nie dodano klucza ani włączono opłat. Instalator standalone IDE 2.10.0 został uruchomiony i wymaga dokończenia w jego oknie. Instalacja programu nie oznacza jeszcze pozytywnego testu modelu.
+Copilot OAuth zakończył się pomyślnie. Antigravity App, CLI, standalone IDE i wtyczka współdzielą lokalne logowanie; `agy login --status` potwierdził sesję OAuth Google. App 2.39.0 i IDE 2.10.0 są zainstalowane. Podpis obu pobranych instalatorów był ważny i należał do Google LLC; sam zainstalowany plik Electron IDE nie ma podpisu Authenticode. Nie dodano klucza API ani nie włączono opłat. `agy usage` zwróciło 100% pozostałego bezpłatnego limitu przy sprawdzeniu.
 
-Weryfikacja Copilot: `copilot instruction list` wykrył oba repozytoryjne pliki instrukcji. Próba wykonania małego zadania w osobnym worktree została odrzucona przez politykę konta GitHub (Access denied; również po wyłączeniu MCP). Wykonanie modelu Copilot wymaga włączenia Copilot CLI w ustawieniach konta albo organizacji; blokady nie obchodzono. Antigravity quota/status został zweryfikowany; praktyczny test UI pozostaje do wykonania po zakończeniu instalacji i logowania powierzchni.
+Weryfikacja Copilot: `copilot instruction list` wykrył oba repozytoryjne pliki instrukcji. Próba wykonania małego zadania w osobnym worktree została odrzucona przez politykę konta GitHub (Access denied; również po wyłączeniu MCP). Wykonanie modelu Copilot wymaga włączenia Copilot CLI w ustawieniach konta albo organizacji; blokady nie obchodzono.
+
+Weryfikacja Antigravity: CLI w trybie planowym wykonało read-only smoke test i poprawnie wskazało współdzielone wejścia oraz zasady izolacji. Nie wykonano testu UI przez Antigravity Browser: lokalny executor zablokował uruchomienie Chrome z portem remote-debugging, a CUA nie uruchomił się z powodu błędu środowiska. Nie obchodzono tych ograniczeń. Niezależnie, produkcyjny build z bazy `5100762` zakończył się powodzeniem, a test Playwright `product-ui.spec.ts` „tile drop previews geometry...” przeszedł (1/1). Vite i Playwright wymagają tu użycia istniejącego przenośnego Node 24; systemowy Node 18.14 jest za stary. Nie uznawaj testu Playwright za test Antigravity.
+
+Smoke test worktree: skrypt utworzył `test/agent-smoke` z `origin/main` SHA `5100762e84f63a591a5ac562876ed5c45ea4a4c7`; raport statusu wyświetlił wszystkie worktree’y bez zmian w main. Worktree pozostaje lokalny jako przykład izolacji.
 
 ## Instalacja lub aktualizacja
 

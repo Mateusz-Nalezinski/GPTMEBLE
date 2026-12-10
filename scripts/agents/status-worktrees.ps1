@@ -1,6 +1,10 @@
-﻿param([string]$RepoPath = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path)
+﻿param([string]$RepoPath)
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($RepoPath)) {
+    $scriptDirectory = Split-Path -Parent $MyInvocation.MyCommand.Path
+    $RepoPath = Join-Path $scriptDirectory '../..'
+}
 $repo = (Resolve-Path $RepoPath).Path
 $worktreeLines = @(& git -C $repo worktree list --porcelain)
 if ($LASTEXITCODE -ne 0) { throw 'Failed to read git worktree list.' }
