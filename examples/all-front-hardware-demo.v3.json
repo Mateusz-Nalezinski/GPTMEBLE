@@ -1,0 +1,4576 @@
+{
+  "schemaVersion": 3,
+  "id": "all-front-hardware-demo",
+  "name": "TEST 12 korpusów – zawiasy i AVENTOS",
+  "units": "mm",
+  "materials": [
+    {
+      "id": "white",
+      "name": "Biała płyta",
+      "color": "#f5f5f0"
+    },
+    {
+      "id": "blue",
+      "name": "Fronty zawiasowe",
+      "color": "#97b2c7"
+    },
+    {
+      "id": "oak",
+      "name": "Fronty AVENTOS",
+      "color": "#d5b68f"
+    },
+    {
+      "id": "hdf",
+      "name": "HDF",
+      "color": "#d5c6af"
+    }
+  ],
+  "objects": [
+    {
+      "id": "01-wide-blum",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 600,
+        "height": 700,
+        "depth": 350,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "blue",
+        "backMaterialId": "hdf"
+      }
+    },
+    {
+      "id": "02-overlay-gtv",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        0,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 600,
+        "height": 700,
+        "depth": 350,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "blue",
+        "backMaterialId": "hdf"
+      }
+    },
+    {
+      "id": "03-half-overlay-gtv",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        2000,
+        0,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 600,
+        "height": 700,
+        "depth": 350,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "blue",
+        "backMaterialId": "hdf"
+      }
+    },
+    {
+      "id": "04-inset-blum",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        3000,
+        0,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 600,
+        "height": 700,
+        "depth": 350,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "blue",
+        "backMaterialId": "hdf"
+      }
+    },
+    {
+      "id": "05-inset-gtv",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        4000,
+        0,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 600,
+        "height": 700,
+        "depth": 350,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "blue",
+        "backMaterialId": "hdf"
+      }
+    },
+    {
+      "id": "lift-hf",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1100,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 600,
+        "height": 600,
+        "depth": 350,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "oak",
+        "backMaterialId": "hdf"
+      }
+    },
+    {
+      "id": "lift-hs",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        800,
+        1100,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 600,
+        "height": 600,
+        "depth": 350,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "oak",
+        "backMaterialId": "hdf"
+      }
+    },
+    {
+      "id": "lift-hl",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        1100,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 600,
+        "height": 400,
+        "depth": 350,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "oak",
+        "backMaterialId": "hdf"
+      }
+    },
+    {
+      "id": "lift-hk",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        2400,
+        1100,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 600,
+        "height": 400,
+        "depth": 350,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "oak",
+        "backMaterialId": "hdf"
+      }
+    },
+    {
+      "id": "lift-hks",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        3200,
+        1100,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 600,
+        "height": 300,
+        "depth": 350,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "oak",
+        "backMaterialId": "hdf"
+      }
+    },
+    {
+      "id": "lift-hkxs",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        4000,
+        1100,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 600,
+        "height": 300,
+        "depth": 350,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "oak",
+        "backMaterialId": "hdf"
+      }
+    },
+    {
+      "id": "lift-hki",
+      "type": "cabinet.basic",
+      "typeVersion": 1,
+      "position": [
+        4800,
+        1100,
+        0
+      ],
+      "rotationYDeg": 0,
+      "params": {
+        "width": 600,
+        "height": 400,
+        "depth": 350,
+        "thickness": 18,
+        "backThickness": 3,
+        "shelfCount": 0,
+        "doorCount": 0,
+        "gap": 3,
+        "materialId": "white",
+        "frontMaterialId": "oak",
+        "backMaterialId": "hdf"
+      }
+    }
+  ],
+  "layouts": [
+    {
+      "layoutVersion": 3,
+      "cabinetId": "01-wide-blum",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [],
+      "fronts": [
+        {
+          "id": "wide",
+          "frontVersion": 3,
+          "target": "root",
+          "mechanism": "swing",
+          "kind": "single",
+          "fit": "overlay",
+          "hand": "left",
+          "gap": 3,
+          "hardwareSystem": {
+            "mode": "manual",
+            "definition": {
+              "authoringVersion": 2,
+              "product": {
+                "manufacturer": "Blum",
+                "sku": "71B7550",
+                "version": 1,
+                "label": "Blum 71B7550 – wide-angle 155° BASIC"
+              },
+              "template": {
+                "id": "front.system",
+                "version": 1
+              },
+              "units": "mm",
+              "sources": [
+                {
+                  "id": "hinge",
+                  "kind": "technical-sheet",
+                  "title": "Blum 71B7550 technical attributes",
+                  "url": "https://www.blum.org.uk/pdf/HI71B7550-spec.pdf",
+                  "pdfPage": 1,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "planning",
+                  "kind": "catalog",
+                  "title": "Blum 2027/28 — hinge planning MD0",
+                  "url": "https://publications.blum.com/2026/catalogue/en/79/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "plate",
+                  "kind": "technical-sheet",
+                  "title": "Blum 173L6100 MD0, fixing 37/32",
+                  "url": "https://www.blum.org.uk/pdf/HI173610-spec.pdf",
+                  "pdfPage": 1,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "plate-planning",
+                  "kind": "catalog",
+                  "title": "Blum cruciform mounting plates, extra wide-angle fastening",
+                  "url": "https://publications.blum.com/2026/catalogue/en/147/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "cup-screw",
+                  "kind": "catalog",
+                  "title": "Blum 609.1700 chipboard screw",
+                  "url": "https://publications.blum.com/2026/catalogue/en/78/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "visual",
+                  "kind": "design",
+                  "title": "GPTMEBLE BASIC approximate hinge geometry and opening path",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "scope",
+                  "kind": "workshop",
+                  "title": "Initial validated layout scope: 18 mm boards, manual MD0 reference",
+                  "checkedAt": "2026-12-09"
+                }
+              ],
+              "parameters": {
+                "one": {
+                  "status": "documented",
+                  "value": 1,
+                  "unit": "count",
+                  "source": "planning"
+                },
+                "nf0": {
+                  "status": "documented",
+                  "value": 14,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "edgeK0": {
+                  "status": "documented",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "nf1": {
+                  "status": "documented",
+                  "value": 15,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "edgeK1": {
+                  "status": "documented",
+                  "value": 4,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "nf2": {
+                  "status": "documented",
+                  "value": 16,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "edgeK2": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "nf3": {
+                  "status": "documented",
+                  "value": 17,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "edgeK3": {
+                  "status": "documented",
+                  "value": 6,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "nf4": {
+                  "status": "documented",
+                  "value": 18,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "edgeK4": {
+                  "status": "documented",
+                  "value": 7,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "nf5": {
+                  "status": "documented",
+                  "value": 19,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "edgeK5": {
+                  "status": "documented",
+                  "value": 8,
+                  "unit": "mm",
+                  "source": "planning"
+                }
+              },
+              "hingeRows": [
+                {
+                  "overlay": "nf0",
+                  "k": "edgeK0"
+                },
+                {
+                  "overlay": "nf1",
+                  "k": "edgeK1"
+                },
+                {
+                  "overlay": "nf2",
+                  "k": "edgeK2"
+                },
+                {
+                  "overlay": "nf3",
+                  "k": "edgeK3"
+                },
+                {
+                  "overlay": "nf4",
+                  "k": "edgeK4"
+                },
+                {
+                  "overlay": "nf5",
+                  "k": "edgeK5"
+                }
+              ],
+              "compatibility": {
+                "mechanisms": [
+                  "swing"
+                ],
+                "openingModes": [
+                  "handle",
+                  "edge"
+                ],
+                "fits": [
+                  "full"
+                ],
+                "ranges": []
+              },
+              "components": [
+                {
+                  "id": "hinge",
+                  "product": {
+                    "manufacturer": "Blum",
+                    "sku": "71B7550",
+                    "version": 1
+                  },
+                  "label": "Hinge",
+                  "quantity": "one",
+                  "required": true,
+                  "role": "hinge"
+                },
+                {
+                  "id": "plate",
+                  "product": {
+                    "manufacturer": "Blum",
+                    "sku": "173L6100",
+                    "version": 1
+                  },
+                  "label": "MD0 cross mounting plate",
+                  "quantity": "one",
+                  "required": true,
+                  "role": "plate"
+                },
+                {
+                  "id": "extra-screw",
+                  "label": "Additional plate screw min.20 mm — axis/stack unresolved",
+                  "quantity": "one",
+                  "required": true,
+                  "role": "fastener"
+                }
+              ],
+              "mechanics": {
+                "mode": "conceptual",
+                "note": "Approximate opening; not OEM kinematics.",
+                "joints": []
+              },
+              "geometry": [],
+              "operations": [],
+              "hinge": {
+                "authoringVersion": 1,
+                "product": {
+                  "manufacturer": "Blum",
+                  "sku": "71B7550",
+                  "version": 1,
+                  "label": "Blum 71B7550 – wide-angle 155° BASIC"
+                },
+                "template": {
+                  "id": "hinge.cup",
+                  "version": 1
+                },
+                "units": "mm",
+                "sources": [
+                  {
+                    "id": "hinge",
+                    "kind": "technical-sheet",
+                    "title": "Blum 71B7550 technical attributes",
+                    "url": "https://www.blum.org.uk/pdf/HI71B7550-spec.pdf",
+                    "pdfPage": 1,
+                    "checkedAt": "2026-12-09"
+                  },
+                  {
+                    "id": "planning",
+                    "kind": "catalog",
+                    "title": "Blum 2027/28 — hinge planning MD0",
+                    "url": "https://publications.blum.com/2026/catalogue/en/79/",
+                    "checkedAt": "2026-12-09"
+                  },
+                  {
+                    "id": "plate",
+                    "kind": "technical-sheet",
+                    "title": "Blum 173L6100 MD0, fixing 37/32",
+                    "url": "https://www.blum.org.uk/pdf/HI173610-spec.pdf",
+                    "pdfPage": 1,
+                    "checkedAt": "2026-12-09"
+                  },
+                  {
+                    "id": "plate-planning",
+                    "kind": "catalog",
+                    "title": "Blum cruciform mounting plates, extra wide-angle fastening",
+                    "url": "https://publications.blum.com/2026/catalogue/en/147/",
+                    "checkedAt": "2026-12-09"
+                  },
+                  {
+                    "id": "cup-screw",
+                    "kind": "catalog",
+                    "title": "Blum 609.1700 chipboard screw",
+                    "url": "https://publications.blum.com/2026/catalogue/en/78/",
+                    "checkedAt": "2026-12-09"
+                  },
+                  {
+                    "id": "visual",
+                    "kind": "design",
+                    "title": "GPTMEBLE BASIC approximate hinge geometry and opening path",
+                    "checkedAt": "2026-12-09"
+                  },
+                  {
+                    "id": "scope",
+                    "kind": "workshop",
+                    "title": "Initial validated layout scope: 18 mm boards, manual MD0 reference",
+                    "checkedAt": "2026-12-09"
+                  }
+                ],
+                "parameters": {
+                  "cupDiameter": {
+                    "status": "documented",
+                    "value": 35,
+                    "unit": "mm",
+                    "source": "hinge"
+                  },
+                  "cupDepth": {
+                    "status": "documented",
+                    "value": 11.7,
+                    "unit": "mm",
+                    "source": "hinge"
+                  },
+                  "cupPitch": {
+                    "status": "documented",
+                    "value": 45,
+                    "unit": "mm",
+                    "source": "hinge"
+                  },
+                  "cupScrewOffset": {
+                    "status": "documented",
+                    "value": 9.5,
+                    "unit": "mm",
+                    "source": "hinge"
+                  },
+                  "openingAngle": {
+                    "status": "documented",
+                    "value": 155,
+                    "unit": "deg",
+                    "source": "hinge"
+                  },
+                  "overlay": {
+                    "status": "documented",
+                    "value": 15,
+                    "unit": "mm",
+                    "source": "planning"
+                  },
+                  "k": {
+                    "status": "documented",
+                    "value": 4,
+                    "unit": "mm",
+                    "source": "planning"
+                  },
+                  "plateHeight": {
+                    "status": "documented",
+                    "value": 0,
+                    "unit": "mm",
+                    "source": "plate"
+                  },
+                  "platePitch": {
+                    "status": "documented",
+                    "value": 32,
+                    "unit": "mm",
+                    "source": "plate"
+                  },
+                  "plateDatum": {
+                    "status": "documented",
+                    "value": 37,
+                    "unit": "mm",
+                    "source": "plate"
+                  },
+                  "plateSetback": {
+                    "status": "documented",
+                    "value": 37,
+                    "unit": "mm",
+                    "source": "plate"
+                  },
+                  "frontMin": {
+                    "status": "workshop",
+                    "value": 18,
+                    "unit": "mm",
+                    "source": "scope"
+                  },
+                  "frontMax": {
+                    "status": "workshop",
+                    "value": 18,
+                    "unit": "mm",
+                    "source": "scope"
+                  },
+                  "cupScrewDiameter": {
+                    "status": "documented",
+                    "value": 3.5,
+                    "unit": "mm",
+                    "source": "cup-screw"
+                  },
+                  "cupScrewLength": {
+                    "status": "documented",
+                    "value": 17,
+                    "unit": "mm",
+                    "source": "cup-screw"
+                  },
+                  "plateScrewDiameter": {
+                    "status": "documented",
+                    "value": 3.5,
+                    "unit": "mm",
+                    "source": "plate-planning"
+                  },
+                  "plateScrewLength": {
+                    "status": "documented",
+                    "value": 17,
+                    "unit": "mm",
+                    "source": "plate-planning"
+                  },
+                  "basicHingePreview": {
+                    "status": "visual",
+                    "value": 2,
+                    "unit": "scalar",
+                    "source": "visual"
+                  },
+                  "additionalPlateScrewMinLength": {
+                    "status": "documented",
+                    "value": 20,
+                    "unit": "mm",
+                    "source": "plate-planning"
+                  },
+                  "cupPilotDiameter": {
+                    "status": "unknown",
+                    "unit": "mm",
+                    "reason": "Pilot dimension not specified for this wood screw and board."
+                  },
+                  "platePilotDiameter": {
+                    "status": "unknown",
+                    "unit": "mm",
+                    "reason": "Pilot dimension not specified for this wood screw and board."
+                  },
+                  "pilotDepth": {
+                    "status": "unknown",
+                    "unit": "mm",
+                    "reason": "Pilot dimension not specified for this wood screw and board."
+                  }
+                },
+                "motion": {
+                  "mode": "conceptual",
+                  "note": "Mounting coordinates are distinct from a schematic outer-corner rotation. No certified OEM trajectory or zero-protrusion guarantee."
+                },
+                "fastenings": [
+                  {
+                    "mount": "cup",
+                    "diameter": "cupScrewDiameter",
+                    "length": "cupScrewLength",
+                    "pilotDiameter": "cupPilotDiameter",
+                    "pilotDepth": "pilotDepth",
+                    "product": {
+                      "manufacturer": "Blum",
+                      "sku": "609.1700",
+                      "version": 1
+                    },
+                    "lengthConvention": "unknown"
+                  },
+                  {
+                    "mount": "plate",
+                    "diameter": "plateScrewDiameter",
+                    "length": "plateScrewLength",
+                    "pilotDiameter": "platePilotDiameter",
+                    "pilotDepth": "pilotDepth",
+                    "lengthConvention": "unknown"
+                  }
+                ],
+                "geometry": [],
+                "notes": [
+                  "BASIC visual geometry. Exact MD0 catalogue rows, no interpolation.",
+                  "Screw seating/head dimensions and pilot drilling unresolved.",
+                  "Additional fixing screw min.20 mm required by Blum for wide-angle hinge; exact axis and stack not verified. Do not manufacture."
+                ]
+              },
+              "notes": [
+                "BASIC visual geometry. Exact MD0 catalogue rows, no interpolation.",
+                "Screw seating/head dimensions and pilot drilling unresolved.",
+                "Additional fixing screw min.20 mm required by Blum for wide-angle hinge; exact axis and stack not verified. Do not manufacture."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "layoutVersion": 3,
+      "cabinetId": "02-overlay-gtv",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [],
+      "fronts": [
+        {
+          "id": "overlay",
+          "frontVersion": 3,
+          "target": "root",
+          "mechanism": "swing",
+          "kind": "single",
+          "fit": "overlay",
+          "hand": "left",
+          "gap": 3,
+          "hardwareSystem": {
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    {
+      "layoutVersion": 3,
+      "cabinetId": "03-half-overlay-gtv",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [
+        {
+          "id": "partition",
+          "kind": "partition",
+          "target": "root",
+          "position": {
+            "mode": "ratio",
+            "value": 0.5
+          }
+        }
+      ],
+      "fronts": [
+        {
+          "id": "half-left",
+          "frontVersion": 3,
+          "target": "partition.left",
+          "mechanism": "swing",
+          "kind": "single",
+          "fit": "overlay",
+          "hand": "right",
+          "gap": 4,
+          "hardwareSystem": {
+            "mode": "auto"
+          }
+        },
+        {
+          "id": "half-right",
+          "frontVersion": 3,
+          "target": "partition.right",
+          "mechanism": "swing",
+          "kind": "single",
+          "fit": "overlay",
+          "hand": "left",
+          "gap": 4,
+          "hardwareSystem": {
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    {
+      "layoutVersion": 3,
+      "cabinetId": "04-inset-blum",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [],
+      "fronts": [
+        {
+          "id": "inset-blum",
+          "frontVersion": 3,
+          "target": "root",
+          "mechanism": "swing",
+          "kind": "single",
+          "fit": "inset",
+          "hand": "right",
+          "gap": 3,
+          "hardwareSystem": {
+            "mode": "manual",
+            "definition": {
+              "authoringVersion": 2,
+              "product": {
+                "manufacturer": "Blum",
+                "sku": "71B3750",
+                "version": 1,
+                "label": "Blum 71B3750 – inset 110° BASIC"
+              },
+              "template": {
+                "id": "front.system",
+                "version": 1
+              },
+              "units": "mm",
+              "sources": [
+                {
+                  "id": "hinge",
+                  "kind": "technical-sheet",
+                  "title": "Blum 71B3750 technical attributes",
+                  "url": "https://www.blum.org.uk/pdf/HIO71B3750-spec.pdf",
+                  "pdfPage": 1,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "planning",
+                  "kind": "catalog",
+                  "title": "Blum 2027/28 — hinge planning MD0",
+                  "url": "https://publications.blum.com/2026/catalogue/en/71/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "plate",
+                  "kind": "technical-sheet",
+                  "title": "Blum 173L6100 MD0, fixing 37/32",
+                  "url": "https://www.blum.org.uk/pdf/HI173610-spec.pdf",
+                  "pdfPage": 1,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "plate-planning",
+                  "kind": "catalog",
+                  "title": "Blum cruciform mounting plates, extra wide-angle fastening",
+                  "url": "https://publications.blum.com/2026/catalogue/en/147/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "cup-screw",
+                  "kind": "catalog",
+                  "title": "Blum 609.1700 chipboard screw",
+                  "url": "https://publications.blum.com/2024/catalogue/pl/76/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "visual",
+                  "kind": "design",
+                  "title": "GPTMEBLE BASIC approximate hinge geometry and opening path",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "scope",
+                  "kind": "workshop",
+                  "title": "Initial validated layout scope: 18 mm boards, manual MD0 reference",
+                  "checkedAt": "2026-12-09"
+                }
+              ],
+              "parameters": {
+                "one": {
+                  "status": "documented",
+                  "value": 1,
+                  "unit": "count",
+                  "source": "planning"
+                },
+                "nf0": {
+                  "status": "documented",
+                  "value": -4,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "edgeK0": {
+                  "status": "documented",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "nf1": {
+                  "status": "documented",
+                  "value": -3,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "edgeK1": {
+                  "status": "documented",
+                  "value": 4,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "nf2": {
+                  "status": "documented",
+                  "value": -2,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "edgeK2": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "nf3": {
+                  "status": "documented",
+                  "value": -1,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "edgeK3": {
+                  "status": "documented",
+                  "value": 6,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "nf4": {
+                  "status": "documented",
+                  "value": 0,
+                  "unit": "mm",
+                  "source": "planning"
+                },
+                "edgeK4": {
+                  "status": "documented",
+                  "value": 7,
+                  "unit": "mm",
+                  "source": "planning"
+                }
+              },
+              "hingeRows": [
+                {
+                  "overlay": "nf0",
+                  "k": "edgeK0"
+                },
+                {
+                  "overlay": "nf1",
+                  "k": "edgeK1"
+                },
+                {
+                  "overlay": "nf2",
+                  "k": "edgeK2"
+                },
+                {
+                  "overlay": "nf3",
+                  "k": "edgeK3"
+                },
+                {
+                  "overlay": "nf4",
+                  "k": "edgeK4"
+                }
+              ],
+              "compatibility": {
+                "mechanisms": [
+                  "swing"
+                ],
+                "openingModes": [
+                  "handle",
+                  "edge"
+                ],
+                "fits": [
+                  "inset"
+                ],
+                "ranges": []
+              },
+              "components": [
+                {
+                  "id": "hinge",
+                  "product": {
+                    "manufacturer": "Blum",
+                    "sku": "71B3750",
+                    "version": 1
+                  },
+                  "label": "Hinge",
+                  "quantity": "one",
+                  "required": true,
+                  "role": "hinge"
+                },
+                {
+                  "id": "plate",
+                  "product": {
+                    "manufacturer": "Blum",
+                    "sku": "173L6100",
+                    "version": 1
+                  },
+                  "label": "MD0 cross mounting plate",
+                  "quantity": "one",
+                  "required": true,
+                  "role": "plate"
+                }
+              ],
+              "mechanics": {
+                "mode": "conceptual",
+                "note": "Approximate opening; not OEM kinematics.",
+                "joints": []
+              },
+              "geometry": [],
+              "operations": [],
+              "hinge": {
+                "authoringVersion": 1,
+                "product": {
+                  "manufacturer": "Blum",
+                  "sku": "71B3750",
+                  "version": 1,
+                  "label": "Blum 71B3750 – inset 110° BASIC"
+                },
+                "template": {
+                  "id": "hinge.cup",
+                  "version": 1
+                },
+                "units": "mm",
+                "sources": [
+                  {
+                    "id": "hinge",
+                    "kind": "technical-sheet",
+                    "title": "Blum 71B3750 technical attributes",
+                    "url": "https://www.blum.org.uk/pdf/HIO71B3750-spec.pdf",
+                    "pdfPage": 1,
+                    "checkedAt": "2026-12-09"
+                  },
+                  {
+                    "id": "planning",
+                    "kind": "catalog",
+                    "title": "Blum 2027/28 — hinge planning MD0",
+                    "url": "https://publications.blum.com/2026/catalogue/en/71/",
+                    "checkedAt": "2026-12-09"
+                  },
+                  {
+                    "id": "plate",
+                    "kind": "technical-sheet",
+                    "title": "Blum 173L6100 MD0, fixing 37/32",
+                    "url": "https://www.blum.org.uk/pdf/HI173610-spec.pdf",
+                    "pdfPage": 1,
+                    "checkedAt": "2026-12-09"
+                  },
+                  {
+                    "id": "plate-planning",
+                    "kind": "catalog",
+                    "title": "Blum cruciform mounting plates, extra wide-angle fastening",
+                    "url": "https://publications.blum.com/2026/catalogue/en/147/",
+                    "checkedAt": "2026-12-09"
+                  },
+                  {
+                    "id": "cup-screw",
+                    "kind": "catalog",
+                    "title": "Blum 609.1700 chipboard screw",
+                    "url": "https://publications.blum.com/2024/catalogue/pl/76/",
+                    "checkedAt": "2026-12-09"
+                  },
+                  {
+                    "id": "visual",
+                    "kind": "design",
+                    "title": "GPTMEBLE BASIC approximate hinge geometry and opening path",
+                    "checkedAt": "2026-12-09"
+                  },
+                  {
+                    "id": "scope",
+                    "kind": "workshop",
+                    "title": "Initial validated layout scope: 18 mm boards, manual MD0 reference",
+                    "checkedAt": "2026-12-09"
+                  }
+                ],
+                "parameters": {
+                  "cupDiameter": {
+                    "status": "documented",
+                    "value": 35,
+                    "unit": "mm",
+                    "source": "hinge"
+                  },
+                  "cupDepth": {
+                    "status": "documented",
+                    "value": 13,
+                    "unit": "mm",
+                    "source": "hinge"
+                  },
+                  "cupPitch": {
+                    "status": "documented",
+                    "value": 45,
+                    "unit": "mm",
+                    "source": "hinge"
+                  },
+                  "cupScrewOffset": {
+                    "status": "documented",
+                    "value": 9.5,
+                    "unit": "mm",
+                    "source": "hinge"
+                  },
+                  "openingAngle": {
+                    "status": "documented",
+                    "value": 110,
+                    "unit": "deg",
+                    "source": "hinge"
+                  },
+                  "overlay": {
+                    "status": "documented",
+                    "value": -3,
+                    "unit": "mm",
+                    "source": "planning"
+                  },
+                  "k": {
+                    "status": "documented",
+                    "value": 4,
+                    "unit": "mm",
+                    "source": "planning"
+                  },
+                  "plateHeight": {
+                    "status": "documented",
+                    "value": 0,
+                    "unit": "mm",
+                    "source": "plate"
+                  },
+                  "platePitch": {
+                    "status": "documented",
+                    "value": 32,
+                    "unit": "mm",
+                    "source": "plate"
+                  },
+                  "plateDatum": {
+                    "status": "documented",
+                    "value": 37,
+                    "unit": "mm",
+                    "source": "plate"
+                  },
+                  "insetAllowance": {
+                    "status": "documented",
+                    "value": 1.5,
+                    "unit": "mm",
+                    "source": "planning"
+                  },
+                  "plateSetback": {
+                    "status": "derived",
+                    "unit": "mm",
+                    "source": "planning",
+                    "expr": {
+                      "op": "add",
+                      "args": [
+                        {
+                          "ref": "plateDatum"
+                        },
+                        {
+                          "ref": "insetAllowance"
+                        }
+                      ]
+                    },
+                    "note": "Setback relative to front back; flush inset total from cabinet edge = 37 + front thickness + 1.5."
+                  },
+                  "frontMin": {
+                    "status": "workshop",
+                    "value": 18,
+                    "unit": "mm",
+                    "source": "scope"
+                  },
+                  "frontMax": {
+                    "status": "workshop",
+                    "value": 18,
+                    "unit": "mm",
+                    "source": "scope"
+                  },
+                  "cupScrewDiameter": {
+                    "status": "documented",
+                    "value": 3.5,
+                    "unit": "mm",
+                    "source": "cup-screw"
+                  },
+                  "cupScrewLength": {
+                    "status": "documented",
+                    "value": 17,
+                    "unit": "mm",
+                    "source": "cup-screw"
+                  },
+                  "plateScrewDiameter": {
+                    "status": "documented",
+                    "value": 3.5,
+                    "unit": "mm",
+                    "source": "plate-planning"
+                  },
+                  "plateScrewLength": {
+                    "status": "documented",
+                    "value": 17,
+                    "unit": "mm",
+                    "source": "plate-planning"
+                  },
+                  "basicHingePreview": {
+                    "status": "visual",
+                    "value": 1,
+                    "unit": "scalar",
+                    "source": "visual"
+                  },
+                  "cupPilotDiameter": {
+                    "status": "unknown",
+                    "unit": "mm",
+                    "reason": "Pilot dimension not specified for this wood screw and board."
+                  },
+                  "platePilotDiameter": {
+                    "status": "unknown",
+                    "unit": "mm",
+                    "reason": "Pilot dimension not specified for this wood screw and board."
+                  },
+                  "pilotDepth": {
+                    "status": "unknown",
+                    "unit": "mm",
+                    "reason": "Pilot dimension not specified for this wood screw and board."
+                  }
+                },
+                "motion": {
+                  "mode": "conceptual",
+                  "note": "Mounting coordinates are distinct from a schematic outer-corner rotation. No certified OEM trajectory or zero-protrusion guarantee."
+                },
+                "fastenings": [
+                  {
+                    "mount": "cup",
+                    "diameter": "cupScrewDiameter",
+                    "length": "cupScrewLength",
+                    "pilotDiameter": "cupPilotDiameter",
+                    "pilotDepth": "pilotDepth",
+                    "product": {
+                      "manufacturer": "Blum",
+                      "sku": "609.1700",
+                      "version": 1
+                    },
+                    "lengthConvention": "unknown"
+                  },
+                  {
+                    "mount": "plate",
+                    "diameter": "plateScrewDiameter",
+                    "length": "plateScrewLength",
+                    "pilotDiameter": "platePilotDiameter",
+                    "pilotDepth": "pilotDepth",
+                    "lengthConvention": "unknown"
+                  }
+                ],
+                "geometry": [],
+                "notes": [
+                  "BASIC visual geometry. Exact MD0 catalogue rows, no interpolation.",
+                  "Screw seating/head dimensions and pilot drilling unresolved."
+                ]
+              },
+              "notes": [
+                "BASIC visual geometry. Exact MD0 catalogue rows, no interpolation.",
+                "Screw seating/head dimensions and pilot drilling unresolved."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "layoutVersion": 3,
+      "cabinetId": "05-inset-gtv",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [],
+      "fronts": [
+        {
+          "id": "inset-gtv",
+          "frontVersion": 3,
+          "target": "root",
+          "mechanism": "swing",
+          "kind": "single",
+          "fit": "inset",
+          "hand": "right",
+          "gap": 2,
+          "hardwareSystem": {
+            "mode": "manual",
+            "definition": {
+              "authoringVersion": 2,
+              "product": {
+                "manufacturer": "GTV",
+                "sku": "ZM-FCHC070BEO",
+                "version": 3,
+                "label": "ZM-FCHC070BEO H0 / NF-2 K4"
+              },
+              "template": {
+                "id": "front.system",
+                "version": 1
+              },
+              "units": "mm",
+              "sources": [
+                {
+                  "id": "authoring-fchc090-p2",
+                  "kind": "technical-sheet",
+                  "title": "GTV ZM-FCHC090/080/070BEO — planning and mounting, PDF2",
+                  "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/ZM-FCHC_zawias_puszkowy_instrukcja_5.pdf",
+                  "pdfPage": 2,
+                  "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
+                  "checkedAt": "2026-12-07"
+                }
+              ],
+              "hingeRows": [
+                {
+                  "overlay": "nf0",
+                  "k": "edgeK0"
+                },
+                {
+                  "overlay": "nf1",
+                  "k": "edgeK1"
+                },
+                {
+                  "overlay": "nf2",
+                  "k": "edgeK2"
+                }
+              ],
+              "parameters": {
+                "nf0": {
+                  "status": "documented",
+                  "value": -2,
+                  "unit": "mm",
+                  "source": "authoring-fchc090-p2"
+                },
+                "edgeK0": {
+                  "status": "documented",
+                  "value": 4,
+                  "unit": "mm",
+                  "source": "authoring-fchc090-p2"
+                },
+                "nf1": {
+                  "status": "documented",
+                  "value": -1,
+                  "unit": "mm",
+                  "source": "authoring-fchc090-p2"
+                },
+                "edgeK1": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "authoring-fchc090-p2"
+                },
+                "nf2": {
+                  "status": "documented",
+                  "value": 0,
+                  "unit": "mm",
+                  "source": "authoring-fchc090-p2"
+                },
+                "edgeK2": {
+                  "status": "documented",
+                  "value": 6,
+                  "unit": "mm",
+                  "source": "authoring-fchc090-p2"
+                },
+                "one": {
+                  "status": "documented",
+                  "value": 1,
+                  "unit": "count",
+                  "source": "authoring-fchc090-p2"
+                }
+              },
+              "compatibility": {
+                "mechanisms": [
+                  "swing"
+                ],
+                "fits": [
+                  "inset"
+                ],
+                "ranges": []
+              },
+              "components": [
+                {
+                  "id": "set",
+                  "product": {
+                    "manufacturer": "GTV",
+                    "sku": "ZM-FCHC070BEO",
+                    "version": 3
+                  },
+                  "label": "Hinge with H0 mounting plate; screws not included",
+                  "quantity": "one",
+                  "required": true,
+                  "role": "hinge"
+                }
+              ],
+              "mechanics": {
+                "mode": "conceptual",
+                "note": "OEM linkage axes and load selection are not documented. NF/K row is exact; it does not certify motion.",
+                "joints": []
+              },
+              "geometry": [],
+              "operations": [],
+              "hinge": {
+                "authoringVersion": 1,
+                "product": {
+                  "manufacturer": "GTV",
+                  "sku": "ZM-FCHC070BEO",
+                  "version": 3,
+                  "label": "ZM-FCHC070BEO H0 / NF-2 K4"
+                },
+                "template": {
+                  "id": "hinge.cup",
+                  "version": 1
+                },
+                "units": "mm",
+                "sources": [
+                  {
+                    "id": "authoring-fchc090-p2",
+                    "kind": "technical-sheet",
+                    "title": "GTV ZM-FCHC090/080/070BEO — planning and mounting, PDF2",
+                    "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/ZM-FCHC_zawias_puszkowy_instrukcja_5.pdf",
+                    "pdfPage": 2,
+                    "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
+                    "checkedAt": "2026-12-07"
+                  }
+                ],
+                "parameters": {
+                  "cupDiameter": {
+                    "value": 35,
+                    "unit": "mm",
+                    "status": "documented",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "cupDepth": {
+                    "value": 12,
+                    "unit": "mm",
+                    "status": "documented",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "cupPitch": {
+                    "value": 45,
+                    "unit": "mm",
+                    "status": "documented",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "cupScrewOffset": {
+                    "value": 9.5,
+                    "unit": "mm",
+                    "status": "documented",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "plateHeight": {
+                    "value": 0,
+                    "unit": "mm",
+                    "status": "documented",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "plateSetback": {
+                    "status": "derived",
+                    "expr": {
+                      "op": "add",
+                      "args": [
+                        {
+                          "ref": "plateDatum"
+                        },
+                        {
+                          "ref": "insetAllowance"
+                        }
+                      ]
+                    },
+                    "unit": "mm",
+                    "source": "authoring-fchc090-p2",
+                    "note": "GTV A=37+Gf+1.5 from side front; front back is Gf behind it, so the shared assembler datum uses A-Gf. Only this source-backed configuration uses that formula."
+                  },
+                  "platePitch": {
+                    "value": 32,
+                    "unit": "mm",
+                    "status": "documented",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "overlay": {
+                    "status": "documented",
+                    "value": -2,
+                    "unit": "mm",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "k": {
+                    "status": "documented",
+                    "value": 4,
+                    "unit": "mm",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "frontMin": {
+                    "value": 16,
+                    "unit": "mm",
+                    "status": "documented",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "frontMax": {
+                    "value": 18,
+                    "unit": "mm",
+                    "status": "documented",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "cupPilotDiameter": {
+                    "status": "unknown",
+                    "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
+                    "unit": "mm"
+                  },
+                  "platePilotDiameter": {
+                    "value": 2,
+                    "unit": "mm",
+                    "status": "documented",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "openingAngle": {
+                    "status": "documented",
+                    "value": 97,
+                    "unit": "deg",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "plateDatum": {
+                    "status": "documented",
+                    "value": 37,
+                    "unit": "mm",
+                    "source": "authoring-fchc090-p2"
+                  },
+                  "insetAllowance": {
+                    "status": "documented",
+                    "value": 1.5,
+                    "unit": "mm",
+                    "source": "authoring-fchc090-p2"
+                  }
+                },
+                "motion": {
+                  "mode": "conceptual",
+                  "note": "OEM linkage axes are not documented. Connector glyphs telescope; not rigid OEM links. Cup and screws follow front; plate stays on side."
+                },
+                "fastenings": [
+                  {
+                    "mount": "cup",
+                    "pilotDiameter": "cupPilotDiameter",
+                    "lengthConvention": "unknown"
+                  },
+                  {
+                    "mount": "plate",
+                    "pilotDiameter": "platePilotDiameter",
+                    "lengthConvention": "unknown"
+                  }
+                ],
+                "geometry": [],
+                "notes": [
+                  "Definition revision2 is separate from historical catalogue@1; not a new OEM variant.",
+                  "Screw length, diameter, pilots depth, load, linkage axes and tolerances unknown. No production qualification."
+                ]
+              },
+              "notes": [
+                "PDF2: exact table row; no interpolation. Pilot depths, fasteners, load rule and tolerances unknown."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "layoutVersion": 3,
+      "cabinetId": "lift-hf",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [],
+      "fronts": [
+        {
+          "id": "front-hf",
+          "frontVersion": 3,
+          "target": "root",
+          "mechanism": "fold-up",
+          "kind": "single",
+          "fit": "overlay",
+          "hand": "auto",
+          "gap": 3,
+          "division": 0.5,
+          "hardwareSystem": {
+            "mode": "manual",
+            "definition": {
+              "authoringVersion": 2,
+              "product": {
+                "manufacturer": "GPTMEBLE",
+                "sku": "AVENTOS-BASIC-HF",
+                "version": 3,
+                "label": "AVENTOS HF top (BASIC)"
+              },
+              "template": {
+                "id": "front.system",
+                "version": 1
+              },
+              "units": "mm",
+              "sources": [
+                {
+                  "id": "catalog",
+                  "kind": "catalog",
+                  "title": "Blum catalogue – HF top",
+                  "url": "https://publications.blum.com/2026/catalogue/en/14/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "planning",
+                  "kind": "catalog",
+                  "title": "Blum planning – HF top",
+                  "url": "https://publications.blum.com/2026/catalogue/en/16/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "visual",
+                  "kind": "design",
+                  "title": "Independent BASIC visual preview",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "sample",
+                  "kind": "workshop",
+                  "title": "Original BASIC exact sample dimensions, not production approval",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "drawing",
+                  "kind": "technical-sheet",
+                  "title": "BASIC sample drawing source – HF top",
+                  "url": "https://d2.blum.com/services/BEC003/me55579279_td_dok_bau_%24sen_%24aof_%24v3.pdf",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hf-order",
+                  "kind": "technical-sheet",
+                  "title": "Blum TD-142/3 EN 06.26 – order",
+                  "url": "https://d2.blum.com/services/BEC003/me55579279_td_dok_bau_%24sen_%24aof_%24v3.pdf",
+                  "pdfPage": 2,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hf-side",
+                  "kind": "technical-sheet",
+                  "title": "Blum TD-142/3 – system screws",
+                  "url": "https://d2.blum.com/services/BEC003/me55579279_td_dok_bau_%24sen_%24aof_%24v3.pdf",
+                  "pdfPage": 9,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hf-front",
+                  "kind": "technical-sheet",
+                  "title": "Blum TD-142/3 – front and hinge planning",
+                  "url": "https://d2.blum.com/services/BEC003/me55579279_td_dok_bau_%24sen_%24aof_%24v3.pdf",
+                  "pdfPage": 11,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hf-upper-hinge",
+                  "kind": "technical-sheet",
+                  "title": "Blum 70T5550.TL screw-on technical attributes",
+                  "url": "https://www.hpponline.co.uk/DocumentHandler/26544/70t5550-product-data-sheet.pdf",
+                  "pdfPage": 1,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hf-middle-hinge",
+                  "kind": "technical-sheet",
+                  "title": "Blum 78Z5500T product data, 134 degrees, screw-on 45/9.5",
+                  "url": "https://store.venerota.it/download/GetProductAttachment?downloadGuid=55a8fb9c-0655-42f7-b0e6-55dbfa8813be",
+                  "pdfPage": 1,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hf-plate",
+                  "kind": "catalog",
+                  "title": "Blum straight mounting plate 175H3100, 20/32",
+                  "url": "https://publications.blum.com/2026/catalogue/en/144/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hf-stations",
+                  "kind": "workshop",
+                  "title": "GPTMEBLE equal station spacing, 100 mm edge inset; not OEM station coordinates",
+                  "checkedAt": "2026-12-09"
+                }
+              ],
+              "parameters": {
+                "demoWidth": {
+                  "status": "workshop",
+                  "value": 600,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoHeight": {
+                  "status": "workshop",
+                  "value": 600,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoDepth": {
+                  "status": "workshop",
+                  "value": 350,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoThickness": {
+                  "status": "workshop",
+                  "value": 18,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoGap": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoBackThickness": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "basicLiftPreview": {
+                  "status": "visual",
+                  "value": 3,
+                  "unit": "scalar",
+                  "source": "visual"
+                },
+                "previewOpeningAngle": {
+                  "status": "visual",
+                  "value": 116,
+                  "unit": "deg",
+                  "source": "visual"
+                },
+                "previewFoldAngle": {
+                  "status": "visual",
+                  "value": 150,
+                  "unit": "deg",
+                  "source": "visual"
+                },
+                "quantity": {
+                  "status": "unknown",
+                  "unit": "count",
+                  "reason": "Exact set and quantities depend on load and dimensions; examples only."
+                },
+                "pilotDiameter": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                },
+                "pilotDepth": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                },
+                "sideHoleDiameter": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "drawing"
+                },
+                "sideHoleDepthMin": {
+                  "status": "documented",
+                  "value": 11.5,
+                  "unit": "mm",
+                  "source": "drawing",
+                  "note": "Minimum from sample; not CNC approval"
+                },
+                "cupDiameter": {
+                  "status": "documented",
+                  "value": 35,
+                  "unit": "mm",
+                  "source": "hf-front"
+                },
+                "cupDepthMin": {
+                  "status": "documented",
+                  "value": 12.6,
+                  "unit": "mm",
+                  "source": "hf-front"
+                },
+                "systemDiameter": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "hf-side"
+                },
+                "systemDepth": {
+                  "status": "documented",
+                  "value": 11.5,
+                  "unit": "mm",
+                  "source": "hf-side",
+                  "note": "HF/HL/HS minimum, HK specified; not CNC approval"
+                },
+                "cupPitch": {
+                  "status": "documented",
+                  "value": 45,
+                  "unit": "mm",
+                  "source": "hf-upper-hinge"
+                },
+                "cupOffset": {
+                  "status": "documented",
+                  "value": 9.5,
+                  "unit": "mm",
+                  "source": "hf-upper-hinge"
+                },
+                "middleCupPitch": {
+                  "status": "documented",
+                  "value": 45,
+                  "unit": "mm",
+                  "source": "hf-middle-hinge"
+                },
+                "middleCupOffset": {
+                  "status": "documented",
+                  "value": 9.5,
+                  "unit": "mm",
+                  "source": "hf-middle-hinge"
+                },
+                "platePitch": {
+                  "status": "documented",
+                  "value": 32,
+                  "unit": "mm",
+                  "source": "hf-plate"
+                },
+                "plateSetback": {
+                  "status": "documented",
+                  "value": 20,
+                  "unit": "mm",
+                  "source": "hf-plate"
+                }
+              },
+              "compatibility": {
+                "mechanisms": [
+                  "fold-up"
+                ],
+                "openingModes": [
+                  "handle",
+                  "edge"
+                ],
+                "fits": [
+                  "full"
+                ],
+                "ranges": []
+              },
+              "components": [
+                {
+                  "id": "part-0",
+                  "label": "Lift mechanism",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "mechanism"
+                },
+                {
+                  "id": "part-1",
+                  "label": "Arm",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "arm"
+                },
+                {
+                  "id": "part-2",
+                  "label": "Upper hinge",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "hinge"
+                },
+                {
+                  "id": "part-3",
+                  "label": "Middle hinge",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "middle-hinge"
+                },
+                {
+                  "id": "part-4",
+                  "label": "Mounting plate",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "plate"
+                },
+                {
+                  "id": "part-5",
+                  "label": "Cover",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "cover"
+                }
+              ],
+              "mechanics": {
+                "mode": "conceptual",
+                "note": "Visual motion, no verified OEM kinematics or load rule.",
+                "joints": []
+              },
+              "geometry": [
+                {
+                  "id": "case-left",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      84,
+                      416,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    24,
+                    84,
+                    245
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-base",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      218,
+                      474,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-tip",
+                  "anchor": {
+                    "role": "panel.b",
+                    "face": "B",
+                    "uvn": [
+                      21.5,
+                      84.5,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-left",
+                  "anchor": {
+                    "role": "panel.b",
+                    "face": "B",
+                    "uvn": [
+                      20.5,
+                      66.5,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    48,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "case-right",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      84,
+                      416,
+                      -24
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    24,
+                    84,
+                    245
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-base",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      218,
+                      474,
+                      -12
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-tip",
+                  "anchor": {
+                    "role": "panel.b",
+                    "face": "B",
+                    "uvn": [
+                      560.5,
+                      84.5,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-right",
+                  "anchor": {
+                    "role": "panel.b",
+                    "face": "B",
+                    "uvn": [
+                      559.5,
+                      66.5,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    48,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "cup-a-0-flange",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      71.5,
+                      263,
+                      -3.2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    57,
+                    22,
+                    3.2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "cup-b-0-flange",
+                  "anchor": {
+                    "role": "panel.b",
+                    "face": "B",
+                    "uvn": [
+                      71.5,
+                      261,
+                      -3.2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    57,
+                    22,
+                    3.2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "center-plate-0",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      91,
+                      12,
+                      -3
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    18,
+                    48,
+                    3
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "cup-a-1-flange",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      465.5,
+                      263,
+                      -3.2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    57,
+                    22,
+                    3.2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "cup-b-1-flange",
+                  "anchor": {
+                    "role": "panel.b",
+                    "face": "B",
+                    "uvn": [
+                      465.5,
+                      261,
+                      -3.2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    57,
+                    22,
+                    3.2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "center-plate-1",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      485,
+                      12,
+                      -3
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    18,
+                    48,
+                    3
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                }
+              ],
+              "operations": [],
+              "notes": [
+                "Version 3: documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.",
+                "Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "layoutVersion": 3,
+      "cabinetId": "lift-hs",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [],
+      "fronts": [
+        {
+          "id": "front-hs",
+          "frontVersion": 3,
+          "target": "root",
+          "mechanism": "up-over",
+          "kind": "single",
+          "fit": "overlay",
+          "hand": "auto",
+          "gap": 3,
+          "hardwareSystem": {
+            "mode": "manual",
+            "definition": {
+              "authoringVersion": 2,
+              "product": {
+                "manufacturer": "GPTMEBLE",
+                "sku": "AVENTOS-BASIC-HS",
+                "version": 3,
+                "label": "AVENTOS HS top (BASIC)"
+              },
+              "template": {
+                "id": "front.system",
+                "version": 1
+              },
+              "units": "mm",
+              "sources": [
+                {
+                  "id": "catalog",
+                  "kind": "catalog",
+                  "title": "Blum catalogue – HS top",
+                  "url": "https://publications.blum.com/2026/catalogue/en/26/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "planning",
+                  "kind": "catalog",
+                  "title": "Blum planning – HS top",
+                  "url": "https://publications.blum.com/2026/catalogue/en/28/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "visual",
+                  "kind": "design",
+                  "title": "Independent BASIC visual preview",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "sample",
+                  "kind": "workshop",
+                  "title": "Original BASIC exact sample dimensions, not production approval",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hs-order",
+                  "kind": "technical-sheet",
+                  "title": "Blum TD-144/4 EN 04.26 – system screw mechanisms and lever arms",
+                  "url": "https://d2.blum.com/services/BEC003/me55579283_td_dok_bau_%24sen_%24aof_%24v4.pdf",
+                  "pdfPage": 2,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hs-side",
+                  "kind": "technical-sheet",
+                  "title": "Blum TD-144/4 EN 04.26 – side drilling",
+                  "url": "https://d2.blum.com/services/BEC003/me55579283_td_dok_bau_%24sen_%24aof_%24v4.pdf",
+                  "pdfPage": 5,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hs-front",
+                  "kind": "technical-sheet",
+                  "title": "Blum TD-144/4 EN 04.26 – front fixing",
+                  "url": "https://d2.blum.com/services/BEC003/me55579283_td_dok_bau_%24sen_%24aof_%24v4.pdf",
+                  "pdfPage": 6,
+                  "checkedAt": "2026-12-09"
+                }
+              ],
+              "parameters": {
+                "demoWidth": {
+                  "status": "workshop",
+                  "value": 600,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoHeight": {
+                  "status": "workshop",
+                  "value": 600,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoDepth": {
+                  "status": "workshop",
+                  "value": 350,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoThickness": {
+                  "status": "workshop",
+                  "value": 18,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoGap": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoBackThickness": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "basicLiftPreview": {
+                  "status": "visual",
+                  "value": 3,
+                  "unit": "scalar",
+                  "source": "visual"
+                },
+                "previewOpeningAngle": {
+                  "status": "visual",
+                  "value": 105,
+                  "unit": "deg",
+                  "source": "visual"
+                },
+                "quantity": {
+                  "status": "unknown",
+                  "unit": "count",
+                  "reason": "Exact set and quantities depend on load and dimensions; examples only."
+                },
+                "pilotDiameter": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                },
+                "pilotDepth": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                },
+                "systemDiameter": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "hs-side"
+                },
+                "systemDepth": {
+                  "status": "documented",
+                  "value": 11.5,
+                  "unit": "mm",
+                  "source": "hs-side",
+                  "note": "HF/HL/HS minimum, HK specified; not CNC approval"
+                }
+              },
+              "compatibility": {
+                "mechanisms": [
+                  "up-over"
+                ],
+                "openingModes": [
+                  "handle",
+                  "edge"
+                ],
+                "fits": [
+                  "full"
+                ],
+                "ranges": []
+              },
+              "components": [
+                {
+                  "id": "part-0",
+                  "label": "Lift mechanism",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "mechanism"
+                },
+                {
+                  "id": "part-1",
+                  "label": "Front fixing",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "plate"
+                },
+                {
+                  "id": "part-2",
+                  "label": "Cover",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "cover"
+                },
+                {
+                  "id": "part-3",
+                  "label": "Arm selection unresolved",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "arm"
+                }
+              ],
+              "mechanics": {
+                "mode": "conceptual",
+                "note": "Visual motion, no verified OEM kinematics or load rule.",
+                "joints": []
+              },
+              "geometry": [
+                {
+                  "id": "case-left",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      84,
+                      492,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    24,
+                    84,
+                    245
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-base",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      218,
+                      519,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-tip",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      21.5,
+                      442,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-left",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      20.5,
+                      424,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    48,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "case-right",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      84,
+                      492,
+                      -24
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    24,
+                    84,
+                    245
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-base",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      218,
+                      519,
+                      -12
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-tip",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      560.5,
+                      442,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-right",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      559.5,
+                      424,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    48,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                }
+              ],
+              "operations": [],
+              "notes": [
+                "Version 3: documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.",
+                "Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "layoutVersion": 3,
+      "cabinetId": "lift-hl",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [],
+      "fronts": [
+        {
+          "id": "front-hl",
+          "frontVersion": 3,
+          "target": "root",
+          "mechanism": "parallel-up",
+          "kind": "single",
+          "fit": "overlay",
+          "hand": "auto",
+          "gap": 3,
+          "hardwareSystem": {
+            "mode": "manual",
+            "definition": {
+              "authoringVersion": 2,
+              "product": {
+                "manufacturer": "GPTMEBLE",
+                "sku": "AVENTOS-BASIC-HL",
+                "version": 3,
+                "label": "AVENTOS HL top (BASIC)"
+              },
+              "template": {
+                "id": "front.system",
+                "version": 1
+              },
+              "units": "mm",
+              "sources": [
+                {
+                  "id": "catalog",
+                  "kind": "catalog",
+                  "title": "Blum catalogue – HL top",
+                  "url": "https://publications.blum.com/2026/catalogue/en/32/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "planning",
+                  "kind": "catalog",
+                  "title": "Blum planning – HL top",
+                  "url": "https://publications.blum.com/2026/catalogue/en/34/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "visual",
+                  "kind": "design",
+                  "title": "Independent BASIC visual preview",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "sample",
+                  "kind": "workshop",
+                  "title": "Original BASIC exact sample dimensions, not production approval",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "drawing",
+                  "kind": "technical-sheet",
+                  "title": "BASIC sample drawing source – HL top",
+                  "url": "https://www.hdlusa.com/amfile/file/download/file/701/product/62054/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hl-order",
+                  "kind": "technical-sheet",
+                  "title": "Blum TD-145/3 EN 04.26 – order",
+                  "url": "https://d2.blum.com/services/BEC003/me55579287_td_dok_bau_%24sen_%24aof_%24v3.pdf",
+                  "pdfPage": 2,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hl-side",
+                  "kind": "technical-sheet",
+                  "title": "Blum TD-145/3 – side drilling",
+                  "url": "https://d2.blum.com/services/BEC003/me55579287_td_dok_bau_%24sen_%24aof_%24v3.pdf",
+                  "pdfPage": 5,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hl-front",
+                  "kind": "technical-sheet",
+                  "title": "Blum TD-145/3 – front drilling",
+                  "url": "https://d2.blum.com/services/BEC003/me55579287_td_dok_bau_%24sen_%24aof_%24v3.pdf",
+                  "pdfPage": 6,
+                  "checkedAt": "2026-12-09"
+                }
+              ],
+              "parameters": {
+                "demoWidth": {
+                  "status": "workshop",
+                  "value": 600,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoHeight": {
+                  "status": "workshop",
+                  "value": 400,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoDepth": {
+                  "status": "workshop",
+                  "value": 350,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoThickness": {
+                  "status": "workshop",
+                  "value": 18,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoGap": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoBackThickness": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "basicLiftPreview": {
+                  "status": "visual",
+                  "value": 3,
+                  "unit": "scalar",
+                  "source": "visual"
+                },
+                "previewOpeningAngle": {
+                  "status": "visual",
+                  "value": 90,
+                  "unit": "deg",
+                  "source": "visual"
+                },
+                "quantity": {
+                  "status": "unknown",
+                  "unit": "count",
+                  "reason": "Exact set and quantities depend on load and dimensions; examples only."
+                },
+                "pilotDiameter": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                },
+                "pilotDepth": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                },
+                "sideHoleDiameter": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "drawing"
+                },
+                "sideHoleDepthMin": {
+                  "status": "documented",
+                  "value": 11.5,
+                  "unit": "mm",
+                  "source": "drawing",
+                  "note": "Minimum from sample; not CNC approval"
+                },
+                "systemDiameter": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "hl-side"
+                },
+                "systemDepth": {
+                  "status": "documented",
+                  "value": 11.5,
+                  "unit": "mm",
+                  "source": "hl-side",
+                  "note": "HF/HL/HS minimum, HK specified; not CNC approval"
+                }
+              },
+              "compatibility": {
+                "mechanisms": [
+                  "parallel-up"
+                ],
+                "openingModes": [
+                  "handle",
+                  "edge"
+                ],
+                "fits": [
+                  "full"
+                ],
+                "ranges": []
+              },
+              "components": [
+                {
+                  "id": "part-0",
+                  "label": "Lift mechanism",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "mechanism"
+                },
+                {
+                  "id": "part-1",
+                  "label": "Arms",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "arm"
+                },
+                {
+                  "id": "part-2",
+                  "label": "Front fixing",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "plate"
+                },
+                {
+                  "id": "part-3",
+                  "label": "Cover",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "cover"
+                },
+                {
+                  "id": "part-4",
+                  "label": "Stabiliser",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "accessory"
+                }
+              ],
+              "mechanics": {
+                "mode": "conceptual",
+                "note": "Visual motion, no verified OEM kinematics or load rule.",
+                "joints": []
+              },
+              "geometry": [
+                {
+                  "id": "case-left",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      84,
+                      292,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    24,
+                    84,
+                    245
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-base",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      218,
+                      324,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-tip",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      21.5,
+                      122,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-left",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      20.5,
+                      72,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    112,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "case-right",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      84,
+                      292,
+                      -24
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    24,
+                    84,
+                    245
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-base",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      218,
+                      324,
+                      -12
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-tip",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      560.5,
+                      122,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-right",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      559.5,
+                      72,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    112,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                }
+              ],
+              "operations": [],
+              "notes": [
+                "Version 3: documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.",
+                "Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "layoutVersion": 3,
+      "cabinetId": "lift-hk",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [],
+      "fronts": [
+        {
+          "id": "front-hk",
+          "frontVersion": 3,
+          "target": "root",
+          "mechanism": "lift-up",
+          "kind": "single",
+          "fit": "overlay",
+          "hand": "auto",
+          "gap": 3,
+          "hardwareSystem": {
+            "mode": "manual",
+            "definition": {
+              "authoringVersion": 2,
+              "product": {
+                "manufacturer": "GPTMEBLE",
+                "sku": "AVENTOS-BASIC-HK",
+                "version": 3,
+                "label": "AVENTOS HK top (BASIC)"
+              },
+              "template": {
+                "id": "front.system",
+                "version": 1
+              },
+              "units": "mm",
+              "sources": [
+                {
+                  "id": "catalog",
+                  "kind": "catalog",
+                  "title": "Blum catalogue – HK top",
+                  "url": "https://publications.blum.com/2026/catalogue/en/38/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "planning",
+                  "kind": "catalog",
+                  "title": "Blum planning – HK top",
+                  "url": "https://publications.blum.com/2026/catalogue/en/40/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "visual",
+                  "kind": "design",
+                  "title": "Independent BASIC visual preview",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "sample",
+                  "kind": "workshop",
+                  "title": "Original BASIC exact sample dimensions, not production approval",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "drawing",
+                  "kind": "technical-sheet",
+                  "title": "BASIC sample drawing source – HK top",
+                  "url": "https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hk-drill",
+                  "kind": "technical-sheet",
+                  "title": "Blum TD-113/1 EN-CA – planning, system screws",
+                  "url": "https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",
+                  "pdfPage": 4,
+                  "checkedAt": "2026-12-09"
+                }
+              ],
+              "parameters": {
+                "demoWidth": {
+                  "status": "workshop",
+                  "value": 600,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoHeight": {
+                  "status": "workshop",
+                  "value": 400,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoDepth": {
+                  "status": "workshop",
+                  "value": 350,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoThickness": {
+                  "status": "workshop",
+                  "value": 18,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoGap": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoBackThickness": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "basicLiftPreview": {
+                  "status": "visual",
+                  "value": 3,
+                  "unit": "scalar",
+                  "source": "visual"
+                },
+                "previewOpeningAngle": {
+                  "status": "visual",
+                  "value": 107,
+                  "unit": "deg",
+                  "source": "visual"
+                },
+                "quantity": {
+                  "status": "unknown",
+                  "unit": "count",
+                  "reason": "Exact set and quantities depend on load and dimensions; examples only."
+                },
+                "pilotDiameter": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                },
+                "pilotDepth": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                },
+                "sideHoleDiameter": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "drawing"
+                },
+                "sideHoleDepthMin": {
+                  "status": "documented",
+                  "value": 11.5,
+                  "unit": "mm",
+                  "source": "drawing",
+                  "note": "Minimum from sample; not CNC approval"
+                },
+                "systemDiameter": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "hk-drill"
+                },
+                "systemDepth": {
+                  "status": "documented",
+                  "value": 11.5,
+                  "unit": "mm",
+                  "source": "hk-drill",
+                  "note": "HF/HL/HS minimum, HK specified; not CNC approval"
+                }
+              },
+              "compatibility": {
+                "mechanisms": [
+                  "lift-up"
+                ],
+                "openingModes": [
+                  "handle",
+                  "edge"
+                ],
+                "fits": [
+                  "full"
+                ],
+                "ranges": []
+              },
+              "components": [
+                {
+                  "id": "part-0",
+                  "label": "Lift mechanism",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "mechanism"
+                },
+                {
+                  "id": "part-1",
+                  "label": "Front fixing",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "plate"
+                },
+                {
+                  "id": "part-2",
+                  "label": "Cover",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "cover"
+                }
+              ],
+              "mechanics": {
+                "mode": "conceptual",
+                "note": "Visual motion, no verified OEM kinematics or load rule.",
+                "joints": []
+              },
+              "geometry": [
+                {
+                  "id": "case-left",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      142,
+                      290,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    24,
+                    86,
+                    187
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-base",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      281,
+                      346,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-tip",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      21.5,
+                      263,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-left",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      20.5,
+                      213,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    112,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "case-right",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      142,
+                      290,
+                      -24
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    24,
+                    86,
+                    187
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-base",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      281,
+                      346,
+                      -12
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-tip",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      560.5,
+                      263,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-right",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      559.5,
+                      213,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    112,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                }
+              ],
+              "operations": [],
+              "notes": [
+                "Version 3: documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.",
+                "Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "layoutVersion": 3,
+      "cabinetId": "lift-hks",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [],
+      "fronts": [
+        {
+          "id": "front-hks",
+          "frontVersion": 3,
+          "target": "root",
+          "mechanism": "lift-up",
+          "kind": "single",
+          "fit": "overlay",
+          "hand": "auto",
+          "gap": 3,
+          "hardwareSystem": {
+            "mode": "manual",
+            "definition": {
+              "authoringVersion": 2,
+              "product": {
+                "manufacturer": "GPTMEBLE",
+                "sku": "AVENTOS-BASIC-HKS",
+                "version": 3,
+                "label": "AVENTOS HK-S (BASIC)"
+              },
+              "template": {
+                "id": "front.system",
+                "version": 1
+              },
+              "units": "mm",
+              "sources": [
+                {
+                  "id": "catalog",
+                  "kind": "catalog",
+                  "title": "Blum catalogue – HK-S",
+                  "url": "https://publications.blum.com/2026/catalogue/en/48/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "planning",
+                  "kind": "catalog",
+                  "title": "Blum planning – HK-S",
+                  "url": "https://publications.blum.com/2026/catalogue/en/49/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "visual",
+                  "kind": "design",
+                  "title": "Independent BASIC visual preview",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "sample",
+                  "kind": "workshop",
+                  "title": "Original BASIC exact sample dimensions, not production approval",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "drawing",
+                  "kind": "technical-sheet",
+                  "title": "BASIC sample drawing source – HK-S",
+                  "url": "https://erfa.hu/api/dotnet-proxy/Product/GetDoc?name=180417_2_AVENTOS+HK-S+standard+alkalmaz%C3%A1sok.PDF",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hks-pins",
+                  "kind": "technical-sheet",
+                  "title": "Blum AVENTOS HK-S standard assembly – locating pins",
+                  "url": "https://d2.blum.com/services/BEC003/kla0006-md-006_md_dok_bau_%24sall_%24aof_%24v2.pdf",
+                  "pdfPage": 3,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hks-front",
+                  "kind": "technical-sheet",
+                  "title": "Blum AVENTOS HK-S standard assembly – front fixing",
+                  "url": "https://d2.blum.com/services/BEC003/kla0006-md-006_md_dok_bau_%24sall_%24aof_%24v2.pdf",
+                  "pdfPage": 6,
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "hks-screws",
+                  "kind": "technical-sheet",
+                  "title": "Blum AVENTOS HK-S standard assembly – mechanism fasteners",
+                  "url": "https://d2.blum.com/services/BEC003/kla0006-md-006_md_dok_bau_%24sall_%24aof_%24v2.pdf",
+                  "pdfPage": 4,
+                  "checkedAt": "2026-12-09"
+                }
+              ],
+              "parameters": {
+                "demoWidth": {
+                  "status": "workshop",
+                  "value": 600,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoHeight": {
+                  "status": "workshop",
+                  "value": 300,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoDepth": {
+                  "status": "workshop",
+                  "value": 350,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoThickness": {
+                  "status": "workshop",
+                  "value": 18,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoGap": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoBackThickness": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "basicLiftPreview": {
+                  "status": "visual",
+                  "value": 3,
+                  "unit": "scalar",
+                  "source": "visual"
+                },
+                "previewOpeningAngle": {
+                  "status": "visual",
+                  "value": 107,
+                  "unit": "deg",
+                  "source": "visual"
+                },
+                "quantity": {
+                  "status": "unknown",
+                  "unit": "count",
+                  "reason": "Exact set and quantities depend on load and dimensions; examples only."
+                },
+                "pilotDiameter": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                },
+                "pilotDepth": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                },
+                "sideHoleDiameter": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "drawing"
+                },
+                "sideHoleDepthMin": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "drawing",
+                  "note": "Minimum from sample; not CNC approval"
+                },
+                "locatingDiameter": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "hks-pins"
+                },
+                "locatingDepth": {
+                  "status": "documented",
+                  "value": 5,
+                  "unit": "mm",
+                  "source": "hks-pins",
+                  "note": "Minimum locating pin hole depth"
+                },
+                "frontScrewDiameter": {
+                  "status": "documented",
+                  "value": 3.5,
+                  "unit": "mm",
+                  "source": "hks-front"
+                },
+                "frontScrewLength": {
+                  "status": "documented",
+                  "value": 15,
+                  "unit": "mm",
+                  "source": "hks-front"
+                },
+                "caseScrewDiameter": {
+                  "status": "documented",
+                  "value": 4,
+                  "unit": "mm",
+                  "source": "hks-screws"
+                },
+                "caseScrewLength": {
+                  "status": "documented",
+                  "value": 35,
+                  "unit": "mm",
+                  "source": "hks-screws"
+                },
+                "caseScrewCount": {
+                  "status": "documented",
+                  "value": 3,
+                  "unit": "count",
+                  "source": "hks-screws",
+                  "note": "Per mechanism; exact screw axes pending"
+                }
+              },
+              "compatibility": {
+                "mechanisms": [
+                  "lift-up"
+                ],
+                "openingModes": [
+                  "handle",
+                  "edge"
+                ],
+                "fits": [
+                  "full"
+                ],
+                "ranges": []
+              },
+              "components": [
+                {
+                  "id": "part-0",
+                  "label": "Lift mechanism",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "mechanism"
+                },
+                {
+                  "id": "part-1",
+                  "label": "Mounting plate",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "plate"
+                }
+              ],
+              "mechanics": {
+                "mode": "conceptual",
+                "note": "Visual motion, no verified OEM kinematics or load rule.",
+                "joints": []
+              },
+              "geometry": [
+                {
+                  "id": "case-left",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      214,
+                      181,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    23,
+                    95,
+                    115
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-base",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      280,
+                      230,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-tip",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      21.5,
+                      197,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-left",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      20.5,
+                      179,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    48,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "case-right",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      214,
+                      181,
+                      -23
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    23,
+                    95,
+                    115
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-base",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      280,
+                      230,
+                      -12
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-tip",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      560.5,
+                      197,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-right",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      559.5,
+                      179,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    48,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                }
+              ],
+              "operations": [],
+              "notes": [
+                "Version 3: documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.",
+                "Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "layoutVersion": 3,
+      "cabinetId": "lift-hkxs",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [],
+      "fronts": [
+        {
+          "id": "front-hkxs",
+          "frontVersion": 3,
+          "target": "root",
+          "mechanism": "lift-up",
+          "kind": "single",
+          "fit": "overlay",
+          "hand": "auto",
+          "gap": 3,
+          "hardwareSystem": {
+            "mode": "manual",
+            "definition": {
+              "authoringVersion": 2,
+              "product": {
+                "manufacturer": "GPTMEBLE",
+                "sku": "AVENTOS-BASIC-HKXS",
+                "version": 3,
+                "label": "AVENTOS HK-XS (BASIC)"
+              },
+              "template": {
+                "id": "front.system",
+                "version": 1
+              },
+              "units": "mm",
+              "sources": [
+                {
+                  "id": "catalog",
+                  "kind": "catalog",
+                  "title": "Blum catalogue – HK-XS",
+                  "url": "https://publications.blum.com/2026/catalogue/en/54/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "planning",
+                  "kind": "catalog",
+                  "title": "Blum planning – HK-XS",
+                  "url": "https://publications.blum.com/2026/catalogue/en/56/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "visual",
+                  "kind": "design",
+                  "title": "Independent BASIC visual preview",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "sample",
+                  "kind": "workshop",
+                  "title": "Original BASIC exact sample dimensions, not production approval",
+                  "checkedAt": "2026-12-09"
+                }
+              ],
+              "parameters": {
+                "demoWidth": {
+                  "status": "workshop",
+                  "value": 600,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoHeight": {
+                  "status": "workshop",
+                  "value": 300,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoDepth": {
+                  "status": "workshop",
+                  "value": 350,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoThickness": {
+                  "status": "workshop",
+                  "value": 18,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoGap": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoBackThickness": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "basicLiftPreview": {
+                  "status": "visual",
+                  "value": 3,
+                  "unit": "scalar",
+                  "source": "visual"
+                },
+                "previewOpeningAngle": {
+                  "status": "visual",
+                  "value": 105,
+                  "unit": "deg",
+                  "source": "visual"
+                },
+                "quantity": {
+                  "status": "unknown",
+                  "unit": "count",
+                  "reason": "Exact set and quantities depend on load and dimensions; examples only."
+                },
+                "pilotDiameter": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                },
+                "pilotDepth": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                }
+              },
+              "compatibility": {
+                "mechanisms": [
+                  "lift-up"
+                ],
+                "openingModes": [
+                  "handle",
+                  "edge"
+                ],
+                "fits": [
+                  "full"
+                ],
+                "ranges": []
+              },
+              "components": [
+                {
+                  "id": "part-0",
+                  "label": "Lift mechanism",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "mechanism"
+                },
+                {
+                  "id": "part-1",
+                  "label": "Cabinet fixing",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "plate"
+                },
+                {
+                  "id": "part-2",
+                  "label": "Front fixing",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "plate"
+                },
+                {
+                  "id": "part-3",
+                  "label": "Separate hinge",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "hinge"
+                },
+                {
+                  "id": "part-4",
+                  "label": "Mounting plate",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "plate"
+                }
+              ],
+              "mechanics": {
+                "mode": "conceptual",
+                "note": "Visual motion, no verified OEM kinematics or load rule.",
+                "joints": []
+              },
+              "geometry": [
+                {
+                  "id": "case-left",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      274,
+                      244,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    15,
+                    32,
+                    55
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-base",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      298,
+                      139,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-tip",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      21.5,
+                      142,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-left",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      20.5,
+                      124,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    48,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "case-right",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      274,
+                      244,
+                      -15
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    15,
+                    32,
+                    55
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-base",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      298,
+                      139,
+                      -12
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-tip",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      560.5,
+                      142,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-right",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      559.5,
+                      124,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    48,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "top-hinge-0",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      71.5,
+                      262,
+                      -3
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    57,
+                    22,
+                    3
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "top-hinge-1",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      465.5,
+                      262,
+                      -3
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    57,
+                    22,
+                    3
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                }
+              ],
+              "operations": [],
+              "notes": [
+                "Version 3: documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.",
+                "Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "layoutVersion": 3,
+      "cabinetId": "lift-hki",
+      "frontPolicy": "section-doors@1",
+      "mounting": {
+        "system": "auto"
+      },
+      "modules": [],
+      "fronts": [
+        {
+          "id": "front-hki",
+          "frontVersion": 3,
+          "target": "root",
+          "mechanism": "lift-up",
+          "kind": "single",
+          "fit": "overlay",
+          "hand": "auto",
+          "gap": 3,
+          "hardwareSystem": {
+            "mode": "manual",
+            "definition": {
+              "authoringVersion": 2,
+              "product": {
+                "manufacturer": "GPTMEBLE",
+                "sku": "AVENTOS-BASIC-HKI",
+                "version": 3,
+                "label": "AVENTOS HKi (BASIC)"
+              },
+              "template": {
+                "id": "front.system",
+                "version": 1
+              },
+              "units": "mm",
+              "sources": [
+                {
+                  "id": "catalog",
+                  "kind": "catalog",
+                  "title": "Blum catalogue – HKi",
+                  "url": "https://publications.blum.com/2026/catalogue/en/6/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "planning",
+                  "kind": "catalog",
+                  "title": "Blum planning – HKi",
+                  "url": "https://publications.blum.com/2026/catalogue/en/7/",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "visual",
+                  "kind": "design",
+                  "title": "Independent BASIC visual preview",
+                  "checkedAt": "2026-12-09"
+                },
+                {
+                  "id": "sample",
+                  "kind": "workshop",
+                  "title": "Original BASIC exact sample dimensions, not production approval",
+                  "checkedAt": "2026-12-09"
+                }
+              ],
+              "parameters": {
+                "demoWidth": {
+                  "status": "workshop",
+                  "value": 600,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoHeight": {
+                  "status": "workshop",
+                  "value": 400,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoDepth": {
+                  "status": "workshop",
+                  "value": 350,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoThickness": {
+                  "status": "workshop",
+                  "value": 18,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoGap": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "demoBackThickness": {
+                  "status": "workshop",
+                  "value": 3,
+                  "unit": "mm",
+                  "source": "sample"
+                },
+                "basicLiftPreview": {
+                  "status": "visual",
+                  "value": 3,
+                  "unit": "scalar",
+                  "source": "visual"
+                },
+                "previewOpeningAngle": {
+                  "status": "visual",
+                  "value": 107,
+                  "unit": "deg",
+                  "source": "visual"
+                },
+                "quantity": {
+                  "status": "unknown",
+                  "unit": "count",
+                  "reason": "Exact set and quantities depend on load and dimensions; examples only."
+                },
+                "pilotDiameter": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                },
+                "pilotDepth": {
+                  "status": "unknown",
+                  "unit": "mm",
+                  "reason": "Not qualified"
+                }
+              },
+              "compatibility": {
+                "mechanisms": [
+                  "lift-up"
+                ],
+                "openingModes": [
+                  "handle",
+                  "edge"
+                ],
+                "fits": [
+                  "full"
+                ],
+                "ranges": []
+              },
+              "components": [
+                {
+                  "id": "part-0",
+                  "label": "Integrated lift mechanism",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "mechanism"
+                },
+                {
+                  "id": "part-1",
+                  "label": "Front fixing",
+                  "quantity": "quantity",
+                  "required": true,
+                  "role": "plate"
+                }
+              ],
+              "mechanics": {
+                "mode": "conceptual",
+                "note": "Visual motion, no verified OEM kinematics or load rule.",
+                "joints": []
+              },
+              "geometry": [
+                {
+                  "id": "case-left",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      64,
+                      259,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    2,
+                    120,
+                    265
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-base",
+                  "anchor": {
+                    "role": "support.left",
+                    "face": "B",
+                    "uvn": [
+                      299,
+                      340,
+                      0
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-left-tip",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      21.5,
+                      242,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-left",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      20.5,
+                      224,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    48,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "case-right",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      64,
+                      259,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    2,
+                    120,
+                    265
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-base",
+                  "anchor": {
+                    "role": "support.right",
+                    "face": "A",
+                    "uvn": [
+                      299,
+                      340,
+                      -12
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    12
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "lift-anchor-right-tip",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      560.5,
+                      242,
+                      -4
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    12,
+                    12,
+                    4
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                },
+                {
+                  "id": "plate-right",
+                  "anchor": {
+                    "role": "panel.a",
+                    "face": "B",
+                    "uvn": [
+                      559.5,
+                      224,
+                      -2
+                    ]
+                  },
+                  "shape": "box",
+                  "size": [
+                    14,
+                    48,
+                    2
+                  ],
+                  "control": false,
+                  "accuracy": "visual"
+                }
+              ],
+              "operations": [],
+              "notes": [
+                "Version 3: documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.",
+                "Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "assumptions": [],
+  "equipment": []
+}
