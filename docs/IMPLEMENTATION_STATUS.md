@@ -1,6 +1,6 @@
 ## 2026-12-12 — FRONT HARDWARE CORE: kotwy i znaczniki wkrętów (PARTIAL)
 
-Korekta referencji GTV FCHC090 i wspólnej ścieżki proxy wkrętów; szczegóły, źródła, wyniki i bramki: [HINGE_REFINEMENT](hardware/authoring/HINGE_REFINEMENT.md). Wersja authoring 4 zachowuje historyczne osadzone definicje. Vitest 561/561, lint/typecheck/schema/build i 3/3 Playwright authoring PASS; pełny E2E ponawiany po pierwszym SIGTERM na limicie 20 min. FRONT COMPLETE pozostaje PARTIAL; bez szuflad i bez deklaracji mechaniki OEM. SHA commitu zostanie dopisane po zapisie.
+Korekta referencji GTV FCHC090 i wspólnej ścieżki proxy wkrętów; szczegóły, źródła, wyniki i bramki: [HINGE_REFINEMENT](hardware/authoring/HINGE_REFINEMENT.md). Wersja authoring 4 zachowuje historyczne osadzone definicje. Kod `fee29a5dbb487bdde19487b23c357972ba7fc868` wypchnięty. Vitest 561/561, lint/typecheck/schema/build i 3/3 Playwright authoring PASS; pełny E2E 90/91, a po korekcie oczekiwania 86/91, z wymienionymi w raporcie błędami innych przepływów. CI tej gałęzi NOT_RUN: PR nie powstał z powodu braku logowania `gh` i niedostępnego sterowania przeglądarką. FRONT COMPLETE pozostaje PARTIAL; bez szuflad i bez deklaracji mechaniki OEM.
 
 ## R5 hinge fit correction (PARTIAL)
 

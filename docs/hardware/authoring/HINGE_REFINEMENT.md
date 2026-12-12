@@ -22,8 +22,10 @@ Wspólna ścieżka `authorAssembly` dla wszystkich używanych zawiasów trzyma n
 - Vitest: 561/561 PASS, 25 plików po zmianie wersji danych. Regresja sprawdza lewy i prawy zawias, źródło znacznika w operacji, nieznaną średnicę pilota i brak pozornej bryły kolizyjnej.
 - Playwright authoring: końcowy przebieg 3/3 PASS. Pierwszy przebieg 1/3 na powolnym lokalnym SwiftShader; dwa scenariusze przeszły osobno. Oczekiwanie na dokładnie ten sam widok i atrybut wydłużono z 5 do 20 s; końcowa pełna runda 3/3 PASS.
 - Benchmark referencyjny: 65 przypadków, 55 PASS i 10 oczekiwanych unsupported; nie jest to próba rzeczywistego AI.
-- Pełny E2E: pierwszy przebieg wypisał 90 scenariuszy `ok`, lecz zewnętrzny limit 20 min zakończył proces przed kodem wyjścia. Nie jest to PASS; ponowny przebieg z dłuższym limitem trwa.
+- Pełny E2E: pierwszy przebieg zakończył zewnętrzny SIGTERM po 20 min, bez kodu wyjścia. Drugi: 90 PASS / 1 FAIL (panel wyposażenia nie pojawił się w 5 s); ten scenariusz przeszedł osobno, a oczekiwanie na ten sam panel wydłużono do 20 s. Trzeci: 86 PASS / 5 FAIL (AI Lab i klasyczny UI: brak kontrolek w 5 s; nagranie Product UI: timeout 60 s; dotykowy panel: scrollTop=102 zamiast 0). Pełny E2E **FAIL**, nie PASS. Błędy dotyczą innych przepływów, lecz wymagają osobnego zbadania i wyniku CI dla PR. Test authoringu zawiasów 3/3 PASS.
 - Pages: HTTP 200 na publicznym adresie; nadal wcześniejsze wdrożenie, bez publikacji tej gałęzi.
+
+Kod: `fee29a5dbb487bdde19487b23c357972ba7fc868`, wypchnięty na `origin/feat/front-hinges-refinement`. GitHub CLI nie ma aktywnego logowania, a komputerowe sterowanie przeglądarką jest niedostępne; PR nie został utworzony, zatem CI dokładnego SHA: **NOT_RUN**. Nie utożsamiać wcześniejszego zielonego CI `main` z tą gałęzią.
 
 ## Pozostałe bramki
 
