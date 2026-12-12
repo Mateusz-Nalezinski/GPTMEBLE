@@ -475,7 +475,8 @@ export function authorAssembly(
         fastening?.lengthConvention !== "unknown";
       const h = hh ?? 2,
         hardware = metal ?? 2,
-        head = add(entry, scale(axis, -hardware + (seat ?? 0))),
+        // An unknown seating stack cannot move the manufacturing mark.
+        head = fullyKnown ? add(entry, scale(axis, -hardware + (seat ?? 0))) : entry,
         effective =
           (len ?? 8) -
           (fastening?.lengthConvention === "including-head" ? h : 0);
@@ -517,21 +518,24 @@ export function authorAssembly(
         { kind: "cone", proxy: !fullyKnown },
       );
       tipVisual.mountedPartId = part.id;
-      scene.colliders.push({
-        id: id + "/body",
-        ownerId: op.hardwareId,
-        kind: "screw",
-        frame: shaft.frame,
-        size: shaft.size,
-        confidence: "partial",
-        motionId,
-      });
-      scene.contacts.push({
-        a: id + "/body",
-        b: part.id,
-        region: boxBounds(shaft.frame, shaft.size),
-        reason: "Intentional mounting; dimensional qualification separate",
-      });
+      // Proxy dimensions are visual only and cannot define a collision envelope.
+      if (fullyKnown) {
+        scene.colliders.push({
+          id: id + "/body",
+          ownerId: op.hardwareId,
+          kind: "screw",
+          frame: shaft.frame,
+          size: shaft.size,
+          confidence: "partial",
+          motionId,
+        });
+        scene.contacts.push({
+          a: id + "/body",
+          b: part.id,
+          region: boxBounds(shaft.frame, shaft.size),
+          reason: "Intentional mounting; dimensional qualification separate",
+        });
+      }
       const penetration = fullyKnown
         ? effective - hardware + (seat ?? 0)
         : null;

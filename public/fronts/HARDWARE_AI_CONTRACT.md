@@ -2105,11 +2105,6 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "unit": "mm",
         "source": "authoring-fchc090-p2"
       },
-      "cupPilotDiameter": {
-        "status": "unknown",
-        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
-        "unit": "mm"
-      },
       "platePilotDiameter": {
         "status": "documented",
         "value": 2,
@@ -2121,6 +2116,11 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "value": 96,
         "unit": "deg",
         "source": "authoring-fchc090-p2"
+      },
+      "cupPilotDiameter": {
+        "status": "unknown",
+        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
+        "unit": "mm"
       }
     },
     "motion": {
@@ -2141,8 +2141,8 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
     ],
     "geometry": [],
     "notes": [
-      "Definition revision2 is separate from historical catalogue@1; not a new OEM variant.",
-      "Screw length, diameter, pilots depth, load, linkage axes and tolerances unknown. No production qualification."
+      "This reference corrects the unverified cup pilot; archived definitions and catalogue@1 remain unchanged. This is not a new OEM variant.",
+      "Cup pilot diameter, screw length, screw diameter, pilot depths, load, linkage axes and tolerances unknown. No production qualification."
     ]
   },
   "hingeRows": [
@@ -2361,11 +2361,6 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "unit": "mm",
         "source": "authoring-fchc090-p2"
       },
-      "cupPilotDiameter": {
-        "status": "unknown",
-        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
-        "unit": "mm"
-      },
       "platePilotDiameter": {
         "status": "documented",
         "value": 2,
@@ -2377,6 +2372,11 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "value": 97,
         "unit": "deg",
         "source": "authoring-fchc090-p2"
+      },
+      "cupPilotDiameter": {
+        "status": "unknown",
+        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
+        "unit": "mm"
       }
     },
     "motion": {
@@ -2397,8 +2397,8 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
     ],
     "geometry": [],
     "notes": [
-      "Definition revision2 is separate from historical catalogue@1; not a new OEM variant.",
-      "Screw length, diameter, pilots depth, load, linkage axes and tolerances unknown. No production qualification."
+      "This reference corrects the unverified cup pilot; archived definitions and catalogue@1 remain unchanged. This is not a new OEM variant.",
+      "Cup pilot diameter, screw length, screw diameter, pilot depths, load, linkage axes and tolerances unknown. No production qualification."
     ]
   },
   "hingeRows": [
@@ -2628,11 +2628,6 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "unit": "mm",
         "source": "authoring-fchc090-p2"
       },
-      "cupPilotDiameter": {
-        "status": "unknown",
-        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
-        "unit": "mm"
-      },
       "platePilotDiameter": {
         "status": "documented",
         "value": 2,
@@ -2644,6 +2639,11 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "value": 97,
         "unit": "deg",
         "source": "authoring-fchc090-p2"
+      },
+      "cupPilotDiameter": {
+        "status": "unknown",
+        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
+        "unit": "mm"
       },
       "plateDatum": {
         "status": "documented",
@@ -2676,8 +2676,8 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
     ],
     "geometry": [],
     "notes": [
-      "Definition revision2 is separate from historical catalogue@1; not a new OEM variant.",
-      "Screw length, diameter, pilots depth, load, linkage axes and tolerances unknown. No production qualification."
+      "This reference corrects the unverified cup pilot; archived definitions and catalogue@1 remain unchanged. This is not a new OEM variant.",
+      "Cup pilot diameter, screw length, screw diameter, pilot depths, load, linkage axes and tolerances unknown. No production qualification."
     ]
   },
   "hingeRows": [
