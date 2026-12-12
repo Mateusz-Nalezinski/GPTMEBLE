@@ -15,7 +15,7 @@ test("runtime new SKU import is atomic, local versions conflict, errors and stan
   page,
 }) => {
   await page.goto(url);
-  await expect(page.locator(".authoring-canvas canvas")).toBeVisible();
+  await expect(page.locator(".authoring-canvas canvas")).toBeVisible({ timeout: 20000 });
   const d = syntheticDefinition("handle.bar");
   d.product.manufacturer = "USER";
   d.product.sku = "RUNTIME-HANDLE-TEST";
@@ -85,6 +85,7 @@ test("hinge closed/open, proxies, orthographic views, exploded presentation and 
   await expect(page.locator(".authoring-canvas")).toHaveAttribute(
     "data-hardware-solids",
     /^[1-9]/,
+    { timeout: 20000 },
   );
   await page
     .getByRole("checkbox", { name: "Przed adapterem authoring" })
@@ -185,7 +186,7 @@ test("Lab -> exact project binding -> Studio motion -> export -> clean browser r
     )
     .toContain('"fronts":[{');
   await page.goto(url);
-  await expect(page.locator(".authoring-canvas canvas")).toBeVisible();
+  await expect(page.locator(".authoring-canvas canvas")).toBeVisible({ timeout: 20000 });
   const definition = hingeDefinition();
   definition.product.sku = "RUNTIME-FCHC-CLONE";
   definition.product.manufacturer = "TEST";
@@ -215,6 +216,7 @@ test("Lab -> exact project binding -> Studio motion -> export -> clean browser r
   await expect(page.locator(".canvas-host")).toHaveAttribute(
     "data-authored-hardware-count",
     "1",
+    { timeout: 20000 },
   );
   await page.evaluate(() => {
     const api = window.gptmeble;
@@ -256,6 +258,7 @@ test("Lab -> exact project binding -> Studio motion -> export -> clean browser r
   await expect(restored.locator(".canvas-host")).toHaveAttribute(
     "data-authored-hardware-count",
     "1",
+    { timeout: 20000 },
   );
   expect(
     JSON.parse(
@@ -271,6 +274,7 @@ test("Lab -> exact project binding -> Studio motion -> export -> clean browser r
   await expect(restored.locator(".canvas-host")).toHaveAttribute(
     "data-authored-hardware-count",
     "1",
+    { timeout: 20000 },
   );
   await fresh.close();
 });

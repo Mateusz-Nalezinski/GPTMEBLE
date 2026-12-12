@@ -1,3 +1,7 @@
+## 2026-12-12 — FRONT HARDWARE CORE: kotwy i znaczniki wkrętów (PARTIAL)
+
+Korekta referencji GTV FCHC090 i wspólnej ścieżki proxy wkrętów; szczegóły, źródła, wyniki i bramki: [HINGE_REFINEMENT](hardware/authoring/HINGE_REFINEMENT.md). Wersja authoring 4 zachowuje historyczne osadzone definicje. Vitest 561/561, lint/typecheck/schema/build i 3/3 Playwright authoring PASS; pełny E2E ponawiany po pierwszym SIGTERM na limicie 20 min. FRONT COMPLETE pozostaje PARTIAL; bez szuflad i bez deklaracji mechaniki OEM. SHA commitu zostanie dopisane po zapisie.
+
 ## R5 hinge fit correction (PARTIAL)
 
 Manual replacement cup definitions may specify an explicit workshop/documented/measured `frontStandOff` (0..10 mm). Closed front stays at the requested total cabinet depth, body is shortened accordingly. Plate setback is measured from the real support face, not the rear of the moving front. Lab uses the same explicit offset. Historical definitions without the fact are unchanged. This is not a manufacturer clearance recommendation. Regression tests cover left/right/double. R5 synthetic prototype still requires full application and mechanical/fastener qualification. CI pending.

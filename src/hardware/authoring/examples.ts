@@ -19,7 +19,6 @@ export function hingeDefinition(): HardwareDefinition {
     k: 4,
     frontMin: 16,
     frontMax: 18,
-    cupPilotDiameter: 2,
     platePilotDiameter: 2,
     openingAngle: 96,
   }))
@@ -29,12 +28,17 @@ export function hingeDefinition(): HardwareDefinition {
       status: "documented",
       source,
     };
+  parameters.cupPilotDiameter = {
+    status: "unknown",
+    unit: "mm",
+    reason: "The Ø2 mark belongs to mounting-plate installation; the cup screw pilot is not dimensioned in this sheet.",
+  };
   return {
     authoringVersion: 1,
     product: {
       manufacturer: "GTV",
       sku: "ZM-FCHC090BEO",
-      version: 2,
+      version: 4,
       label: "FCHC090 H0 — authoring reference (NF15/K4)",
     },
     template: { id: "hinge.cup", version: 1 },
@@ -70,8 +74,8 @@ export function hingeDefinition(): HardwareDefinition {
     ],
     geometry: [],
     notes: [
-      "Definition revision2 is separate from historical catalogue@1; not a new OEM variant.",
-      "Screw length, diameter, pilots depth, load, linkage axes and tolerances unknown. No production qualification.",
+      "This reference corrects the unverified cup pilot; archived definitions and catalogue@1 remain unchanged. This is not a new OEM variant.",
+      "Cup pilot diameter, screw length, screw diameter, pilot depths, load, linkage axes and tolerances unknown. No production qualification.",
     ],
   };
 }
