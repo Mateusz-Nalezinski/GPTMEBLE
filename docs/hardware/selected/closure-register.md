@@ -11,7 +11,7 @@ Bieżący PR #26. Zakres dokumentacyjny, nie implementacja. Właściciel wymaga 
 |PRESTIGE H04 09/08/07|A, NF/K dla 18/3, zakres grubości, śruby dla każdego wariantu, pełna otwarta poza kątem i jednym wymiarem|dokładna karta H04 + pytanie OEM o tabelę, wzorcowe złożenie lub pomiar|
 |SILENTO PRO155|potwierdzony prześwit dla rzeczywistej konfiguracji, piloty i kotwy, pełny stan155°|karta dokładnego SKU + model lub pomiar|
 |HCKT45|rzeczywisty przekrój narożnika, śruby, pełny stan105°|karta HCKT i konfiguracja narożna|
-|CLIP top 110 3 SKU|wkręty prowadnika/piloty, druga współrzędna położenia otwartego frontu, liczba zawiasów dla masy|BXF, sytuacja konstrukcyjna 2D/STEP|
+|CLIP top 110 3 SKU|71B3550/3650 `@2` BOM prowadnika 175H7100 i 609.1700 jest udokumentowany; nadal brak pilotów/osadzenia łbów tam, gdzie wymagane, drugiej współrzędnej położenia otwartego frontu i kwalifikacji liczby zawiasów dla masy|BXF, sytuacja konstrukcyjna 2D/STEP, fizyczna próba|
 |CLIP top 155|dobór FA dla FD18, dodatkowy wkręt prowadnika, stan155°, prześwit90°|BXF i rysunek w konfiguratorze|
 |CLIP top +45 II|przekrój narożnika, FA/TB/MD, prowadnik, stan110°|BXF, DQ dla wariantu +45 II|
 |HORIZON SC|kotwy/kierunek wkrętów obudowy, pełne otwarcie GF18|konfigurator, instrukcja i pomiar/model|
@@ -36,3 +36,6 @@ Każdy wynik porównać z własnym ResolvedCabinet: położenia UVN, 4+2 w H04, 
 
 ## Dalszy audyt wskazanego katalogu PL 2027/28
 2026-12-13: zweryfikowano rozdziały s.16–17/28/34/40/60, 70–71/78–79/120–123/146–149/184–188, 408–410, 732–736 oraz EN404–405/740–741. Nowe informacje w kartach lifts, blum-hinges, push: Fmin dla 110°, prawidłowy dobór prowadników narożnych, pilot Ø2,7×8 w kontekście wkrętów podnośników, kompletne tabele doboru jednostek TIP-ON dla TANDEMBOX/LEGRABOX, długości synchronizacji, warianty TIP-ON comfort, przybliżona masa frontu. Zamknięto część braków doboru i BOM, nie oznaczono pełnego endpoint-ready ani production-ready. Dostęp HTML nie pokazał obrazów technicznych; nie utożsamiać strumienia liczb z mapą wierceń. Źródło PL dla stron 404–405 i 740 niedostępne, użyto EN tego samego wydania. Próba pobrania PDF całego katalogu nieudana. Pozostałe najważniejsze dowody: obrazy stron 734, 146–147, 120–121, rysunki mocowań 248/345/477 oraz sytuacje zamknięta/otwarta z konfiguratora. Nie zmieniono GTV w tym audycie.
+
+## Runtime follow-up — Blum 71B3550/3650
+Wersje authoring `@2` wykorzystują dane z katalogu PL s.70/147 dla wkrętowego 175H7100 i 609.1700 Ø3,5×17; BOM jest jawny, a dawne `@1` pozostaje zgodne. Bez udokumentowanej potrzeby pilota silnik nie dopisuje go jako wiercenia; gdy materiał lub warunki montażu wymagają nawiercenia, średnica i głębokość pozostają unknown. Pełny stan otwarty i dobór liczby do masy nadal blokują PASS dla danego wariantu. Testy runtime w istniejącym PR #26: 45 testów jednostkowych zawiasów i jeden scenariusz Studio dla 71B3550; bez fizycznego pomiaru.

@@ -9,9 +9,9 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | gtv-prestige-07 | MISSING | Brak dokładnego H04 | Jak wyżej; wpust |
 | gtv-silento-155 | MISSING | Brak dokładnego SKU | Montaż i prześwit przy 90°/155° |
 | gtv-hckt-45 | MISSING | Brak dokładnego SKU | Korpus narożny i oś montażu |
-| blum-71b3550 | PARTIAL | Ręczny, MD0/NF15/K4, wiercenia puszki i punkty prowadnika, podgląd 110° | Piloty, śruby prowadnika, obciążenie i ruch OEM |
-| blum-71b3650 | PARTIAL | Ręczny wariant półnakładany i tabela MD0; wymaga rzeczywistej podpory partial | Układ wspólnej przegrody, piloty i ruch OEM |
-| blum-71b3750 | PARTIAL | Ręczny oraz ograniczony automatyczny, MD0/NF−3/K4 | Piloty, śruby prowadnika i ruch OEM |
+| blum-71b3550 | PARTIAL | Ręczny `@1/@2`, MD0/NF15/K4; `@2` BOM 175H7100 + 4×609.1700 na stację, punkty montażowe i podgląd 110° | Piloty/łby, dobór liczby do masy, pełny wektor pozycji otwartej |
+| blum-71b3650 | PARTIAL | Ręczny `@1/@2`, tabela MD0; `@2` BOM 175H7100 + 4×609.1700 na stację; test dwóch frontów na wspólnej przegrodzie A/B | Piloty/łby, dobór liczby i położenie otwarte |
+| blum-71b3750 | PARTIAL | `@1/@2`, ograniczony automatyczny dobór; `@2` BOM 173L6100 + 4×609.1700 | Piloty/łby, dobór liczby i położenie otwarte |
 | blum-71b7550 | PARTIAL | Ręczny szerokokątny podgląd | Trzeci wkręt prowadnika, pasowanie FD18 i obwiednia 155° |
 | blum-79b3558 | MISSING | Brak dokładnego narożnego zestawu | Przekrój narożny, prowadnik i 110° |
 | gtv-horizon-sc | MISSING | Brak dokładnego zestawu | Kotwy i pozycja końcowa |
@@ -56,3 +56,8 @@ Bilans: **9 PARTIAL, 37 MISSING, 0 PASS (46 kart)**. Istniejące FCHC090/080/070
 Wersja @4 poprawia cztery pozycje mocowania boku HK/HF/HS/HL według [odczytu rysunków Blum PL 2027/28](local-drawing-audit.md), zachowując pozycje wcześniejszych definicji @3 w istniejących zapisach. Nie potwierdza to głębokości pilotów, stosu wkrętów ani trajektorii OEM. Nowe 71B3550/3650 korzystają z [tabeli 110° Blum](https://publications.blum.com/2026/catalogue/en/71/) i [prowadnika 173H7100](https://publications.blum.com/2026/catalogue/en/146/); piloty są unknown.
 
 Lokalnie poza repo wycięto 19 PDF GTV z dostępnego katalogu (offset drukowana/fizyczna +2). Skrypt pobrał 24/27 unikalnych adresów instrukcji do prywatnego katalogu; SILENTO ma błąd certyfikatu serwera, dwa adresy TANDEMBOX zwróciły 404. Same pliki są **nieprzejrzane** i nie są dowodem zgodności SKU ani praw publikacji. Katalog Blum PDF nie był dostępny lokalnie w tym worktree.
+
+## Przyrost runtime 71B3550/3650/3750 — 2026-12-13
+`71B3550@2` i `71B3650@2` wiążą screw-on plate 175H7100 (37/32, H8,5) z 609.1700 Ø3,5×17 według katalogu Blum PL s.70/147. `71B3750@2` zachowuje płytkę 173L6100 i ujawnia ten sam udokumentowany BOM wkrętów. Każdy wariant pokazuje po dwa wkręty do puszki i do prowadnika na stację. Operacje punktów montażowych korzystają z dotychczasowego resolvera; unknown pilots pozostają jawne i nie są generowane jako wiercenia. `@1` i istniejące zapisane definicje są zachowane. Rzeczywisty główny edytor sprawdzono na `71B3550@2`: wybór, BOM, zapis i ponowne otwarcie. Test silnika obejmuje też obie strony wspólnej przegrody dla `71B3650@2`.
+
+Testy celowane: 6 plików, 214/214; przeglądarkowy przypadek 71B3550 1/1; schema, typecheck, build, lint i `git diff --check` PASS. To nie jest pełna regresja E2E ani fizyczna kwalifikacja. Licznik kart pozostaje **9 PARTIAL, 37 MISSING, 0 PASS**. Wspólna bramka `productionReady` pozostaje false; trzy warianty nadal PARTIAL z brakami wskazanymi w kartach.

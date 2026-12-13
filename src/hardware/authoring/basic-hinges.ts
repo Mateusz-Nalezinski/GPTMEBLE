@@ -4,7 +4,7 @@ import { frontSystemSchema, type FrontSystemDefinition as D } from "./front-syst
 /** Independent BASIC geometry; exact MD0 fit rows only. Manual, not auto-selected.
  * Source tables: standard 110 inset FA=TB-7; 155 overlay FA=TB+11.
  * The visual/clearance scope is deliberately limited to 18 mm fronts. */
-function make(inset: boolean): D {
+function make(inset: boolean, version: 1 | 2 = 1): D {
   const sku=inset?"71B3750":"71B7550", angle=inset?110:155;
   const sources: HardwareDefinition["sources"]=[
     {id:"hinge",kind:"technical-sheet",title:"Blum "+sku+" technical attributes",url:inset?"https://www.blum.org.uk/pdf/HIO71B3750-spec.pdf":"https://www.blum.org.uk/pdf/HI71B7550-spec.pdf",pdfPage:1,checkedAt:"2026-12-09"},
@@ -50,7 +50,7 @@ function make(inset: boolean): D {
     top["edgeK"+i]={status:"documented",value:k,unit:"mm",source:"planning"};
     return {overlay:"nf"+i,k:"edgeK"+i};
   });
-  return frontSystemSchema.parse({authoringVersion:2,product,template:{id:"front.system",version:1},units:"mm",sources,parameters:top,hingeRows,
+  const definition: D = frontSystemSchema.parse({authoringVersion:2,product,template:{id:"front.system",version:1},units:"mm",sources,parameters:top,hingeRows,
     compatibility:{mechanisms:["swing"],openingModes:["handle","edge"],fits:[inset?"inset":"full"],ranges:[]},
     components:[
       {id:"hinge",product:{manufacturer:"Blum",sku,version:1},label:"Hinge",quantity:"one",required:true,role:"hinge"},
@@ -59,10 +59,34 @@ function make(inset: boolean): D {
     ],
     mechanics:{mode:"conceptual",note:"Approximate opening; not OEM kinematics.",joints:[]},geometry:[],operations:[],hinge,notes:[...hinge.notes],
   });
+  if(version===2 && inset){
+    const identity={manufacturer:"Blum",sku:"71B3750",version:2};
+    definition.product={...definition.product,...identity,label:"Blum 71B3750 – inset 110° with screw BOM"};
+    definition.hinge!.product={...definition.product};
+    definition.hinge!.sources=definition.hinge!.sources.map(source=>
+      source.id==="plate"
+        ? {...source,title:"Blum 173L6100 screw-on mounting plate, 37/32",url:"https://publications.blum.com/2026/catalogue/en/147/",pdfPage:147}
+        : source.id==="cup-screw"
+          ? {...source,title:"Blum 609.1700 chipboard screw, Ø3.5 × 17 mm",url:"https://publications.blum.com/2026/catalogue/pl/70/",pdfPage:70}
+          : source);
+    definition.sources=structuredClone(definition.hinge!.sources);
+    definition.parameters.two={status:"documented",value:2,unit:"count",source:"cup-screw"};
+    const plateFixing=definition.hinge!.fastenings.find(f=>f.mount==="plate");
+    if(plateFixing)plateFixing.product={manufacturer:"Blum",sku:"609.1700",version:1};
+    definition.components[0]={...definition.components[0],product:identity,label:"CLIP top BLUMOTION inset hinge; screw-on fixing"};
+    definition.components[1]={...definition.components[1],label:"173L6100 MD0 cross mounting plate, screw-on fixing"};
+    definition.components.push(
+      {id:"cup-screws",product:{manufacturer:"Blum",sku:"609.1700",version:1},label:"Chipboard screws for the hinge cup, Ø3.5 × 17 mm",quantity:"two",required:true,role:"fastener"},
+      {id:"plate-screws",product:{manufacturer:"Blum",sku:"609.1700",version:1},label:"Chipboard screws for the mounting plate, Ø3.5 × 17 mm",quantity:"two",required:true,role:"fastener"},
+    );
+    definition.hinge!.notes=[...definition.hinge!.notes,"Version 2 records the screw-on 173L6100 plate with 2 × 609.1700 at the cup and 2 × 609.1700 at the plate per hinge. Pilot and screw-head seating remain unknown; no pilot drilling is asserted."];
+    definition.notes=[...definition.hinge!.notes];
+  }
+  return definition;
 }
 /** Additional screw-on 110° variants. Only the MD0/TB table is transferred from
  * the exact Blum planning sheet; pilot drilling and OEM motion remain unknown. */
-function makeStandard110(fit: "full" | "partial"): D {
+function makeStandard110(fit: "full" | "partial", version: 1 | 2 = 1): D {
   const d = structuredClone(make(true));
   const sku = fit === "full" ? "71B3550" : "71B3650";
   const label = fit === "full" ? "overlay" : "dual application";
@@ -95,11 +119,36 @@ function makeStandard110(fit: "full" | "partial"): D {
   d.components[0].product={manufacturer:"Blum",sku,version:1};
   d.components[1].product={manufacturer:"Blum",sku:"173H7100",version:1};
   d.notes=[...d.hinge!.notes];
+  if(version===2){
+    const hingeProduct={manufacturer:"Blum",sku,version:2};
+    d.product={...d.product,version:2,label:`Blum ${sku} – ${label} 110° with screw-on mounting data`};
+    d.hinge!.product={...d.product};
+    d.hinge!.sources=d.hinge!.sources.map(source=>{
+      if(source.id==="hinge")return {...source,title:`Blum ${sku} screw-on hinge, 110° planning and screw options`,url:"https://publications.blum.com/2026/catalogue/pl/70/",pdfPage:70};
+      if(source.id==="plate")return {...source,title:"Blum 175H7100 screw-on mounting plate, 37/32",url:"https://publications.blum.com/2026/catalogue/pl/147/",pdfPage:147};
+      if(source.id==="cup-screw")return {...source,title:"Blum 609.1700 chipboard screw, Ø3.5 × 17 mm",url:"https://publications.blum.com/2026/catalogue/pl/70/",pdfPage:70};
+      return source;
+    });
+    d.sources=d.hinge!.sources;
+    d.hinge!.parameters.plateScrewDiameter={status:"documented",value:3.5,unit:"mm",source:"plate"};
+    d.hinge!.parameters.plateScrewLength={status:"documented",value:17,unit:"mm",source:"plate"};
+    const plateFastening=d.hinge!.fastenings.find(f=>f.mount==="plate");
+    if(plateFastening)plateFastening.product={manufacturer:"Blum",sku:"609.1700",version:1};
+    d.parameters.two={status:"documented",value:2,unit:"count",source:"cup-screw"};
+    d.components[0]={...d.components[0],product:hingeProduct,label:"Screw-on hinge; two cup screws and two plate screws required per hinge"};
+    d.components[1]={...d.components[1],product:{manufacturer:"Blum",sku:"175H7100",version:1},label:"MD0 37/32 cross mounting plate with screw-on fixing"};
+    d.components.push(
+      {id:"cup-screws",product:{manufacturer:"Blum",sku:"609.1700",version:1},label:"Chipboard screws for the hinge cup, Ø3.5 × 17 mm",quantity:"two",required:true,role:"fastener"},
+      {id:"plate-screws",product:{manufacturer:"Blum",sku:"609.1700",version:1},label:"Chipboard screws for the mounting plate, Ø3.5 × 17 mm",quantity:"two",required:true,role:"fastener"},
+    );
+    d.hinge!.notes=[...d.hinge!.notes,"Version 2 selects the screw-on 175H7100 plate and 2 × 609.1700 at the cup plus 2 × 609.1700 at the plate per hinge. Pilot and screw-head seating data remain unknown; no pilot drilling is asserted."];
+    d.notes=[...d.hinge!.notes];
+  }
   return frontSystemSchema.parse(d);
 }
-export function basicHingeReferences(){return [make(true),make(false),makeStandard110("full"),makeStandard110("partial")];}
+export function basicHingeReferences(){return [make(true),make(false),makeStandard110("full"),makeStandard110("partial"),makeStandard110("full",2),makeStandard110("partial",2),make(true,2)];}
 export function basicHingeKind(d:D|undefined){
-  if(d?.product.manufacturer!=="Blum"||d.product.version!==1||!d.hinge)return undefined;
+  if(d?.product.manufacturer!=="Blum"||![1,2].includes(d.product.version)||!d.hinge)return undefined;
   if(d.product.sku==="71B3750")return "inset" as const;
   if(d.product.sku==="71B7550")return "wide" as const;
   if(d.product.sku==="71B3550")return "full" as const;

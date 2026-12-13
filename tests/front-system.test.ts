@@ -131,6 +131,7 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     const r = s.resolve(),
       h = r.frontHardware[0];
     expect(h.selection.selected?.definition.product.sku).toBe("71B3750");
+    expect(h.selection.selected?.definition.product.version).toBe(2);
     const plate = h.operations.find(
         (o) => o.partId === "corpus-1/side-left/0",
       )!,
@@ -398,6 +399,34 @@ describe("front hardware authoring v2 in the shared assembly", () => {
       new Set([part.position[0], part.position[0] + part.thickness]),
     );
   });
+  it("resolves Blum 71B3650 v2 on both faces of an 18 mm shared divider",()=>{
+    const s=setup();
+    expect(s.api.execute(removeSectionDoors(s.project(),"corpus-1",s.id)).ok).toBe(true);
+    const partition=addInteriorModule(s.project(),"corpus-1","root","partition");
+    expect(s.api.execute(partition.command).ok).toBe(true);
+    const half=basicHingeReferences().find(d=>d.product.sku==="71B3650"&&d.product.version===2)!;
+    for(const [target,hand] of [[`${partition.moduleId}.left`,`right`],[`${partition.moduleId}.right`,`left`]] as const){
+      const a=addFrontAssembly(s.project(),"corpus-1",target,hand);
+      expect(s.api.execute(a.command).ok).toBe(true);
+      expect(s.api.execute(updateSectionDoors(s.project(),"corpus-1",a.frontId,{gap:3,hardwareSystem:{mode:"manual",definition:half}})).ok).toBe(true);
+    }
+    const resolved=s.resolve(),part=resolved.parts.find(p=>p.role==="partition")!;
+    expect(resolved.frontHardware.map(h=>({
+      manufacturer:h.selection.selected?.definition.product.manufacturer,
+      sku:h.selection.selected?.definition.product.sku,
+      version:h.selection.selected?.definition.product.version,
+    }))).toEqual([
+      {manufacturer:"Blum",sku:"71B3650",version:2},
+      {manufacturer:"Blum",sku:"71B3650",version:2},
+    ]);
+    const operations=resolved.frontHardware.flatMap(h=>h.operations).filter(o=>o.partId===part.id);
+    expect(new Set(operations.map(o=>o.face))).toEqual(new Set(["A","B"]));
+    expect(operations.filter(o=>o.kind==="pilot")).toHaveLength(8);
+    expect(operations.filter(o=>o.kind==="pilot").every(o=>o.diameter.state==="unknown")).toBe(true);
+    expect(resolved.frontHardware.every(h=>h.selection.selected?.components.find(c=>c.id==="plate")?.product?.sku==="175H7100")).toBe(true);
+    expect(resolved.frontHardware.every(h=>h.selection.selected?.components.filter(c=>c.role==="fastener").map(c=>c.product?.sku).join(",")==="609.1700,609.1700")).toBe(true);
+    expect(resolved.productionReady).toBe(false);
+  });
   it("does not assign a standard sprung reference to push-to-open", () => {
     const s = setup();
     s.set({ opening: "push" });
@@ -648,6 +677,42 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(s.set({hardwareSystem:{mode:"manual",definition:half}}).ok).toBe(true);
     expect(s.resolve().frontHardware[0].selection.selected).toBeNull();
     expect(s.resolve().frontHardware[0].selection.candidates[0].reasons).toContain("FIT_MISMATCH");
+  });
+  it("keeps the original Blum 110 definitions and exposes versioned 175H7100 screw BOM",()=>{
+    for(const sku of ["71B3550","71B3650"]){
+      const current=basicHingeReferences().find(d=>d.product.sku===sku&&d.product.version===1)!;
+      const upgraded=basicHingeReferences().find(d=>d.product.sku===sku&&d.product.version===2)!;
+      expect(current.components.find(c=>c.role==="plate")?.product?.sku).toBe("173H7100");
+      expect(upgraded.components.find(c=>c.role==="plate")?.product?.sku).toBe("175H7100");
+      expect(upgraded.components.filter(c=>c.role==="fastener").map(c=>[c.product?.sku,c.quantity])).toEqual([
+        ["609.1700","two"],["609.1700","two"],
+      ]);
+      expect(upgraded.hinge?.parameters.plateScrewDiameter).toMatchObject({status:"documented",value:3.5,source:"plate"});
+      expect(upgraded.hinge?.parameters.plateScrewLength).toMatchObject({status:"documented",value:17,source:"plate"});
+      expect(upgraded.hinge?.parameters.cupPilotDiameter?.status).toBe("unknown");
+      expect(upgraded.hinge?.parameters.platePilotDiameter?.status).toBe("unknown");
+      expect(()=>compileFrontSystem(upgraded)).not.toThrow();
+    }
+    const full=basicHingeReferences().find(d=>d.product.sku==="71B3550"&&d.product.version===2)!;
+    const s=setup();
+    expect(s.set({hardwareSystem:{mode:"manual",definition:full},gap:3}).ok).toBe(true);
+    const resolved=s.resolve().frontHardware[0];
+    expect(resolved.selection.selected?.definition.product.version).toBe(2);
+    expect(resolved.selection.selected?.components.find(c=>c.id==="plate")?.product?.sku).toBe("175H7100");
+    expect(resolved.selection.selected?.components.filter(c=>c.role==="fastener").map(c=>c.product?.sku)).toEqual(["609.1700","609.1700"]);
+    expect(resolved.operations.filter(o=>o.kind==="pilot").every(o=>o.diameter.state==="unknown")).toBe(true);
+    expect(s.resolve().productionReady).toBe(false);
+  });
+  it("preserves Blum 71B3750 v1 and exposes an inset v2 screw BOM without inventing pilots",()=>{
+    const v1=basicHingeReferences().find(d=>d.product.sku==="71B3750"&&d.product.version===1)!;
+    const v2=basicHingeReferences().find(d=>d.product.sku==="71B3750"&&d.product.version===2)!;
+    expect(v1.product.version).toBe(1);
+    expect(v2.hinge?.fastenings.find(f=>f.mount==="plate")?.product?.sku).toBe("609.1700");
+    expect(v2.components.filter(c=>c.role==="fastener").map(c=>[c.product?.sku,c.quantity])).toEqual([["609.1700","two"],["609.1700","two"]]);
+    expect(v2.hinge?.parameters.cupPilotDiameter.status).toBe("unknown");
+    expect(v2.hinge?.parameters.platePilotDiameter.status).toBe("unknown");
+    expect(v2.mechanics.mode).toBe("conceptual");
+    expect(v2.product.version).toBe(2);
   });
   it("supports a declared prismatic hardware member without pretending it is a hinge", () => {
     const d = syntheticFrontSystem();

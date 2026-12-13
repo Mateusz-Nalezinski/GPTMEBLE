@@ -1,3 +1,41 @@
+## 2026-12-13 — Blum 110°: jawny BOM mocowań, przekrój częściowy
+
+Baza: istniejący draft PR #26, `docs/selected-hardware-dossiers`, head
+`7402fd3b954689de46a4c11f0f0b51c8fe5bc08f`. Rozszerzono ręczne definicje
+Blum 71B3550/71B3650 oraz 71B3750 o wersję danych `@2`; `@1` pozostaje bez zmian.
+
+`@2` jawnie wybiera wkrętowy prowadnik 175H7100 (37/32, H8,5) i wykazuje w
+BOM po dwa wkręty 609.1700 Ø3,5×17 przy puszce oraz prowadniku na stację.
+Operacje punktów montażowych korzystają z istniejącego wspólnego resolvera.
+Nie dodaje się pilotów: ich potrzeba zależy od zastosowania, a dokładna średnica
+i głębokość nie są potwierdzone. Osadzenie łbów pozostaje unknown, więc proxy
+nie staje się produkcyjnym modelem wkrętu. Ruch jest nadal koncepcyjny, a wybór
+pozostaje ręczny. Test silnika dla wspólnej przegrody 18 mm potwierdza dwa
+fronty 71B3650 `@2` na fizycznych stronach A/B i BOM każdej stacji. Osiem
+znaczników wierceń pozostaje unknown (po cztery na stronę); test nie kwalifikuje
+ich do produkcji. 71B3750 `@2` dodaje jawny BOM 173L6100/609.1700, pozostawiając
+piloty i ruch bez zmian.
+
+Weryfikacja: schema i kontrola driftu bez zmian generowanych plików; typecheck,
+build, repozytoryjny ESLint i pełny `vitest run` PASS; testy jednostkowe
+okuć/authoring/technologii **214/214 PASS**; scenariusz Studio dla 71B3550 `@2`
+**1/1 PASS**, obejmujący montaż, BOM, unknown pilots, zapis i ponowne otwarcie.
+Pierwsze uruchomienie E2E nie wystartowało przez systemowy Node18; końcowe
+powtórzenie użyło Node24.24.0, pobranego z nodejs.org i sprawdzonego SHA256,
+oraz PATH Node24 dla serwera podglądu. `git diff --check` PASS. To testy celowane,
+nie pełne E2E, fizyczna kwalifikacja ani odbiór OEM.
+
+Bilans 46 kart bez zmiany: **9 PARTIAL, 37 MISSING, 0 PASS**. Pozostałe braki
+71B3550 obejmują pełną pozycję frontu w stanie otwartym, wybór liczby do masy,
+oraz ewentualne piloty i osadzenie. Nie zwiększono licznika PASS. PR pozostaje
+draft; CI dla nowego head po push wymaga sprawdzenia.
+
+**Następny krok:** 71B3750 `@2` automatycznie wybiera się dla wpustu, a jego
+BOM pozostaje jawny; zachowuje status PARTIAL. Następnie zbadać pozycję trzeciego
+wkrętu dla szerokokątnego 71B7550. Jeśli brak dokładnego punktu montażowego w
+dokumentacji, odnotować ten jeden bloker i przejść do GTV/AVENTOS. Nie scalać
+ani nie publikować.
+
 ## 2026-12-13 — wybrana biblioteka GTV / Blum, przekrój implementacyjny (PARTIAL)
 
 Baza `origin/main` `5100762e84f63a591a5ac562876ed5c45ea4a4c7`, istniejący draft PR #26 `docs/selected-hardware-dossiers` (dokumentacja 46 kart). Włączono wcześniejsze, już przetestowane poprawki zawiasów z gałęzi `feat/front-hinges-refinement` przez cherry-pick jako `3269e14` i `ab2f0c5`; tamtej gałęzi nie usuwano. Implementacja i audyt: `db8e6bb20c91773238282a2e7e16c17ba20d5651`.

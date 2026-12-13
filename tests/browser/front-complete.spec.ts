@@ -266,12 +266,12 @@ test("built-in AVENTOS presets are selectable in Studio without importing a file
   const restored=JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()));
   expect(restored.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("AVENTOS-BASIC-HF");
 });
-test("Blum 71B3550 is manually addable with source-backed fit and unknown pilots",async ({page})=>{
+test("Blum 71B3550 version 2 resolves the documented plate and screw BOM in Studio",async ({page})=>{
   await create(page,"left");
   await page.getByText("Okucia zespołu",{exact:true}).click();
   const choice=page.getByRole("combobox",{name:"Dobór zestawu",exact:true});
-  await choice.selectOption("Blum/71B3550@1");
-  await expect(choice).toHaveValue("Blum/71B3550@1");
+  await choice.selectOption("Blum/71B3550@2");
+  await expect(choice).toHaveValue("Blum/71B3550@2");
   const resolved=await page.evaluate(async()=>{
     const r=await window.gptmeble.resolveSectionDoors("corpus-1");
     if(!r.ok)throw Error(JSON.stringify(r.errors));
@@ -279,13 +279,16 @@ test("Blum 71B3550 is manually addable with source-backed fit and unknown pilots
   });
   const hardware=resolved.frontHardware[0];
   expect(hardware.selection.selected?.definition.product.sku).toBe("71B3550");
+  expect(hardware.selection.selected?.definition.product.version).toBe(2);
+  expect(hardware.selection.selected?.components.find(c=>c.id==="plate")?.product?.sku).toBe("175H7100");
+  expect(hardware.selection.selected?.components.filter(c=>c.role==="fastener").map(c=>c.product?.sku)).toEqual(["609.1700","609.1700"]);
   expect(hardware.operations.filter(o=>o.kind==="cup").length).toBeGreaterThan(0);
   expect(hardware.operations.filter(o=>o.kind==="pilot").every(o=>o.diameter.state==="unknown")).toBe(true);
   expect(resolved.productionReady).toBe(false);
   const saved=JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()));
-  expect(saved.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("71B3550");
+  expect(saved.layouts[0].fronts[0].hardwareSystem.definition.product).toMatchObject({sku:"71B3550",version:2});
   await page.reload();
   await expect(page.locator(".studio-canvas > svg")).toHaveAttribute("data-view-ready","true");
   expect(JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()))
-    .layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("71B3550");
+    .layouts[0].fronts[0].hardwareSystem.definition.product).toMatchObject({sku:"71B3550",version:2});
 });
