@@ -9,9 +9,9 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | gtv-prestige-07 | MISSING | Brak dokładnego H04 | Jak wyżej; wpust |
 | gtv-silento-155 | MISSING | Brak dokładnego SKU | Montaż i prześwit przy 90°/155° |
 | gtv-hckt-45 | MISSING | Brak dokładnego SKU | Korpus narożny i oś montażu |
-| blum-71b3550 | PARTIAL | Ręczny `@1/@2`, MD0/NF15/K4; `@2` BOM 175H7100 + 4×609.1700 na stację, punkty montażowe i podgląd 110° | Piloty/łby, dobór liczby do masy, pełny wektor pozycji otwartej |
-| blum-71b3650 | PARTIAL | Ręczny `@1/@2`, tabela MD0; `@2` BOM 175H7100 + 4×609.1700 na stację; test dwóch frontów na wspólnej przegrodzie A/B | Piloty/łby, dobór liczby i położenie otwarte |
-| blum-71b3750 | PARTIAL | `@1/@2`, ograniczony automatyczny dobór; `@2` BOM 173L6100 + 4×609.1700 | Piloty/łby, dobór liczby i położenie otwarte |
+| blum-71b3550 | PARTIAL | Ręczny `@1/@2/@3`, MD0/NF15/K4; `@3` BOM 175H7100 + MATRIX GP3516SBO/GP3517SBO (2+2 na stację), śruby rysowane z kotew operacji | Dopasowanie łbów/stosu, penetracja, dobór liczby do masy, pełny wektor pozycji otwartej |
+| blum-71b3650 | PARTIAL | Ręczny `@1/@2/@3`, tabela MD0; `@3` BOM 175H7100 + MATRIX GP3516SBO/GP3517SBO; test dwóch frontów na wspólnej przegrodzie A/B | Dopasowanie łbów/stosu, dokładna penetracja, dobór liczby i położenie otwarte |
+| blum-71b3750 | PARTIAL | `@1/@2/@3`, ograniczony automatyczny dobór; `@3` BOM 173L6100 + MATRIX GP3516SBO/GP3517SBO (2+2 na stację) | Dopasowanie łbów/stosu, penetracja, dobór liczby i położenie otwarte |
 | blum-71b7550 | PARTIAL | Ręczny szerokokątny podgląd | Trzeci wkręt prowadnika, pasowanie FD18 i obwiednia 155° |
 | blum-79b3558 | MISSING | Brak dokładnego narożnego zestawu | Przekrój narożny, prowadnik i 110° |
 | gtv-horizon-sc | MISSING | Brak dokładnego zestawu | Kotwy i pozycja końcowa |
@@ -52,6 +52,9 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | blum-hk-xs-tip-on | MISSING | Brak dokładnego zestawu | Wariant siłownika i TIP-ON |
 
 Bilans: **9 PARTIAL, 37 MISSING, 0 PASS (46 kart)**. Istniejące FCHC090/080/070, wcześniejsze AVENTOS BASIC i katalog GTV pozostają w programie, lecz nie wolno utożsamiać ich z odrębnymi SKU z tej listy. Automatyczny wybór PRESTIGE H04 nie jest możliwy bez tabeli NF/K; nie zamieniamy cicho na innego producenta. Wpisy Drawer są kontrolą zakresu, nie zleceniem rozpoczęcia E2 przed odbiorem FRONT COMPLETE.
+
+## Wspólny standard wkrętów MATRIX — 2026-12-13
+Dodano wersjonowaną bibliotekę `src/hardware/screws/matrix.ts`: GP3516SBO@1 (Ø3,5×16) jako projektowy domyślny wkręt puszki oraz GP3517SBO@1 (Ø3,5×17) jako projektowy domyślny wkręt prowadnika. Wdrożono nowe, zgodnościowe wersje Blum 71B3550/3650/3750 `@3` oraz GTV FCHC090/080/070 `@4`; wcześniejsze wersje pozostają niezmienione. Oba produkty mają BOM-y oraz bryły nominalnych trzpieni przy rzeczywistych punktach i kierunkach operacji. Pozycja, oś i wymiar nominalny są dane; łeb, konwencja długości, stos, głębokość osadzenia i dokładna kompatybilność w konkretnym otworze pozostają nieznane. Dlatego exact penetration nadal jest unknown/null, kolizje trzpieni mają confidence `partial` i mogą zwracać wyłącznie potencjalny konflikt. Nie tworzono otworów pilotujących. Pełny zakres i źródła: [MATRIX_SCREW_STANDARD](../MATRIX_SCREW_STANDARD.md).
 
 Wersja @4 poprawia cztery pozycje mocowania boku HK/HF/HS/HL według [odczytu rysunków Blum PL 2027/28](local-drawing-audit.md), zachowując pozycje wcześniejszych definicji @3 w istniejących zapisach. Nie potwierdza to głębokości pilotów, stosu wkrętów ani trajektorii OEM. Nowe 71B3550/3650 korzystają z [tabeli 110° Blum](https://publications.blum.com/2026/catalogue/en/71/) i [prowadnika 173H7100](https://publications.blum.com/2026/catalogue/en/146/); piloty są unknown.
 

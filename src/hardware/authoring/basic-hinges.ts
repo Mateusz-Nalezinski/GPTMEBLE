@@ -1,10 +1,74 @@
 import type { HardwareDefinition } from "./schema";
 import { frontSystemSchema, type FrontSystemDefinition as D } from "./front-system-schema";
+import { matrixScrewLibrary } from "../screws/matrix";
+
+/** Apply the shared MATRIX policy without repeating or guessing screw data. */
+export function useMatrixHingeScrews(definition: D, sku: string, version = 3): D {
+  const cup = matrixScrewLibrary.products.find((screw) => screw.product.sku === "GP3516SBO")!;
+  const plate = matrixScrewLibrary.products.find((screw) => screw.product.sku === "GP3517SBO")!;
+  const sources: HardwareDefinition["sources"] = [
+    {
+      id: "matrix-cup-screw",
+      kind: "product-page",
+      title: cup.source.title,
+      url: cup.source.url,
+      checkedAt: "2026-12-13",
+    },
+    {
+      id: "matrix-plate-screw",
+      kind: "product-page",
+      title: plate.source.title,
+      url: plate.source.url,
+      checkedAt: "2026-12-13",
+    },
+  ];
+  if (definition.sources !== definition.hinge!.sources)
+    definition.sources.push(...structuredClone(sources));
+  definition.hinge!.sources.push(...structuredClone(sources));
+  const p = definition.hinge!.parameters;
+  p.cupScrewDiameter = { status: "documented", value: cup.nominal.diameterMm, unit: "mm", source: "matrix-cup-screw" };
+  p.cupScrewLength = { status: "documented", value: cup.nominal.lengthMm, unit: "mm", source: "matrix-cup-screw" };
+  p.plateScrewDiameter = { status: "documented", value: plate.nominal.diameterMm, unit: "mm", source: "matrix-plate-screw" };
+  p.plateScrewLength = { status: "documented", value: plate.nominal.lengthMm, unit: "mm", source: "matrix-plate-screw" };
+  p.cupScrewHeadDiameter = { status: "unknown", unit: "mm", reason: "MATRIX does not publish this dimension on the selected product page." };
+  p.cupScrewHeadHeight = { status: "unknown", unit: "mm", reason: "MATRIX does not publish this dimension on the selected product page." };
+  p.plateScrewHeadDiameter = { status: "unknown", unit: "mm", reason: "MATRIX does not publish this dimension on the selected product page." };
+  p.plateScrewHeadHeight = { status: "unknown", unit: "mm", reason: "MATRIX does not publish this dimension on the selected product page." };
+  const cupFixing = definition.hinge!.fastenings.find((fastening) => fastening.mount === "cup")!;
+  const plateFixing = definition.hinge!.fastenings.find((fastening) => fastening.mount === "plate")!;
+  Object.assign(cupFixing, {
+    diameter: "cupScrewDiameter", length: "cupScrewLength",
+    headDiameter: "cupScrewHeadDiameter", headHeight: "cupScrewHeadHeight",
+    product: { ...cup.product }, lengthConvention: "unknown" as const,
+  });
+  Object.assign(plateFixing, {
+    diameter: "plateScrewDiameter", length: "plateScrewLength",
+    headDiameter: "plateScrewHeadDiameter", headHeight: "plateScrewHeadHeight",
+    product: { ...plate.product }, lengthConvention: "unknown" as const,
+  });
+  definition.parameters.two = { status: "documented", value: 2, unit: "count", source: "matrix-cup-screw" };
+  definition.product = {
+    ...definition.product,
+    sku,
+    version,
+    label: `${definition.product.manufacturer} ${sku} – hinge with shared MATRIX screw standard`,
+  };
+  definition.hinge!.product = { ...definition.product };
+  definition.components = definition.components.filter((component) => component.role !== "fastener");
+  definition.components.push(
+    { id: "cup-screws", product: { ...cup.product }, label: "MATRIX GP3516SBO, hinge-cup screws Ø3.5 × 16 mm", quantity: "two", required: true, role: "fastener" },
+    { id: "plate-screws", product: { ...plate.product }, label: "MATRIX GP3517SBO, mounting-plate screws Ø3.5 × 17 mm", quantity: "two", required: true, role: "fastener" },
+  );
+  const note = "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred.";
+  definition.hinge!.notes = [...definition.hinge!.notes, note];
+  definition.notes = [...definition.notes, note];
+  return frontSystemSchema.parse(definition);
+}
 
 /** Independent BASIC geometry; exact MD0 fit rows only. Manual, not auto-selected.
  * Source tables: standard 110 inset FA=TB-7; 155 overlay FA=TB+11.
  * The visual/clearance scope is deliberately limited to 18 mm fronts. */
-function make(inset: boolean, version: 1 | 2 = 1): D {
+function make(inset: boolean, version: 1 | 2 | 3 = 1): D {
   const sku=inset?"71B3750":"71B7550", angle=inset?110:155;
   const sources: HardwareDefinition["sources"]=[
     {id:"hinge",kind:"technical-sheet",title:"Blum "+sku+" technical attributes",url:inset?"https://www.blum.org.uk/pdf/HIO71B3750-spec.pdf":"https://www.blum.org.uk/pdf/HI71B7550-spec.pdf",pdfPage:1,checkedAt:"2026-12-09"},
@@ -59,7 +123,7 @@ function make(inset: boolean, version: 1 | 2 = 1): D {
     ],
     mechanics:{mode:"conceptual",note:"Approximate opening; not OEM kinematics.",joints:[]},geometry:[],operations:[],hinge,notes:[...hinge.notes],
   });
-  if(version===2 && inset){
+  if(version>=2 && inset){
     const identity={manufacturer:"Blum",sku:"71B3750",version:2};
     definition.product={...definition.product,...identity,label:"Blum 71B3750 – inset 110° with screw BOM"};
     definition.hinge!.product={...definition.product};
@@ -82,11 +146,11 @@ function make(inset: boolean, version: 1 | 2 = 1): D {
     definition.hinge!.notes=[...definition.hinge!.notes,"Version 2 records the screw-on 173L6100 plate with 2 × 609.1700 at the cup and 2 × 609.1700 at the plate per hinge. Pilot and screw-head seating remain unknown; no pilot drilling is asserted."];
     definition.notes=[...definition.hinge!.notes];
   }
-  return definition;
+  return version === 3 ? useMatrixHingeScrews(definition, "71B3750") : definition;
 }
 /** Additional screw-on 110° variants. Only the MD0/TB table is transferred from
  * the exact Blum planning sheet; pilot drilling and OEM motion remain unknown. */
-function makeStandard110(fit: "full" | "partial", version: 1 | 2 = 1): D {
+function makeStandard110(fit: "full" | "partial", version: 1 | 2 | 3 = 1): D {
   const d = structuredClone(make(true));
   const sku = fit === "full" ? "71B3550" : "71B3650";
   const label = fit === "full" ? "overlay" : "dual application";
@@ -119,7 +183,7 @@ function makeStandard110(fit: "full" | "partial", version: 1 | 2 = 1): D {
   d.components[0].product={manufacturer:"Blum",sku,version:1};
   d.components[1].product={manufacturer:"Blum",sku:"173H7100",version:1};
   d.notes=[...d.hinge!.notes];
-  if(version===2){
+  if(version>=2){
     const hingeProduct={manufacturer:"Blum",sku,version:2};
     d.product={...d.product,version:2,label:`Blum ${sku} – ${label} 110° with screw-on mounting data`};
     d.hinge!.product={...d.product};
@@ -144,11 +208,13 @@ function makeStandard110(fit: "full" | "partial", version: 1 | 2 = 1): D {
     d.hinge!.notes=[...d.hinge!.notes,"Version 2 selects the screw-on 175H7100 plate and 2 × 609.1700 at the cup plus 2 × 609.1700 at the plate per hinge. Pilot and screw-head seating data remain unknown; no pilot drilling is asserted."];
     d.notes=[...d.hinge!.notes];
   }
-  return frontSystemSchema.parse(d);
+  return version === 3
+    ? useMatrixHingeScrews(d, sku)
+    : frontSystemSchema.parse(d);
 }
-export function basicHingeReferences(){return [make(true),make(false),makeStandard110("full"),makeStandard110("partial"),makeStandard110("full",2),makeStandard110("partial",2),make(true,2)];}
+export function basicHingeReferences(){return [make(true),make(false),makeStandard110("full"),makeStandard110("partial"),makeStandard110("full",2),makeStandard110("partial",2),make(true,2),makeStandard110("full",3),makeStandard110("partial",3),make(true,3)];}
 export function basicHingeKind(d:D|undefined){
-  if(d?.product.manufacturer!=="Blum"||![1,2].includes(d.product.version)||!d.hinge)return undefined;
+  if(d?.product.manufacturer!=="Blum"||![1,2,3].includes(d.product.version)||!d.hinge)return undefined;
   if(d.product.sku==="71B3750")return "inset" as const;
   if(d.product.sku==="71B7550")return "wide" as const;
   if(d.product.sku==="71B3550")return "full" as const;

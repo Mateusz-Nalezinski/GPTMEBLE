@@ -7,6 +7,7 @@ export * from "./operations";
 export * from "./collision";
 export * from "./motion";
 export * from "./machining";
+export { matrixScrewLibrary, getMatrixScrew } from "./screws/matrix";
 // Versioned sidecar v2 entry points; neither extends public project JSON v1.
 export { loadCatalogue } from "./catalogue/library";
 export { catalogueSchema, catalogueProductSchema } from "./catalogue/schema";

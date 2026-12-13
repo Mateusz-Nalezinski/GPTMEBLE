@@ -473,6 +473,11 @@ export function authorAssembly(
         trustedDimensions &&
         [dia, len, hd, hh, metal, seat].every((v) => v !== undefined) &&
         fastening?.lengthConvention !== "unknown";
+      const nominalShaftKnown =
+        ["diameter", "length"].every((key) => {
+          const ref = fastening?.[key as "diameter" | "length"];
+          return ref && c.values.get(ref)?.trusted;
+        }) && dia !== undefined && len !== undefined;
       const h = hh ?? 2,
         hardware = metal ?? 2,
         // An unknown seating stack cannot move the manufacturing mark.
@@ -518,8 +523,10 @@ export function authorAssembly(
         { kind: "cone", proxy: !fullyKnown },
       );
       tipVisual.mountedPartId = part.id;
-      // Proxy dimensions are visual only and cannot define a collision envelope.
-      if (fullyKnown) {
+      // The nominal shaft can be tested conservatively when its diameter and
+      // length are known. Unknown length convention/head seating means this is
+      // only a potential-collision envelope, never a production clearance claim.
+      if (nominalShaftKnown) {
         scene.colliders.push({
           id: id + "/body",
           ownerId: op.hardwareId,
@@ -533,7 +540,7 @@ export function authorAssembly(
           a: id + "/body",
           b: part.id,
           region: boxBounds(shaft.frame, shaft.size),
-          reason: "Intentional mounting; dimensional qualification separate",
+          reason: "Screw-to-host-board contact is intentional; nominal envelope is conservative because head seating and length convention are unknown",
         });
       }
       const penetration = fullyKnown

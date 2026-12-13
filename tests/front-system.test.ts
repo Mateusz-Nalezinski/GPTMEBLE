@@ -1,6 +1,7 @@
 import { createModel } from "../src/render/model";
 import { createEquipmentLayer } from "../src/render/equipment";
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { createApi } from "../src/api";
 import { studioProject } from "../src/interaction/carcass";
 import {
@@ -18,6 +19,8 @@ import { generateParts } from "../src/engine";
 import { frontReferences, automaticFrontReferences } from "../src/hardware/authoring/front-references";
 import { basicLiftReferences } from "../src/hardware/authoring/basic-lifts";
 import { basicHingeReferences } from "../src/hardware/authoring/basic-hinges";
+import { getMatrixScrew, matrixScrewLibrary } from "../src/hardware/screws/matrix";
+import { checkCollisions } from "../src/hardware/collision";
 import {
   compileFrontSystem,
   acceptFrontSystem,
@@ -713,6 +716,121 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(v2.hinge?.parameters.platePilotDiameter.status).toBe("unknown");
     expect(v2.mechanics.mode).toBe("conceptual");
     expect(v2.product.version).toBe(2);
+  });
+  it("uses the shared versioned MATRIX standard for the three screw-on BASIC hinges",()=>{
+    expect(matrixScrewLibrary.schemaVersion).toBe(1);
+    expect(matrixScrewLibrary.defaults.hingeCup.sku).toBe("GP3516SBO");
+    expect(matrixScrewLibrary.defaults.hingePlate.sku).toBe("GP3517SBO");
+    expect(getMatrixScrew("GP3516SBO")).toMatchObject({
+      nominal: { diameterMm: 3.5, lengthMm: 16, lengthConvention: "unknown" },
+      head: { profile: "raised-countersunk-lens", diameterMm: null, heightMm: null },
+      qualification: { manufacturerSpec: "documented", hingeSpecificFit: "not-verified" },
+    });
+    for (const sku of ["71B3550", "71B3650", "71B3750"]) {
+      const standard = basicHingeReferences().find(
+        (definition) => definition.product.sku === sku && definition.product.version === 3,
+      )!;
+      expect(standard.components.filter((component) => component.role === "fastener").map(
+        (component) => [component.product?.manufacturer, component.product?.sku, component.quantity],
+      )).toEqual([
+        ["MATRIX", "GP3516SBO", "two"],
+        ["MATRIX", "GP3517SBO", "two"],
+      ]);
+      expect(standard.hinge?.fastenings.find((fastening) => fastening.mount === "cup")?.product)
+        .toMatchObject({ manufacturer: "MATRIX", sku: "GP3516SBO", version: 1 });
+      expect(standard.hinge?.parameters.cupScrewHeadDiameter?.status).toBe("unknown");
+      expect(standard.hinge?.parameters.platePilotDiameter?.status).toBe("unknown");
+      expect(compileFrontSystem(standard).definition.product.version).toBe(3);
+    }
+    const s = setup();
+    const standard = basicHingeReferences().find(
+      (definition) => definition.product.sku === "71B3550" && definition.product.version === 3,
+    )!;
+    expect(s.set({ hardwareSystem: { mode: "manual", definition: standard }, gap: 3 }).ok).toBe(true);
+    const resolved = s.resolve(), hardware = resolved.frontHardware[0];
+    expect(hardware.selection.selected?.definition.product.version).toBe(3);
+    expect(hardware.selection.selected?.components.filter((component) => component.role === "fastener")
+      .map((component) => component.product?.sku)).toEqual(["GP3516SBO", "GP3517SBO"]);
+    const screws = resolved.technology.scene.visual.filter((visual) => visual.id.includes("/fastener/shaft"));
+    expect(screws).toHaveLength(8);
+    expect(new Set(screws.map((screw) => screw.size[1]))).toEqual(new Set([16, 17]));
+    expect(resolved.technology.scene.colliders.filter((collider) => collider.kind === "screw")).toHaveLength(8);
+    expect(resolved.productionReady).toBe(false);
+  });
+  it("offers source-backed GTV full/half/inset screw-on variants with the same shared MATRIX BOM",()=>{
+    for (const sku of ["ZM-FCHC090BEO", "ZM-FCHC080BEO", "ZM-FCHC070BEO"]) {
+      const standard = frontReferences().find(
+        (definition) => definition.product.sku === sku && definition.product.version === 4,
+      )!;
+      expect(standard.components.filter((component) => component.role === "fastener").map(
+        (component) => component.product?.sku,
+      )).toEqual(["GP3516SBO", "GP3517SBO"]);
+      expect(standard.hinge?.fastenings.map((fastening) => fastening.product?.sku)).toEqual([
+        "GP3516SBO", "GP3517SBO",
+      ]);
+      expect(standard.hinge?.parameters.cupScrewHeadHeight?.status).toBe("unknown");
+      expect(compileFrontSystem(standard).definition.product.version).toBe(4);
+    }
+  });
+  it("keeps opposing screw envelopes on the two faces of a shared 18 mm partition",()=>{
+    const s = setup();
+    expect(s.api.execute(removeSectionDoors(s.project(), "corpus-1", s.id)).ok).toBe(true);
+    const partition = addInteriorModule(s.project(), "corpus-1", "root", "partition");
+    expect(s.api.execute(partition.command).ok).toBe(true);
+    const standard = basicHingeReferences().find(
+      (definition) => definition.product.sku === "71B3650" && definition.product.version === 3,
+    )!;
+    for (const [target, hand] of [
+      [`${partition.moduleId}.left`, "right"],
+      [`${partition.moduleId}.right`, "left"],
+    ] as const) {
+      const front = addFrontAssembly(s.project(), "corpus-1", target, hand);
+      expect(s.api.execute(front.command).ok).toBe(true);
+      expect(s.api.execute(updateSectionDoors(s.project(), "corpus-1", front.frontId, {
+        gap: 3, hardwareSystem: { mode: "manual", definition: standard },
+      })).ok).toBe(true);
+    }
+    const resolved = s.resolve(), board = resolved.parts.find((part) => part.role === "partition")!;
+    const operations = resolved.frontHardware.flatMap((front) => front.operations)
+      .filter((operation) => operation.partId === board.id);
+    expect(new Set(operations.map((operation) => operation.face))).toEqual(new Set(["A", "B"]));
+    expect(resolved.frontHardware.every((front) => front.selection.selected?.components
+      .filter((component) => component.role === "fastener")
+      .every((component) => component.product?.manufacturer === "MATRIX"))).toBe(true);
+    const screwColliders = resolved.technology.scene.colliders.filter((collider) => collider.kind === "screw" && collider.id.includes("/fastener/body"));
+    const screwVisuals = resolved.technology.scene.visual.filter((visual) => visual.id.includes("/fastener/shaft"));
+    expect(screwColliders.length).toBeGreaterThanOrEqual(16);
+    expect(screwColliders.map((collider) => collider.id).sort()).toEqual(screwVisuals.map((visual) => visual.id.replace("/shaft", "/body")).sort());
+    expect(resolved.productionReady).toBe(false);
+
+    const opposed = checkCollisions([
+      { id: "side-a-screw", ownerId: "hardware-a", kind: "screw", confidence: "partial", frame: {
+        origin: [0, 0, 0], x: [0, 1, 0], y: [1, 0, 0], z: [0, 0, -1],
+      }, size: [3.5, 17, 3.5] },
+      { id: "side-b-screw", ownerId: "hardware-b", kind: "screw", confidence: "partial", frame: {
+        origin: [18, 0, -3.5], x: [0, 1, 0], y: [-1, 0, 0], z: [0, 0, 1],
+      }, size: [3.5, 17, 3.5] },
+    ]);
+    expect(opposed.collisions).toEqual([
+      expect.objectContaining({ status: "potential", a: "side-a-screw", b: "side-b-screw" }),
+    ]);
+  });
+  it("round-trips the shared MATRIX hinge showcase without claiming production readiness",()=>{
+    const raw = readFileSync(new URL("../examples/hinge-matrix-showcase.v3.json", import.meta.url), "utf8");
+    const reopened = createApi(studioProject());
+    expect(reopened.importText(raw).ok).toBe(true);
+    const project = reopened.getSnapshot().project;
+    const results = project.objects.map((object) => resolveSectionDoors(project, object.id));
+    const fronts = results.flatMap((result) => result.frontHardware);
+    expect(fronts).toHaveLength(8);
+    expect(fronts.map((front) => `${front.selection.selected?.definition.product.sku}@${front.selection.selected?.definition.product.version}`))
+      .toEqual(["71B3550@3", "71B3650@3", "71B3650@3", "71B3750@3", "ZM-FCHC090BEO@4", "ZM-FCHC080BEO@4", "ZM-FCHC080BEO@4", "ZM-FCHC070BEO@4"]);
+    expect(fronts.every((front) => front.selection.status === "partial")).toBe(true);
+    expect(results.every((result) => result.productionReady === false)).toBe(true);
+    const model = createModel(project), layer = createEquipmentLayer(model, results);
+    expect(model.meshes.filter((mesh) => mesh.name.includes("/fastener/")).length).toBeGreaterThan(0);
+    layer.dispose();
+    model.dispose();
   });
   it("supports a declared prismatic hardware member without pretending it is a hinge", () => {
     const d = syntheticFrontSystem();

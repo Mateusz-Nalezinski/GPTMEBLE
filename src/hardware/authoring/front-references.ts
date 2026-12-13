@@ -1,5 +1,5 @@
 import { hingeDefinition } from "./examples";
-import { basicHingeReferences } from "./basic-hinges";
+import { basicHingeReferences, useMatrixHingeScrews } from "./basic-hinges";
 import { basicLiftReferences } from "./basic-lifts";
 import {
   frontSystemSchema,
@@ -411,10 +411,16 @@ function dropStay() {
   return d;
 }
 export function frontReferences() {
-  return [
+  const basicGtv = [
     cup("ZM-FCHC090BEO", "full", 15, 4, 96),
     cup("ZM-FCHC080BEO", "partial", 7, 5, 97),
     cup("ZM-FCHC070BEO", "inset", -2, 4, 97),
+  ];
+  return [
+    ...basicGtv,
+    ...basicGtv.map((definition) =>
+      useMatrixHingeScrews(definition, definition.product.sku, 4),
+    ),
     hf(),
     hk(),
     dropStay(),

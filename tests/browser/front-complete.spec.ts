@@ -292,3 +292,29 @@ test("Blum 71B3550 version 2 resolves the documented plate and screw BOM in Stud
   expect(JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()))
     .layouts[0].fronts[0].hardwareSystem.definition.product).toMatchObject({sku:"71B3550",version:2});
 });
+
+test("Blum 71B3550 version 3 uses MATRIX screws and survives project reopen",async ({page})=>{
+  await create(page,"left");
+  await page.getByText("Okucia zespołu",{exact:true}).click();
+  const choice=page.getByRole("combobox",{name:"Dobór zestawu",exact:true});
+  await choice.selectOption("Blum/71B3550@3");
+  await expect(choice).toHaveValue("Blum/71B3550@3");
+  const resolved=await page.evaluate(async()=>{
+    const r=await window.gptmeble.resolveSectionDoors("corpus-1");
+    if(!r.ok)throw Error(JSON.stringify(r.errors));
+    return r.data;
+  });
+  const hardware=resolved.frontHardware[0];
+  expect(hardware.selection.selected?.definition.product).toMatchObject({sku:"71B3550",version:3});
+  expect(hardware.selection.selected?.components.filter(c=>c.role==="fastener").map(c=>c.product?.sku)).toEqual(["GP3516SBO","GP3517SBO"]);
+  expect(resolved.technology.scene.visual.filter(v=>v.id.includes("/fastener/shaft")).map(v=>v.size[1]).sort()).toEqual([16,16,16,16,17,17,17,17].sort());
+  expect(resolved.technology.scene.colliders.filter(c=>c.kind==="screw"&&c.id.includes("/fastener/body")).length).toBe(8);
+  expect(hardware.operations.filter(o=>o.kind==="pilot").every(o=>o.diameter.state==="unknown")).toBe(true);
+  expect(resolved.productionReady).toBe(false);
+  const saved=JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()));
+  expect(saved.layouts[0].fronts[0].hardwareSystem.definition.product).toMatchObject({sku:"71B3550",version:3});
+  await page.reload();
+  await expect(page.locator(".studio-canvas > svg")).toHaveAttribute("data-view-ready","true");
+  expect(JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()))
+    .layouts[0].fronts[0].hardwareSystem.definition.product).toMatchObject({sku:"71B3550",version:3});
+});
