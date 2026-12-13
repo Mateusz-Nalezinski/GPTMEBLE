@@ -15,7 +15,7 @@ Bilans wybranych 46 kart po zmianie kryteriów: **3 PASS (praktyczny zakres), 6 
 
 Lokalna pełna regresja pozostaje nieuruchomiona zgodnie z poleceniem; pełną regresję i CI wykonuje GitHub Actions przed odbiorem. Bez merge i deploy.
 
-Commit implementacji: `f04526db0afc2d10a95d477e2b56af4098d00e55`; SHA zdalnej gałęzi potwierdzony. CI dla tego SHA nie został potwierdzony w GitHub Actions i pozostaje NOT_RUN/PENDING.
+Commity etapu: `f04526db0afc2d10a95d477e2b56af4098d00e55` (odbiór i dokumentacja trzech kart) oraz `d86ea9c9383b06fc5543cb921bd150a8e5dbb54e` (dodatkowy test trzpieni 16/17 mm na wszystkich trzech wariantach). Po drugim commicie celowane `front-system.test.ts` zakończyły się **52/52 PASS**; typecheck i ESLint testu PASS. Zdalny SHA był zgodny po każdym pushu. CI dla nowego head nie jest widoczne w aktualnym odczycie GitHub i pozostaje NOT_RUN/PENDING.
 
 ## 2026-12-13 — domknięcie przekroju wkrętów MATRIX i zawiasów (PARTIAL)
 
