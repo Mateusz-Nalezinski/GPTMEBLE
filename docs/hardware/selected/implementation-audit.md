@@ -15,7 +15,7 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | blum-71b7550 | PARTIAL | Ręczny podgląd do 155° | Obowiązkowy trzeci wkręt ma minimum długości, ale brak jego osi; tabela pasowania dla FD18 nie jest potwierdzona |
 | blum-79b3558 | MISSING | Brak runtime dokładnego SKU | Dobór sytuacji 9 (MD0) lub 24 (MD18) do rzeczywistej konstrukcji i mapy kotew na podporze narożnej |
 | gtv-horizon-sc | MISSING | Brak runtime dokładnego zestawu | Brak dokładnych kotew i geometrii pozycji końcowej |
-| blum-hk-top | PARTIAL | Parametryczny podgląd i nowe kotwy boku @4 | Pełny BOM, piloty, pozycja końcowa OEM |
+| blum-hk-top | PARTIAL — praktyczny przekrój implementowany | Wspólny resolver liczy power factor z frontu i uchwytu, wybiera wariant lift SKU, aktualizuje BOM po zmianie masy oraz przelicza 16 punktów operacyjnych na wymiarowanych bokach/frontach; test obejmuje zmianę szerokości/wysokości i dobór 22K2510 → 22K2310 | Główny edytor niezweryfikowany przeglądarkowo w tej iteracji; pozycje wkrętów są znacznikami bez obowiązkowego pilota; pozycja otwarta pozostaje poglądowa, `productionReady=false` |
 | blum-hk-xs | PARTIAL | Podgląd rodzinny i dobór w ograniczonym zakresie | Wiercenia obu mocowań, zawias, pozycja końcowa |
 | blum-hf-top | PARTIAL | Dwie płyty, podgląd i nowe kotwy boku @4 | Sprzężony ruch i pełny zestaw zawiasów |
 | blum-hs-top | PARTIAL | Podgląd, dobór i nowe kotwy boku @4 | Dokładne otwarcie ponad korpusem |

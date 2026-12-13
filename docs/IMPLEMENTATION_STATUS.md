@@ -1,4 +1,12 @@
-## 2026-12-13 — praktyczny odbiór pierwszych trzech zawiasów Blum
+## 2026-12-13 — nadrzędny cel zamknięcia 46 okuć
+
+Właściciel rozszerzył bieżące zlecenie PR #26 na pełną listę 46 okuć oraz zezwolił na przejścia między rodzinami bez ponownej akceptacji. Zmieniono AGENTS.md i `docs/hardware/selected/qualification.md`; utworzono jeden rejestr istotnych niejasności `docs/hardware/HARDWARE_ASSUMPTIONS.md`. Zachowano cztery wcześniejsze praktyczne PASS. Dla ECHC PRESTIGE H04 potwierdzono z oficjalnych materiałów dokładne warianty, H0/4-otworowy prowadnik, Ø35×12, cup pitch 45, K wymiar 9,5 i kąt 100°. Nie udało się potwierdzić lokalnych współrzędnych czterech mocowań prowadnika ani dokładnej tabeli NF/K; nie skopiowano wartości FCHC/INHC, więc H04 bez runtime i bez PASS. To nie blokuje kolejnych produktów.
+
+**Następny wykonawczy krok:** zamknąć lub odnotować blokery 71B7550, 79B3558, H04 i HCKT 45, następnie przejść do obecnych referencji GTV HORIZON SC oraz AVENTOS. Dalej implementować wspólne przekroje szuflad drewnianych/systemowych oraz PUSH/TIP-ON w istniejącym silniku. Stan liczbowy pozostaje **4 PASS, 6 PARTIAL, 36 MISSING**; żadnego statusu nie zmieniono na podstawie samego audytu źródeł. PR #26 pozostaje bez scalania i bez wdrożenia.
+
+W ramach pierwszego podnośnika uzupełniono istniejący wariant Blum AVENTOS HK top: para komponentów mechanizmu/okuć ma jawny BOM (2× mechanizm, 2× mocowanie frontu, 2× osłona), a produkt mechanizmu w BOM podąża za doborem `planAventos` zależnym od power factor. Dla tej dokładnej rodziny w kwalifikowanym standardowym korpusie nie jest już dodawany ogólny blocker prototypu; źródłowo nieznane piloty pozostają znacznikami, nie fikcyjnymi otworami. Test celowany potwierdza wymiary, 16 operacji, kompletność ilości BOM oraz przełączenie 22K2510→22K2310 po zmianie masy. AVENTOS HK top pozostaje PARTIAL do kontroli UI w przeglądarce i potwierdzenia materiałów montażowych; nie zmieniono licznika 46. `productionReady=false`.
+
+## 2026-12-13 – praktyczny odbiór pierwszych trzech zawiasów Blum
 
 Kontynuacja istniejącego PR #26 na `docs/selected-hardware-dossiers`, po fast-forward do `3a25746b433f3c615fee96200c651a5ec8700b5b` zawierającego najnowsze kryteria właściciela. Oceniono istniejące definicje; nie przebudowywano biblioteki ani modeli. Praktyczny PASS przyznano wyłącznie wariantom `@3` i jawnym układom: 71B3550 — nakładany 18 mm / NF15 / TB4 / K4 / szczelina 3 mm; 71B3650 — półnakładany 18 mm / NF7,5 / K6 / szczelina 3 mm; 71B3750 — wpuszczany 18 mm / szczelina 3 mm. Wszystkie używają właściwego prowadnika i istniejącego MATRIX BOM 3,5×16 przy puszce oraz 3,5×17 przy prowadniku.
 

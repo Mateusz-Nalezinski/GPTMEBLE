@@ -172,15 +172,17 @@ export function selectFrontHardware(
       // A BASIC lift with fixed UV coordinates is a manual, exact-layout sample.
       // Never silently reuse its drilling after editing the furniture.
       const basicMode = c.facts.n("basicLiftPreview");
+      const planning = planAventos(d,front,object,parts);
+      const practicalHKTop = d.product.version === 4 && planning?.family === "HK" &&
+        planning.blockers.length === 0 && planning.liftSku !== null;
       if (basicMode === 1 || basicMode === 2 || basicMode === 3) {
         const exact = exactBasicLiftLayout(front, object, parts, c.facts);
         if ((basicMode !== 3 && choice.mode !== "manual") || (basicMode === 1 && !exact))
           reasons.push("BASIC_LIFT_SAMPLE_LAYOUT_MISMATCH");
         if (basicMode === 2 && !exact)
           missing.push("BASIC_LIFT_VISUAL_ONLY_NO_DRILLING");
-        missing.push("BASIC_LIFT_PROTOTYPE_NOT_QUALIFIED");
+        if (!practicalHKTop) missing.push("BASIC_LIFT_PROTOTYPE_NOT_QUALIFIED");
       }
-      const planning = planAventos(d,front,object,parts);
       if(planning) {
         missing.push(...planning.blockers,...planning.warnings);
         // Keep the correct family preview, even outside the catalog range.
@@ -247,8 +249,10 @@ export function selectFrontHardware(
         !d.compatibility.ranges.some(
           (r) => r.field === "massKg" || r.field === "powerFactor",
         )
-      )
-        missing.push("MANUFACTURER_LOAD_RULE_REQUIRED");
+      ) {
+        if (!(d.product.version === 4 && planning?.lf !== null && planning?.liftSku))
+          missing.push("MANUFACTURER_LOAD_RULE_REQUIRED");
+      }
       const basicHinge = basicHingeKind(d);
       if(basicHinge) {
         missing.push("BASIC_HINGE_APPROXIMATE_TRAJECTORY");
@@ -279,9 +283,14 @@ export function selectFrontHardware(
         }
       const components = d.components.map((k) => ({
         id: k.id,
-        product: k.product ?? null,
+        product: d.product.version === 4 && planning?.family === "HK" && k.id === "mechanism"
+          ? planning.liftSku
+            ? {manufacturer:"Blum",sku:planning.liftSku,version:1}
+            : null
+          : k.product ?? null,
         label: k.label,
         quantity:
+          (d.product.version === 4 && planning?.family === "HK" && k.id === "mechanism" && !planning.liftSku) ||
           !c.facts.resolve(k.quantity).trusted ||
           c.facts.n(k.quantity) === undefined
             ? null

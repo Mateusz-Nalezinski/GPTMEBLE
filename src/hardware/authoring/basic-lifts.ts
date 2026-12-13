@@ -144,6 +144,17 @@ export function basicLiftReferences(): D[] {
     }
     d.operations=[]; // Runtime pattern is derived from actual boards, never the old sample.
     d.components=d.components.map(k=>({...k,product:undefined}));
+    if(key==="HK"){
+      // The shared planning resolver selects the exact lift SKU from the
+      // documented power-factor rows. Keep the two physical sides and their
+      // companion front fixings/covers visible in the BOM.
+      d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
+      d.components=[
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"22K2510",version:1},label:"AVENTOS HK top lift mechanism (SKU selected from power factor)",quantity:"two",required:true,role:"mechanism"},
+        {id:"front-fixing",product:{manufacturer:"Blum",sku:"20S4200",version:1},label:"AVENTOS HK top front fixing",quantity:"two",required:true,role:"plate"},
+        {id:"cover",product:{manufacturer:"Blum",sku:"22K8000",version:1},label:"AVENTOS HK top cover",quantity:"two",required:true,role:"cover"},
+      ];
+    }
     d.notes=[`${page?"Version 4: catalogue side stations; ":"Version 3: "}documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.`,"Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."];
     return frontSystemSchema.parse(d);
   });
