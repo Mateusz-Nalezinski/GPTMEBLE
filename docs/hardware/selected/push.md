@@ -43,3 +43,14 @@ GTV HORIZON P2O [instrukcja](https://api2.gtv.com.pl/pimcore/assets/attachments/
 |450–650|65|>30–65|T60B3560 L5|
 Zakresy są zaleceniami działania, nie samą nośnością prowadnicy; przy 15–20 overlap, nie arbitralnie wybierać słabszej jednostki. Zestaw zawiera L/P jednostkę, L/P zabierak, 2 adaptery. Synchronizacja: dla LW238–286 T60.300D, cięcie LW−214; dla LW≥287 T60.1125W, cięcie LW−240, 2 adaptery T60.000D, maks. LW1365 z tym relingiem. R fixture LW400 →160; LW286→72; LW287→47. Dla KB≥750 i przy dolnym wieńcu/trawersie uchwyt T60B000H i kątownik dna Z96.2011; s.409 doprecyzowuje szczególny warunek przestrzeni 36–39. Stabilizacja frontu/dna Z96.10E1: 1 szt. KB<750, 2 szt. ≥750. Nie liczyć adapterów drugi raz jeżeli już w zestawie. 
 Wysokości Y zabudowy (nie wysokość formatki tylnej): N85,5 M101,5 K133,5 B161 C195 D227; inner M109 K139,5 B161 C195 D227. Zastępuje wcześniejszy brak K/B dla TIP-ON. Nie kopiować do LEGRABOX. Otwory dna uchwytu i kątownika wg s.410–411 wymagają obrazu. 
+
+### LEGRABOX TIP-ON BLUMOTION
+Katalog tego samego wydania, angielski [s.404](https://publications.blum.com/2026/catalogue/en/404/) i [s.405](https://publications.blum.com/2026/catalogue/en/405/), ponieważ odpowiednie strony PL nie otworzyły się. Standardowa szuflada: prowadnice 750...1S/753...1S, FS≥2,5; synchronizacja od LW245. Jednostki zależą od całkowitej masy szuflady:
+|NL|klasa kg|masa kg|zestaw|
+|---|---|---|---|
+|270–300|40|≤10|T60L7040 S0|
+|270–300|40|>10–20|T60L7140 S1|
+|350–600|40|≤20|T60L7340 L1|
+|350–600|40|15–40|T60L7540 L3|
+|450–650|70|35–70|T60L7570 L5|
+Zestaw zawiera L/P jednostkę i zabierak oraz 2 adaptery. Zachować rzeczywiste dozwolone kombinacje boku i NL wg karty LEGRABOX. Dla LW245–293 T60.300D cięcie LW−221; od LW294 T60.1125W cięcie LW−247 + 2 T60.000D, max LW1372 z relingiem. R LW400 →153 (nie160 z TANDEMBOX). Wzornik FS65.5631, stabilizacja Z96.10E1. Szuflada zlewozmywakowa od LW314, jednostki T60L9340/L1 lub T60L9540/L3 oraz reling LW−267 to osobna konfiguracja, nie rozszerzać domyślnego zakresu. Brak zgodności zabieraka ZI7.0M07 z TIP-ON BLUMOTION. Nie kopiować dodatkowych 3 mm wysokości TANDEMBOX do LEGRABOX; M w przekroju min38+68=106, +1 przy montażu przed złożeniem korpusu. Pełne pozycje mocowań i skok aktywacji nadal wymagają rysunków.
