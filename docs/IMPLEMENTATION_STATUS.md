@@ -28,7 +28,8 @@ nie pełne E2E, fizyczna kwalifikacja ani odbiór OEM.
 Bilans 46 kart bez zmiany: **9 PARTIAL, 37 MISSING, 0 PASS**. Pozostałe braki
 71B3550 obejmują pełną pozycję frontu w stanie otwartym, wybór liczby do masy,
 oraz ewentualne piloty i osadzenie. Nie zwiększono licznika PASS. PR pozostaje
-draft; CI dla nowego head po push wymaga sprawdzenia.
+draft; implementacyjny commit `6b81d2dbe44d43e2163764857b78e0bb0c5dbacb`;
+GitHub Actions PASS: https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/49144531054.
 
 **Następny krok:** 71B3750 `@2` automatycznie wybiera się dla wpustu, a jego
 BOM pozostaje jawny; zachowuje status PARTIAL. Następnie zbadać pozycję trzeciego
