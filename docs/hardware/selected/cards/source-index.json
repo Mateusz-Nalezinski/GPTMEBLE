@@ -76,7 +76,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -151,7 +152,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -226,7 +228,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -287,7 +290,8 @@
           "https://files.gtv.com.pl/resource/assets/attachments/karta_techniczna/ZM-HCSLKT155_zawias_Silento_PRO_instrukcja_3.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -345,7 +349,8 @@
           "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/Karta_techniczna_2020_24-25.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -429,7 +434,8 @@
         ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": []
       }
     },
     {
@@ -513,7 +519,8 @@
         ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": []
       }
     },
     {
@@ -597,7 +604,8 @@
         ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": []
       }
     },
     {
@@ -674,7 +682,8 @@
         ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": []
       }
     },
     {
@@ -745,7 +754,8 @@
         ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": []
       }
     },
     {
@@ -821,7 +831,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/PD-H_podnosnik_Horizon_SC_instrukcja_7.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -898,10 +909,20 @@
         "officialShortLink": "https://www.blum.com/a170",
         "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hk-top/downloads-videos/",
         "sourceStatus": "manufacturer-index-confirmed; choose SC or TIP-ON",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/me162621_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/me162621_md_dok_bau?country=pl&language=pl",
+            "title": "AVENTOS HK top – rozwiązania standardowe",
+            "accessStatus": "READ_ONLINE",
+            "note": "MD-039/2 05.23, 9 pages; images pp.3,5 checked; binary download failed."
+          }
+        ]
       }
     },
     {
@@ -989,10 +1010,20 @@
         "officialShortLink": "https://www.blum.com/a160",
         "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hk-xs/downloads-videos/",
         "sourceStatus": "manufacturer-index-confirmed; choose SC or TIP-ON",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/kla0007-md-007_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/kla0007-md-007_md_dok_bau?country=pl&language=pl",
+            "title": "AVENTOS HK-XS – rozwiązania standardowe",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -1078,10 +1109,20 @@
         "officialShortLink": "https://www.blum.com/a111",
         "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hf-top/downloads-videos/",
         "sourceStatus": "manufacturer-index-confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/me37016880_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/me37016880_md_dok_bau?country=pl&language=pl",
+            "title": "AVENTOS HF top – rozwiązania standardowe",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -1156,10 +1197,20 @@
         "officialShortLink": "https://www.blum.com/a121",
         "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hs-top/downloads-videos/",
         "sourceStatus": "manufacturer-index-confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/me39804793_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/me39804793_md_dok_bau?country=pl&language=pl",
+            "title": "AVENTOS HS top – rozwiązania standardowe",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -1240,7 +1291,15 @@
         ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/me40158077_md_dok_bau?country=pl&language=pl",
+            "title": "AVENTOS HL top – rozwiązania standardowe",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -1325,7 +1384,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -1410,7 +1470,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -1495,7 +1556,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -1583,7 +1645,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -1671,7 +1734,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -1759,7 +1823,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -1847,7 +1912,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -1909,7 +1975,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/PB-3D0SHX18PRO_H_karta%20techniczna_PL_EN_RU.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -1990,10 +2057,20 @@
         "officialShortLink": "https://www.blum.com/a310",
         "officialIndex": "https://www.blum.com/a310",
         "sourceStatus": "printed manufacturer link; redirect confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/lbx0001-md-013_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/lbx0001-md-013_md_dok_bau?country=pl&language=pl",
+            "title": "LEGRABOX pure",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -2078,10 +2155,20 @@
         "officialShortLink": "https://www.blum.com/a310",
         "officialIndex": "https://www.blum.com/a310",
         "sourceStatus": "printed manufacturer link; redirect confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/lbx0001-md-013_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/lbx0001-md-013_md_dok_bau?country=pl&language=pl",
+            "title": "LEGRABOX pure",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -2166,10 +2253,20 @@
         "officialShortLink": "https://www.blum.com/a310",
         "officialIndex": "https://www.blum.com/a310",
         "sourceStatus": "printed manufacturer link; redirect confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/lbx0001-md-013_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/lbx0001-md-013_md_dok_bau?country=pl&language=pl",
+            "title": "LEGRABOX pure",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -2258,10 +2355,20 @@
         "officialShortLink": "https://www.blum.com/a310",
         "officialIndex": "https://www.blum.com/a310",
         "sourceStatus": "printed manufacturer link; redirect confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/lbx0001-md-013_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/lbx0001-md-013_md_dok_bau?country=pl&language=pl",
+            "title": "LEGRABOX pure",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -2342,10 +2449,20 @@
         "officialShortLink": "https://www.blum.com/a310",
         "officialIndex": "https://www.blum.com/a310",
         "sourceStatus": "printed manufacturer link; redirect confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/lbx0001-md-013_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/lbx0001-md-013_md_dok_bau?country=pl&language=pl",
+            "title": "LEGRABOX pure",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -2410,12 +2527,22 @@
         "cataloguePrintedPage": 295,
         "cataloguePhysicalPage": 299,
         "officialShortLink": "https://www.blum.com/a350",
-        "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox/downloads-videos/",
+        "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox-antaro/assembly/",
         "sourceStatus": "manufacturer-index-confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/box0008-ma-513-2_ma_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/box0008-ma-513-2_ma_dok_bau?country=pl&language=pl",
+            "title": "TANDEMBOX intivo/antaro",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -2484,12 +2611,22 @@
         "cataloguePrintedPage": 295,
         "cataloguePhysicalPage": 299,
         "officialShortLink": "https://www.blum.com/a350",
-        "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox/downloads-videos/",
+        "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox-antaro/assembly/",
         "sourceStatus": "manufacturer-index-confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/box0008-ma-513-2_ma_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/box0008-ma-513-2_ma_dok_bau?country=pl&language=pl",
+            "title": "TANDEMBOX intivo/antaro",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -2558,12 +2695,22 @@
         "cataloguePrintedPage": 295,
         "cataloguePhysicalPage": 299,
         "officialShortLink": "https://www.blum.com/a350",
-        "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox/downloads-videos/",
+        "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox-antaro/assembly/",
         "sourceStatus": "manufacturer-index-confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/box0008-ma-513-2_ma_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/box0008-ma-513-2_ma_dok_bau?country=pl&language=pl",
+            "title": "TANDEMBOX intivo/antaro",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -2632,12 +2779,29 @@
         "cataloguePrintedPage": 295,
         "cataloguePhysicalPage": 299,
         "officialShortLink": "https://www.blum.com/a350",
-        "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox/downloads-videos/",
+        "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox-antaro/assembly/",
         "sourceStatus": "manufacturer-index-confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/box0008-ma-513-2_ma_dok_bau?country=pl&language=pl",
+          "https://www.blum.com/file/box0019-ma-395-1_ma_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/box0008-ma-513-2_ma_dok_bau?country=pl&language=pl",
+            "title": "TANDEMBOX intivo/antaro",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          },
+          {
+            "url": "https://www.blum.com/file/box0019-ma-395-1_ma_dok_bau?country=pl&language=pl",
+            "title": "TANDEMBOX antaro – wysoka szuflada i wewnętrzna",
+            "accessStatus": "READ_TEXT_ONLINE",
+            "note": "8 pages; MA-395/1ML 12.24; screenshots unavailable; exact mounting type and current compatibility not qualified."
+          }
+        ]
       }
     },
     {
@@ -2706,12 +2870,29 @@
         "cataloguePrintedPage": 295,
         "cataloguePhysicalPage": 299,
         "officialShortLink": "https://www.blum.com/a350",
-        "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox/downloads-videos/",
+        "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox-antaro/assembly/",
         "sourceStatus": "manufacturer-index-confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/box0008-ma-513-2_ma_dok_bau?country=pl&language=pl",
+          "https://www.blum.com/file/box0019-ma-395-1_ma_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/box0008-ma-513-2_ma_dok_bau?country=pl&language=pl",
+            "title": "TANDEMBOX intivo/antaro",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          },
+          {
+            "url": "https://www.blum.com/file/box0019-ma-395-1_ma_dok_bau?country=pl&language=pl",
+            "title": "TANDEMBOX antaro – wysoka szuflada i wewnętrzna",
+            "accessStatus": "READ_TEXT_ONLINE",
+            "note": "8 pages; MA-395/1ML 12.24; screenshots unavailable; exact mounting type and current compatibility not qualified."
+          }
+        ]
       }
     },
     {
@@ -2792,10 +2973,20 @@
         "officialShortLink": "https://www.blum.com/a420",
         "officialIndex": "https://www.blum.com/pl/pl/products/runnersystems/tandem/downloads-videos/",
         "sourceStatus": "manufacturer-index-confirmed; match 560F SC/TIP-ON",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/me199306_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/me199306_md_dok_bau?country=pl&language=pl",
+            "title": "TANDEM 19 mm",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -2851,7 +3042,8 @@
           "https://assets.gtv.com.pl/assets/attachments/instrukcja/PB-2IN1-3D0SHX18-..-PRO__Instrukcja.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -2934,7 +3126,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -3007,7 +3200,8 @@
         ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Historic source only; 2025 s.163 shows stabilizer, not current set; block ordering until exact SKU confirmed."
+        "note": "Historic source only; 2025 s.163 shows stabilizer, not current set; block ordering until exact SKU confirmed.",
+        "manualEvidence": []
       }
     },
     {
@@ -3075,7 +3269,8 @@
           "https://gtv.com.pl/produkt/ZP-POH045BEO/",
           "https://gtv.com.pl/produkt/AM-OAX-DL-MG-30/"
         ],
-        "note": "GTV 2025 s.109 explicitly pairs AM-ZAT-A1-10 with ZP-POH045ZEO (EURO). BEO screw-on variant is confirmed for magnetic bumpers, not explicitly approved with AM-ZAT. SALTO long magnetic variant AM-OAX-DL-MG-30 lists other compatible hinge types and FS≥2.5. Do not silently substitute or mix."
+        "note": "GTV 2025 s.109 explicitly pairs AM-ZAT-A1-10 with ZP-POH045ZEO (EURO). BEO screw-on variant is confirmed for magnetic bumpers, not explicitly approved with AM-ZAT. SALTO long magnetic variant AM-OAX-DL-MG-30 lists other compatible hinge types and FS≥2.5. Do not silently substitute or mix. Publiczna karta AM-ZAT-A1-10 (73,1 KB) w zakładce Do pobrania; brak odczytanego bezpośredniego URL i osobnej instrukcji krok po kroku. Nie oznaczać jako zamknięte.",
+        "manualEvidence": []
       }
     },
     {
@@ -3124,7 +3319,8 @@
           "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/PD-H_podnosnik_Horizon_P2O_instrukcja_18.pdf"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
-        "reviewStatus": "PARTIAL"
+        "reviewStatus": "PARTIAL",
+        "manualEvidence": []
       }
     },
     {
@@ -3197,7 +3393,8 @@
         ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": []
       }
     },
     {
@@ -3267,11 +3464,20 @@
         "sourceStatus": "manufacturer-index-confirmed",
         "directPdfLinks": [
           "https://www.blum.com/file/tob0003-ma-721_ma_dok_bau?country=pl&language=pl",
-          "https://www.blum.com/file/tob0001-md-025_md_dok_bau?country=pl&language=pl"
+          "https://www.blum.com/file/tob0001-md-025_md_dok_bau?country=pl&language=pl",
+          "https://www.blum.com/file/box0008-ma-513-2_ma_dok_bau?country=pl&language=pl"
         ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/box0008-ma-513-2_ma_dok_bau?country=pl&language=pl",
+            "title": "TANDEMBOX intivo/antaro",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -3332,10 +3538,27 @@
         "officialShortLink": "https://www.blum.com/a320",
         "officialIndex": "https://www.blum.com/pl/pl/products/motion-technologies/tip-on-blumotion/legrabox/downloads-videos/",
         "sourceStatus": "manufacturer-index-confirmed",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/lbx0001-md-013_md_dok_bau?country=pl&language=pl",
+          "https://www.blum.com/file/tob0002-md-023_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/lbx0001-md-013_md_dok_bau?country=pl&language=pl",
+            "title": "LEGRABOX pure",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          },
+          {
+            "url": "https://www.blum.com/file/tob0002-md-023_md_dok_bau?country=pl&language=pl",
+            "title": "TIP-ON BLUMOTION do LEGRABOX i MOVENTO",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -3392,10 +3615,20 @@
         "officialShortLink": "https://www.blum.com/a420",
         "officialIndex": "https://www.blum.com/pl/pl/products/runnersystems/tandem/downloads-videos/",
         "sourceStatus": "manufacturer-index-confirmed; match 560F SC/TIP-ON",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/me13186891_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/me13186891_md_dok_bau?country=pl&language=pl",
+            "title": "TANDEM z wbudowanym TIP-ON – sprzęgło",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -3460,10 +3693,27 @@
         "officialShortLink": "https://www.blum.com/a170",
         "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hk-top/downloads-videos/",
         "sourceStatus": "manufacturer-index-confirmed; choose SC or TIP-ON",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/me162621_md_dok_bau?country=pl&language=pl",
+          "https://www.blum.com/file/kla0013-md-017_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/me162621_md_dok_bau?country=pl&language=pl",
+            "title": "AVENTOS HK top – rozwiązania standardowe",
+            "accessStatus": "READ_ONLINE",
+            "note": "MD-039/2 05.23, 9 pages; images pp.3,5 checked; binary download failed."
+          },
+          {
+            "url": "https://www.blum.com/file/kla0013-md-017_md_dok_bau?country=pl&language=pl",
+            "title": "TIP-ON do AVENTOS",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     },
     {
@@ -3536,10 +3786,27 @@
         "officialShortLink": "https://www.blum.com/a160",
         "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hk-xs/downloads-videos/",
         "sourceStatus": "manufacturer-index-confirmed; choose SC or TIP-ON",
-        "directPdfLinks": [],
+        "directPdfLinks": [
+          "https://www.blum.com/file/kla0007-md-007_md_dok_bau?country=pl&language=pl",
+          "https://www.blum.com/file/kla0013-md-017_md_dok_bau?country=pl&language=pl"
+        ],
         "downloadStatus": "NOT_DOWNLOADED",
         "reviewStatus": "PARTIAL",
-        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+        "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted.",
+        "manualEvidence": [
+          {
+            "url": "https://www.blum.com/file/kla0007-md-007_md_dok_bau?country=pl&language=pl",
+            "title": "AVENTOS HK-XS – rozwiązania standardowe",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          },
+          {
+            "url": "https://www.blum.com/file/kla0013-md-017_md_dok_bau?country=pl&language=pl",
+            "title": "TIP-ON do AVENTOS",
+            "accessStatus": "listed; fetch failed",
+            "note": ""
+          }
+        ]
       }
     }
   ]

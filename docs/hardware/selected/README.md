@@ -40,3 +40,6 @@ Nie mylić wymiarów referencyjnych przekroju, otworów w metalu, pilotów w pł
 
 ## Montaż i odczyt rysunków lokalnych
 [Indeks instrukcji 46 kart](cards/installation-index.json) · [Stan pobierania](installation-closure.md) · [Nowe współrzędne montażowe z PDF](local-drawing-audit.md). Te odczyty mają pierwszeństwo wobec wcześniejszych niepotwierdzonych hipotez. Wyciągi katalogowe są lokalne; odrębne instrukcje nie zostały pobrane. Status PARTIAL.
+
+## Samodzielne instrukcje OEM
+[Audyt adresów i pobierania](manual-download-audit.md) · [Skrypt lokalnego pobierania](download-installation-pdfs.py). Uruchom po instalacji PyMuPDF: `python docs/hardware/selected/download-installation-pdfs.py --out D:/OEM/GPTMEBLE-manuals`. Skrypt nie był uruchomiony; raport lokalny wymaga kontroli SKU i wariantu. Oryginały nie są publikowane w publicznym Git.
