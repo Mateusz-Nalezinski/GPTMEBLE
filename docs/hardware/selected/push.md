@@ -15,3 +15,6 @@ GTV HORIZON P2O [instrukcja](https://api2.gtv.com.pl/pimcore/assets/attachments/
 
 ## Audyt 2026-12-13 — MODERN BOX P2O
 [Oficjalna karta 2020, PDF p.1 i p.5](https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf) podaje konkretne zestawy P2O: PB-D-P20{NL}A i PB-D-P20{NL}C (szary, NL250–550 co50), stabilizator PB-D-MBSTAB-00. Potwierdza istnienie wariantu, nie bieżącą dostępność wszystkich SKU. Weryfikować wymaganą szczelinę aktywacji i kompatybilność relingów/otworów odrębnie; nie zakładać jednoczesnego soft close.
+
+## Korekta numerów katalogowych (2026-12-13)
+[MODERN BOX OEM drukowana s.188](https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf) odczyt obrazu i tekstu: zapis w ekstrakcji PB-D-P2O{NL}A/C, litera O jak w push-to-open (wcześniejszy P20 jest niepewnym zapisem i nie może być automatycznie używany). Zweryfikować dokładny kod w aktualnej stronie SKU przed zakupem. [AXIS PRO s.3–4](https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf) potwierdza PB-AXISPRO-P2O-KPL{NL}{A|B|C|D}, NL250–600; synchronizacja PB-AXISPRO-SYNCHRO-P2O + PB-AXISPRO-SYNCHRO-P2O-MOC. SLOW albo P2O, nie jednocześnie. Wersje kolorystyczne osobno w tabeli, czarny nie dla wszystkich wariantów. Test nie pozostawia SC po zmianie P2O.
