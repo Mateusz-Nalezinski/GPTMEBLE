@@ -773,6 +773,9 @@ describe("front hardware authoring v2 in the shared assembly", () => {
       expect(station.selection.selected?.components.filter((component)=>component.role==="fastener").map(
         (component)=>[component.product?.manufacturer,component.product?.sku,component.quantity],
       )).toEqual([["MATRIX","GP3516SBO",4],["MATRIX","GP3517SBO",4]]);
+      expect(resolved.technology.scene.visual.filter((visual)=>visual.id.includes("/fastener/shaft")).map((visual)=>visual.size[1]).sort())
+        .toEqual([16,16,16,16,17,17,17,17]);
+      expect(resolved.technology.scene.colliders.filter((collider)=>collider.kind==="screw")).toHaveLength(8);
       const door=resolved.parts.find((part)=>part.id===s.front().panels[0].id)!;
       const hingeMotion=resolved.technology.scene.motions.find((motion)=>motion.partIds.includes(door.id))!;
       expect(hingeMotion.max).toBe(110);
@@ -850,6 +853,8 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     const screwVisuals = resolved.technology.scene.visual.filter((visual) => visual.id.includes("/fastener/shaft"));
     expect(screwColliders.length).toBeGreaterThanOrEqual(16);
     expect(screwColliders.map((collider) => collider.id).sort()).toEqual(screwVisuals.map((visual) => visual.id.replace("/shaft", "/body")).sort());
+    expect(screwVisuals.map((visual)=>visual.size[1]).filter((length)=>length===16)).toHaveLength(8);
+    expect(screwVisuals.map((visual)=>visual.size[1]).filter((length)=>length===17)).toHaveLength(8);
     expect(resolved.productionReady).toBe(false);
 
     const opposed = checkCollisions([
