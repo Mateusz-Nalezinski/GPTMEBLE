@@ -1,3 +1,47 @@
+## 2026-12-13 — domknięcie przekroju wkrętów MATRIX i zawiasów (PARTIAL)
+
+Kontynuowano istniejący draft PR #26 na `docs/selected-hardware-dossiers`.
+Baza przed zmianą: `3bd47a78cc380b81633b64b3862728dae773fb3e`; `origin`
+potwierdził ten sam SHA przez zweryfikowane TLS (backend Windows Schannel).
+PR #26 pozostaje otwarty i bez scalenia.
+
+Dodano wspólną, wersjonowaną bibliotekę `MATRIX@1` dla GP3516SBO
+(3,5×16 mm, puszka) i GP3517SBO (3,5×17 mm, prowadnik). Definicje Blum
+71B3550/3650/3750 `@3` oraz istniejące referencje GTV FCHC090/080/070
+`@4` wskazują na te same rekordy. Starsze wersje pozostały niezmienione.
+Wkręty są pozycjonowane z rzeczywistych operacji montażowych, a ich nominalne
+trzpienie są pokazywane w silniku 3D. Dwie strony wspólnej przegrody 18 mm są
+sprawdzone jako potencjalne, konserwatywne kolizje; nie skrócono wkrętów ani
+nie przesunięto kotew. Dodano demonstracyjny projekt
+[hinge-matrix-showcase.v3.json](../examples/hinge-matrix-showcase.v3.json)
+z ośmioma stacjami frontowymi, w tym zawiasami po obu stronach jednej przegrody.
+
+Granice kwalifikacji są jawne: MATRIX nie publikuje wymiarów łba i konwencji
+długości na sprawdzonych kartach produktu, a dopasowanie z konkretnym otworem
+okucia nie zostało fizycznie sprawdzone. Dlatego penetracja drewna pozostaje
+`null`, kolizja trzpieni jest tylko `potential`, piloty nie są
+wymyślane, a żaden produkt nie otrzymał PASS. Wersje pozostają PARTIAL.
+71B7550 nadal nie ma osi/stosu wymaganego trzeciego wkrętu. H04, SILENTO,
+HCKT45, 79B3558 i pozostałe wybrane zawiasy nie zostały sztucznie zastąpione
+innymi SKU. Bilans 46 kart bez zmian: **9 PARTIAL, 37 MISSING, 0 PASS**;
+w tym zakresie jest 11 dokładnych kart zawiasów (3 GTV PRESTIGE H04, 3 inne
+GTV, 5 Blum) i 3 dodatkowe istniejące referencje GTV poza tym licznikiem.
+
+Weryfikacja lokalna: `npm run schema`, `tsc -b`, `eslint .`,
+build Vite — PASS; pełny Vitest **571/571 PASS**; Playwright dla ręcznego wyboru
+Blum 71B3550 z MATRIX i zapisu/ponownego otwarcia **1/1 PASS**. `git diff
+--check` PASS. Pełny E2E i CI dla nowych commitów — NOT_RUN do wypchnięcia;
+brak pomiaru fizycznego oraz kwalifikacji OEM. Pierwsze ustawienie Vitest
+`--reporter=basic` nie było wspierane przez zainstalowaną wersję i nie
+uruchomiło testów; powtórzenie z domyślnym reporterem zakończyło się 571/571.
+
+Commit implementacji: `205cad25355b4552924206267d235ccfdee22209`; wypchnięty na istniejącą gałąź PR #26. CI i pełny E2E dla tego SHA: NOT_RUN / oczekują na bramkę PR.
+Pozostały zakres jest świadomie PARTIAL i nie zamyka rodziny zawiasów.
+Następny krok: uzyskać dla wybranych SKU brakujące, dokładne dane OEM lub pomiar
+fizyczny; kontynuować na tym samym PR. Bez AVENTOS, szuflad, merge i deploy.
+
+---
+
 ## 2026-12-13 — Blum 110°: jawny BOM mocowań, przekrój częściowy
 
 Baza: istniejący draft PR #26, `docs/selected-hardware-dossiers`, head
