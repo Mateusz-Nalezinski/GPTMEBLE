@@ -1,5 +1,13 @@
 # Wspólne instrukcje dla agentów AI
 
+## Decyzja właściciela 2026-12-13 — praktyczny odbiór okuć (nadrzędna)
+Dla zawiasów i kolejnych okuć obowiązuje [praktyczny standard MATRIX i odbioru](docs/hardware/selected/qualification.md#praktyczny-standard-właściciela--2026-12-13). W razie konfliktu ma pierwszeństwo przed wcześniejszymi wymaganiami dotyczącymi dokładności wizualnej, ruchu, osadzenia wkrętów i odbioru pojedynczego okucia. Nie zmienia ochrony main, wymaganych bramek CI przed merge ani zgodności historycznych projektów.
+- Wykorzystaj istniejące modele i kod; nie przerysowuj ani nie przebudowuj bez rzeczywistej potrzeby. Najpierw odbierz to, co już działa.
+- MATRIX@1: GP3516SBO 3,5×16 do puszek, GP3517SBO 3,5×17 do prowadników, jeśli kompatybilne; specjalne mocowania zgodnie z OEM. Dokładne punkty montażowe, nominalne wymiary wkrętu, konserwatywna kontrola przebicia i kolizji. Brak dokładnego łba, gwintu lub opcjonalnego pilota nie blokuje PASS.
+- Ruch poglądowy do katalogowego kąta maksymalnego wystarcza; nie wymagaj osi OEM ani pomiaru pozycji otwartej dla odbioru poglądowego. Nie gwarantuj rzeczywistych kolizji na podstawie animacji.
+- Zamykaj kolejno 11 wybranych zawiasów; najpierw 71B3550/3650/3750. Poprawiaj tylko rzeczywiste braki, dokumentuj konkretny bloker raz i przechodź dalej. Nie rozpoczynaj szuflad ani AVENTOS w tym zadaniu.
+- Testy celowane podczas pracy, pełna regresja na bramce integracyjnej CI. Bez powtórnego pełnego lokalnego E2E, audytów, benchmarków i kontroli Pages niezwiązanych z zadaniem. Bez osobnego commita tylko z wynikiem CI. Zmiany dokumentacyjne nie wymagają lokalnych testów produktu.
+
 ## Obowiązkowy start każdej sesji
 
 Przeczytaj w całości [docs/REPOSITORY_WORKFLOW.md](docs/REPOSITORY_WORKFLOW.md).
