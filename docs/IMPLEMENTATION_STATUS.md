@@ -15,6 +15,8 @@ Bilans wybranych 46 kart po zmianie kryteriów: **3 PASS (praktyczny zakres), 6 
 
 Lokalna pełna regresja pozostaje nieuruchomiona zgodnie z poleceniem; pełną regresję i CI wykonuje GitHub Actions przed odbiorem. Bez merge i deploy.
 
+Commit implementacji: `f04526db0afc2d10a95d477e2b56af4098d00e55`; SHA zdalnej gałęzi potwierdzony. CI dla tego SHA nie został potwierdzony w GitHub Actions i pozostaje NOT_RUN/PENDING.
+
 ## 2026-12-13 — domknięcie przekroju wkrętów MATRIX i zawiasów (PARTIAL)
 
 Kontynuowano istniejący draft PR #26 na `docs/selected-hardware-dossiers`.
