@@ -12,3 +12,19 @@
 
 ## Kolejny audyt mocowania TANDEM 560F (2026-12-13)
 [Katalog 2027/28, drukowana s.477](https://publications.blum.com/2026/catalogue/en/477/) — montaż prowadnic, 560F 30 kg, tekst z rysunku. D: A = wkręty do płyty Ø4×15; B = EURO Ø6×14,5, SKU661.1450. Wybieramy A, nie EURO. W katalogu oddzielne grupy NL250–270, 300–350, 400, 450, 500–550, 600; rysunek wymienia odległości od czoła m.in. 19,37,69,133,165,197,229,243,261,284,325. NIE tworzyć jednej listy otworów dla wszystkich długości; tekst nie mapuje ich do poszczególnych wierszy A/B. Odczyt obrazu s.477 nadal obowiązkowy. [560F TIP-ON s.537](https://publications.blum.com/2026/catalogue/pl/537/) niezależnie potwierdza wersję 30 kg i FS3,5, z synchronizacją lub bez. Nie mieszać prowadnic SC i TIP-ON. Test wkręt4×15 w boku18 z rzeczywistą grubością profilu i łba; nie zakładać pilota Ø4.
+
+## TANDEM 560F — uzupełnienie na podstawie rysunków, 2026-12-13
+[Blum TANDEM 19 mm, s.20–21 i 37](https://d2.blum.com/services/BEC003/me17513937_ep_dok_bau_%24sen-id_%24aof_%24v4.pdf), rysunki obejrzane wizualnie. 30 kg, BLUMOTION, pełny wysuw, boki17–19 mm. Prowadnice L/P 560F2500B, 560F2700B, 560F3000B, 560F3500B, 560F4000B, 560F4500B, 560F5000B, 560F5500B, 560F6000B. Zamawiać lewą i prawą. Sprzęgła L/P T51.1700.04, regulacja wysokości do3 mm; opcjonalny regulator frontu295.1000 i ogranicznik głębokości298.5500 wyłącznie do wpuszczanych frontów ze wskazanym sprzęgłem. S.21 potwierdza wymiary SKW/LT/SKL, 37 mm do osi przedniego mocowania prowadnicy zwykłej szuflady, kolejny punkt w rastrze32. Wewnętrzna szuflada: X+19 do wskazanej osi, dalszy wymiar18 wg rysunku, +2 z POSISTOP. W przekroju min7 ponad bokiem szuflady, 37 wysokość obszaru profilu liczona od pokazanej linii dolnej, 24,5 od wewnętrznego boku korpusu do wewnętrznego boku szuflady, podcięcie dna12–15 oraz min27,5 w dolnej strefie; nie utożsamiać wszystkich z jedną wysokością całkowitą. Obróbka haka z tyłu Ø6 gł.10, współrzędne 7/11 oraz podcięcie33 wg detalu; sprzęgło w przedniej strefie55 wg rysunku i wzornika T65.1000.02. Wiercenia sprzęgła wymagają osobnego rysunku; nie przyjmować samego wymiaru55 za oś śruby.
+S.37: rysunek prowadnic 560F, wkręt A Ø4×15 (otwór biały lub półczarny), B EURO 661.1450.HG (półczarny). Pozycje charakterystycznych grup otworów górnego rzędu oznaczone w tabeli od czoła:
+| NL | wymiary referencyjne grup, mm |
+|---|---|
+|250/270|19,37,69,133,197|
+|300/350|19,37,69,165,261|
+|400|19,37,69,165,229|
+|450|19,37,69,165,261|
+|500/550|19,37,69,243,261,284|
+|600|19,37,69,243,261,325|
+Nie oznacza to kompletnej listy środków otworów ani obowiązku przykręcania każdego z nich. Do CNC nadal trzeba ustalić przypisanie pozostałych punktów, wysokość od dna i obowiązkową liczbę mocowań. Weryfikacja rzeczywistego skoku pełnego wysuwu osobno; nazwa full extension nie dowodzi dokładnej równości skoku z NL.
+
+## LEGRABOX C — dodatkowa weryfikacja wymiarów formatek
+[Katalog 2027/28 s.209, pure inner C](https://publications.blum.com/2026/catalogue/en/209/): tył drewniany 16 mm LW−38 ×148; dno LW−35 × (NL−10) dla tyłu drewnianego, × (NL−21) dla stalowego. Odczyt tekstu; frezowanie, wiercenia i wariant F wymagają kolejnej weryfikacji obrazu. Nie utożsamiać wewnętrznego C z każdą konfiguracją C.
