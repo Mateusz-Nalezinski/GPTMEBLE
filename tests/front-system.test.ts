@@ -757,6 +757,37 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(resolved.technology.scene.colliders.filter((collider) => collider.kind === "screw")).toHaveLength(8);
     expect(resolved.productionReady).toBe(false);
   });
+  it("qualifies MATRIX Blum overlay and inset hinges for the practical 18 mm / 3 mm-gap workflow",()=>{
+    for (const [sku, inset] of [["71B3550",false],["71B3750",true]] as const) {
+      const s=setup("left"), definition=basicHingeReferences().find(
+        (item)=>item.product.sku===sku&&item.product.version===3,
+      )!;
+      expect(s.set({hardwareSystem:{mode:"manual",definition},gap:3,...(inset?{fit:"inset" as const}:{})}).ok).toBe(true);
+      const resolved=s.resolve(), station=resolved.frontHardware[0];
+      expect(station.selection.selected?.definition.product).toMatchObject({manufacturer:"Blum",sku,version:3});
+      expect(station.operations.filter((operation)=>operation.kind==="cup")).toHaveLength(2);
+      expect(station.operations.filter((operation)=>operation.kind==="cup").every((operation)=>
+        valueOf(operation.diameter)===35&&valueOf(operation.depth)===13,
+      )).toBe(true);
+      expect(station.operations.every((operation)=>operation.partId&&operation.face)).toBe(true);
+      expect(station.selection.selected?.components.filter((component)=>component.role==="fastener").map(
+        (component)=>[component.product?.manufacturer,component.product?.sku,component.quantity],
+      )).toEqual([["MATRIX","GP3516SBO",4],["MATRIX","GP3517SBO",4]]);
+      const door=resolved.parts.find((part)=>part.id===s.front().panels[0].id)!;
+      const hingeMotion=resolved.technology.scene.motions.find((motion)=>motion.partIds.includes(door.id))!;
+      expect(hingeMotion.max).toBe(110);
+      const closed=poseAssembly(resolved.technology.scene,{[hingeMotion.id]:0});
+      const opened=poseAssembly(resolved.technology.scene,{[hingeMotion.id]:1});
+      const returned=poseAssembly(resolved.technology.scene,{[hingeMotion.id]:0});
+      const moving=(pose:typeof closed)=>pose.visual.filter((visual)=>visual.motionId===hingeMotion.id);
+      expect(moving(opened).length).toBeGreaterThan(0);
+      expect(moving(opened).map((visual)=>visual.frame.origin)).not.toEqual(moving(closed).map((visual)=>visual.frame.origin));
+      expect(moving(returned).map((visual)=>visual.frame.origin)).toEqual(moving(closed).map((visual)=>visual.frame.origin));
+      expect(moving(opened).every((visual)=>visual.frame.origin.every(Number.isFinite))).toBe(true);
+      expect(resolved.productionReady).toBe(false);
+      expect(resolved.drawings.some((drawing)=>drawing.operations.length>0)).toBe(true);
+    }
+  });
   it("offers source-backed GTV full/half/inset screw-on variants with the same shared MATRIX BOM",()=>{
     for (const sku of ["ZM-FCHC090BEO", "ZM-FCHC080BEO", "ZM-FCHC070BEO"]) {
       const standard = frontReferences().find(
@@ -791,6 +822,24 @@ describe("front hardware authoring v2 in the shared assembly", () => {
       })).ok).toBe(true);
     }
     const resolved = s.resolve(), board = resolved.parts.find((part) => part.role === "partition")!;
+    expect(resolved.frontHardware).toHaveLength(2);
+    for (const front of resolved.frontHardware) {
+      expect(front.selection.selected?.definition.product).toMatchObject({sku:"71B3650",version:3});
+      const cups=front.operations.filter((operation)=>operation.kind==="cup");
+      expect(cups).toHaveLength(2);
+      expect(cups.every((operation)=>valueOf(operation.diameter)===35&&valueOf(operation.depth)===13)).toBe(true);
+      const door=resolved.parts.find((part)=>cups.some((operation)=>operation.partId===part.id))!;
+      const motion=resolved.technology.scene.motions.find((item)=>item.partIds.includes(door.id))!;
+      expect(motion.max).toBe(110);
+      const closed=poseAssembly(resolved.technology.scene,{[motion.id]:0});
+      const opened=poseAssembly(resolved.technology.scene,{[motion.id]:1});
+      const returned=poseAssembly(resolved.technology.scene,{[motion.id]:0});
+      expect(opened.visual.filter((visual)=>visual.motionId===motion.id).map((visual)=>visual.frame.origin))
+        .not.toEqual(closed.visual.filter((visual)=>visual.motionId===motion.id).map((visual)=>visual.frame.origin));
+      expect(returned.visual.filter((visual)=>visual.motionId===motion.id).map((visual)=>visual.frame.origin))
+        .toEqual(closed.visual.filter((visual)=>visual.motionId===motion.id).map((visual)=>visual.frame.origin));
+      expect(resolved.drawings.some((drawing)=>drawing.operations.length>0)).toBe(true);
+    }
     const operations = resolved.frontHardware.flatMap((front) => front.operations)
       .filter((operation) => operation.partId === board.id);
     expect(new Set(operations.map((operation) => operation.face))).toEqual(new Set(["A", "B"]));

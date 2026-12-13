@@ -1,20 +1,20 @@
 # Audyt wdrożenia 46 kart — 2026-12-13
 
-Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w głównym edytorze, a nie samo występowanie podobnej rodziny w katalogu albo Hardware Lab. `PARTIAL` oznacza działający przekrój ze znanymi brakami; `MISSING` oznacza brak dokładnego produktu lub kompletnej ścieżki dodawania. Żadna karta nie ma statusu PASS. Wszystkie karty dokumentacyjne pozostają PARTIAL według [rejestru kwalifikacji](qualification.md). Status techniczny poniżej nie oznacza dopuszczenia do produkcji.
+Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w głównym edytorze, a nie samo występowanie podobnej rodziny w katalogu albo Hardware Lab. `PASS` może obejmować jawnie ograniczony praktyczny zakres właściciela; nie oznacza certyfikacji OEM ani gotowości produkcyjnej. `PARTIAL` oznacza przekrój z blokującym brakiem dla deklarowanego użycia; `MISSING` oznacza brak dokładnego produktu lub kompletnej ścieżki dodawania. Po decyzji właściciela z 2026-12-13 trzy wersje Blum MATRIX mają praktyczny PASS w określonych konfiguracjach. Pozostałe historyczne OEM braki nie są im przypisywane jako blokery tego zakresu. `productionReady` pozostaje false.
 
 | Karta | Runtime | Dobór / montaż / ruch | Najbliższa blokada |
 | --- | --- | --- | --- |
-| gtv-prestige-09 | MISSING | Brak dokładnego H04 | A od czoła, NF/K, śruby, pełny stan otwarty; raster 13/32 znany |
-| gtv-prestige-08 | MISSING | Brak dokładnego H04 | Jak wyżej; wspólna przegroda |
-| gtv-prestige-07 | MISSING | Brak dokładnego H04 | Jak wyżej; wpust |
-| gtv-silento-155 | MISSING | Brak dokładnego SKU | Montaż i prześwit przy 90°/155° |
-| gtv-hckt-45 | MISSING | Brak dokładnego SKU | Korpus narożny i oś montażu |
-| blum-71b3550 | PARTIAL | Ręczny `@1/@2/@3`, MD0/NF15/K4; `@3` BOM 175H7100 + MATRIX GP3516SBO/GP3517SBO (2+2 na stację), śruby rysowane z kotew operacji | Dopasowanie łbów/stosu, penetracja, dobór liczby do masy, pełny wektor pozycji otwartej |
-| blum-71b3650 | PARTIAL | Ręczny `@1/@2/@3`, tabela MD0; `@3` BOM 175H7100 + MATRIX GP3516SBO/GP3517SBO; test dwóch frontów na wspólnej przegrodzie A/B | Dopasowanie łbów/stosu, dokładna penetracja, dobór liczby i położenie otwarte |
-| blum-71b3750 | PARTIAL | `@1/@2/@3`, ograniczony automatyczny dobór; `@3` BOM 173L6100 + MATRIX GP3516SBO/GP3517SBO (2+2 na stację) | Dopasowanie łbów/stosu, penetracja, dobór liczby i położenie otwarte |
-| blum-71b7550 | PARTIAL | Ręczny szerokokątny podgląd | Trzeci wkręt prowadnika, pasowanie FD18 i obwiednia 155° |
-| blum-79b3558 | MISSING | Brak dokładnego narożnego zestawu | Przekrój narożny, prowadnik i 110° |
-| gtv-horizon-sc | MISSING | Brak dokładnego zestawu | Kotwy i pozycja końcowa |
+| gtv-prestige-09 | MISSING | Brak runtime H04 | Dla tego SKU brak czterech punktów prowadnika i tabeli NF/K; nie zamieniać na FCHC |
+| gtv-prestige-08 | MISSING | Brak runtime H04 | Jak wyżej; dodatkowo weryfikacja dwóch stron wspólnej przegrody |
+| gtv-prestige-07 | MISSING | Brak runtime H04 | Jak wyżej; wpust wymaga osobnego odsunięcia prowadnika |
+| gtv-silento-155 | MISSING | Brak runtime dokładnego SKU | Karta ma część danych montażowych, ale zestaw prowadnika/punkty jego osadzenia i kierunek offsetu wymagają potwierdzenia |
+| gtv-hckt-45 | MISSING | Brak runtime dokładnego SKU | Brak obsługiwanej płaszczyzny montażu korpusu 45° i mapy kotew do takiej podpory |
+| blum-71b3550 | PASS — praktyczny zakres `@3` | Ręczny wybór w głównym Studio; 18 mm, nakładany 15 mm, K4/TB4/NF15 przy luce 3 mm; prowadnik 175H7100, pozycje i operacje na płycie, BOM MATRIX, rysunki, animacja 0–110°, zapis/odczyt | Dalszy dobór ilości do masy frontu; ruch poglądowy, brak certyfikacji OEM/productionReady |
+| blum-71b3650 | PASS — praktyczny zakres `@3` | Ręczny wybór; 18 mm, półnakładany 7,5 mm, K6 przy luce 3 mm; prowadnik 175H7100, test obu stron przegrody A/B, BOM MATRIX, rysunki, animacja 0–110° | Naprzeciwległe wkręty mogą wywołać ostrzeżenie potencjalnej kolizji; nie usuwać ostrzeżenia ani nie przesuwać kotew |
+| blum-71b3750 | PASS — praktyczny zakres `@3` | Ręczny wybór wpustu; 18 mm, szczelina 3 mm; 173L6100, puszka Ø35×13, punkty i operacje na płycie, BOM MATRIX, rysunki, animacja 0–110°, zapis/odczyt | Ruch poglądowy; liczba zawiasów dla masy frontu pozostaje doborem poza tym odbiorem |
+| blum-71b7550 | PARTIAL | Ręczny podgląd do 155° | Obowiązkowy trzeci wkręt ma minimum długości, ale brak jego osi; tabela pasowania dla FD18 nie jest potwierdzona |
+| blum-79b3558 | MISSING | Brak runtime dokładnego SKU | Dobór sytuacji 9 (MD0) lub 24 (MD18) do rzeczywistej konstrukcji i mapy kotew na podporze narożnej |
+| gtv-horizon-sc | MISSING | Brak runtime dokładnego zestawu | Brak dokładnych kotew i geometrii pozycji końcowej |
 | blum-hk-top | PARTIAL | Parametryczny podgląd i nowe kotwy boku @4 | Pełny BOM, piloty, pozycja końcowa OEM |
 | blum-hk-xs | PARTIAL | Podgląd rodzinny i dobór w ograniczonym zakresie | Wiercenia obu mocowań, zawias, pozycja końcowa |
 | blum-hf-top | PARTIAL | Dwie płyty, podgląd i nowe kotwy boku @4 | Sprzężony ruch i pełny zestaw zawiasów |
@@ -51,7 +51,7 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | blum-hk-tip-on | MISSING | Brak dokładnego zestawu | Wariant siłownika i TIP-ON |
 | blum-hk-xs-tip-on | MISSING | Brak dokładnego zestawu | Wariant siłownika i TIP-ON |
 
-Bilans: **9 PARTIAL, 37 MISSING, 0 PASS (46 kart)**. Istniejące FCHC090/080/070, wcześniejsze AVENTOS BASIC i katalog GTV pozostają w programie, lecz nie wolno utożsamiać ich z odrębnymi SKU z tej listy. Automatyczny wybór PRESTIGE H04 nie jest możliwy bez tabeli NF/K; nie zamieniamy cicho na innego producenta. Wpisy Drawer są kontrolą zakresu, nie zleceniem rozpoczęcia E2 przed odbiorem FRONT COMPLETE.
+Bilans po zastosowaniu praktycznego standardu właściciela: **3 PASS (praktyczny zakres), 6 PARTIAL, 37 MISSING (46 kart)**. Wcześniejsze FCHC090/080/070 i pozostałe katalogi nie zastępują odrębnych SKU z listy. PRESTIGE H04, SILENTO, HCKT45, 71B7550, 79B3558 i HORIZON SC pozostają do oceny kolejno; braki pozycji montażowych blokują tylko daną kartę. Wpisy Drawer są kontrolą zakresu, nie zleceniem rozpoczęcia E2.
 
 ## Wspólny standard wkrętów MATRIX — 2026-12-13
 Dodano wersjonowaną bibliotekę `src/hardware/screws/matrix.ts`: GP3516SBO@1 (Ø3,5×16) jako projektowy domyślny wkręt puszki oraz GP3517SBO@1 (Ø3,5×17) jako projektowy domyślny wkręt prowadnika. Wdrożono nowe, zgodnościowe wersje Blum 71B3550/3650/3750 `@3` oraz GTV FCHC090/080/070 `@4`; wcześniejsze wersje pozostają niezmienione. Oba produkty mają BOM-y oraz bryły nominalnych trzpieni przy rzeczywistych punktach i kierunkach operacji. Pozycja, oś i wymiar nominalny są dane; łeb, konwencja długości, stos, głębokość osadzenia i dokładna kompatybilność w konkretnym otworze pozostają nieznane. Dlatego exact penetration nadal jest unknown/null, kolizje trzpieni mają confidence `partial` i mogą zwracać wyłącznie potencjalny konflikt. Nie tworzono otworów pilotujących. Pełny zakres i źródła: [MATRIX_SCREW_STANDARD](../MATRIX_SCREW_STANDARD.md).
@@ -63,4 +63,4 @@ Lokalnie poza repo wycięto 19 PDF GTV z dostępnego katalogu (offset drukowana/
 ## Przyrost runtime 71B3550/3650/3750 — 2026-12-13
 `71B3550@2` i `71B3650@2` wiążą screw-on plate 175H7100 (37/32, H8,5) z 609.1700 Ø3,5×17 według katalogu Blum PL s.70/147. `71B3750@2` zachowuje płytkę 173L6100 i ujawnia ten sam udokumentowany BOM wkrętów. Każdy wariant pokazuje po dwa wkręty do puszki i do prowadnika na stację. Operacje punktów montażowych korzystają z dotychczasowego resolvera; unknown pilots pozostają jawne i nie są generowane jako wiercenia. `@1` i istniejące zapisane definicje są zachowane. Rzeczywisty główny edytor sprawdzono na `71B3550@2`: wybór, BOM, zapis i ponowne otwarcie. Test silnika obejmuje też obie strony wspólnej przegrody dla `71B3650@2`.
 
-Testy celowane: 6 plików, 214/214; przeglądarkowy przypadek 71B3550 1/1; schema, typecheck, build, lint i `git diff --check` PASS. To nie jest pełna regresja E2E ani fizyczna kwalifikacja. Licznik kart pozostaje **9 PARTIAL, 37 MISSING, 0 PASS**. Wspólna bramka `productionReady` pozostaje false; trzy warianty nadal PARTIAL z brakami wskazanymi w kartach.
+Stan historyczny poprzedniej iteracji: testy celowane obejmowały 6 plików, 214/214; przeglądarkowy przypadek 71B3550 1/1. Ten licznik i poprzednie PARTIAL dla trzech definicji zostały zastąpione praktycznym odbiorem opisanym w aktualnej tabeli na początku dokumentu. Pełne E2E i kwalifikacja produkcyjna nadal nie są deklarowane; `productionReady` pozostaje false.

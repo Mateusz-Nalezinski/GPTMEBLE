@@ -1,3 +1,20 @@
+## 2026-12-13 — praktyczny odbiór pierwszych trzech zawiasów Blum
+
+Kontynuacja istniejącego PR #26 na `docs/selected-hardware-dossiers`, po fast-forward do `3a25746b433f3c615fee96200c651a5ec8700b5b` zawierającego najnowsze kryteria właściciela. Oceniono istniejące definicje; nie przebudowywano biblioteki ani modeli. Praktyczny PASS przyznano wyłącznie wariantom `@3` i jawnym układom: 71B3550 — nakładany 18 mm / NF15 / TB4 / K4 / szczelina 3 mm; 71B3650 — półnakładany 18 mm / NF7,5 / K6 / szczelina 3 mm; 71B3750 — wpuszczany 18 mm / szczelina 3 mm. Wszystkie używają właściwego prowadnika i istniejącego MATRIX BOM 3,5×16 przy puszce oraz 3,5×17 przy prowadniku.
+
+Testy celowane weryfikują operacje na płytach, średnicę i głębokość puszki, BOM, 110° w podglądzie, pozycję frontu w p=0 i p=1 oraz powrót do p=0, rysunki z operacjami, wspólną przegrodę dla 71B3650 oraz zachowanie projektu. Główny edytor sprawdzono w rzeczywistej przeglądarce dla 71B3550@3: wybór, MATRIX BOM, bryły wkrętów i zapis/ponowne otwarcie — 1/1 PASS. Ruch pozostaje poglądowy. Możliwa kolizja nominalnych wkrętów z obu stron przegrody pozostaje ostrzeżeniem; nie przesuwano kotew ani nie skracano wkrętów. `productionReady` nadal false.
+
+Bilans wybranych 46 kart po zmianie kryteriów: **3 PASS (praktyczny zakres), 6 PARTIAL, 37 MISSING**. Kolejne SKU sprawdzono według ustalonej kolejności, bez wprowadzania danych domyślnych:
+
+- **Blum 71B7550** — istnieje stary podgląd do 155° i podstawowe mocowania, ale obowiązkowy trzeci wkręt prowadnika ma nieustaloną oś, a dopasowanie szczeliny dla FD18 nie jest potwierdzone. Pozostaje PARTIAL; nie dodano nowego wariantu MATRIX z niekompletnym BOM-em.
+- **Blum 79B3558** — dokładny produkt i alternatywne sytuacje katalogowe 9/24 są udokumentowane, ale nie są odwzorowane w runtime jako właściwe powierzchnie mocowania dla konkretnego korpusu narożnego. Bez punktów kotew nie dodano definicji.
+- **GTV PRESTIGE H04 09/08/07** — karta dokładnej rodziny potwierdza część wymiarów i kąt 100°, ale brakuje tabeli NF/K dla H04 i położeń czterech punktów prowadnika; dane FCHC/BEO nie są zamiennikiem. Trzy karty pozostają MISSING w runtime.
+- **GTV SILENTO PRO 155** — dokument zawiera część tabeli montażowej, lecz exact SKU prowadnika/zestawu i kierunek jego offsetu wymagają potwierdzenia na rysunku; nie dodano fikcyjnych kotew. Runtime pozostaje MISSING.
+- **GTV HCKT 45** — parametry części zawiasu są udokumentowane, ale to mocowanie do konstrukcji narożnej pod 45°; obecny cabinet nie udostępnia właściwego ukośnego datum i transformacji kotew. Runtime pozostaje MISSING.
+- **GTV HORIZON SC** — brak dokładnych, zweryfikowanych kotew i geometrii pozycji końcowej; runtime pozostaje MISSING.
+
+Lokalna pełna regresja pozostaje nieuruchomiona zgodnie z poleceniem; pełną regresję i CI wykonuje GitHub Actions przed odbiorem. Bez merge i deploy.
+
 ## 2026-12-13 — domknięcie przekroju wkrętów MATRIX i zawiasów (PARTIAL)
 
 Kontynuowano istniejący draft PR #26 na `docs/selected-hardware-dossiers`.
