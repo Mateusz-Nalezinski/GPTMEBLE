@@ -1,0 +1,753 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "scope": "documentation; catalog extracts already delivered outside git",
+  "counts": {
+    "cards": 46,
+    "blum": 27,
+    "gtv": 19,
+    "standaloneNewDownloads": 0
+  },
+  "cards": [
+    {
+      "id": "gtv-prestige-09",
+      "brand": "GTV",
+      "sku": "ZM-ECHC09H04-BE",
+      "cataloguePrintedPages": [
+        65,
+        85,
+        100
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-prestige-08",
+      "brand": "GTV",
+      "sku": "ZM-ECHC08H04-BE",
+      "cataloguePrintedPages": [
+        66,
+        85,
+        100
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-prestige-07",
+      "brand": "GTV",
+      "sku": "ZM-ECHC07H04-BE",
+      "cataloguePrintedPages": [
+        66,
+        85,
+        100
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-silento-155",
+      "brand": "GTV",
+      "sku": "ZM-HCSLKT155-3DBEO",
+      "cataloguePrintedPages": [
+        61,
+        77,
+        100
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://files.gtv.com.pl/resource/assets/attachments/karta_techniczna/ZM-HCSLKT155_zawias_Silento_PRO_instrukcja_3.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-hckt-45",
+      "brand": "GTV",
+      "sku": "ZM-HCKT45-3DBEO-S",
+      "cataloguePrintedPages": [
+        75,
+        100
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/Karta_techniczna_2020_24-25.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "blum-71b3550",
+      "brand": "Blum",
+      "sku": "71B3550",
+      "cataloguePrintedPage": 71,
+      "cataloguePhysicalPage": 75,
+      "officialShortLink": "https://www.blum.com/a210",
+      "officialIndex": "https://www.blum.com/pl/pl/products/hingesystems/clip-top-blumotion/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed; general CLIP instructions; match exact variant",
+      "directPdfLinks": [
+        "https://www.blum.com/file/me164570_md_dok_bau?country=pl&language=pl",
+        "https://www.blum.com/file/clp0002-ma-464-0_ma_dok_bau?country=pl&language=pl"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-71b3650",
+      "brand": "Blum",
+      "sku": "71B3650",
+      "cataloguePrintedPage": 71,
+      "cataloguePhysicalPage": 75,
+      "officialShortLink": "https://www.blum.com/a210",
+      "officialIndex": "https://www.blum.com/pl/pl/products/hingesystems/clip-top-blumotion/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed; general CLIP instructions; match exact variant",
+      "directPdfLinks": [
+        "https://www.blum.com/file/me164570_md_dok_bau?country=pl&language=pl",
+        "https://www.blum.com/file/clp0002-ma-464-0_ma_dok_bau?country=pl&language=pl"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-71b3750",
+      "brand": "Blum",
+      "sku": "71B3750",
+      "cataloguePrintedPage": 71,
+      "cataloguePhysicalPage": 75,
+      "officialShortLink": "https://www.blum.com/a210",
+      "officialIndex": "https://www.blum.com/pl/pl/products/hingesystems/clip-top-blumotion/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed; general CLIP instructions; match exact variant",
+      "directPdfLinks": [
+        "https://www.blum.com/file/me164570_md_dok_bau?country=pl&language=pl",
+        "https://www.blum.com/file/clp0002-ma-464-0_ma_dok_bau?country=pl&language=pl"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-71b7550",
+      "brand": "Blum",
+      "sku": "71B7550",
+      "cataloguePrintedPage": 79,
+      "cataloguePhysicalPage": 83,
+      "officialShortLink": "https://www.blum.com/a210",
+      "officialIndex": "https://www.blum.com/pl/pl/products/hingesystems/clip-top-blumotion/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed; general CLIP instructions; match exact variant",
+      "directPdfLinks": [
+        "https://www.blum.com/file/me164570_md_dok_bau?country=pl&language=pl",
+        "https://www.blum.com/file/clp0002-ma-464-0_ma_dok_bau?country=pl&language=pl"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-79b3558",
+      "brand": "Blum",
+      "sku": "79B3558",
+      "cataloguePrintedPage": 120,
+      "cataloguePhysicalPage": 124,
+      "officialShortLink": "https://www.blum.com/a210",
+      "officialIndex": "https://www.blum.com/pl/pl/products/hingesystems/clip-top-blumotion/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed; general CLIP instructions; match exact variant",
+      "directPdfLinks": [
+        "https://www.blum.com/file/me164570_md_dok_bau?country=pl&language=pl",
+        "https://www.blum.com/file/clp0002-ma-464-0_ma_dok_bau?country=pl&language=pl"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "gtv-horizon-sc",
+      "brand": "GTV",
+      "sku": "PD-H-LIGHT / MEDIUM / STRONG / STRONG-PLUS",
+      "cataloguePrintedPages": [
+        112
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/PD-H_podnosnik_Horizon_SC_instrukcja_7.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "blum-hk-top",
+      "brand": "Blum",
+      "sku": "22K2300/2500/2700/2900",
+      "cataloguePrintedPage": 37,
+      "cataloguePhysicalPage": 41,
+      "officialShortLink": "https://www.blum.com/a170",
+      "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hk-top/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed; choose SC or TIP-ON",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-hk-xs",
+      "brand": "Blum",
+      "sku": "20K1101/1301/1501",
+      "cataloguePrintedPage": 53,
+      "cataloguePhysicalPage": 57,
+      "officialShortLink": "https://www.blum.com/a160",
+      "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hk-xs/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed; choose SC or TIP-ON",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-hf-top",
+      "brand": "Blum",
+      "sku": "22F2500/2800 + 22F3200/3500/3900",
+      "cataloguePrintedPage": 13,
+      "cataloguePhysicalPage": 17,
+      "officialShortLink": "https://www.blum.com/a111",
+      "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hf-top/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-hs-top",
+      "brand": "Blum",
+      "sku": "22S2200/2500/2800",
+      "cataloguePrintedPage": 25,
+      "cataloguePhysicalPage": 29,
+      "officialShortLink": "https://www.blum.com/a121",
+      "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hs-top/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-hl-top",
+      "brand": "Blum",
+      "sku": "22L2200/2500 + 22L3200/3500/3800/3900",
+      "cataloguePrintedPage": 31,
+      "cataloguePhysicalPage": 35,
+      "officialShortLink": "https://www.blum.com/a131",
+      "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hl-top/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed; standard and assembly manuals",
+      "directPdfLinks": [
+        "https://www.blum.com/file/me44133188_ma_dok_bau?country=pl&language=pl",
+        "https://www.blum.com/file/me40158077_md_dok_bau?country=pl&language=pl"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "gtv-modern-box-a",
+      "brand": "GTV",
+      "sku": "PB-D-KPL{NL}A",
+      "cataloguePrintedPages": [
+        226,
+        227,
+        228,
+        230,
+        231,
+        234
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-modern-box-b",
+      "brand": "GTV",
+      "sku": "PB-D-KPL{NL}B",
+      "cataloguePrintedPages": [
+        226,
+        227,
+        228,
+        230,
+        231,
+        234
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-modern-box-c",
+      "brand": "GTV",
+      "sku": "PB-D-KPL{NL}C",
+      "cataloguePrintedPages": [
+        226,
+        227,
+        229,
+        230,
+        231,
+        234
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-axis-pro-a",
+      "brand": "GTV",
+      "sku": "PB-AXISPRO-KPL{NL}A",
+      "cataloguePrintedPages": [
+        170,
+        171,
+        173,
+        196,
+        198,
+        199,
+        234
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-axis-pro-b",
+      "brand": "GTV",
+      "sku": "PB-AXISPRO-KPL{NL}B",
+      "cataloguePrintedPages": [
+        170,
+        171,
+        174,
+        196,
+        198,
+        199,
+        234
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-axis-pro-c",
+      "brand": "GTV",
+      "sku": "PB-AXISPRO-KPL{NL}C",
+      "cataloguePrintedPages": [
+        170,
+        171,
+        175,
+        196,
+        198,
+        199,
+        234
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-axis-pro-d",
+      "brand": "GTV",
+      "sku": "PB-AXISPRO-KPL{NL}D",
+      "cataloguePrintedPages": [
+        170,
+        171,
+        176,
+        196,
+        198,
+        199,
+        234
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-modern-slide-pro",
+      "brand": "GTV",
+      "sku": "PB-3D0SHX18-{NL}-PRO",
+      "cataloguePrintedPages": [
+        130
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/PB-3D0SHX18PRO_H_karta%20techniczna_PL_EN_RU.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "blum-legrabox-n",
+      "brand": "Blum",
+      "sku": "770N{NL}2S + 750/753",
+      "cataloguePrintedPage": 193,
+      "cataloguePhysicalPage": 197,
+      "officialShortLink": "https://www.blum.com/a310",
+      "officialIndex": "https://www.blum.com/a310",
+      "sourceStatus": "printed manufacturer link; redirect confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-legrabox-m",
+      "brand": "Blum",
+      "sku": "770M{NL}2S + 750/753",
+      "cataloguePrintedPage": 193,
+      "cataloguePhysicalPage": 197,
+      "officialShortLink": "https://www.blum.com/a310",
+      "officialIndex": "https://www.blum.com/a310",
+      "sourceStatus": "printed manufacturer link; redirect confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-legrabox-k",
+      "brand": "Blum",
+      "sku": "770K{NL}2S + 750/753",
+      "cataloguePrintedPage": 193,
+      "cataloguePhysicalPage": 197,
+      "officialShortLink": "https://www.blum.com/a310",
+      "officialIndex": "https://www.blum.com/a310",
+      "sourceStatus": "printed manufacturer link; redirect confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-legrabox-c",
+      "brand": "Blum",
+      "sku": "770C{NL}2S + 750/753",
+      "cataloguePrintedPage": 193,
+      "cataloguePhysicalPage": 197,
+      "officialShortLink": "https://www.blum.com/a310",
+      "officialIndex": "https://www.blum.com/a310",
+      "sourceStatus": "printed manufacturer link; redirect confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-legrabox-f",
+      "brand": "Blum",
+      "sku": "770F{NL}2S + 750/753",
+      "cataloguePrintedPage": 193,
+      "cataloguePhysicalPage": 197,
+      "officialShortLink": "https://www.blum.com/a310",
+      "officialIndex": "https://www.blum.com/a310",
+      "sourceStatus": "printed manufacturer link; redirect confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-tandembox-n",
+      "brand": "Blum",
+      "sku": "578/576 ...1M, wariant N",
+      "cataloguePrintedPage": 295,
+      "cataloguePhysicalPage": 299,
+      "officialShortLink": "https://www.blum.com/a350",
+      "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-tandembox-m",
+      "brand": "Blum",
+      "sku": "578/576 ...1M, wariant M",
+      "cataloguePrintedPage": 295,
+      "cataloguePhysicalPage": 299,
+      "officialShortLink": "https://www.blum.com/a350",
+      "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-tandembox-k",
+      "brand": "Blum",
+      "sku": "578/576 ...1M, wariant K",
+      "cataloguePrintedPage": 295,
+      "cataloguePhysicalPage": 299,
+      "officialShortLink": "https://www.blum.com/a350",
+      "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-tandembox-c",
+      "brand": "Blum",
+      "sku": "578/576 ...1M, wariant C",
+      "cataloguePrintedPage": 295,
+      "cataloguePhysicalPage": 299,
+      "officialShortLink": "https://www.blum.com/a350",
+      "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-tandembox-d",
+      "brand": "Blum",
+      "sku": "578/576 ...1M, wariant D",
+      "cataloguePrintedPage": 295,
+      "cataloguePhysicalPage": 299,
+      "officialShortLink": "https://www.blum.com/a350",
+      "officialIndex": "https://www.blum.com/pl/pl/products/boxsystems/tandembox/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-tandem-560f",
+      "brand": "Blum",
+      "sku": "560F{NL}0B",
+      "cataloguePrintedPage": 455,
+      "cataloguePhysicalPage": 459,
+      "officialShortLink": "https://www.blum.com/a420",
+      "officialIndex": "https://www.blum.com/pl/pl/products/runnersystems/tandem/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed; match 560F SC/TIP-ON",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "gtv-soft-move",
+      "brand": "GTV",
+      "sku": "PB-2IN1-3D0SHX18-450/500-PRO",
+      "cataloguePrintedPages": [
+        128
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://assets.gtv.com.pl/assets/attachments/instrukcja/PB-2IN1-3D0SHX18-..-PRO__Instrukcja.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-axis-p2o",
+      "brand": "GTV",
+      "sku": "PB-AXISPRO-P2O-KPL{NL}{A–D}",
+      "cataloguePrintedPages": [
+        188,
+        189,
+        191,
+        192,
+        193,
+        194,
+        196,
+        198,
+        199,
+        234
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "gtv-modern-box-p2o",
+      "brand": "GTV",
+      "sku": "PB-D-P2O{NL}A/C",
+      "cataloguePrintedPages": [
+        163,
+        227,
+        228,
+        229
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Historic source only; 2025 s.163 shows stabilizer, not current set; block ordering until exact SKU confirmed."
+    },
+    {
+      "id": "gtv-push-door",
+      "brand": "GTV",
+      "sku": "SKU do potwierdzenia",
+      "cataloguePrintedPages": [
+        91,
+        92,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "sourceStatus": "exact OEM catalogue pair confirmed; independent step-by-step manual missing",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "officialIndex": "https://gtv.com.pl/produkt/AM-ZAT-A1-10/",
+      "additionalLinks": [
+        "https://gtv.com.pl/produkt/ZP-POH045ZEO/",
+        "https://gtv.com.pl/produkt/ZP-POH045BEO/",
+        "https://gtv.com.pl/produkt/AM-OAX-DL-MG-30/"
+      ],
+      "note": "GTV 2025 s.109 explicitly pairs AM-ZAT-A1-10 with ZP-POH045ZEO (EURO). BEO screw-on variant is confirmed for magnetic bumpers, not explicitly approved with AM-ZAT. SALTO long magnetic variant AM-OAX-DL-MG-30 lists other compatible hinge types and FS≥2.5. Do not silently substitute or mix."
+    },
+    {
+      "id": "gtv-horizon-p2o",
+      "brand": "GTV",
+      "sku": "PD-H-P2O-{wariant}",
+      "cataloguePrintedPages": [
+        113
+      ],
+      "sourceStatus": "technical or assembly PDF link identified; exact revision review pending",
+      "directPdfLinks": [
+        "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/PD-H_podnosnik_Horizon_P2O_instrukcja_18.pdf"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL"
+    },
+    {
+      "id": "blum-tip-on-door",
+      "brand": "Blum",
+      "sku": "958.1002 / 958A1002 / 958A1006 (+)",
+      "cataloguePrintedPage": 185,
+      "cataloguePhysicalPage": 189,
+      "officialShortLink": "https://www.blum.com/a230",
+      "officialIndex": "https://www.blum.com/pl/pl/products/motion-technologies/tip-on-doors/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed",
+      "directPdfLinks": [
+        "https://www.blum.com/file/tip0001-md-019_md_dok_bau?country=pl&language=pl"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-tip-on-tandembox",
+      "brand": "Blum",
+      "sku": "T60B3030/3130/3330/3530/3560",
+      "cataloguePrintedPage": 409,
+      "cataloguePhysicalPage": 413,
+      "officialShortLink": "https://www.blum.com/a370",
+      "officialIndex": "https://www.blum.com/pl/pl/products/motion-technologies/tip-on-blumotion/tandembox/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed",
+      "directPdfLinks": [
+        "https://www.blum.com/file/tob0003-ma-721_ma_dok_bau?country=pl&language=pl",
+        "https://www.blum.com/file/tob0001-md-025_md_dok_bau?country=pl&language=pl"
+      ],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-tip-on-legrabox",
+      "brand": "Blum",
+      "sku": "T60L7040/7140/7340/7540/7570",
+      "cataloguePrintedPage": 405,
+      "cataloguePhysicalPage": 409,
+      "officialShortLink": "https://www.blum.com/a320",
+      "officialIndex": "https://www.blum.com/pl/pl/products/motion-technologies/tip-on-blumotion/legrabox/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-tandem-tip-on",
+      "brand": "Blum",
+      "sku": "SKU per NL z katalogu",
+      "cataloguePrintedPage": 537,
+      "cataloguePhysicalPage": 541,
+      "officialShortLink": "https://www.blum.com/a420",
+      "officialIndex": "https://www.blum.com/pl/pl/products/runnersystems/tandem/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed; match 560F SC/TIP-ON",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-hk-tip-on",
+      "brand": "Blum",
+      "sku": "22K2300T/2500T/2700T/2900T",
+      "cataloguePrintedPage": 37,
+      "cataloguePhysicalPage": 41,
+      "officialShortLink": "https://www.blum.com/a170",
+      "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hk-top/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed; choose SC or TIP-ON",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    },
+    {
+      "id": "blum-hk-xs-tip-on",
+      "brand": "Blum",
+      "sku": "20K1101T/1301T/1501T",
+      "cataloguePrintedPage": 53,
+      "cataloguePhysicalPage": 57,
+      "officialShortLink": "https://www.blum.com/a160",
+      "officialIndex": "https://www.blum.com/pl/pl/products/liftsystems/aventos-hk-xs/downloads-videos/",
+      "sourceStatus": "manufacturer-index-confirmed; choose SC or TIP-ON",
+      "directPdfLinks": [],
+      "downloadStatus": "NOT_DOWNLOADED",
+      "reviewStatus": "PARTIAL",
+      "note": "Link recovered from supplied catalogue; separate manual bytes not acquired. Direct PDF endpoints listed by official index, access failed where attempted."
+    }
+  ]
+}

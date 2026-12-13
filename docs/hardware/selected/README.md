@@ -37,3 +37,6 @@ Nie mylić wymiarów referencyjnych przekroju, otworów w metalu, pilotów w pł
 
 ## Wyciągi z dostarczonych PDF (13.12.2026)
 [Audyt i korekty](local-pdf-audit.md) · [Manifest 46 lokalnych PDF](cards/local-pdf-manifest.json). Wyciągi przygotowano i przekazano właścicielowi poza repo. Manifest ma pierwszeństwo przed wcześniejszymi numerami stron w kartach. Status techniczny PARTIAL.
+
+## Montaż i odczyt rysunków lokalnych
+[Indeks instrukcji 46 kart](cards/installation-index.json) · [Stan pobierania](installation-closure.md) · [Nowe współrzędne montażowe z PDF](local-drawing-audit.md). Te odczyty mają pierwszeństwo wobec wcześniejszych niepotwierdzonych hipotez. Wyciągi katalogowe są lokalne; odrębne instrukcje nie zostały pobrane. Status PARTIAL.
