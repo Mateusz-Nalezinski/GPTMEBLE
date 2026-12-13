@@ -1,0 +1,1949 @@
+{
+  "version": 1,
+  "scope": "documentation-only; not runtime catalogue",
+  "rights": "link-only",
+  "status": "PARTIAL",
+  "cards": [
+    {
+      "id": "gtv-prestige-09",
+      "brand": "GTV",
+      "title": "PRESTIGE H04 – nakładany",
+      "skuPattern": "ZM-ECHC09H04-BE",
+      "card": "gtv-prestige-09.md",
+      "detail": "../gtv-hinges.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 66",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "66",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Karta dokładnego SKU",
+          "url": "https://gtv.com.pl/produkt/ZM-ECHC09H04-BE/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        },
+        {
+          "label": "Karta H04 – przekrój",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf#page=1",
+          "pdfPage": 1,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Prowadnik: cztery otwory",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf#page=4",
+          "pdfPage": 4,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Puszka: wiercenie",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf#page=5",
+          "pdfPage": 5,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-prestige-08",
+      "brand": "GTV",
+      "title": "PRESTIGE H04 – półnakładany",
+      "skuPattern": "ZM-ECHC08H04-BE",
+      "card": "gtv-prestige-08.md",
+      "detail": "../gtv-hinges.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 66",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "66",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Karta dokładnego SKU",
+          "url": "https://gtv.com.pl/produkt/ZM-ECHC08H04-BE/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        },
+        {
+          "label": "Karta H04 – przekrój",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf#page=2",
+          "pdfPage": 2,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Prowadnik: cztery otwory",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf#page=4",
+          "pdfPage": 4,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Puszka: wiercenie",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf#page=5",
+          "pdfPage": 5,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-prestige-07",
+      "brand": "GTV",
+      "title": "PRESTIGE H04 – wpuszczany",
+      "skuPattern": "ZM-ECHC07H04-BE",
+      "card": "gtv-prestige-07.md",
+      "detail": "../gtv-hinges.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 67",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "67",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Karta dokładnego SKU",
+          "url": "https://gtv.com.pl/produkt/ZM-ECHC07H04-BE/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        },
+        {
+          "label": "Karta H04 – przekrój",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf#page=3",
+          "pdfPage": 3,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Prowadnik: cztery otwory",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf#page=4",
+          "pdfPage": 4,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Puszka: wiercenie",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf#page=5",
+          "pdfPage": 5,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-silento-155",
+      "brand": "GTV",
+      "title": "SILENTO PRO 155°",
+      "skuPattern": "ZM-HCSLKT155-3DBEO",
+      "card": "gtv-silento-155.md",
+      "detail": "../gtv-hinges.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 77 (wersja bez prowadnika ZM-HCSLKT155-3D)",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "77 (wersja bez prowadnika ZM-HCSLKT155-3D)",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Dokładny komplet",
+          "url": "https://gtv.com.pl/en/produkt/ZM-HCSLKT155-3DBEO/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        },
+        {
+          "label": "Instrukcja SILENTO PRO",
+          "url": "https://files.gtv.com.pl/resource/assets/attachments/karta_techniczna/ZM-HCSLKT155_zawias_Silento_PRO_instrukcja_3.pdf#page=1",
+          "pdfPage": 1,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-hckt-45",
+      "brand": "GTV",
+      "title": "HCKT 45°",
+      "skuPattern": "ZM-HCKT45-3DBEO-S",
+      "card": "gtv-hckt-45.md",
+      "detail": "../gtv-hinges.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 75",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "75",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Dokładny SKU",
+          "url": "https://gtv.com.pl/produkt/ZM-HCKT45-3DBEO-S/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        },
+        {
+          "label": "Przekrój i tabela nałożeń",
+          "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/Karta_techniczna_2020_24-25.pdf#page=2",
+          "pdfPage": 2,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-71b3550",
+      "brand": "Blum",
+      "title": "CLIP top BLUMOTION 110° – nakładany",
+      "skuPattern": "71B3550",
+      "card": "blum-71b3550.md",
+      "detail": "../blum-hinges.md",
+      "documents": [
+        {
+          "label": "Dobór SKU",
+          "url": "https://publications.blum.com/2026/catalogue/pl/70/",
+          "printedPages": "70",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie i przekroje",
+          "url": "https://publications.blum.com/2026/catalogue/pl/71/",
+          "printedPages": "71",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Prowadniki",
+          "url": "https://publications.blum.com/2026/catalogue/pl/146/",
+          "printedPages": "146",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Liczba zawiasów",
+          "url": "https://publications.blum.com/2026/catalogue/pl/734/",
+          "printedPages": "734",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Instrukcje montażu zawiasów",
+          "url": "https://www.blum.com/pl/pl/products/hingesystems/clip-top-blumotion/assembly-information/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-71b3650",
+      "brand": "Blum",
+      "title": "CLIP top BLUMOTION 110° – półnakładany",
+      "skuPattern": "71B3650",
+      "card": "blum-71b3650.md",
+      "detail": "../blum-hinges.md",
+      "documents": [
+        {
+          "label": "Dobór SKU",
+          "url": "https://publications.blum.com/2026/catalogue/pl/70/",
+          "printedPages": "70",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie i przekroje",
+          "url": "https://publications.blum.com/2026/catalogue/pl/71/",
+          "printedPages": "71",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Prowadniki",
+          "url": "https://publications.blum.com/2026/catalogue/pl/146/",
+          "printedPages": "146",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Liczba zawiasów",
+          "url": "https://publications.blum.com/2026/catalogue/pl/734/",
+          "printedPages": "734",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Instrukcje montażu zawiasów",
+          "url": "https://www.blum.com/pl/pl/products/hingesystems/clip-top-blumotion/assembly-information/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-71b3750",
+      "brand": "Blum",
+      "title": "CLIP top BLUMOTION 110° – wpuszczany",
+      "skuPattern": "71B3750",
+      "card": "blum-71b3750.md",
+      "detail": "../blum-hinges.md",
+      "documents": [
+        {
+          "label": "Dobór SKU",
+          "url": "https://publications.blum.com/2026/catalogue/pl/70/",
+          "printedPages": "70",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie i przekroje",
+          "url": "https://publications.blum.com/2026/catalogue/pl/71/",
+          "printedPages": "71",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Prowadniki",
+          "url": "https://publications.blum.com/2026/catalogue/pl/146/",
+          "printedPages": "146",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Liczba zawiasów",
+          "url": "https://publications.blum.com/2026/catalogue/pl/734/",
+          "printedPages": "734",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Instrukcje montażu zawiasów",
+          "url": "https://www.blum.com/pl/pl/products/hingesystems/clip-top-blumotion/assembly-information/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-71b7550",
+      "brand": "Blum",
+      "title": "CLIP top BLUMOTION 155°",
+      "skuPattern": "71B7550",
+      "card": "blum-71b7550.md",
+      "detail": "../blum-hinges.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 78",
+          "url": "https://publications.blum.com/2026/catalogue/pl/78/",
+          "printedPages": "78",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie, uskok przy 90°",
+          "url": "https://publications.blum.com/2026/catalogue/pl/79/",
+          "printedPages": "79",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 146",
+          "url": "https://publications.blum.com/2026/catalogue/pl/146/",
+          "printedPages": "146",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Instrukcje montażu zawiasów",
+          "url": "https://www.blum.com/pl/pl/products/hingesystems/clip-top-blumotion/assembly-information/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-79b3558",
+      "brand": "Blum",
+      "title": "CLIP top BLUMOTION +45° II",
+      "skuPattern": "79B3558",
+      "card": "blum-79b3558.md",
+      "detail": "../blum-hinges.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 120",
+          "url": "https://publications.blum.com/2026/catalogue/pl/120/",
+          "printedPages": "120",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 121",
+          "url": "https://publications.blum.com/2026/catalogue/pl/121/",
+          "printedPages": "121",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 146",
+          "url": "https://publications.blum.com/2026/catalogue/pl/146/",
+          "printedPages": "146",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-horizon-sc",
+      "brand": "GTV",
+      "title": "HORIZON SC",
+      "skuPattern": "PD-H-LIGHT / MEDIUM / STRONG / STRONG-PLUS",
+      "card": "gtv-horizon-sc.md",
+      "detail": "../lifts.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 112 (indeks); dalsza strona do sprawdzenia",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "112 (indeks); dalsza strona do sprawdzenia",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Przykładowy SKU MEDIUM",
+          "url": "https://gtv.com.pl/produkt/PD-H-MEDIUM-10/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        },
+        {
+          "label": "Dobór i przestrzeń",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/PD-H_podnosnik_Horizon_SC_instrukcja_7.pdf#page=2",
+          "pdfPage": 2,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/PD-H_podnosnik_Horizon_SC_instrukcja_7.pdf#page=3",
+          "pdfPage": 3,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Regulacja",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/PD-H_podnosnik_Horizon_SC_instrukcja_7.pdf#page=4",
+          "pdfPage": 4,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Ogranicznik",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/PD-H_podnosnik_Horizon_SC_instrukcja_7.pdf#page=5",
+          "pdfPage": 5,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-hk-top",
+      "brand": "Blum",
+      "title": "AVENTOS HK top",
+      "skuPattern": "22K2300/2500/2700/2900",
+      "card": "blum-hk-top.md",
+      "detail": "../lifts.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 38",
+          "url": "https://publications.blum.com/2026/catalogue/pl/38/",
+          "printedPages": "38",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 40",
+          "url": "https://publications.blum.com/2026/catalogue/pl/40/",
+          "printedPages": "40",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 60",
+          "url": "https://publications.blum.com/2026/catalogue/pl/60/",
+          "printedPages": "60",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Montaż AVENTOS",
+          "url": "https://www.blum.com/pl/pl/products/liftsystems/aventos/assembly-information/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        },
+        {
+          "label": "Konfigurator – kod DQHFJY",
+          "url": "https://www.blum.com/configurator",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-hk-xs",
+      "brand": "Blum",
+      "title": "AVENTOS HK-XS",
+      "skuPattern": "20K1101/1301/1501",
+      "card": "blum-hk-xs.md",
+      "detail": "../lifts.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 54",
+          "url": "https://publications.blum.com/2026/catalogue/pl/54/",
+          "printedPages": "54",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 56",
+          "url": "https://publications.blum.com/2026/catalogue/pl/56/",
+          "printedPages": "56",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 60",
+          "url": "https://publications.blum.com/2026/catalogue/pl/60/",
+          "printedPages": "60",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 70",
+          "url": "https://publications.blum.com/2026/catalogue/pl/70/",
+          "printedPages": "70",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Montaż AVENTOS",
+          "url": "https://www.blum.com/pl/pl/products/liftsystems/aventos/assembly-information/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        },
+        {
+          "label": "Konfigurator – kod DQDDVY",
+          "url": "https://www.blum.com/configurator",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-hf-top",
+      "brand": "Blum",
+      "title": "AVENTOS HF top",
+      "skuPattern": "22F2500/2800 + 22F3200/3500/3900",
+      "card": "blum-hf-top.md",
+      "detail": "../lifts.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 14",
+          "url": "https://publications.blum.com/2026/catalogue/pl/14/",
+          "printedPages": "14",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 16",
+          "url": "https://publications.blum.com/2026/catalogue/pl/16/",
+          "printedPages": "16",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 17",
+          "url": "https://publications.blum.com/2026/catalogue/pl/17/",
+          "printedPages": "17",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 60",
+          "url": "https://publications.blum.com/2026/catalogue/pl/60/",
+          "printedPages": "60",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Montaż AVENTOS",
+          "url": "https://www.blum.com/pl/pl/products/liftsystems/aventos/assembly-information/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        },
+        {
+          "label": "Konfigurator – kod DQDXLC",
+          "url": "https://www.blum.com/configurator",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-hs-top",
+      "brand": "Blum",
+      "title": "AVENTOS HS top",
+      "skuPattern": "22S2200/2500/2800",
+      "card": "blum-hs-top.md",
+      "detail": "../lifts.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 26",
+          "url": "https://publications.blum.com/2026/catalogue/pl/26/",
+          "printedPages": "26",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 28",
+          "url": "https://publications.blum.com/2026/catalogue/pl/28/",
+          "printedPages": "28",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 60",
+          "url": "https://publications.blum.com/2026/catalogue/pl/60/",
+          "printedPages": "60",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Montaż AVENTOS",
+          "url": "https://www.blum.com/pl/pl/products/liftsystems/aventos/assembly-information/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        },
+        {
+          "label": "Konfigurator – kod DQDZPC",
+          "url": "https://www.blum.com/configurator",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-hl-top",
+      "brand": "Blum",
+      "title": "AVENTOS HL top",
+      "skuPattern": "22L2200/2500 + 22L3200/3500/3800/3900",
+      "card": "blum-hl-top.md",
+      "detail": "../lifts.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 32",
+          "url": "https://publications.blum.com/2026/catalogue/pl/32/",
+          "printedPages": "32",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 34",
+          "url": "https://publications.blum.com/2026/catalogue/pl/34/",
+          "printedPages": "34",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 60",
+          "url": "https://publications.blum.com/2026/catalogue/pl/60/",
+          "printedPages": "60",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Montaż AVENTOS",
+          "url": "https://www.blum.com/pl/pl/products/liftsystems/aventos/assembly-information/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        },
+        {
+          "label": "Konfigurator – kod DQE0EP",
+          "url": "https://www.blum.com/configurator",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-modern-box-a",
+      "brand": "GTV",
+      "title": "MODERN BOX A",
+      "skuPattern": "PB-D-KPL{NL}A",
+      "card": "gtv-modern-box-a.md",
+      "detail": "../gtv-drawers.md",
+      "documents": [
+        {
+          "label": "GTV 2023, strony drukowane 199",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/608154",
+          "printedPages": "199",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Zestawy",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=1",
+          "pdfPage": 1,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Rysunek montażowy A/B/C",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=6",
+          "pdfPage": 6,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Formatki i montaż",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=7",
+          "pdfPage": 7,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Dalsza instrukcja",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=8",
+          "pdfPage": 8,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-modern-box-b",
+      "brand": "GTV",
+      "title": "MODERN BOX B",
+      "skuPattern": "PB-D-KPL{NL}B",
+      "card": "gtv-modern-box-b.md",
+      "detail": "../gtv-drawers.md",
+      "documents": [
+        {
+          "label": "GTV 2023, strony drukowane 200",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/608154",
+          "printedPages": "200",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Zestawy",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=1",
+          "pdfPage": 1,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Rysunek montażowy A/B/C",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=6",
+          "pdfPage": 6,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Formatki i montaż",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=7",
+          "pdfPage": 7,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Dalsza instrukcja",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=8",
+          "pdfPage": 8,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-modern-box-c",
+      "brand": "GTV",
+      "title": "MODERN BOX C",
+      "skuPattern": "PB-D-KPL{NL}C",
+      "card": "gtv-modern-box-c.md",
+      "detail": "../gtv-drawers.md",
+      "documents": [
+        {
+          "label": "GTV 2023, strony drukowane 200",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/608154",
+          "printedPages": "200",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Zestawy",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=1",
+          "pdfPage": 1,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Rysunek montażowy A/B/C",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=6",
+          "pdfPage": 6,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Formatki i montaż",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=7",
+          "pdfPage": 7,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Dalsza instrukcja",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=8",
+          "pdfPage": 8,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-axis-pro-a",
+      "brand": "GTV",
+      "title": "AXIS PRO A",
+      "skuPattern": "PB-AXISPRO-KPL{NL}A",
+      "card": "gtv-axis-pro-a.md",
+      "detail": "../gtv-drawers.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 173",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "173",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Zestawy SC",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=3",
+          "pdfPage": 3,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Wiercenia wariantu",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=6",
+          "pdfPage": 6,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Rozkrój",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=8",
+          "pdfPage": 8,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż i regulacja",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=9",
+          "pdfPage": 9,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-axis-pro-b",
+      "brand": "GTV",
+      "title": "AXIS PRO B",
+      "skuPattern": "PB-AXISPRO-KPL{NL}B",
+      "card": "gtv-axis-pro-b.md",
+      "detail": "../gtv-drawers.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 174",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "174",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Zestawy SC",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=3",
+          "pdfPage": 3,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Wiercenia wariantu",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=7",
+          "pdfPage": 7,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Rozkrój",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=8",
+          "pdfPage": 8,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż i regulacja",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=9",
+          "pdfPage": 9,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-axis-pro-c",
+      "brand": "GTV",
+      "title": "AXIS PRO C",
+      "skuPattern": "PB-AXISPRO-KPL{NL}C",
+      "card": "gtv-axis-pro-c.md",
+      "detail": "../gtv-drawers.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 175",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "175",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Zestawy SC",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=3",
+          "pdfPage": 3,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Wiercenia wariantu",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=7",
+          "pdfPage": 7,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Rozkrój",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=8",
+          "pdfPage": 8,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż i regulacja",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=9",
+          "pdfPage": 9,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-axis-pro-d",
+      "brand": "GTV",
+      "title": "AXIS PRO D",
+      "skuPattern": "PB-AXISPRO-KPL{NL}D",
+      "card": "gtv-axis-pro-d.md",
+      "detail": "../gtv-drawers.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 176",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "176",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Zestawy SC",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=3",
+          "pdfPage": 3,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Wiercenia wariantu",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=7",
+          "pdfPage": 7,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Rozkrój",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=8",
+          "pdfPage": 8,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż i regulacja",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=9",
+          "pdfPage": 9,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-modern-slide-pro",
+      "brand": "GTV",
+      "title": "MODERN SLIDE PRO 3D 18",
+      "skuPattern": "PB-3D0SHX18-{NL}-PRO",
+      "card": "gtv-modern-slide-pro.md",
+      "detail": "../gtv-drawers.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 130/132 (dwa warianty; dopasować SKU)",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "130/132 (dwa warianty; dopasować SKU)",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Dobór i przekroje",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/PB-3D0SHX18PRO_H_karta%20techniczna_PL_EN_RU.pdf#page=2",
+          "pdfPage": 2,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Wiercenia i obróbka",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/PB-3D0SHX18PRO_H_karta%20techniczna_PL_EN_RU.pdf#page=3",
+          "pdfPage": 3,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "SKU450",
+          "url": "https://gtv.com.pl/produkt/PB-3D0SHX18-450-PRO/",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-legrabox-n",
+      "brand": "Blum",
+      "title": "LEGRABOX pure N",
+      "skuPattern": "770N{NL}2S + 750/753",
+      "card": "blum-legrabox-n.md",
+      "detail": "../blum-drawers.md",
+      "documents": [
+        {
+          "label": "Zamawianie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/196/",
+          "printedPages": "196",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/197/",
+          "printedPages": "197",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Mocowanie prowadnic",
+          "url": "https://publications.blum.com/2026/catalogue/pl/248/",
+          "printedPages": "248",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Obróbka i montaż",
+          "url": "https://d2.blum.com/services/BEC003/lbx0001-md-013_md_dok_bau_%24sall_%24aof_%24v5.pdf#page=4",
+          "pdfPage": 4,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Mocowania",
+          "url": "https://d2.blum.com/services/BEC003/lbx0001-md-013_md_dok_bau_%24sall_%24aof_%24v5.pdf#page=5",
+          "pdfPage": 5,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż – kod DQBMJY",
+          "url": "https://www.blum.com/configurator",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-legrabox-m",
+      "brand": "Blum",
+      "title": "LEGRABOX pure M",
+      "skuPattern": "770M{NL}2S + 750/753",
+      "card": "blum-legrabox-m.md",
+      "detail": "../blum-drawers.md",
+      "documents": [
+        {
+          "label": "Zamawianie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/198/",
+          "printedPages": "198",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/199/",
+          "printedPages": "199",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Mocowanie prowadnic",
+          "url": "https://publications.blum.com/2026/catalogue/pl/248/",
+          "printedPages": "248",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Obróbka i montaż",
+          "url": "https://d2.blum.com/services/BEC003/lbx0001-md-013_md_dok_bau_%24sall_%24aof_%24v5.pdf#page=4",
+          "pdfPage": 4,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Mocowania",
+          "url": "https://d2.blum.com/services/BEC003/lbx0001-md-013_md_dok_bau_%24sall_%24aof_%24v5.pdf#page=5",
+          "pdfPage": 5,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż – kod DQBN9A",
+          "url": "https://www.blum.com/configurator",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-legrabox-k",
+      "brand": "Blum",
+      "title": "LEGRABOX pure K",
+      "skuPattern": "770K{NL}2S + 750/753",
+      "card": "blum-legrabox-k.md",
+      "detail": "../blum-drawers.md",
+      "documents": [
+        {
+          "label": "Zamawianie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/202/",
+          "printedPages": "202",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/203/",
+          "printedPages": "203",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Mocowanie prowadnic",
+          "url": "https://publications.blum.com/2026/catalogue/pl/248/",
+          "printedPages": "248",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Obróbka i montaż",
+          "url": "https://d2.blum.com/services/BEC003/lbx0001-md-013_md_dok_bau_%24sall_%24aof_%24v5.pdf#page=4",
+          "pdfPage": 4,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Mocowania",
+          "url": "https://d2.blum.com/services/BEC003/lbx0001-md-013_md_dok_bau_%24sall_%24aof_%24v5.pdf#page=5",
+          "pdfPage": 5,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż – kod DQBNYM",
+          "url": "https://www.blum.com/configurator",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-legrabox-c",
+      "brand": "Blum",
+      "title": "LEGRABOX pure C",
+      "skuPattern": "770C{NL}2S + 750/753",
+      "card": "blum-legrabox-c.md",
+      "detail": "../blum-drawers.md",
+      "documents": [
+        {
+          "label": "Zamawianie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/206/",
+          "printedPages": "206",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/207/",
+          "printedPages": "207",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Mocowanie prowadnic",
+          "url": "https://publications.blum.com/2026/catalogue/pl/248/",
+          "printedPages": "248",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Obróbka i montaż",
+          "url": "https://d2.blum.com/services/BEC003/lbx0001-md-013_md_dok_bau_%24sall_%24aof_%24v5.pdf#page=4",
+          "pdfPage": 4,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Mocowania",
+          "url": "https://d2.blum.com/services/BEC003/lbx0001-md-013_md_dok_bau_%24sall_%24aof_%24v5.pdf#page=5",
+          "pdfPage": 5,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż – kod DQBQ2M",
+          "url": "https://www.blum.com/configurator",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-legrabox-f",
+      "brand": "Blum",
+      "title": "LEGRABOX pure F",
+      "skuPattern": "770F{NL}2S + 750/753",
+      "card": "blum-legrabox-f.md",
+      "detail": "../blum-drawers.md",
+      "documents": [
+        {
+          "label": "Zamawianie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/212/",
+          "printedPages": "212",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/213/",
+          "printedPages": "213",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Mocowanie prowadnic",
+          "url": "https://publications.blum.com/2026/catalogue/pl/248/",
+          "printedPages": "248",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Obróbka i montaż",
+          "url": "https://d2.blum.com/services/BEC003/lbx0001-md-013_md_dok_bau_%24sall_%24aof_%24v5.pdf#page=4",
+          "pdfPage": 4,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Mocowania",
+          "url": "https://d2.blum.com/services/BEC003/lbx0001-md-013_md_dok_bau_%24sall_%24aof_%24v5.pdf#page=5",
+          "pdfPage": 5,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż – kod DQBRHA",
+          "url": "https://www.blum.com/configurator",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-tandembox-n",
+      "brand": "Blum",
+      "title": "TANDEMBOX antaro N",
+      "skuPattern": "578/576 ...1M, wariant N",
+      "card": "blum-tandembox-n.md",
+      "detail": "../blum-drawers.md",
+      "documents": [
+        {
+          "label": "Zamawianie wariantu – sprawdź antaro",
+          "url": "https://publications.blum.com/2026/catalogue/pl/298/",
+          "printedPages": "298",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/299/",
+          "printedPages": "299",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Mocowania prowadnic",
+          "url": "https://publications.blum.com/2026/catalogue/pl/345/",
+          "printedPages": "345",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Montaż, demontaż i regulacja",
+          "url": "https://www.blum.com/a350",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-tandembox-m",
+      "brand": "Blum",
+      "title": "TANDEMBOX antaro M",
+      "skuPattern": "578/576 ...1M, wariant M",
+      "card": "blum-tandembox-m.md",
+      "detail": "../blum-drawers.md",
+      "documents": [
+        {
+          "label": "Zamawianie wariantu – sprawdź antaro",
+          "url": "https://publications.blum.com/2026/catalogue/pl/300/",
+          "printedPages": "300",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/301/",
+          "printedPages": "301",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Mocowania prowadnic",
+          "url": "https://publications.blum.com/2026/catalogue/pl/345/",
+          "printedPages": "345",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Montaż, demontaż i regulacja",
+          "url": "https://www.blum.com/a350",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-tandembox-k",
+      "brand": "Blum",
+      "title": "TANDEMBOX antaro K",
+      "skuPattern": "578/576 ...1M, wariant K",
+      "card": "blum-tandembox-k.md",
+      "detail": "../blum-drawers.md",
+      "documents": [
+        {
+          "label": "Zamawianie wariantu – sprawdź antaro",
+          "url": "https://publications.blum.com/2026/catalogue/pl/304/",
+          "printedPages": "304",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/305/",
+          "printedPages": "305",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Mocowania prowadnic",
+          "url": "https://publications.blum.com/2026/catalogue/pl/345/",
+          "printedPages": "345",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Montaż, demontaż i regulacja",
+          "url": "https://www.blum.com/a350",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-tandembox-c",
+      "brand": "Blum",
+      "title": "TANDEMBOX antaro C",
+      "skuPattern": "578/576 ...1M, wariant C",
+      "card": "blum-tandembox-c.md",
+      "detail": "../blum-drawers.md",
+      "documents": [
+        {
+          "label": "Zamawianie wariantu – sprawdź antaro",
+          "url": "https://publications.blum.com/2026/catalogue/pl/308/",
+          "printedPages": "308",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/309/",
+          "printedPages": "309",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Mocowania prowadnic",
+          "url": "https://publications.blum.com/2026/catalogue/pl/345/",
+          "printedPages": "345",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Montaż, demontaż i regulacja",
+          "url": "https://www.blum.com/a350",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-tandembox-d",
+      "brand": "Blum",
+      "title": "TANDEMBOX antaro D",
+      "skuPattern": "578/576 ...1M, wariant D",
+      "card": "blum-tandembox-d.md",
+      "detail": "../blum-drawers.md",
+      "documents": [
+        {
+          "label": "Zamawianie wariantu – sprawdź antaro",
+          "url": "https://publications.blum.com/2026/catalogue/pl/312/",
+          "printedPages": "312",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/313/",
+          "printedPages": "313",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Mocowania prowadnic",
+          "url": "https://publications.blum.com/2026/catalogue/pl/345/",
+          "printedPages": "345",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Montaż, demontaż i regulacja",
+          "url": "https://www.blum.com/a350",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-tandem-560f",
+      "brand": "Blum",
+      "title": "TANDEM 560F BLUMOTION",
+      "skuPattern": "560F{NL}0B",
+      "card": "blum-tandem-560f.md",
+      "detail": "../blum-drawers.md",
+      "documents": [
+        {
+          "label": "Zamawianie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/454/",
+          "printedPages": "454",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Planowanie",
+          "url": "https://publications.blum.com/2026/catalogue/pl/455/",
+          "printedPages": "455",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Mocowanie prowadnic",
+          "url": "https://publications.blum.com/2026/catalogue/pl/477/",
+          "printedPages": "477",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Przekroje i obróbka",
+          "url": "https://d2.blum.com/services/BEC003/me17513937_ep_dok_bau_%24sen-id_%24aof_%24v4.pdf#page=21",
+          "pdfPage": 21,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Prowadnice wg NL",
+          "url": "https://d2.blum.com/services/BEC003/me17513937_ep_dok_bau_%24sen-id_%24aof_%24v4.pdf#page=37",
+          "pdfPage": 37,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż, demontaż i regulacja",
+          "url": "https://www.blum.com/a420",
+          "kind": "manufacturer-link",
+          "verification": "manufacturer link; verify revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-soft-move",
+      "brand": "GTV",
+      "title": "MODERN SLIDE PRO Soft Move",
+      "skuPattern": "PB-2IN1-3D0SHX18-450/500-PRO",
+      "card": "gtv-soft-move.md",
+      "detail": "../push.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 128",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "128",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Planowanie",
+          "url": "https://assets.gtv.com.pl/assets/attachments/instrukcja/PB-2IN1-3D0SHX18-..-PRO__Instrukcja.pdf#page=1",
+          "pdfPage": 1,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż",
+          "url": "https://assets.gtv.com.pl/assets/attachments/instrukcja/PB-2IN1-3D0SHX18-..-PRO__Instrukcja.pdf#page=2",
+          "pdfPage": 2,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-axis-p2o",
+      "brand": "GTV",
+      "title": "AXIS PRO Push to Open",
+      "skuPattern": "PB-AXISPRO-P2O-KPL{NL}{A–D}",
+      "card": "gtv-axis-p2o.md",
+      "detail": "../push.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 191–194 (kolejność wariantów do kontroli)",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "191–194 (kolejność wariantów do kontroli)",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Synchronizacja",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=11",
+          "pdfPage": 11,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Regulacja",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=12",
+          "pdfPage": 12,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-modern-box-p2o",
+      "brand": "GTV",
+      "title": "MODERN BOX Push to Open",
+      "skuPattern": "PB-D-P2O{NL}A/C",
+      "card": "gtv-modern-box-p2o.md",
+      "detail": "../push.md",
+      "documents": [
+        {
+          "label": "Zestawy P2O",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=1",
+          "pdfPage": 1,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Stabilizator",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=5",
+          "pdfPage": 5,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        },
+        {
+          "label": "Montaż skrzynki",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=7",
+          "pdfPage": 7,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-push-door",
+      "brand": "GTV",
+      "title": "Otwieranie drzwi naciskiem – dobór",
+      "skuPattern": "SKU do potwierdzenia",
+      "card": "gtv-push-door.md",
+      "detail": "../push.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 104–109 (rodziny odbojników; kompatybilność do sprawdzenia)",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "104–109 (rodziny odbojników; kompatybilność do sprawdzenia)",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "gtv-horizon-p2o",
+      "brand": "GTV",
+      "title": "HORIZON Push to Open",
+      "skuPattern": "PD-H-P2O-{wariant}",
+      "card": "gtv-horizon-p2o.md",
+      "detail": "../push.md",
+      "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 113",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "113",
+          "kind": "catalogue-index",
+          "verification": "index verified; deep page not retrieved"
+        },
+        {
+          "label": "Instrukcja P2O",
+          "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/PD-H_podnosnik_Horizon_P2O_instrukcja_18.pdf#page=1",
+          "pdfPage": 1,
+          "kind": "manufacturer-pdf",
+          "verification": "previous-audit; confirm exact revision"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-tip-on-door",
+      "brand": "Blum",
+      "title": "TIP-ON comfort do drzwi",
+      "skuPattern": "958.1002 / 958A1002 / 958A1006 (+)",
+      "card": "blum-tip-on-door.md",
+      "detail": "../push.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 186",
+          "url": "https://publications.blum.com/2026/catalogue/pl/186/",
+          "printedPages": "186",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 187",
+          "url": "https://publications.blum.com/2026/catalogue/pl/187/",
+          "printedPages": "187",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 188",
+          "url": "https://publications.blum.com/2026/catalogue/pl/188/",
+          "printedPages": "188",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 70",
+          "url": "https://publications.blum.com/2026/catalogue/pl/70/",
+          "printedPages": "70",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-tip-on-tandembox",
+      "brand": "Blum",
+      "title": "TANDEMBOX TIP-ON BLUMOTION",
+      "skuPattern": "T60B3030/3130/3330/3530/3560",
+      "card": "blum-tip-on-tandembox.md",
+      "detail": "../push.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 408",
+          "url": "https://publications.blum.com/2026/catalogue/pl/408/",
+          "printedPages": "408",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 409",
+          "url": "https://publications.blum.com/2026/catalogue/pl/409/",
+          "printedPages": "409",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 410",
+          "url": "https://publications.blum.com/2026/catalogue/pl/410/",
+          "printedPages": "410",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 345",
+          "url": "https://publications.blum.com/2026/catalogue/pl/345/",
+          "printedPages": "345",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-tip-on-legrabox",
+      "brand": "Blum",
+      "title": "LEGRABOX TIP-ON BLUMOTION",
+      "skuPattern": "T60L7040/7140/7340/7540/7570",
+      "card": "blum-tip-on-legrabox.md",
+      "detail": "../push.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 404",
+          "url": "https://publications.blum.com/2026/catalogue/pl/404/",
+          "printedPages": "404",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 405",
+          "url": "https://publications.blum.com/2026/catalogue/pl/405/",
+          "printedPages": "405",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 248",
+          "url": "https://publications.blum.com/2026/catalogue/pl/248/",
+          "printedPages": "248",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-tandem-tip-on",
+      "brand": "Blum",
+      "title": "TANDEM 560F TIP-ON",
+      "skuPattern": "SKU per NL z katalogu",
+      "card": "blum-tandem-tip-on.md",
+      "detail": "../push.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 536",
+          "url": "https://publications.blum.com/2026/catalogue/pl/536/",
+          "printedPages": "536",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 537",
+          "url": "https://publications.blum.com/2026/catalogue/pl/537/",
+          "printedPages": "537",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 477",
+          "url": "https://publications.blum.com/2026/catalogue/pl/477/",
+          "printedPages": "477",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-hk-tip-on",
+      "brand": "Blum",
+      "title": "AVENTOS HK top TIP-ON",
+      "skuPattern": "22K2300T/2500T/2700T/2900T",
+      "card": "blum-hk-tip-on.md",
+      "detail": "../push.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 42",
+          "url": "https://publications.blum.com/2026/catalogue/pl/42/",
+          "printedPages": "42",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 44",
+          "url": "https://publications.blum.com/2026/catalogue/pl/44/",
+          "printedPages": "44",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 60",
+          "url": "https://publications.blum.com/2026/catalogue/pl/60/",
+          "printedPages": "60",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    },
+    {
+      "id": "blum-hk-xs-tip-on",
+      "brand": "Blum",
+      "title": "AVENTOS HK-XS TIP-ON",
+      "skuPattern": "20K1101T/1301T/1501T",
+      "card": "blum-hk-xs-tip-on.md",
+      "detail": "../push.md",
+      "documents": [
+        {
+          "label": "Blum 2027/28, s. 54",
+          "url": "https://publications.blum.com/2026/catalogue/pl/54/",
+          "printedPages": "54",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 56",
+          "url": "https://publications.blum.com/2026/catalogue/pl/56/",
+          "printedPages": "56",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        },
+        {
+          "label": "Blum 2027/28, s. 186",
+          "url": "https://publications.blum.com/2026/catalogue/pl/186/",
+          "printedPages": "186",
+          "kind": "catalogue-page",
+          "verification": "page reference; image may be unavailable"
+        }
+      ],
+      "release": "PARTIAL",
+      "userGuide": "external-link-only"
+    }
+  ]
+}

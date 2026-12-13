@@ -28,3 +28,6 @@ Nie mylić wymiarów referencyjnych przekroju, otworów w metalu, pilotów w pł
 
 ## Bieżący rejestr domknięcia
 [Rejestr braków i źródła OEM CAD/CAM/BXF](closure-register.md) — aktualny punkt wznowienia audytu. Najnowsze polskie zestawienia 2027/28 w kartach lifts i blum-drawers mają pierwszeństwo dla nowego profilu PL nad wcześniejszymi zapisami innych edycji. Nie deklarować kompletności bez dowodów. Oryginały modeli GTV podlegają ograniczeniom regulaminu, nie publikować ani modyfikować ich geometrii.
+
+## Osobne karty montażowe
+[Indeks kart GTV / Blum](cards/README.md) · [Dokumenty źródłowe dla UI](cards/source-index.json) · [Wymaganie pomocy montażowej](installation-help.md). Karty linkują strony OEM i własne skróty. Nie są kopią stron katalogu; status PARTIAL.
