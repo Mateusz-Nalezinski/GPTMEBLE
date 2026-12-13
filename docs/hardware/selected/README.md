@@ -25,3 +25,6 @@ Brak cichej zamiany GTV na Blum. Jeśli brak kompatybilnego SKU, pokaż powód i
 ## Jak czytać
 D = fakt odczytany dla wskazanego SKU/źródła; R = reguła własna projektu; U = brak dowodu, blokuje odpowiednią bramkę; C = konflikt do wyjaśnienia. Wszystkie karty PARTIAL; żadna nie jest zwolnieniem produkcyjnym. Źródła to linki i własne notatki; bez redystrybucji PDF/STEP. Dane katalogowe trzeba przypiąć do edycji/strony/rewizji; obecny katalog Blum pod adresem /2026/ oznacza wydanie 2027/2028.
 Nie mylić wymiarów referencyjnych przekroju, otworów w metalu, pilotów w płycie i wkrętów. Przed tworzeniem kodu czytaj AGENTS.md i docs/hardware/authoring oraz FRONT_COMPLETE_IMPLEMENTATION. Istniejące AVENTOS BASIC i 4-bar wykorzystać, nie budować nowego silnika.
+
+## Bieżący rejestr domknięcia
+[Rejestr braków i źródła OEM CAD/CAM/BXF](closure-register.md) — aktualny punkt wznowienia audytu. Najnowsze polskie zestawienia 2027/28 w kartach lifts i blum-drawers mają pierwszeństwo dla nowego profilu PL nad wcześniejszymi zapisami innych edycji. Nie deklarować kompletności bez dowodów. Oryginały modeli GTV podlegają ograniczeniom regulaminu, nie publikować ani modyfikować ich geometrii.
