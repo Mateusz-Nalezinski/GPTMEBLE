@@ -1,6 +1,31 @@
 # Wspólny kontrakt kwalifikacji wszystkich wybranych okuć
 Status: specyfikacja dokumentacyjna; nie nowe schema ani implementacja. Wykorzystaj istniejący Hardware Engine, ResolvedCabinet, authoringVersion 1/2, rigidModel i poseAssembly. Jeden model zasila 3D, SVG, BOM, operacje i kolizje.
-## Dane obowiązkowe na SKU / wariant
+## Praktyczny standard właściciela – 2026-12-13
+
+Decyzja nadrzędna dla odbioru pojedynczych okuć GPTMEBLE. Poniższe kryteria zastępują sprzeczne wymagania starszej specyfikacji dotyczące szczegółów wkrętów, fizycznej próby, dokładnych osi i obwiedni ruchu. Historyczne dane oraz bramki dokładnej kwalifikacji OEM pozostają odrębne. Nie zmieniaj kontraktów JSON ani istniejących statusów wyłącznie w celu poprawienia licznika.
+
+### Wkręty i montaż
+- Wspólna istniejąca biblioteka MATRIX@1: GP3516SBO 3,5×16 mm do puszek oraz GP3517SBO 3,5×17 mm do prowadników, jeśli zgodne z rodzajem mocowania. [Puszka](https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html), [prowadnik](https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html). To standard warsztatowy projektu, nie twierdzenie o certyfikowanej zamienności OEM. Mocowania specjalne (EURO, INSERTA, EXPANDO itp.) pozostają zgodne z wymaganiami okucia.
+- Najważniejsze: rzeczywisty środek i kierunek wkręcania, strona płyty, rozstaw, nominalna średnica i długość. W typowej płycie 18 mm stosujemy krótkie wkręty ok. 16–17 mm. Model to prosty trzpień i orientacyjny łeb; nie modeluj gwintu ani nie poszukuj dokładnych wymiarów łba, stożka, gniazda lub konwencji długości. Ich brak sam w sobie nie blokuje PASS.
+- Kontrola przebicia i kolizji ma być prosta i konserwatywna: użyj nominalnej długości z uzasadnionym zapasem na niepewność, rzeczywistej grubości i strony płyty. Nie deklaruj dokładnej penetracji, jeśli jej nie zmierzono. Jeżeli nie można wykluczyć przebicia, niezgodności mocowania lub kolizji wkrętów przeciwległych, ostrzeż i ogranicz taką konfigurację; nie skracaj samowolnie wkrętu ani nie przesuwaj kotwy. Nie zakładaj automatycznej zgodności z płytą 16 mm.
+- Rysunki montażowe są nadrzędne: potwierdzone położenie puszki, średnica i głębokość, pozycje i rozstaw wkrętów oraz prowadnika, odległości od krawędzi i obowiązkowe otwory technologiczne. Zwykłe wkręty mogą mieć znacznik środka wkręcania zamiast otworu pilotującego. Brak opcjonalnego pilota nie blokuje PASS; obowiązkowych otworów nie zgaduj ani nie eksportuj fikcyjnych danych CNC.
+
+### Model i ruch
+Zachowaj istniejące uproszczone modele 3D, jeśli są prawidłowo osadzone i rozpoznawalne. Ruch poglądowy: poprawna pozycja zamknięta, kierunek otwierania, sensowna animacja i katalogowy maksymalny kąt (lub skok dla odpowiedniego okucia). Dokładne osie OEM, tor pośredni, potwierdzona translacja stanu otwartego, szczegółowe bryły i fizyczna próba nie są wymagane do praktycznego PASS, jeśli nie są konieczne do potwierdzenia montażu. Symulacja nie jest gwarancją prześwitu ani braku kolizji podczas ruchu; konfiguracje wymagające takiego dowodu ogranicz.
+
+### Odbiór PASS (zakres deklarowany)
+1. Działa w głównym edytorze, poprawne położenie i dobór kompatybilnego okucia/prowadnika/mocowania.
+2. Rysunki płyt pokazują potwierdzone miejsca wiercenia i wkręcania; wymagane otwory mają poprawne wymiary; kompletny BOM.
+3. Prosty model i poglądowe otwieranie do katalogowego maksimum; zapis/odczyt zachowuje definicję.
+4. Podstawowa kontrola mocowania i adekwatne testy celowane przechodzą. Zakres obsługiwany jest jawny; konfiguracje niezweryfikowane nie są automatycznie zatwierdzane.
+5. PASS nie oznacza certyfikacji OEM, pełnego sweep ani fizycznej próby. Nie oznaczaj PASS bez dowodu spełnienia praktycznych kryteriów; NOT_RUN nie jest PASS.
+
+### Kolejność i ekonomia pracy
+Zamykaj kolejno 11 wybranych kart (najpierw Blum 71B3550, 71B3650, 71B3750, potem 71B7550, 79B3558, trzy PRESTIGE H04, SILENTO PRO 155, HCKT 45 i HORIZON SC). Dodatkowe FCHC090/080/070 nie zastępują kart PRESTIGE. Najpierw oceń istniejącą implementację; jeżeli spełnia nowe kryteria, zaakceptuj bez zmian kodu. Poprawiaj wyłącznie rzeczywiste braki. Brak wymaganych wymiarów montażowych lub kompatybilności pozostaje blokerem: zapisz raz i przejdź do następnej karty. Uzupełniaj istniejące demo hinge-matrix-showcase.v3.json. Nie przerysowuj wszystkiego, nie twórz nowej architektury ani nowego systemu statusów. Testy celowane podczas implementacji, pełna regresja w wymaganym CI przed integracją. Bez ponawiania pełnego lokalnego E2E i osobnych commitów z wynikiem CI. Bez rozpoczęcia AVENTOS i szuflad w bieżącym zadaniu; bez merge i deploy bez zgody.
+
+## Wcześniejsza specyfikacja (stosować tylko w zakresie zgodnym z decyzją powyżej)
+
+### Dane obowiązkowe na SKU / wariant
 - identity: producer, SKU, revision, family, variant, handing, finish, sourceRefs (URL, edycja, strona, figura, data odczytu, hash jeśli pobrano plik); dowód osobno dla każdego wymiaru.
 - fit: rzeczywisty wymiar światła W/H/D po odjęciu pleców, przegród, cofnięć, nie gabaryt zewnętrzny; grubości podpór/frontu, NF/FA, szczeliny, min/max szerokości/wysokości/głębokości, masa łącznie z uchwytem wg OEM, obciążenie i warunki, przeszkody, zakres regulacji.
 - parts: stabilne klucze, liczby L/P, obudowa, ogniwa, sprzęgła, maskownice, mocowania, wszystkie wkręty i elementy konieczne; osobno w komplecie/dokup.
