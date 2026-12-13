@@ -8,6 +8,7 @@
 - [Karta H04 – przekrój](https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf#page=3) — previous-audit; confirm exact revision
 - [Prowadnik: cztery otwory](https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf#page=4) — previous-audit; confirm exact revision
 - [Puszka: wiercenie](https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf#page=5) — previous-audit; confirm exact revision
+- Potwierdzenie odczytu źródła: dokładny SKU `ZM-ECHC07H04-BE` udostępnia plik `ZM-ECHC_H04.pdf` na oficjalnej karcie produktu; pięciostronicowy PDF zawiera rysunki wariantu 07 oraz wspólne strony montażu prowadnika/puszki. Nie zawiera czytelnej w ekstrakcji tabeli NF/K dla 18 mm / szczeliny 3 mm ani kompletnej tabeli punktów czterech wkrętów prowadnika.
 
 ## Dane do modelu
 Puszka Ø35×12; raster 45, mimośród 9,5; prowadnik 13×32, 4+2 wkręty, H0; obwiednia referencyjna 37/69/26 mm. Odsunięcie A i NF/K wciąż niepotwierdzone.

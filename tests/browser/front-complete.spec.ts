@@ -318,3 +318,38 @@ test("Blum 71B3550 version 3 uses MATRIX screws and survives project reopen",asy
   expect(JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()))
     .layouts[0].fronts[0].hardwareSystem.definition.product).toMatchObject({sku:"71B3550",version:3});
 });
+
+test("GTV SILENTO PRO 155 resolves the exact H0/NF15/K5 set in Studio",async ({page})=>{
+  await create(page,"left");
+  await page.getByText("Okucia zespołu",{exact:true}).click();
+  const choice=page.getByRole("combobox",{name:"Dobór zestawu",exact:true});
+  await choice.selectOption("GTV/ZM-HCSLKT155-3DBEO@1");
+  await expect(choice).toHaveValue("GTV/ZM-HCSLKT155-3DBEO@1");
+  const resolved=await page.evaluate(async()=>{
+    const r=await window.gptmeble.resolveSectionDoors("corpus-1");
+    if(!r.ok)throw Error(JSON.stringify(r.errors));
+    return r.data;
+  });
+  const hardware=resolved.frontHardware[0];
+  expect(hardware.selection.selected?.definition.product).toMatchObject({sku:"ZM-HCSLKT155-3DBEO",version:1});
+  expect(hardware.selection.selected?.components.find(c=>c.role==="plate")?.product?.sku).toBe("PZ-HCSL3D-H0-BE0");
+  expect(hardware.selection.selected?.components.filter(c=>c.role==="fastener").map(c=>c.product?.sku)).toEqual(["GP3516SBO","GP3517SBO"]);
+  expect(hardware.operations.filter(o=>o.kind==="cup").every(o=>o.diameter.state==="known"&&o.diameter.value===35&&o.depth.state==="known"&&o.depth.value===12)).toBe(true);
+  expect(hardware.operations.filter(o=>o.templateKey.startsWith("plate-pilot"))).toHaveLength(4);
+  expect(resolved.technology.scene.motions.some(m=>m.max===155)).toBe(true);
+  expect(resolved.technology.scene.visual.filter(v=>v.id.includes("/fastener/shaft")).map(v=>v.size[1]).sort())
+    .toEqual([16,16,16,16,17,17,17,17].sort());
+  expect(resolved.productionReady).toBe(false);
+  const closed=await bounds(page);
+  const motion=page.getByRole("slider",{name:"Otwieranie niezależne Człon 1",exact:true});
+  await motion.fill("100");
+  await expect.poll(async()=>JSON.stringify(await bounds(page))).not.toBe(JSON.stringify(closed));
+  await motion.fill("0");
+  await expect.poll(async()=>JSON.stringify(await bounds(page))).toBe(JSON.stringify(closed));
+  const saved=JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()));
+  expect(saved.layouts[0].fronts[0].hardwareSystem.definition.product).toMatchObject({sku:"ZM-HCSLKT155-3DBEO",version:1});
+  await page.reload();
+  await expect(page.locator(".studio-canvas > svg")).toHaveAttribute("data-view-ready","true");
+  expect(JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()))
+    .layouts[0].fronts[0].hardwareSystem.definition.product).toMatchObject({sku:"ZM-HCSLKT155-3DBEO",version:1});
+});

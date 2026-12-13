@@ -5,6 +5,7 @@ import {
   frontSystemSchema,
   type FrontSystemDefinition,
 } from "./front-system-schema";
+import type { HardwareDefinition } from "./schema";
 /** Source-exact rows, separate from historical catalogue entries with similar SKU. */
 function cup(
   sku: string,
@@ -162,6 +163,123 @@ function cup(
       "PDF2: exact table row; no interpolation. Pilot depths, fasteners, load rule and tolerances unknown.",
     ],
   });
+}
+
+/** Exact GTV SILENTO PRO 155° overlay row for the supplied adjustable H0 plate.
+ * Mounting coordinates come from the exact family installation sheet; the
+ * intermediate motion remains the existing conceptual preview. */
+function silentoPro155(): FrontSystemDefinition {
+  const sku = "ZM-HCSLKT155-3DBEO";
+  const definition = cup(sku, "full", 15, 5, 155);
+  const sources: HardwareDefinition["sources"] = [
+    {
+      id: "silento-product",
+      kind: "product-page",
+      title: "GTV SILENTO PRO 155° exact SKU ZM-HCSLKT155-3DBEO",
+      url: "https://gtv.com.pl/en/produkt/ZM-HCSLKT155-3DBEO/",
+      checkedAt: "2026-12-13",
+    },
+    {
+      id: "silento-mounting",
+      kind: "technical-sheet",
+      title: "GTV SILENTO PRO 155° installation sheet, mounting and NF/K tables",
+      url: "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-HCSLKT155_zawias_Silento_PRO_instrukcja_3.pdf",
+      pdfPage: 3,
+      checkedAt: "2026-12-13",
+    },
+    {
+      id: "silento-plate",
+      kind: "technical-sheet",
+      title: "GTV adjustable cross plate PZ-HCSL3D-H0-BE0, listed for SILENTO PRO",
+      url: "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-HCSLKT155_zawias_Silento_PRO_instrukcja_3.pdf",
+      pdfPage: 2,
+      checkedAt: "2026-12-13",
+    },
+  ];
+  definition.sources = structuredClone(sources);
+  definition.hinge!.sources = structuredClone(sources);
+  definition.product = {
+    manufacturer: "GTV",
+    sku,
+    version: 1,
+    label: "GTV SILENTO PRO 155° – nakładany H0, regulowana płytka, NF15/K5",
+  };
+  definition.hinge!.product = { ...definition.product };
+  definition.hinge!.parameters = {
+    ...definition.hinge!.parameters,
+    cupDiameter: { status: "documented", value: 35, unit: "mm", source: "silento-mounting" },
+    cupDepth: { status: "documented", value: 12, unit: "mm", source: "silento-mounting" },
+    cupPitch: { status: "documented", value: 45, unit: "mm", source: "silento-mounting" },
+    cupScrewOffset: { status: "documented", value: 9.5, unit: "mm", source: "silento-mounting" },
+    plateHeight: { status: "documented", value: 0, unit: "mm", source: "silento-plate" },
+    platePitch: { status: "documented", value: 32, unit: "mm", source: "silento-mounting" },
+    plateDatum: { status: "documented", value: 37, unit: "mm", source: "silento-mounting" },
+    plateSetback: { status: "documented", value: 37, unit: "mm", source: "silento-mounting" },
+    overlay: { status: "documented", value: 15, unit: "mm", source: "silento-mounting" },
+    k: { status: "documented", value: 5, unit: "mm", source: "silento-mounting" },
+    openingAngle: { status: "documented", value: 155, unit: "deg", source: "silento-product" },
+    minFrontThickness: { status: "documented", value: 16, unit: "mm", source: "silento-mounting" },
+    maxFrontThickness: { status: "documented", value: 18, unit: "mm", source: "silento-mounting" },
+    cupPilotDiameter: {
+      status: "unknown",
+      reason: "The exact SKU installation sheet does not specify a required cup-screw pilot; no pilot is generated.",
+      unit: "mm",
+    },
+    platePilotDiameter: {
+      status: "unknown",
+      reason: "The drawing does not identify a pilot for the MATRIX screw mounting used here; no pilot is generated.",
+      unit: "mm",
+    },
+    frontMin: { status: "documented", value: 16, unit: "mm", source: "silento-mounting" },
+    frontMax: { status: "documented", value: 18, unit: "mm", source: "silento-mounting" },
+  };
+  definition.hingeRows = [
+    { overlay: "nf0", k: "edgeK0" },
+    { overlay: "nf1", k: "edgeK1" },
+    { overlay: "nf2", k: "edgeK2" },
+  ];
+  definition.parameters = {
+    nf0: { status: "documented", value: 13, unit: "mm", source: "silento-mounting" },
+    edgeK0: { status: "documented", value: 3, unit: "mm", source: "silento-mounting" },
+    nf1: { status: "documented", value: 14, unit: "mm", source: "silento-mounting" },
+    edgeK1: { status: "documented", value: 4, unit: "mm", source: "silento-mounting" },
+    nf2: { status: "documented", value: 15, unit: "mm", source: "silento-mounting" },
+    edgeK2: { status: "documented", value: 5, unit: "mm", source: "silento-mounting" },
+    one: { status: "documented", value: 1, unit: "count", source: "silento-product" },
+    minFrontThickness: { status: "documented", value: 16, unit: "mm", source: "silento-mounting" },
+    maxFrontThickness: { status: "documented", value: 18, unit: "mm", source: "silento-mounting" },
+  };
+  definition.compatibility.ranges = [
+    { field: "frontThickness", min: "minFrontThickness", max: "maxFrontThickness" },
+  ];
+  definition.components = [
+    {
+      id: "hinge",
+      product: { manufacturer: "GTV", sku, version: 1 },
+      label: "SILENTO PRO 155° hinge, H0 overlay version",
+      quantity: "one",
+      required: true,
+      role: "hinge",
+    },
+    {
+      id: "plate",
+      product: { manufacturer: "GTV", sku: "PZ-HCSL3D-H0-BE0", version: 1 },
+      label: "Adjustable cross mounting plate H0, included with this set",
+      quantity: "one",
+      required: true,
+      role: "plate",
+    },
+  ];
+  definition.notes = [
+    "Exact GTV installation row: H0 overlay NF15/K5; front thickness 16–18 mm; cup Ø35 × 12 mm; plate A=37 mm and vertical fixing pitch 32 mm.",
+    "MATRIX replaces the supplied screw set for this practical project scope. Pilot holes are not inferred. Screw-to-slot seating and physical fit are not qualified.",
+    "155° is the documented product maximum. The intermediate preview uses approximate existing Cabinet motion and is not OEM kinematics or a collision guarantee.",
+  ];
+  definition.hinge!.notes = [...definition.notes];
+  const withMatrix = useMatrixHingeScrews(definition, sku, 1);
+  withMatrix.product.label = "GTV SILENTO PRO 155° – nakładany H0, NF15/K5, MATRIX";
+  if (withMatrix.hinge) withMatrix.hinge.product = { ...withMatrix.product };
+  return withMatrix;
 }
 function hf() {
   const source = "blum-hf-top-td142-p2",
@@ -417,6 +535,7 @@ export function frontReferences() {
     cup("ZM-FCHC070BEO", "inset", -2, 4, 97),
   ];
   return [
+    silentoPro155(),
     ...basicGtv,
     ...basicGtv.map((definition) =>
       useMatrixHingeScrews(definition, definition.product.sku, 4),
@@ -431,7 +550,7 @@ export function frontReferences() {
  * Lift variants are filtered by the front intent in the resolver. */
 export function automaticFrontReferences() {
   return [
-    ...frontReferences(),
+    ...frontReferences().filter((definition) => definition.product.sku !== "ZM-HCSLKT155-3DBEO"),
     ...basicHingeReferences().filter(d=>d.product.sku==="71B3750"),
     ...basicLiftReferences(),
   ];

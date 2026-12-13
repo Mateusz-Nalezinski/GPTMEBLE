@@ -625,6 +625,55 @@ describe("front hardware authoring v2 in the shared assembly", () => {
       if(!inset)expect(h.selection.selected?.missing).toContain("WIDE_HINGE_ADDITIONAL_PLATE_SCREW_REQUIRED");
     }
   });
+  it.each(["left", "right"] as const)("mounts GTV SILENTO PRO 155 at the documented NF15/K5 endpoints (%s)", (hand) => {
+    const definition = frontReferences().find((item) => item.product.sku === "ZM-HCSLKT155-3DBEO")!;
+    expect(() => compileFrontSystem(definition)).not.toThrow();
+    expect(definition.product.version).toBe(1);
+    expect(definition.hinge?.product.sku).toBe("ZM-HCSLKT155-3DBEO");
+    expect(definition.hinge?.parameters.cupDiameter).toMatchObject({ status: "documented", value: 35 });
+    expect(definition.hinge?.parameters.cupDepth).toMatchObject({ status: "documented", value: 12 });
+    expect(definition.hinge?.parameters.openingAngle).toMatchObject({ status: "documented", value: 155 });
+    expect(definition.hingeRows?.map((row) => [
+      compileFrontSystem(definition).facts.n(row.overlay),
+      compileFrontSystem(definition).facts.n(row.k),
+    ])).toEqual([[13, 3], [14, 4], [15, 5]]);
+
+    const s = setup(hand);
+    const assigned = s.set({ hardwareSystem: { mode: "manual", definition }, fit: "overlay", gap: 3 });
+    expect(assigned.ok, JSON.stringify(assigned)).toBe(true);
+    const resolved = s.resolve(), hardware = resolved.frontHardware[0];
+    expect(hardware.selection.selected?.definition.product).toMatchObject({ sku: "ZM-HCSLKT155-3DBEO", version: 1 });
+    expect(hardware.selection.selected?.components.find((item) => item.role === "plate")?.product?.sku)
+      .toBe("PZ-HCSL3D-H0-BE0");
+    expect(hardware.selection.selected?.components.filter((item) => item.role === "fastener").map((item) => item.product?.sku))
+      .toEqual(["GP3516SBO", "GP3517SBO"]);
+    const cups = hardware.operations.filter((operation) => operation.kind === "cup");
+    expect(cups).toHaveLength(2);
+    expect(cups.every((operation) => valueOf(operation.diameter) === 35 && valueOf(operation.depth) === 12)).toBe(true);
+    const platePoints = hardware.operations.filter((operation) => operation.templateKey.startsWith("plate-pilot"));
+    expect(platePoints).toHaveLength(4);
+    const side = resolved.parts.find((part) => part.role === `side-${hand}`)!;
+    expect(platePoints.map((operation) => valueOf(operation.entry)![2]))
+      .toEqual([side.position[2] + side.width - 37, side.position[2] + side.width - 37,
+        side.position[2] + side.width - 37, side.position[2] + side.width - 37]);
+    const plateYs = platePoints.map((operation) => valueOf(operation.entry)![1]).sort((a, b) => a - b);
+    expect([(plateYs[0] + plateYs[1]) / 2, (plateYs[2] + plateYs[3]) / 2])
+      .toEqual(cups.map((operation) => valueOf(operation.entry)![1]).sort((a, b) => a - b));
+    expect(platePoints.every((operation) => operation.diameter.state === "unknown")).toBe(true);
+    expect(resolved.drawings.some((drawing) => drawing.operations.some((operation) => operation.kind === "cup")))
+      .toBe(true);
+    const door = resolved.parts.find((part) => part.id === s.front().panels[0].id)!;
+    const motion = resolved.technology.scene.motions.find((item) => item.partIds.includes(door.id))!;
+    expect(motion.max).toBe(155);
+    const closed = poseAssembly(resolved.technology.scene, { [motion.id]: 0 });
+    const opened = poseAssembly(resolved.technology.scene, { [motion.id]: 1 });
+    const returned = poseAssembly(resolved.technology.scene, { [motion.id]: 0 });
+    const origins = (pose: typeof closed) => pose.visual.filter((visual) => visual.motionId === motion.id)
+      .map((visual) => visual.frame.origin);
+    expect(origins(opened)).not.toEqual(origins(closed));
+    expect(origins(returned)).toEqual(origins(closed));
+    expect(resolved.productionReady).toBe(false);
+  });
   it("keeps historical AVENTOS @3 positions while @4 follows the PL catalogue",()=>{
     const s=setup("lift-up"), newer=basicLiftReferences().find(d=>d.product.sku==="AVENTOS-BASIC-HK")!;
     expect(newer.product.version).toBe(4);
@@ -876,9 +925,9 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     const project = reopened.getSnapshot().project;
     const results = project.objects.map((object) => resolveSectionDoors(project, object.id));
     const fronts = results.flatMap((result) => result.frontHardware);
-    expect(fronts).toHaveLength(8);
+    expect(fronts).toHaveLength(9);
     expect(fronts.map((front) => `${front.selection.selected?.definition.product.sku}@${front.selection.selected?.definition.product.version}`))
-      .toEqual(["71B3550@3", "71B3650@3", "71B3650@3", "71B3750@3", "ZM-FCHC090BEO@4", "ZM-FCHC080BEO@4", "ZM-FCHC080BEO@4", "ZM-FCHC070BEO@4"]);
+      .toEqual(["71B3550@3", "71B3650@3", "71B3650@3", "71B3750@3", "ZM-FCHC090BEO@4", "ZM-FCHC080BEO@4", "ZM-FCHC080BEO@4", "ZM-FCHC070BEO@4", "ZM-HCSLKT155-3DBEO@1"]);
     expect(fronts.every((front) => front.selection.status === "partial")).toBe(true);
     expect(results.every((result) => result.productionReady === false)).toBe(true);
     const model = createModel(project), layer = createEquipmentLayer(model, results);
