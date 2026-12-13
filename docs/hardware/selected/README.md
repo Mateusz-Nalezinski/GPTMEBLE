@@ -31,3 +31,6 @@ Nie mylić wymiarów referencyjnych przekroju, otworów w metalu, pilotów w pł
 
 ## Osobne karty montażowe
 [Indeks kart GTV / Blum](cards/README.md) · [Dokumenty źródłowe dla UI](cards/source-index.json) · [Wymaganie pomocy montażowej](installation-help.md). Karty linkują strony OEM i własne skróty. Nie są kopią stron katalogu; status PARTIAL.
+
+## Lokalne źródła PDF
+[Instrukcja wycinania stron](local-catalogue-extraction.md) · [Skrypt](extract-catalogue-pages.py). Oryginały nie zostały pobrane ani dodane do repozytorium. Skrypt tworzy lokalne wyciągi według kart, z manifestem do weryfikacji.
