@@ -15,6 +15,8 @@ Bilans wybranych 46 kart po zmianie kryteriów: **4 PASS (praktyczny zakres), 6 
 
 Celowana regresja `tests/front-system.test.ts`: **54/54 PASS**; `tsc -b`, schema i ESLint zmienionych plików PASS. Przeglądarkowy Studio test SILENTO: **1/1 PASS (49,7 s)** — ręczny wybór exact SKU, MATRIX BOM, wiercenia/rysunki, podgląd 3D 0→100→0 i zapis/ponowne otwarcie. Pełnej regresji lokalnie nie uruchamiano; pełną regresję i CI wykonuje GitHub Actions. Projekt demonstracyjny `hinge-matrix-showcase.v3.json` rozszerzono o 9. front SILENTO. Bez merge i deploy.
 
+**Commit tej iteracji:** `6dfab9109ab262036d447e87764c560184246974`.
+
 **Następny SKU:** HCKT 45. Dane zawiasu są dostępne, lecz główny Cabinet nie ma ukośnej płaszczyzny/podpory 45°; nie generować kotew na zastępczym boku. Po odnotowaniu tej blokady przejść do HORIZON SC, bez rozpoczynania modułu szuflad.
 
 Commity etapu: `f04526db0afc2d10a95d477e2b56af4098d00e55` (odbiór i dokumentacja trzech kart) oraz `d86ea9c9383b06fc5543cb921bd150a8e5dbb54e` (dodatkowy test trzpieni 16/17 mm na wszystkich trzech wariantach). Po drugim commicie celowane `front-system.test.ts` zakończyły się **52/52 PASS**; typecheck i ESLint testu PASS. Zdalny SHA był zgodny po każdym pushu. CI dla nowego head nie jest widoczne w aktualnym odczycie GitHub i pozostaje NOT_RUN/PENDING.
