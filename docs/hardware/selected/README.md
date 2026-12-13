@@ -34,3 +34,6 @@ Nie mylić wymiarów referencyjnych przekroju, otworów w metalu, pilotów w pł
 
 ## Lokalne źródła PDF
 [Instrukcja wycinania stron](local-catalogue-extraction.md) · [Skrypt](extract-catalogue-pages.py). Oryginały nie zostały pobrane ani dodane do repozytorium. Skrypt tworzy lokalne wyciągi według kart, z manifestem do weryfikacji.
+
+## Wyciągi z dostarczonych PDF (13.12.2026)
+[Audyt i korekty](local-pdf-audit.md) · [Manifest 46 lokalnych PDF](cards/local-pdf-manifest.json). Wyciągi przygotowano i przekazano właścicielowi poza repo. Manifest ma pierwszeństwo przed wcześniejszymi numerami stron w kartach. Status techniczny PARTIAL.

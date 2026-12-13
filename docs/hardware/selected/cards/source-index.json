@@ -13,11 +13,11 @@
       "detail": "../gtv-hinges.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 66",
+          "label": "GTV 2025, strony drukowane 65, 85, 100",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "66",
+          "printedPages": "65,85,100",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Karta dokładnego SKU",
@@ -48,7 +48,23 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-prestige-09.pdf",
+        "printedPages": [
+          65,
+          85,
+          100
+        ],
+        "physicalPages": [
+          67,
+          87,
+          102
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-prestige-08",
@@ -59,11 +75,11 @@
       "detail": "../gtv-hinges.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 66",
+          "label": "GTV 2025, strony drukowane 66, 85, 100",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "66",
+          "printedPages": "66,85,100",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Karta dokładnego SKU",
@@ -94,7 +110,23 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-prestige-08.pdf",
+        "printedPages": [
+          66,
+          85,
+          100
+        ],
+        "physicalPages": [
+          68,
+          87,
+          102
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-prestige-07",
@@ -105,11 +137,11 @@
       "detail": "../gtv-hinges.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 67",
+          "label": "GTV 2025, strony drukowane 66, 85, 100",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "67",
+          "printedPages": "66,85,100",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Karta dokładnego SKU",
@@ -140,7 +172,23 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-prestige-07.pdf",
+        "printedPages": [
+          66,
+          85,
+          100
+        ],
+        "physicalPages": [
+          68,
+          87,
+          102
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-silento-155",
@@ -151,11 +199,11 @@
       "detail": "../gtv-hinges.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 77 (wersja bez prowadnika ZM-HCSLKT155-3D)",
+          "label": "GTV 2025, strony drukowane 61, 77, 100",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "77 (wersja bez prowadnika ZM-HCSLKT155-3D)",
+          "printedPages": "61,77,100",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Dokładny komplet",
@@ -172,7 +220,23 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-silento-155.pdf",
+        "printedPages": [
+          61,
+          77,
+          100
+        ],
+        "physicalPages": [
+          63,
+          79,
+          102
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-hckt-45",
@@ -183,11 +247,11 @@
       "detail": "../gtv-hinges.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 75",
+          "label": "GTV 2025, strony drukowane 75, 100",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "75",
+          "printedPages": "75,100",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Dokładny SKU",
@@ -204,7 +268,21 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-hckt-45.pdf",
+        "printedPages": [
+          75,
+          100
+        ],
+        "physicalPages": [
+          77,
+          102
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-71b3550",
@@ -250,7 +328,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-71b3550.pdf",
+        "printedPages": [
+          70,
+          71,
+          146,
+          147,
+          734,
+          735,
+          736
+        ],
+        "physicalPages": [
+          74,
+          75,
+          150,
+          151,
+          738,
+          739,
+          740
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-71b3650",
@@ -296,7 +398,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-71b3650.pdf",
+        "printedPages": [
+          70,
+          71,
+          146,
+          147,
+          734,
+          735,
+          736
+        ],
+        "physicalPages": [
+          74,
+          75,
+          150,
+          151,
+          738,
+          739,
+          740
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-71b3750",
@@ -342,7 +468,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-71b3750.pdf",
+        "printedPages": [
+          70,
+          71,
+          146,
+          147,
+          734,
+          735,
+          736
+        ],
+        "physicalPages": [
+          74,
+          75,
+          150,
+          151,
+          738,
+          739,
+          740
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-71b7550",
@@ -381,7 +531,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-71b7550.pdf",
+        "printedPages": [
+          78,
+          79,
+          146,
+          147,
+          734,
+          735,
+          736
+        ],
+        "physicalPages": [
+          82,
+          83,
+          150,
+          151,
+          738,
+          739,
+          740
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-79b3558",
@@ -414,7 +588,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-79b3558.pdf",
+        "printedPages": [
+          120,
+          121,
+          146,
+          147,
+          734,
+          735,
+          736
+        ],
+        "physicalPages": [
+          124,
+          125,
+          150,
+          151,
+          738,
+          739,
+          740
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-horizon-sc",
@@ -425,11 +623,11 @@
       "detail": "../lifts.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 112 (indeks); dalsza strona do sprawdzenia",
+          "label": "GTV 2025, strony drukowane 112",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "112 (indeks); dalsza strona do sprawdzenia",
+          "printedPages": "112",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Przykładowy SKU MEDIUM",
@@ -467,7 +665,19 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-horizon-sc.pdf",
+        "printedPages": [
+          112
+        ],
+        "physicalPages": [
+          114
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-hk-top",
@@ -512,7 +722,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-hk-top.pdf",
+        "printedPages": [
+          37,
+          38,
+          39,
+          40,
+          41,
+          60,
+          732
+        ],
+        "physicalPages": [
+          41,
+          42,
+          43,
+          44,
+          45,
+          64,
+          736
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-hk-xs",
@@ -564,7 +798,35 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-hk-xs.pdf",
+        "printedPages": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          60,
+          70,
+          71,
+          732
+        ],
+        "physicalPages": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          64,
+          74,
+          75,
+          736
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-hf-top",
@@ -616,7 +878,33 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-hf-top.pdf",
+        "printedPages": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          22,
+          60,
+          732
+        ],
+        "physicalPages": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          26,
+          64,
+          736
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-hs-top",
@@ -661,7 +949,29 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-hs-top.pdf",
+        "printedPages": [
+          25,
+          26,
+          27,
+          28,
+          60,
+          732
+        ],
+        "physicalPages": [
+          29,
+          30,
+          31,
+          32,
+          64,
+          736
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-hl-top",
@@ -706,7 +1016,29 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-hl-top.pdf",
+        "printedPages": [
+          31,
+          32,
+          33,
+          34,
+          60,
+          732
+        ],
+        "physicalPages": [
+          35,
+          36,
+          37,
+          38,
+          64,
+          736
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-modern-box-a",
@@ -717,11 +1049,11 @@
       "detail": "../gtv-drawers.md",
       "documents": [
         {
-          "label": "GTV 2023, strony drukowane 199",
-          "url": "https://ebook.gtv.com.pl/flip-book/226949/608154",
-          "printedPages": "199",
+          "label": "GTV 2025, strony drukowane 226, 227, 228, 230, 231, 234",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "226,227,228,230,231,234",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Zestawy",
@@ -753,7 +1085,29 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-modern-box-a.pdf",
+        "printedPages": [
+          226,
+          227,
+          228,
+          230,
+          231,
+          234
+        ],
+        "physicalPages": [
+          228,
+          229,
+          230,
+          232,
+          233,
+          236
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-modern-box-b",
@@ -764,11 +1118,11 @@
       "detail": "../gtv-drawers.md",
       "documents": [
         {
-          "label": "GTV 2023, strony drukowane 200",
-          "url": "https://ebook.gtv.com.pl/flip-book/226949/608154",
-          "printedPages": "200",
+          "label": "GTV 2025, strony drukowane 226, 227, 228, 230, 231, 234",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "226,227,228,230,231,234",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Zestawy",
@@ -800,7 +1154,29 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-modern-box-b.pdf",
+        "printedPages": [
+          226,
+          227,
+          228,
+          230,
+          231,
+          234
+        ],
+        "physicalPages": [
+          228,
+          229,
+          230,
+          232,
+          233,
+          236
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-modern-box-c",
@@ -811,11 +1187,11 @@
       "detail": "../gtv-drawers.md",
       "documents": [
         {
-          "label": "GTV 2023, strony drukowane 200",
-          "url": "https://ebook.gtv.com.pl/flip-book/226949/608154",
-          "printedPages": "200",
+          "label": "GTV 2025, strony drukowane 226, 227, 229, 230, 231, 234",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "226,227,229,230,231,234",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Zestawy",
@@ -847,7 +1223,29 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-modern-box-c.pdf",
+        "printedPages": [
+          226,
+          227,
+          229,
+          230,
+          231,
+          234
+        ],
+        "physicalPages": [
+          228,
+          229,
+          231,
+          232,
+          233,
+          236
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-axis-pro-a",
@@ -858,11 +1256,11 @@
       "detail": "../gtv-drawers.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 173",
+          "label": "GTV 2025, strony drukowane 170, 171, 173, 196, 198, 199, 234",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "173",
+          "printedPages": "170,171,173,196,198,199,234",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Zestawy SC",
@@ -894,7 +1292,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-axis-pro-a.pdf",
+        "printedPages": [
+          170,
+          171,
+          173,
+          196,
+          198,
+          199,
+          234
+        ],
+        "physicalPages": [
+          172,
+          173,
+          175,
+          198,
+          200,
+          201,
+          236
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-axis-pro-b",
@@ -905,11 +1327,11 @@
       "detail": "../gtv-drawers.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 174",
+          "label": "GTV 2025, strony drukowane 170, 171, 174, 196, 198, 199, 234",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "174",
+          "printedPages": "170,171,174,196,198,199,234",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Zestawy SC",
@@ -941,7 +1363,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-axis-pro-b.pdf",
+        "printedPages": [
+          170,
+          171,
+          174,
+          196,
+          198,
+          199,
+          234
+        ],
+        "physicalPages": [
+          172,
+          173,
+          176,
+          198,
+          200,
+          201,
+          236
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-axis-pro-c",
@@ -952,11 +1398,11 @@
       "detail": "../gtv-drawers.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 175",
+          "label": "GTV 2025, strony drukowane 170, 171, 175, 196, 198, 199, 234",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "175",
+          "printedPages": "170,171,175,196,198,199,234",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Zestawy SC",
@@ -988,7 +1434,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-axis-pro-c.pdf",
+        "printedPages": [
+          170,
+          171,
+          175,
+          196,
+          198,
+          199,
+          234
+        ],
+        "physicalPages": [
+          172,
+          173,
+          177,
+          198,
+          200,
+          201,
+          236
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-axis-pro-d",
@@ -999,11 +1469,11 @@
       "detail": "../gtv-drawers.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 176",
+          "label": "GTV 2025, strony drukowane 170, 171, 176, 196, 198, 199, 234",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "176",
+          "printedPages": "170,171,176,196,198,199,234",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Zestawy SC",
@@ -1035,7 +1505,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-axis-pro-d.pdf",
+        "printedPages": [
+          170,
+          171,
+          176,
+          196,
+          198,
+          199,
+          234
+        ],
+        "physicalPages": [
+          172,
+          173,
+          178,
+          198,
+          200,
+          201,
+          236
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-modern-slide-pro",
@@ -1046,11 +1540,11 @@
       "detail": "../gtv-drawers.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 130/132 (dwa warianty; dopasować SKU)",
+          "label": "GTV 2025, strony drukowane 130",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "130/132 (dwa warianty; dopasować SKU)",
+          "printedPages": "130",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Dobór i przekroje",
@@ -1074,7 +1568,19 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-modern-slide-pro.pdf",
+        "printedPages": [
+          130
+        ],
+        "physicalPages": [
+          132
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-legrabox-n",
@@ -1127,7 +1633,27 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-legrabox-n.pdf",
+        "printedPages": [
+          196,
+          197,
+          248,
+          740,
+          741
+        ],
+        "physicalPages": [
+          200,
+          201,
+          252,
+          744,
+          745
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-legrabox-m",
@@ -1180,7 +1706,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-legrabox-m.pdf",
+        "printedPages": [
+          198,
+          199,
+          200,
+          201,
+          248,
+          740,
+          741
+        ],
+        "physicalPages": [
+          202,
+          203,
+          204,
+          205,
+          252,
+          744,
+          745
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-legrabox-k",
@@ -1233,7 +1783,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-legrabox-k.pdf",
+        "printedPages": [
+          202,
+          203,
+          204,
+          205,
+          248,
+          740,
+          741
+        ],
+        "physicalPages": [
+          206,
+          207,
+          208,
+          209,
+          252,
+          744,
+          745
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-legrabox-c",
@@ -1286,7 +1860,35 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-legrabox-c.pdf",
+        "printedPages": [
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          248,
+          740,
+          741
+        ],
+        "physicalPages": [
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          252,
+          744,
+          745
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-legrabox-f",
@@ -1339,7 +1941,27 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-legrabox-f.pdf",
+        "printedPages": [
+          212,
+          213,
+          248,
+          740,
+          741
+        ],
+        "physicalPages": [
+          216,
+          217,
+          252,
+          744,
+          745
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-tandembox-n",
@@ -1378,7 +2000,27 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-tandembox-n.pdf",
+        "printedPages": [
+          298,
+          299,
+          345,
+          740,
+          741
+        ],
+        "physicalPages": [
+          302,
+          303,
+          349,
+          744,
+          745
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-tandembox-m",
@@ -1417,7 +2059,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-tandembox-m.pdf",
+        "printedPages": [
+          300,
+          301,
+          302,
+          303,
+          345,
+          740,
+          741
+        ],
+        "physicalPages": [
+          304,
+          305,
+          306,
+          307,
+          349,
+          744,
+          745
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-tandembox-k",
@@ -1456,7 +2122,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-tandembox-k.pdf",
+        "printedPages": [
+          304,
+          305,
+          306,
+          307,
+          345,
+          740,
+          741
+        ],
+        "physicalPages": [
+          308,
+          309,
+          310,
+          311,
+          349,
+          744,
+          745
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-tandembox-c",
@@ -1495,7 +2185,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-tandembox-c.pdf",
+        "printedPages": [
+          308,
+          309,
+          310,
+          311,
+          345,
+          740,
+          741
+        ],
+        "physicalPages": [
+          312,
+          313,
+          314,
+          315,
+          349,
+          744,
+          745
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-tandembox-d",
@@ -1534,7 +2248,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-tandembox-d.pdf",
+        "printedPages": [
+          312,
+          313,
+          314,
+          315,
+          345,
+          740,
+          741
+        ],
+        "physicalPages": [
+          316,
+          317,
+          318,
+          319,
+          349,
+          744,
+          745
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-tandem-560f",
@@ -1587,7 +2325,27 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-tandem-560f.pdf",
+        "printedPages": [
+          454,
+          455,
+          477,
+          740,
+          741
+        ],
+        "physicalPages": [
+          458,
+          459,
+          481,
+          744,
+          745
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-soft-move",
@@ -1602,7 +2360,7 @@
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
           "printedPages": "128",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Planowanie",
@@ -1620,7 +2378,19 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-soft-move.pdf",
+        "printedPages": [
+          128
+        ],
+        "physicalPages": [
+          130
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-axis-p2o",
@@ -1631,11 +2401,11 @@
       "detail": "../push.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 191–194 (kolejność wariantów do kontroli)",
+          "label": "GTV 2025, strony drukowane 188, 189, 191, 192, 193, 194, 196, 198, 199, 234",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "191–194 (kolejność wariantów do kontroli)",
+          "printedPages": "188,189,191,192,193,194,196,198,199,234",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Synchronizacja",
@@ -1653,7 +2423,37 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-axis-p2o.pdf",
+        "printedPages": [
+          188,
+          189,
+          191,
+          192,
+          193,
+          194,
+          196,
+          198,
+          199,
+          234
+        ],
+        "physicalPages": [
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          198,
+          200,
+          201,
+          236
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-modern-box-p2o",
@@ -1663,6 +2463,13 @@
       "card": "gtv-modern-box-p2o.md",
       "detail": "../push.md",
       "documents": [
+        {
+          "label": "GTV 2025, strony drukowane 163, 227, 228, 229",
+          "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
+          "printedPages": "163,227,228,229",
+          "kind": "catalogue-index",
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
+        },
         {
           "label": "Zestawy P2O",
           "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=1",
@@ -1686,7 +2493,25 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-modern-box-p2o.pdf",
+        "printedPages": [
+          163,
+          227,
+          228,
+          229
+        ],
+        "physicalPages": [
+          165,
+          229,
+          230,
+          231
+        ],
+        "note": "Tylko odniesienie do rodziny i stabilizatora; dokładnego zestawu P2O nie potwierdzono w katalogu.",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-push-door",
@@ -1697,15 +2522,41 @@
       "detail": "../push.md",
       "documents": [
         {
-          "label": "GTV 2025, strony drukowane 104–109 (rodziny odbojników; kompatybilność do sprawdzenia)",
+          "label": "GTV 2025, strony drukowane 91, 92, 104, 105, 106, 107, 108, 109",
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
-          "printedPages": "104–109 (rodziny odbojników; kompatybilność do sprawdzenia)",
+          "printedPages": "91,92,104,105,106,107,108,109",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-push-door.pdf",
+        "printedPages": [
+          91,
+          92,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109
+        ],
+        "physicalPages": [
+          93,
+          94,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111
+        ],
+        "note": "Dobór dokładnej pary odbojnika i zawiasu wymaga potwierdzenia; str.109 wskazuje ZP-POH045ZEO.",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "gtv-horizon-p2o",
@@ -1720,7 +2571,7 @@
           "url": "https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1",
           "printedPages": "113",
           "kind": "catalogue-index",
-          "verification": "index verified; deep page not retrieved"
+          "verification": "local PDF page mapping checked; exact hardware qualification pending"
         },
         {
           "label": "Instrukcja P2O",
@@ -1731,7 +2582,19 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "GTV/gtv-horizon-p2o.pdf",
+        "printedPages": [
+          113
+        ],
+        "physicalPages": [
+          115
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-tip-on-door",
@@ -1771,7 +2634,27 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-tip-on-door.pdf",
+        "printedPages": [
+          70,
+          71,
+          186,
+          187,
+          188
+        ],
+        "physicalPages": [
+          74,
+          75,
+          190,
+          191,
+          192
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-tip-on-tandembox",
@@ -1811,7 +2694,27 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-tip-on-tandembox.pdf",
+        "printedPages": [
+          345,
+          408,
+          409,
+          410,
+          411
+        ],
+        "physicalPages": [
+          349,
+          412,
+          413,
+          414,
+          415
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-tip-on-legrabox",
@@ -1844,7 +2747,27 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-tip-on-legrabox.pdf",
+        "printedPages": [
+          248,
+          404,
+          405,
+          410,
+          411
+        ],
+        "physicalPages": [
+          252,
+          408,
+          409,
+          414,
+          415
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-tandem-tip-on",
@@ -1877,7 +2800,23 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-tandem-tip-on.pdf",
+        "printedPages": [
+          477,
+          536,
+          537
+        ],
+        "physicalPages": [
+          481,
+          540,
+          541
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-hk-tip-on",
@@ -1910,7 +2849,31 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-hk-tip-on.pdf",
+        "printedPages": [
+          37,
+          42,
+          43,
+          44,
+          45,
+          60,
+          732
+        ],
+        "physicalPages": [
+          41,
+          46,
+          47,
+          48,
+          49,
+          64,
+          736
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     },
     {
       "id": "blum-hk-xs-tip-on",
@@ -1943,7 +2906,39 @@
         }
       ],
       "release": "PARTIAL",
-      "userGuide": "external-link-only"
+      "userGuide": "external-link-only",
+      "localCatalogue": {
+        "manifest": "local-pdf-manifest.json",
+        "file": "BLUM/blum-hk-xs-tip-on.pdf",
+        "printedPages": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          70,
+          71,
+          732
+        ],
+        "physicalPages": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          74,
+          75,
+          736
+        ],
+        "note": "",
+        "status": "extracted outside repository; no OEM PDF committed"
+      }
     }
   ]
 }
