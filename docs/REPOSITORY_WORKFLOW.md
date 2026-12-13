@@ -1,57 +1,98 @@
-# Zasady prowadzenia GPTMEBLE — obowiązujące dla ludzi i agentów
-Wersja 1.1, 2026-12-09. Właściciel zatwierdza scalenia i publikację. Ten dokument reguluje Git, CI, odbiór i organizację pracy, nie zmienia architektury produktu. [Plan integracji](REPOSITORY_RECOVERY_PLAN.md) jest historyczny; bieżące bramki są w IMPLEMENTATION_STATUS.md.
+# Zasady pracy w repozytorium GPTMEBLE
 
-## 1. Jedno źródło prawdy
-- Po integracji `main` jest jedyną domyślną, aktualną i sprawdzoną bazą kodu, kontraktów, dokumentacji i przykładów. Stabilny oznacza działający w zadeklarowanym zakresie, nie production-ready mebli. Nie utrzymuj osobnego, stale rozbieżnego develop.
-- Jeden aktywny główny temat (np. fronty), jedna krótko żyjąca gałąź i jeden PR do main. Równoległy niezależny fix jest wyjątkiem; sprawdź zależności i skoordynuj zmiany. Nie twórz nowej gałęzi/PR na każdy prompt, poprawkę, raport ani etap dokumentacji; kontynuuj istniejący PR, jeżeli dotyczy tego samego tematu.
-- Nowe zadanie zaczynaj od świeżego origin/main, dopiero po integracji. Zależne PR-y (stack) tylko po uzasadnieniu i zgodzie właściciela, max dwa poziomy, z jawną kolejnością scalenia. Nie rozpoczynaj trzeciego poziomu. Nie twórz gałęzi produktowych podczas uzgodnionego zamrożenia funkcji.
-- Nazwy: feat/fronts-p0, fix/inset-support, docs/..., chore/...; integration/... wyłącznie do uzgodnionej integracji. Bez datowanych duplikatów i gałęzi typu final-final.
-- Issues = plan, backlog, pomysły, błędy i kryteria. PR = rzeczywista zmiana. Jeden główny rejestr stanu: docs/IMPLEMENTATION_STATUS.md; nie mnożyć sprzecznych planów. Dokumentację aktualizuj w tym samym PR co kod. Historyczne ustalenia oznacz jako historyczne; nie pozostawiaj ich jako aktualnych poleceń w AGENTS.md.
+Wersja 1.2, 2026-12-13. `origin/main` jest bazą nowych, niezależnych zadań.
+Właściciel zatwierdza scalenia i publikację. Ten plik dotyczy Git, testów,
+odbioru i organizacji pracy; bieżący stan funkcji jest w
+[IMPLEMENTATION_STATUS](IMPLEMENTATION_STATUS.md). Plan naprawy R0–R4 jest
+historyczny. Instrukcje produktu i kontraktów są w [AGENTS](../AGENTS.md).
 
-## 2. Przed każdym zadaniem (obowiązkowe)
-1. Przeczytaj root AGENTS.md, ten plik, aktualny IMPLEMENTATION_STATUS (jeśli istnieje) i dokumenty dot. zakresu; sprawdź lokalne AGENTS.md. Jeśli zasady i stary plan są sprzeczne, nie zgaduj — stosuj aktualne zatwierdzone zlecenie i zgłoś konflikt.
-2. Ustal repo i gałąź, wykonaj `git status --short --branch`, `git remote -v`, `git fetch origin` (bez kasowania gałęzi); sprawdź otwarte PR-y, ich bazę/head, aktualne SHA i CI. Sprawdź `git log --graph --oneline --decorate --all -n 40` oraz `git rev-list --left-right --count origin/main...HEAD`. Nie resetuj niezapisanej pracy ani nie przełączaj brudnego worktree w ciemno. Dla niezależnych zadań użyj osobnego worktree, jeśli potrzebne.
-3. Jeżeli jest aktywny PR tego zakresu, kontynuuj go, nie twórz kolejnego. Jeżeli nowsza praca zmieniła bazę, zatrzymaj nakładające się modyfikacje, uzgodnij integrację; nie wracaj na historyczny main. Podaj krótką informację: baza/SHA, gałąź/PR, cel i kryteria odbioru.
-4. Przed rozpoczęciem nowego modułu sprawdź poprzedni: czy został odebrany i scalony, czy jest stabilny punkt powrotu. PARTIAL/BLOCKED można zintegrować jako działający ograniczony przekrój po zgodzie, ale nie deklarować DONE.
+## 1. Wybierz tryb według ryzyka
 
-## 3. Wykonanie i jakość
-- Małe logiczne commity, jasne komunikaty feat/fix/docs/test/chore; nie rozbijaj jednego zadania na dziesiątki PR-ów. Nie przepisuj sprawnego kodu bez powodu, nie mieszaj refaktoru i funkcji, nie rozszerzaj samowolnie zakresu. Reuse: jeden Cabinet/ResolvedCabinet, jeden silnik okuć, jeden resolver i wspólne kontrakty.
-- Weryfikuj diff przed commitem i pushem, zachowaj kod/lockfile, źródła i generatory. Schematy/prompty/fixtures aktualizuj przez obowiązujące generatory. Nie regeneruj golden tylko dla zielonego wyniku. Nie wyłączaj ani nie osłabiaj testów, nie ukrywaj ostrzeżeń i błędów.
-- Minimalne kontrole dla kodu: npm ci (gdy wymagane), npm run schema i kontrola driftu, lint, typecheck, unit, build, e2e; wszystkie istniejące właściwe benchmarki, geometria, hardware i pomiary. Dla dokumentacji kontrola diffu/linków i wymagane CI. Na końcu pełne wymagane CI dla dokładnego SHA PR; jeśli CI nie uruchomiono, status NOT_RUN/PENDING, nie PASS. Raportuj rzeczywiste liczby oraz ograniczenia; reference/replay to nie real AI, proxy to nie zweryfikowany mechanizm, unknown pozostaje unknown.
-- Nie wrzucaj sekretów, danych klientów, tokenów, profili przeglądarek, oryginałów PDF/STEP bez prawa dystrybucji. Repo publiczne. Nie commituj node_modules, dist, cache, przypadkowych logów czy dużych nagrań; wyniki CI w artefaktach, istotne podsumowania i małe dowody w docs.
+| Tryb | Kiedy | Odczyt i kontrole lokalne |
+| --- | --- | --- |
+| **QUICK** | Drobna poprawka, dokumentacja, test lub tekst UI bez zmiany kontraktu | Dotknięte pliki i zasady; diff/linki lub celowany test. Bez pełnego E2E, benchmarku i audytu. |
+| **FEATURE** | Jedna funkcja w istniejącym module | Kontrakt, zależności i testy tego przepływu; typecheck, celowane unit/integration i właściwy E2E. |
+| **CORE** | Wspólny silnik, geometria, schemat, migracja, stabilne ID lub kompatybilność | Dokumenty i konsumentów zmienionego kontraktu; schema/drift, lint, typecheck, unit, build i regresja proporcjonalna do ryzyka. |
+| **RELEASE** | Integracja, odbiór etapu, wydanie lub publikacja | Pełne wymagane CI, kompatybilność, odbiór funkcjonalny, wydajność i kontrola wdrożenia. |
 
-## 4. PR, odbiór, scalenie
-- PR do main (wyjątek: zatwierdzona naprawa). Opis: problem, zakres/poza zakresem, baza i head SHA, link do issue/spec, zmiany kontraktów/migracje, testy i link do CI, ograniczenia, instrukcja ręcznego odbioru, rollback. Draft dla niegotowego zadania, gotowy do review po spełnieniu kryteriów.
-- Push na istniejącą gałąź roboczą i zweryfikuj synchronizację. Brak uprawnień, konflikty i awarie zgłaszaj, nie obchodź. Zanim poprosisz o merge, sprawdź aktualność względem main, konflikty, pełne CI i brak niezamierzonych zmian.
-- Bez wyraźnej zgody właściciela nie scalaj PR, nie puszuj bezpośrednio na main, nie publikuj/deployuj ani nie zmieniaj reguł repo. Nie używaj force push, reset --hard, clean -fd, kasowania cudzych gałęzi ani obchodzenia ochrony. Nie traktuj samego zielonego CI jako zgody.
-- Po zgodzie: zwykłe PR funkcjonalne preferencyjnie squash merge (czytelny main), wyjątkowa konsolidacja starego stosu przez merge commit zachowujący ancestry. Po merge sprawdź CI main i faktyczne SHA; dopiero po weryfikacji i zgodzie usuń zintegrowaną gałąź bez zależności i bez unikalnej pracy. Nie usuwaj tagów/kopii bezpieczeństwa. Kolejny temat dopiero z aktualnego main.
-- Zalecana ochrona main: wymagany PR, wymagane aktualne checks (rzeczywista nazwa workflow/job), brak force push/delete, rozwiązywanie wątków. Dla jednoosobowego repo nie ustawiaj obowiązkowej drugiej osoby bez uzgodnienia, bo zablokujesz pracę. Sprawdź dostępność reguł na planie GitHub; ustawienia zmieniać tylko po zgodzie. Automerge wyłączony, dopóki właściciel nie zdecyduje inaczej.
+Domyślnie wybierz najmniejszy wystarczający tryb. Podnieś go, jeśli zmiana
+dotyka wspólnego kontraktu lub ujawnia szerszą regresję. Test celowany nie
+oznacza pełnego PASS aplikacji. W czasie implementacji powtarzaj najpierw
+konkretny nieudany scenariusz; nie osłabiaj asercji ani nie regeneruj golden
+dla zielonego wyniku. Pełny lokalny E2E uruchamiaj tylko, gdy ryzyko tego
+wymaga i nie wystarcza wymagane CI. Testy rzeczywistego AI, GPU i laików
+raportuj osobno od syntetycznych/reference/replay.
 
-## 5. Wydania, podgląd i cofanie
-- Oddziel CI (sprawdzenie) od deploy (publiczna publikacja). Pages preview nie jest dowodem, że main zawiera dany kod. Pokazuj wersję i dokładny SHA w aplikacji/raporcie. Nie przypinaj na stałe Pages do kolejnych usuwanych feat branches.
-- W docelowym układzie publikacja z zatwierdzonego main lub jawnie zatwierdzonego tagu/SHA, najlepiej ręczne workflow_dispatch z kontrolą środowiska; build dokładnie z wybranej rewizji, test i dowód deploy. Podgląd roboczy lokalny lub osobne preview, bez przypadkowego zastąpienia publicznej wersji. Zmiana trybu publikacji osobno akceptowana.
-- Tag stabilnego punktu (np. v0.2.0-alpha.1, po ustaleniu numeru) nie jest deklaracją gotowości produkcyjnej. Zachowuj changelog, zgodność starszych JSON, instrukcję odtworzenia. Nie zmieniaj istniejących tagów. Cofanie opublikowanej zmiany przez jawny revert/PR i zatwierdzone ponowne wdrożenie sprawdzonego SHA, nie reset/force push.
+## 2. Start zadania i własność pracy
 
-## 6. Każdy agent AI — koniec sesji
-Raport w języku użytkownika: co faktycznie zrobiono, PR/branch/SHA, wynik CI, DONE/PARTIAL/BLOCKED/NOT_RUN, pozostałe ryzyko, jeden następny krok. Nie twórz osobnego PR wyłącznie dla raportu; uzupełnij istniejący opis/rejestr. Nie pozostawiaj zmian tylko lokalnie bez informacji. Nie przechodź automatycznie do następnego modułu.
+1. Przeczytaj root `AGENTS.md`, ten plik, najnowszy istotny wpis w
+   `IMPLEMENTATION_STATUS` oraz dokumenty bezpośrednio związane ze zmianą.
+   Nie czytaj archiwów ani całego repo bez konkretnej przyczyny. Lokalny
+   `AGENTS.md` w zmienianym katalogu ma zastosowanie, jeśli istnieje.
+2. Sprawdź `git status --short --branch`, SHA, remote, `origin/main`, worktree,
+   najnowsze commity oraz otwarte PR-y tego tematu. Wykonaj `git fetch origin`
+   bez kasowania refs. Sprawdź bazę/head i CI właściwego PR. Rozszerz historię
+   Git tylko, gdy trzeba wyjaśnić zależności lub konflikt. Nie nadpisuj
+   niezapisanej pracy.
+3. Kontynuuj istniejący PR tego samego zakresu. Dla niezależnego zadania użyj
+   osobnej gałęzi od aktualnego `origin/main` i osobnego worktree, jeśli inne
+   jest zajęte. Jeden właściciel zmienianego zakresu; żadnych równoległych
+   agentów analizujących ten sam problem. Zależny stack PR wymaga uzasadnienia
+   i zgody właściciela, maksymalnie dwa poziomy.
+4. Ustal jedno sprawdzalne kryterium ukończenia. Nie rozwijaj następnego modułu
+   przed odbiorem bieżącego. `PARTIAL` można zachować jako ograniczony działający
+   przekrój; nie ogłaszaj `DONE` bez spełnienia kryteriów.
 
-## 7. Współpraca agentów
-- AGENTS.md jest jednym wspólnym wejściem dla Codexa, Copilota, Antigravity oraz pozostałych wykonawców. Adaptery instrukcji nie powielają reguł. W razie braku automatycznego odczytu właściciel zleca odczyt ręczny.
-- Jeden aktywny wykonawca i jedno zadanie/PR. Przy zmianie agenta najpierw zakończ pracę poprzedniego, zapisz checkpoint z branch/PR/SHA, stanem zmian, testami, ograniczeniami i następnym krokiem. Nie pracuj równolegle na tym samym worktree.
-- Agenci mogą realizować zakres zlecenia, ale nie zmieniają architektury, kryteriów odbioru ani roadmapy bez zgody właściciela. Panel HTML architekta jest prywatnym widokiem stanu i wymagań, aktualizowanym przez ChatGPT na polecenie; nie publikuj go w publicznym repo. Dowody techniczne pozostają w Git i CI, a nie w samym kolorze kafelka.
+## 3. Implementacja bez zbędnych rund
 
-## 8. Docelowy szkic
-```mermaid
-flowchart TD
- A[Issue i kryteria odbioru] --> B[Świeży main]
- B --> C[Jedna gałąź feat lub fix]
- C --> D[Małe commity i jeden PR]
- D --> E{Pełne CI i odbiór właściciela?}
- E -->|Nie| C
- E -->|Tak| F[Merge do main]
- F --> G[CI main i stabilny punkt]
- G --> H[Usunięcie scalonej gałęzi po kontroli]
- G --> I[Opcjonalny zatwierdzony deploy]
- H --> A
-```
-Praktycznie: main → feat/fronts-p0 → PR → main → feat/fronts-p1 → PR → main → feat/drawers (dopiero po odbiorze frontów). Nie są to trzy jednocześnie aktywne gałęzie. Backlog innych pomysłów pozostaje w Issues.
+- Używaj istniejących generatorów, kontraktów, skryptów i danych z repo.
+  Nie powtarzaj raz wykonanego audytu, analizy OEM ani wyszukiwania sieciowego,
+  chyba że źródło jest niepełne, sprzeczne albo zmienił się wariant/SKU.
+- Jedna funkcja lub okucie naraz: zweryfikuj brak, zaimplementuj w istniejącym
+  silniku, sprawdź celowany test i przykład w głównym edytorze, nadaj uczciwy
+  status. Brak danych opcjonalnych oznacz jawnie; nie zgaduj produkcyjnych.
+  Lekka symulacja funkcjonalna nie wymaga fotorealizmu ani wnętrza OEM.
+- Deterministyczne porównania przenieś do małego skryptu, gdy powtarzają się:
+  walidacja definicji, wymaganych pól, duplikatów, indeksów i statusów.
+  Najpierw użyj istniejących narzędzi `schema`, testów i skryptów `scripts/`.
+  Nie buduj osobnego systemu zarządzania agentami.
+- Pokaż tylko istotne fragmenty logu. Nie generuj wielokrotnie raportów.
+  Nie naprawiaj niezwiązanych problemów. Nie dodawaj backendu, płatnych
+  narzędzi ani zależności bez uzasadnienia i zgody.
+- `npm run schema` jest źródłem generowanych kontraktów, promptów i katalogów.
+  Nie edytuj artefaktów ręcznie. Zachowaj stare JSON, golden i benchmarki.
+  Nie wrzucaj sekretów, danych klientów, profili przeglądarek, oryginałów
+  PDF/STEP bez prawa dystrybucji, `node_modules`, `dist`, cache, surowych
+  logów ani dużych nagrań. Zapisz w Git kod, źródła i istotne ustalenia.
+
+## 4. Git, CI i odbiór
+
+- Jeden główny temat i jeden PR do main. Małe logiczne commity, bez osobnego
+  commita tylko dla statusu zakończonego CI. Dokumentacja zmiany jest w tym
+  samym PR co kod. Sprawdź diff przed commitem i pushem, potem potwierdź
+  zdalne SHA. Brak dostępu/push zgłoś; nie obchodź ochrony.
+- CI GitHub i ochrona main pozostają obowiązujące. CI dokładnego head PR
+  sprawdź raz po push i ponownie po powiadomieniu o zakończeniu lub przed
+  odbiorem; nie odpytuj co kilkanaście sekund. `PENDING`/`NOT_RUN` nie jest
+  `PASS`. Jeśli CI wykryje błąd, badaj odpowiedni krok i celowany test.
+- Opis PR: problem i wynik, zakres/poza zakresem, baza/head, kontrakt lub
+  migracja, adekwatne testy, ograniczenia i instrukcja odbioru. Draft dla
+  nieukończonego zakresu. Nie twórz drugiego PR dla samego raportu.
+- Bez wyraźnej zgody właściciela nie scalaj, nie puszuj na main, nie publikuj,
+  nie zmieniaj reguł repo ani nie usuwaj gałęzi/tagów. Bez force push,
+  `reset --hard` i `clean -fd`. Zielone CI nie zastępuje zgody. Zachowaj
+  tagi backup i stabilne punkty powrotu.
+- Po zatwierdzonym merge sprawdź CI i SHA main. Pages sprawdzaj przy wydaniu,
+  publikacji lub zadaniu dotyczącym Pages, nie przy zwykłym fixie. Deploy
+  pozostaje ręczną, osobną decyzją; PR preview nie jest publicznym main.
+
+## 5. Zakończenie i współpraca agentów
+
+Raport po polsku: ukończone, działanie w aplikacji, adekwatne testy, rzeczywiste
+ograniczenia, jeden następny krok, branch/commit/PR oraz status CI. Krótko,
+bez dziennika każdej komendy. Przekazanie agentowi zawiera worktree, branch,
+PR, SHA, zmienione pliki, testy, blokadę i ten jeden krok. Codex, Copilot i
+Antigravity czytają wspólny `AGENTS.md`; adaptery są tylko odsyłaczami.
+Deleguj jedynie niezależne, proste zadania, jeśli to oszczędza pracę, z
+izolacją worktree. Nie uruchamiaj ponownie narzędzia ze znaną nierozwiązaną
+blokadą. Prywatnego panelu HTML stanu nie publikuj w repo.

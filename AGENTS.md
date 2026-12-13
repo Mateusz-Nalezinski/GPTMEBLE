@@ -1,92 +1,74 @@
 # Wspólne instrukcje dla agentów AI
 
-## Obowiązkowy start każdej sesji
+## Start i zakres
 
-Przeczytaj w całości [docs/REPOSITORY_WORKFLOW.md](docs/REPOSITORY_WORKFLOW.md).
-Te zasady Git, CI, odbioru i publikacji obowiązują przy każdym zadaniu.
-Sprawdź gałąź, SHA, worktree, remote, najnowsze commity, otwarte PR-y i CI.
-Kontynuuj istniejący PR tego samego tematu. Nie nadpisuj niezapisanej pracy.
+Przeczytaj [REPOSITORY_WORKFLOW](docs/REPOSITORY_WORKFLOW.md) oraz najnowszy wpis
+w [IMPLEMENTATION_STATUS](docs/IMPLEMENTATION_STATUS.md). Sprawdź gałąź, SHA,
+niezapisane zmiany, `origin/main`, otwarte PR-y tego tematu i ich CI. Kontynuuj
+istniejący PR; nie nadpisuj pracy innego wykonawcy. Szczegółowe dokumenty
+techniczne czytaj **tylko dla zmienianego zakresu**. Przy zmianie kodu zacznij
+od jego kontraktu i testów; README, architekturę, API, ALPHA i przykład szafki
+czytaj wtedy, gdy są potrzebne do tej zmiany. Archiwalne raporty nie są
+aktualnym zleceniem.
 
-Aktualną bazą jest origin/main po integracji #23. Historyczny [plan naprawy](docs/REPOSITORY_RECOVERY_PLAN.md) i [raport](docs/REPOSITORY_INTEGRATION_REPORT.md) nie są nowym zleceniem. Przed pracą sprawdź stan w aktualnym IMPLEMENTATION_STATUS.
+Wybierz najmniejszy bezpieczny tryb z workflow: **QUICK** (drobny fix),
+**FEATURE** (jedna funkcja), **CORE** (wspólny silnik/kontrakt), **RELEASE**
+(integracja/wydanie). Zakres odczytu, testów i raportu wynika z ryzyka zmiany,
+nie z długości historii projektu. Nie powtarzaj audytu bez nowej przyczyny.
 
-Przeczytaj [IMPLEMENTATION_STATUS](docs/IMPLEMENTATION_STATUS.md) i dokumenty zakresu.
-Przed zmianami kodu: README.md, docs/ARCHITECTURE.md, docs/API.md, docs/ALPHA.md,
-examples/cabinet.json oraz lokalne AGENTS.md, jeśli istnieją.
+## Niezmienniki produktu
 
-## Aktualne zadanie i bramka
-
-Integracja #23/#24 i porządki R4 DONE operacyjnie, stan i źródła w IMPLEMENTATION_STATUS.md. R5 rozpoczęto na polecenie właściciela w zakresie FRONT HARDWARE CORE: geometria z kart katalogowych, poprawny ruch i kotwy/wkręty, bez pełnego CAD. Pages workflow jest ręczny; potwierdź wersję i działanie przed odbiorem. FRONT COMPLETE pozostaje PARTIAL; nie rozpoczynać szuflad.
-
-Codex, Copilot, Antigravity i inni agenci stosują te same zasady. Jeden aktywny wykonawca na zadanie; nie zmieniaj architektury lub zakresu bez decyzji właściciela. Przy przekazaniu pracy zapisz branch, PR, SHA, pliki, testy, braki i jeden następny krok. Nie twórz drugiego PR dla tego samego zadania. Nie zakładaj dostępu do poprzedniego czatu. Jeżeli narzędzie nie odczytuje AGENTS.md automatycznie, właściciel poleca odczyt ręcznie przed startem.
-
-FRONT COMPLETE pozostaje **PARTIAL**. Wznowienie wyłącznie po osobnej akceptacji
-konsolidacji i nowym zleceniu, zgodnie z docs/FRONT_COMPLETE_PLAN.md oraz
-[macierzą funkcji, danych i bramek](docs/FRONT_COMPLETE_IMPLEMENTATION.md).
-Nie nazywaj ruchu koncepcyjnego kinematyką OEM. NOT_RUN nie jest PASS.
-Nie rozpoczynaj szuflad bez akceptacji FRONT COMPLETE.
-
-## Stałe reguły produktu i silnika
-
-- 2D-first, 3D-live, AI-ready. [Strategia](docs/PRODUCT_UX_STRATEGY.md),
-  [PRODUCT UI 1.0](docs/PRODUCT_UI_1_0.md), [wdrożenie UI](docs/PRODUCT_UI_IMPLEMENTATION.md).
-  Jeden lewy panel kontekstowych kafelków, bez drzewa i pływających palet.
-  Zachowaj edytor klasyczny `?legacy=1` oraz istniejące laboratoria.
-- Jeden Cabinet/ResolvedCabinet, jeden resolver i Hardware Engine. Profile szafek
-  to konfiguracje tego samego generatora. Nie rozwijaj innych kategorii mebli.
-  panel.rect pozostaje typem zgodności alfa.
-- Czysty deterministyczny TypeScript jest źródłem geometrii, BOM i technologii.
-  React, SVG, Three i eksport są adapterami. Nie poprawiaj wyłącznie mesha.
-  Wszystkie operacje przez wspólne API; preview nie mutuje historii, zatwierdzenie
-  gestu jest jedną transakcją z kontrolą rewizji. Kamera i selekcja poza dokumentem.
-- mm; X szerokość, Y wysokość, Z głębokość, front +Z, lokalny początek lewy dolny
-  tylny narożnik. Metry tylko na granicy renderera/eksportu. Stabilne ID części.
-- Publiczne v1/v2 i dawne layouty/fronty zachowują semantykę. Rozszerzenia jawnie
-  wersjonowane, bez migracji przy odczycie. Supported parsers obsługują aplikację;
-  validateProject/parseProject pozostają strict v1. Nie zapisuj wejścia P1 w v1.
-- Nie regeneruj golden, historycznych fingerprintów ani odpowiedzi dla ukrycia
-  regresji. Zachowaj pierwsze 50+15 benchmarków i archiwa. Unknown nie awansuje
-  do produkcyjnego wymiaru, pasowania, nośności, otworu lub wkrętu.
-- Dane producenta, reguły warsztatowe i przybliżenia mają osobne źródła/statusy.
-  Bez zgadywania danych ze zdjęcia bez skali, śrub, pilotów, osi i tolerancji.
-  Nie publikuj oryginałów PDF/STEP/OBJ bez praw redystrybucji.
-- Bez eval/skryptów importu, backendu, kont, telemetrii, płatnego API, ciężkiego
-  CAD/WASM lub nowych zależności bez uzasadnienia i zgody. Sekrety i dane klientów
-  nie trafiają do repo. Nie czytaj prywatnego profilu Chrome ani uwierzytelnień.
+- 2D-first, 3D-live, AI-ready. Główny UI ma jeden lewy panel kontekstowy,
+  bez drzewa i pływających palet. Zachowaj `?legacy=1` i istniejące laboratoria.
+  Strategia: [UX](docs/PRODUCT_UX_STRATEGY.md), [UI](docs/PRODUCT_UI_1_0.md).
+- Jeden Cabinet/ResolvedCabinet, resolver i Hardware Engine. Profile szafek są
+  konfiguracjami tego generatora; `panel.rect` pozostaje zgodnością alfa.
+  TypeScript wyznacza geometrię, BOM i technologię; React/SVG/Three/eksport to
+  adaptery. Nie naprawiaj wyłącznie mesha.
+- Jednostka danych to mm; X = szerokość, Y = wysokość, Z = głębokość, front +Z.
+  Lokalny początek: lewy dolny tylny narożnik. Metry tylko na granicy renderera.
+  Stabilne ID części. Preview nie zapisuje historii; zatwierdzony gest to jedna
+  transakcja z kontrolą rewizji. Kamera i selekcja pozostają poza dokumentem.
+- Zachowaj semantykę publicznych v1/v2, dawnych layoutów/frontów i zapisanych
+  projektów. Rozszerzenia jawnie wersjonuj. `validateProject`/`parseProject`
+  pozostają strict v1. Nie regeneruj golden, fingerprintów ani odpowiedzi dla
+  ukrycia regresji. Zachowaj archiwalne benchmarki 50+15.
+- Dane producenta, reguły warsztatowe i przybliżenia mają osobne źródła i
+  statusy. `unknown` nie staje się wymiarem produkcyjnym, nośnością, otworem,
+  wkrętem ani potwierdzoną mechaniką OEM. Nie zgaduj z obrazu bez skali.
+  Nie publikuj źródłowych PDF/STEP/OBJ bez praw redystrybucji.
 - Kod po angielsku, UI typed i18n PL/EN; język nie zmienia danych użytkownika.
-  Zapis i JSON niezależne od panelu i kamer. Studio: Enter zatwierdza, blur/Escape
-  anulują szkic; zmiana selekcji resetuje podkategorię. Nie tłumacz raw DTO.
+  Zapis/JSON nie zależą od panelu ani kamery. W Studio Enter zatwierdza,
+  blur/Escape anulują szkic, zmiana selekcji resetuje podkategorię.
+- Bez backendu, kont, telemetrii, płatnego API, ciężkiego CAD/WASM, `eval` lub
+  nowych zależności bez uzasadnienia i zgody. Nie dodawaj sekretów, danych
+  klientów ani prywatnych profili przeglądarek do repo.
 
-## Dokumenty techniczne wymagane dla danego zakresu
+## Dokumenty według zmiany
 
-| Zakres zmiany | Czytaj przed zmianą | Niezmienniki |
-| --- | --- | --- |
-| Resolver/profil/ID | docs/CABINET_P1.md, docs/UNIVERSAL_CABINET.md | Jeden adapter/generator, zamrożony tests/fixtures/cabinet-v1.golden.json |
-| Studio i wnętrze | docs/STUDIO_P1.md, docs/STUDIO_INTERIOR.md | Filtr izolacji nie jest dokumentem; layout w domain/layout |
-| Mocowania wnętrza | docs/INTERIOR_MOUNTING.md | layout2/fixed-joints@1/katalog2.1.0; wspólny szablon, nie odcisk meshów |
-| Drzwi i obrys frontu | docs/STUDIO_DOORS.md, docs/STUDIO_CUSTOM_FRONTS.md | Jawny layout3/frontVersion2/3; indywidualna głębokość podpór w resolverze; płyty za wpustem cofnięte |
-| Wyposażenie E1 | docs/CABINET_E1.md, docs/CABINET_E1_CONSTRUCTION.md | basic-door@1/2.0.0 i cabinet-core@1/2.1.0 przypięte; previewEquipment z rewizją; occupiedRows tylko obsadzone podpórki |
-| Katalog i technologia | docs/hardware/HARDWARE_ENGINE.md, docs/hardware/GTV_CATALOG_ANALYSIS.md, docs/hardware/ADDING_PRODUCTS.md, docs/hardware/TECHNOLOGY_V2.md, docs/hardware/EXPANSION_REPORT.md | Sidecar v2 jawny; N v1 tylko przez migrateOperationV1; loadCatalogue waliduje i zamraża; MR-TDL@2 styk derived, NF/K FCHC090 nie z FCHC09 |
-| Authoring i ruch | wszystkie docs/hardware/authoring/*.md, docs/FRONT_COMPLETE_IMPLEMENTATION.md | Jeden evaluator/poseAssembly; unknown nie jest proxy technologicznym; osadzone zależności przetrwają historię/import; fronty ruchome mają motionId |
-| AI Testing Lab | docs/AI_TESTING.md, docs/TESTING_ARCHITECTURE.md, docs/BROWSER_SETUP.md | publicPrompt allowlista, bez orakli/archiwów; H03 bez pliku SKIPPED; synthetic/reference/replay nie są AI |
+Czytaj tylko właściwą pozycję i jej bezpośrednie zależności:
 
-Drawer E2 jest tylko wewnętrznym przygotowaniem, bez publicznego zapisu/UI/technologii.
-Pełna wiedza o poprzednich etapach jest zachowana w
-[historycznym AGENTS](docs/history/AGENTS_BEFORE_RECOVERY.md); dawne polecenia
-nie zastępują aktualnego zlecenia. MASTER_PLAN opisuje zależności techniczne,
-nie zgodę na następny moduł.
+- Cabinet/ID: [CABINET_P1](docs/CABINET_P1.md), [UNIVERSAL_CABINET](docs/UNIVERSAL_CABINET.md).
+- Studio/wnętrze/fronty: [STUDIO_INTERIOR](docs/STUDIO_INTERIOR.md),
+  [STUDIO_DOORS](docs/STUDIO_DOORS.md), [STUDIO_CUSTOM_FRONTS](docs/STUDIO_CUSTOM_FRONTS.md).
+- Mocowania/E1: [INTERIOR_MOUNTING](docs/INTERIOR_MOUNTING.md),
+  [CABINET_E1](docs/CABINET_E1.md), [CABINET_E1_CONSTRUCTION](docs/CABINET_E1_CONSTRUCTION.md).
+- Okucia/technologia: [HARDWARE_ENGINE](docs/hardware/HARDWARE_ENGINE.md),
+  [TECHNOLOGY_V2](docs/hardware/TECHNOLOGY_V2.md); przy dodawaniu produktów
+  [ADDING_PRODUCTS](docs/hardware/ADDING_PRODUCTS.md) i właściwa karta SKU.
+- Authoring/ruch: właściwe pliki w [authoring](docs/hardware/authoring/README.md)
+  i [macierz frontów](docs/FRONT_COMPLETE_IMPLEMENTATION.md).
+- AI Lab: [AI_TESTING](docs/AI_TESTING.md), [TESTING_ARCHITECTURE](docs/TESTING_ARCHITECTURE.md).
 
-## Kontrole i zapis pracy
+`FRONT COMPLETE` pozostaje **PARTIAL**. Nie rozpoczynaj publicznego Drawer E2
+bez odbioru frontów; nie nazywaj ruchu koncepcyjnego ruchem OEM. Historyczny
+[AGENTS](docs/history/AGENTS_BEFORE_RECOVERY.md) służy wyłącznie jako archiwum.
 
-Uruchom właściwe skrypty aktualnej bazy: schema i drift, lint, typecheck, unit,
-geometrię, benchmark, AI smoke/reference/extended/report, build, pomiary, hardware,
-authoring i e2e. Stare UI testuj pod jawnym legacy, główny przepływ pod `/`.
-Rzeczywiste próby ChatGPT, laika i sprzętowego GPU raportuj oddzielnie.
-Płatny adapter Node tylko po świadomym zleceniu, cenie/limicie i --allow-paid.
+## Koniec pracy
 
-Kod, kontrakty, dokumentacja, źródła, przykłady i istotne ustalenia mają być w Git.
-`npm run schema` generuje instrukcje AI, schematy i katalogi; nie edytuj ich ręcznie.
-Nie commituj node_modules, dist, cache, lokalnych logów ani źródłowych PDF.
-Podsumuj rzeczywiste wyniki w dokumentacji; surowe wyniki i media testowe w CI.
-Sprawdź diff, zrób commit/push istniejącego PR i zweryfikuj remote SHA oraz CI.
-Raportuj blokadę push zamiast deklarować zapis. Nigdy automatycznie nie scalaj,
-nie publikuj, nie kasuj gałęzi/tagów, nie używaj force push/reset --hard/clean -fd.
+Stosuj Git, testy i bramki wybranego trybu z workflow. `npm run schema`
+generuje kontrakty i prompty — nie edytuj ich ręcznie. Zapisz istotne zmiany
+w Git, sprawdź diff, commit, push i zdalne SHA; brak push zgłoś. Nie scalaj,
+nie wdrażaj, nie kasuj gałęzi/tagów, nie używaj force push, reset --hard ani
+clean -fd. Raportuj tylko wynik, adekwatne testy, ograniczenia i następny krok;
+`NOT_RUN` nie jest `PASS`.

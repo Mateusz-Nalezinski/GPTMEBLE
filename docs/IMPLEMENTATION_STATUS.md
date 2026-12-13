@@ -1,3 +1,7 @@
+## 2026-12-13 — tryby pracy agentów (dokumentacja)
+
+Uproszczono wspólne instrukcje w `AGENTS.md` i `REPOSITORY_WORKFLOW.md`: QUICK, FEATURE, CORE, RELEASE dobierają zakres odczytu i lokalnych testów do ryzyka. Zachowano ochronę main, CI PR, zgodność kontraktów i bramki produktu. Zmiana nie dotyczy aplikacji ani stanu FRONT COMPLETE. Sprawdzenie: diff, odnośniki i CI PR; pełne testy produktu nie są wymagane. Następny krok: stosować tryby przy kolejnych zadaniach i odbierać PR według zwykłych zasad.
+
 ## R5 hinge fit correction (PARTIAL)
 
 Manual replacement cup definitions may specify an explicit workshop/documented/measured `frontStandOff` (0..10 mm). Closed front stays at the requested total cabinet depth, body is shortened accordingly. Plate setback is measured from the real support face, not the rear of the moving front. Lab uses the same explicit offset. Historical definitions without the fact are unchanged. This is not a manufacturer clearance recommendation. Regression tests cover left/right/double. R5 synthetic prototype still requires full application and mechanical/fastener qualification. CI pending.

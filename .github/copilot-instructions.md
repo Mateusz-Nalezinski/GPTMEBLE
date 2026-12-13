@@ -1,3 +1,3 @@
 # GPTMEBLE — GitHub Copilot
 
-Read and follow the root `AGENTS.md` in full before making changes, including `docs/REPOSITORY_WORKFLOW.md`, `docs/IMPLEMENTATION_STATUS.md` and the relevant technical documentation. These are the shared rules for all agents; this file is only an entry point, not a second specification. Start from the approved current base, continue the existing PR, respect the single active agent per task, report evidence and limits, and never merge/deploy or delete refs without owner approval.
+Read the root `AGENTS.md` and follow its link to `docs/REPOSITORY_WORKFLOW.md`. Choose the smallest safe work mode and read only the current status and technical documents relevant to the task. This file is an entry point, not a second specification.
