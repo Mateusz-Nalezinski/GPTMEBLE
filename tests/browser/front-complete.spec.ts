@@ -242,8 +242,9 @@ test("built-in AVENTOS presets are selectable in Studio without importing a file
   const hardware = page.getByRole("combobox",{name:"Dobór zestawu",exact:true});
   const types = ["HF", "HS", "HL", "HK", "HKS", "HKXS", "HKI"];
   for (const type of types) {
-    await hardware.selectOption("GPTMEBLE/AVENTOS-BASIC-" + type + "@3");
-    await expect(hardware).toHaveValue("GPTMEBLE/AVENTOS-BASIC-" + type + "@3");
+    const version=["HF","HS","HL","HK"].includes(type)?4:3;
+    await hardware.selectOption("GPTMEBLE/AVENTOS-BASIC-" + type + "@" + version);
+    await expect(hardware).toHaveValue("GPTMEBLE/AVENTOS-BASIC-" + type + "@" + version);
     const saved = JSON.parse(await page.evaluate(() => window.gptmeble.serializeProject()));
     expect(saved.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("AVENTOS-BASIC-" + type);
     const resolved = await page.evaluate(async () => {
@@ -255,7 +256,7 @@ test("built-in AVENTOS presets are selectable in Studio without importing a file
     expect(resolved.technology.scene.visual.some(v=>v.id.includes("/solid/lift-arm-"))).toBe(true);
     expect(resolved.productionReady).toBe(false);
   }
-  await hardware.selectOption("GPTMEBLE/AVENTOS-BASIC-HF@3");
+  await hardware.selectOption("GPTMEBLE/AVENTOS-BASIC-HF@4");
   await expect.poll(async()=>Object.keys(await bounds(page)).length).toBe(2);
   const closed=await bounds(page);
   await page.getByRole("slider",{name:"Otwieranie niezależne Otwórz cały zespół",exact:true}).fill("75");
@@ -264,4 +265,27 @@ test("built-in AVENTOS presets are selectable in Studio without importing a file
   await expect(page.locator(".studio-canvas > svg")).toHaveAttribute("data-view-ready","true");
   const restored=JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()));
   expect(restored.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("AVENTOS-BASIC-HF");
+});
+test("Blum 71B3550 is manually addable with source-backed fit and unknown pilots",async ({page})=>{
+  await create(page,"left");
+  await page.getByText("Okucia zespołu",{exact:true}).click();
+  const choice=page.getByRole("combobox",{name:"Dobór zestawu",exact:true});
+  await choice.selectOption("Blum/71B3550@1");
+  await expect(choice).toHaveValue("Blum/71B3550@1");
+  const resolved=await page.evaluate(async()=>{
+    const r=await window.gptmeble.resolveSectionDoors("corpus-1");
+    if(!r.ok)throw Error(JSON.stringify(r.errors));
+    return r.data;
+  });
+  const hardware=resolved.frontHardware[0];
+  expect(hardware.selection.selected?.definition.product.sku).toBe("71B3550");
+  expect(hardware.operations.filter(o=>o.kind==="cup").length).toBeGreaterThan(0);
+  expect(hardware.operations.filter(o=>o.kind==="pilot").every(o=>o.diameter.state==="unknown")).toBe(true);
+  expect(resolved.productionReady).toBe(false);
+  const saved=JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()));
+  expect(saved.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("71B3550");
+  await page.reload();
+  await expect(page.locator(".studio-canvas > svg")).toHaveAttribute("data-view-ready","true");
+  expect(JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()))
+    .layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("71B3550");
 });

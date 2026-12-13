@@ -109,11 +109,17 @@ function make(family: Family, row: Row): D {
 export function basicLiftReferences(): D[] {
   return (Object.keys(rows) as Family[]).map(key=>{
     const d=make(key,rows[key]);
-    d.product.version=3;
+    const drawingPage: Partial<Record<Family,number>>={HF:16,HS:28,HL:34,HK:40};
+    const page=drawingPage[key];
+    d.product.version=page?4:3;
+    if(page)d.sources.push({id:"blum-pl-2027-side-"+key.toLowerCase(),kind:"catalog",
+      title:`Blum catalogue PL 2027/28, printed page ${page}: screw-on side mounting`,
+      url:`https://publications.blum.com/2026/catalogue/pl/${page}/`,
+      checkedAt:"2026-12-13"});
     d.sources.push(...aventosPlanningSources(key));
     d.parameters.basicLiftPreview={status:"visual",value:3,unit:"scalar",source:"visual"};
     const source=key==="HF"?"hf-side":key==="HL"?"hl-side":key==="HK"?"hk-drill":key==="HS"?"hs-side":undefined;
-    if(source){
+    if(source&&!page){
       d.parameters.systemDiameter={status:"documented",value:5,unit:"mm",source};
       d.parameters.systemDepth={status:"documented",value:11.5,unit:"mm",source,note:"HF/HL/HS minimum, HK specified; not CNC approval"};
     }
@@ -138,11 +144,11 @@ export function basicLiftReferences(): D[] {
     }
     d.operations=[]; // Runtime pattern is derived from actual boards, never the old sample.
     d.components=d.components.map(k=>({...k,product:undefined}));
-    d.notes=["Version 3: documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.","Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."];
+    d.notes=[`${page?"Version 4: catalogue side stations; ":"Version 3: "}documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.`,"Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."];
     return frontSystemSchema.parse(d);
   });
 }
 export function isBasicLift(d: D | undefined) {
   return d?.product.manufacturer==="GPTMEBLE" && d.product.sku.startsWith("AVENTOS-BASIC-") &&
-    (d.product.version===2||d.product.version===3);
+    (d.product.version===2||d.product.version===3||d.product.version===4);
 }

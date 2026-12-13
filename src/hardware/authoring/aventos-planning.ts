@@ -50,7 +50,7 @@ export function aventosPlanningSources(family: string): D["sources"] {
 }
 export function catalogLiftFamily(d:D): Family|undefined {
   const key=d.product.sku.replace(/^AVENTOS-BASIC-/,"");
-  return d.product.manufacturer==="GPTMEBLE" && d.product.version===3 && d.product.sku.startsWith("AVENTOS-BASIC-") &&
+  return d.product.manufacturer==="GPTMEBLE" && (d.product.version===3||d.product.version===4) && d.product.sku.startsWith("AVENTOS-BASIC-") &&
     Object.hasOwn(ranges,key) ? key as Family : undefined;
 }
 export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:Part[]) {
@@ -75,6 +75,9 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
   const [minH,maxH,minD]=ranges[family];
   if(!left||!right||!top||!bottom)blockers.push("AVENTOS_SUPPORTS_UNKNOWN");
   if(aventosPlanningSources(family).some(s=>!d.sources.some(q=>q.id===s.id)))blockers.push("AVENTOS_SOURCE_MISSING");
+  const updatedSide = d.product.version===4 && ["HF","HS","HL","HK"].includes(family);
+  const sideSource="blum-pl-2027-side-"+family.toLowerCase();
+  if(updatedSide&&!d.sources.some(s=>s.id===sideSource))blockers.push("AVENTOS_SIDE_DRAWING_MISSING");
   if(kh<minH||kh>maxH||kb>1800||lt<minD)blockers.push("AVENTOS_CABINET_RANGE");
   if(f.target!=="root"||f.covers?.length||f.size||f.overhang||Math.abs(kh-p.height)>1e-6||Math.abs(kb-p.width)>1e-6)blockers.push("AVENTOS_STANDARD_ROOT_ONLY");
   if(f.fit==="inset"||f.opening==="push")blockers.push("AVENTOS_STANDARD_OVERLAY_ONLY");
@@ -138,10 +141,26 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
       const side=hand==="left"?left!:right!,role=hand==="left"?"support.left":"support.right",face=hand==="left"?"B":"A";
       const topY=top!.position[1]+top!.thickness-side.position[1];
       const source=family==="HF"?"hf-side":family==="HL"?"hl-side":family==="HS"?"hs-side":"hk-drill";
-      const drops=family==="HK"?[36]:family==="HF"?[kh<520?93.5:116,(kh<520?93.5:116)+64]:[63,127];
-      const setbacks=family==="HK"?[37,69,133,165]:[101,229];
-      for(const [i,dist] of setbacks.entries())for(const [j,drop] of drops.entries())
-        push(hand+"-system-"+i+"-"+j,role,face,side.width-dist,topY-drop,source,"blind","systemDiameter","systemDepth");
+      if(updatedSide){
+        const station: Record<"HF"|"HS"|"HL"|"HK",readonly (readonly [number,number])[]>={
+          HK:[[28,33],[39,33],[130,75],[141,75]],
+          HF:kh<520?[[91.5,93],[102.5,93],[215.5,156],[226.5,156]]:
+            [[91.5,115.5],[102.5,115.5],[215.5,178.5],[226.5,178.5]],
+          HS:[[104.5,121.5],[115.5,121.5],[215.5,69],[226.5,69]],
+          HL:[[91.5,62.5],[102.5,62.5],[215.5,125.5],[226.5,125.5]],
+        };
+        station[family as "HF"|"HS"|"HL"|"HK"].forEach(([dist,drop],i)=>
+          // The PL drawing specifies screw positions, not a Ø5 system-screw
+          // pilot. Keep both drill dimensions unknown until the wood stack is
+          // qualified for the exact mechanism revision.
+          push(hand+"-screw-"+i,role,face,side.width-dist,topY-drop,sideSource,"pilot","pilotDiameter","pilotDepth"));
+      }else{
+        // Historical @3 definitions retain their saved planning semantics.
+        const drops=family==="HK"?[36]:family==="HF"?[kh<520?93.5:116,(kh<520?93.5:116)+64]:[63,127];
+        const setbacks=family==="HK"?[37,69,133,165]:[101,229];
+        for(const [i,dist] of setbacks.entries())for(const [j,drop] of drops.entries())
+          push(hand+"-system-"+i+"-"+j,role,face,side.width-dist,topY-drop,source,"blind","systemDiameter","systemDepth");
+      }
       const panel=family==="HF"?b!:a, panelRole=family==="HF"?"panel.b":"panel.a";
       const x=hand==="left"?overlay("left")+12.5:panel.width-overlay("right")-12.5;
       const z=family==="HF"?(kh<520?170:189):family==="HK"?62+overlay("top"):family==="HS"?195+overlay("top"):armOffset===null?null:armOffset+overlay("top");

@@ -1,5 +1,5 @@
 # Wybrana biblioteka GTV / Blum — dossiers v1
-2026-12-13 | decyzja właściciela: PRESTIGE H04 zamiast SILEX; dwa poziomy cenowe, automatyczny dobór. Baza main 5100762e84f63a591a5ac562876ed5c45ea4a4c7 (merge #25). Tylko dokumentacja, nie zmiana runtime. FRONT COMPLETE nadal PARTIAL; przygotowanie dokumentacji szuflad nie upoważnia do implementacji E2.
+2026-12-13 | decyzja właściciela: PRESTIGE H04 zamiast SILEX; dwa poziomy cenowe, automatyczny dobór. Baza main 5100762e84f63a591a5ac562876ed5c45ea4a4c7 (merge #25). Początkowo tylko dokumentacja; bieżący przekrój PR #26 dodaje ograniczone poprawki runtime opisane w [audycie wdrożenia 46 kart](implementation-audit.md). FRONT COMPLETE nadal PARTIAL; przygotowanie dokumentacji szuflad nie upoważnia do implementacji E2.
 ## Karty
 - [GTV PRESTIGE, SILENTO, HCKT](gtv-hinges.md)
 - [Blum CLIP top, szerokokątne i narożne](blum-hinges.md)

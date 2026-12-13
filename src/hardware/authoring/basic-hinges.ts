@@ -60,10 +60,49 @@ function make(inset: boolean): D {
     mechanics:{mode:"conceptual",note:"Approximate opening; not OEM kinematics.",joints:[]},geometry:[],operations:[],hinge,notes:[...hinge.notes],
   });
 }
-export function basicHingeReferences(){return [make(true),make(false)];}
+/** Additional screw-on 110° variants. Only the MD0/TB table is transferred from
+ * the exact Blum planning sheet; pilot drilling and OEM motion remain unknown. */
+function makeStandard110(fit: "full" | "partial"): D {
+  const d = structuredClone(make(true));
+  const sku = fit === "full" ? "71B3550" : "71B3650";
+  const label = fit === "full" ? "overlay" : "dual application";
+  d.product = {manufacturer:"Blum",sku,version:1,label:`Blum ${sku} – ${label} 110° BASIC`};
+  d.hinge!.product = {...d.product};
+  d.hinge!.sources = d.hinge!.sources.map(source => source.id === "hinge"
+    ? {...source,title:`Blum ${sku} screw-on hinge and boss`,url:"https://d2.blum.com/services/BEC003/clp0001-td-032_td_dok_bau_%24sen_%24aof_%24v4.pdf",pdfPage:2}
+    : source.id === "plate"
+      ? {...source,title:"Blum 173H7100 MD0 mounting plate, 37/32",url:"https://publications.blum.com/2026/catalogue/en/146/"}
+      : source);
+  d.sources = d.hinge!.sources;
+  const h = d.hinge!.parameters;
+  h.overlay = {status:"documented",value:fit === "full" ? 15 : 7.5,unit:"mm",source:"planning"};
+  h.k = {status:"documented",value:fit === "full" ? 4 : 6,unit:"mm",source:"planning"};
+  h.plateSetback = {status:"documented",value:37,unit:"mm",source:"plate"};
+  delete h.insetAllowance;
+  h.basicHingePreview = {status:"visual",value:1,unit:"scalar",source:"visual"};
+  for (const key of ["plateScrewDiameter","plateScrewLength"])
+    h[key] = {status:"unknown",unit:"mm",reason:"Exact mounting-plate screw and seating stack not qualified for this set."};
+  d.hinge!.notes = ["Exact MD0/TB 3–7 planning rows only; screw-on boss, not INSERTA.",
+    "Plate fastener, pilots, load selection and OEM linkage axes are unqualified."];
+  d.parameters = {one:{status:"documented",value:1,unit:"count",source:"planning"}};
+  d.hingeRows = Array.from({length:5},(_,i) => {
+    const k=3+i, overlay=fit === "full" ? k+11 : k+1.5;
+    d.parameters["nf"+i]={status:"documented",value:overlay,unit:"mm",source:"planning"};
+    d.parameters["edgeK"+i]={status:"documented",value:k,unit:"mm",source:"planning"};
+    return {overlay:"nf"+i,k:"edgeK"+i};
+  });
+  d.compatibility.fits=[fit];
+  d.components[0].product={manufacturer:"Blum",sku,version:1};
+  d.components[1].product={manufacturer:"Blum",sku:"173H7100",version:1};
+  d.notes=[...d.hinge!.notes];
+  return frontSystemSchema.parse(d);
+}
+export function basicHingeReferences(){return [make(true),make(false),makeStandard110("full"),makeStandard110("partial")];}
 export function basicHingeKind(d:D|undefined){
   if(d?.product.manufacturer!=="Blum"||d.product.version!==1||!d.hinge)return undefined;
   if(d.product.sku==="71B3750")return "inset" as const;
   if(d.product.sku==="71B7550")return "wide" as const;
+  if(d.product.sku==="71B3550")return "full" as const;
+  if(d.product.sku==="71B3650")return "half" as const;
   return undefined;
 }

@@ -92,4 +92,4 @@ Raportuj blokadę push zamiast deklarować zapis. Nigdy automatycznie nie scalaj
 nie publikuj, nie kasuj gałęzi/tagów, nie używaj force push/reset --hard/clean -fd.
 
 ### Wybrana biblioteka GTV / Blum
-Przed doborem lub modelowaniem nowych wybranych okuć przeczytaj [karty i bramki kwalifikacji](docs/hardware/selected/README.md). PRESTIGE H04 zamiast SILEX; karty dokumentacyjne PARTIAL, nie zmieniają istniejącego runtime, nie zezwalają na rozpoczęcie E2 ani na zgadywanie osi/wierceń. W razie konfliktu danych rozwiąż go na podstawie dokładnego SKU i źródła, nie ukrywaj unknown.
+Przed doborem lub modelowaniem nowych wybranych okuć przeczytaj [karty i bramki kwalifikacji](docs/hardware/selected/README.md) oraz [audyt wdrożenia 46 kart](docs/hardware/selected/implementation-audit.md). PRESTIGE H04 zamiast SILEX; karty dokumentacyjne PARTIAL, a ograniczone poprawki runtime nie zezwalają na rozpoczęcie E2 ani na zgadywanie osi/wierceń. W razie konfliktu danych rozwiąż go na podstawie dokładnego SKU i źródła, nie ukrywaj unknown.

@@ -515,8 +515,9 @@ describe("front hardware authoring v2 in the shared assembly", () => {
       expect(h.operations).toHaveLength(16);
       const side=h.operations.filter(o=>o.partId==="corpus-1/side-left/0");
       expect(side).toHaveLength(4);
-      expect(side.map(o=>valueOf(o.entry))).toEqual([37,69,133,165].map(z=>[18,height-36,depth-18-z]));
-      expect(side.every(o=>valueOf(o.diameter)===5&&valueOf(o.depth)===11.5)).toBe(true);
+      expect(side.map(o=>valueOf(o.entry))).toEqual([[28,33],[39,33],[130,75],[141,75]]
+        .map(([z,y])=>[18,height-y,depth-18-z]));
+      expect(side.every(o=>o.kind==="pilot"&&o.diameter.state==="unknown"&&o.depth.state==="unknown")).toBe(true);
       const front=plan.operations.filter(o=>o.id.startsWith("left-front-"));
       expect(front.map(o=>o.anchor.uvn)).toEqual([0,1,2,3].map(i=>[27.5,height-6-77-i*32,0]));
     }
@@ -558,11 +559,12 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(plan.liftSku).toBe("22S2511");
     expect(plan.armSku).toBe("22S3501");
     expect(h.operations).toHaveLength(16);
-    expect(h.operations.filter(o=>o.partId==="corpus-1/side-left/0").map(o=>valueOf(o.entry))).toEqual([[18,537,231],[18,473,231],[18,537,103],[18,473,103]]);
+    expect(h.operations.filter(o=>o.partId==="corpus-1/side-left/0").map(o=>valueOf(o.entry))).toEqual(
+      [[104.5,121.5],[115.5,121.5],[215.5,69],[226.5,69]].map(([z,y])=>[18,600-y,332-z]));
     expect(plan.operations.filter(o=>o.id.startsWith("left-front-")).map(o=>o.anchor.uvn)).toEqual([0,1,2,3].map(i=>[27.5,384-32*i,0]));
   });
   it.each(["left","right"] as const)("BASIC inset and wide hinges use exact cup, screw and plate coordinates (%s)",hand=>{
-    for(const d of basicHingeReferences()){
+    for(const d of basicHingeReferences().filter(x=>["71B3750","71B7550"].includes(x.product.sku))){
       const s=setup(hand),inset=d.product.sku==="71B3750";
       expect(()=>compileFrontSystem(d)).not.toThrow();
       const assigned=s.set({hardwareSystem:{mode:"manual",definition:d},fit:inset?"inset":"overlay",gap:3});
@@ -590,6 +592,62 @@ describe("front hardware authoring v2 in the shared assembly", () => {
       expect(r.productionReady).toBe(false);
       if(!inset)expect(h.selection.selected?.missing).toContain("WIDE_HINGE_ADDITIONAL_PLATE_SCREW_REQUIRED");
     }
+  });
+  it("keeps historical AVENTOS @3 positions while @4 follows the PL catalogue",()=>{
+    const s=setup("lift-up"), newer=basicLiftReferences().find(d=>d.product.sku==="AVENTOS-BASIC-HK")!;
+    expect(newer.product.version).toBe(4);
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:400,depth:350}}}).ok).toBe(true);
+    expect(s.set({hardwareSystem:{mode:"manual",definition:newer},massKg:3,handleMassKg:0.2}).ok).toBe(true);
+    const current=s.resolve().frontHardware[0].operations.filter(o=>o.partId==="corpus-1/side-left/0");
+    expect(current.map(o=>valueOf(o.entry))).toEqual([[28,33],[39,33],[130,75],[141,75]]
+      .map(([z,y])=>[18,400-y,332-z]));
+    expect(current.every(o=>o.sources.includes("blum-pl-2027-side-hk"))).toBe(true);
+    const prior=structuredClone(newer);
+    prior.product.version=3;
+    prior.sources=prior.sources.filter(x=>x.id!=="blum-pl-2027-side-hk");
+    prior.parameters.systemDiameter={status:"documented",value:5,unit:"mm",source:"hk-drill"};
+    prior.parameters.systemDepth={status:"documented",value:11.5,unit:"mm",source:"hk-drill"};
+    expect(s.set({hardwareSystem:{mode:"manual",definition:prior}}).ok).toBe(true);
+    const legacy=s.resolve().frontHardware[0].operations.filter(o=>o.partId==="corpus-1/side-left/0");
+    expect(legacy.map(o=>valueOf(o.entry))).toEqual([37,69,133,165].map(z=>[18,364,332-z]));
+  });
+  it("places HF and HL side fixings at their distinct catalogue datums",()=>{
+    for(const [mechanism,sku,height,mass,expected] of [
+      ["fold-up","AVENTOS-BASIC-HF",600,5,[[91.5,115.5],[102.5,115.5],[215.5,178.5],[226.5,178.5]]],
+      ["parallel-up","AVENTOS-BASIC-HL",400,5,[[91.5,62.5],[102.5,62.5],[215.5,125.5],[226.5,125.5]]],
+    ] as const){
+      const s=setup(mechanism),d=basicLiftReferences().find(x=>x.product.sku===sku)!;
+      expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height,depth:350}}}).ok).toBe(true);
+      expect(s.set({hardwareSystem:{mode:"manual",definition:d},massKg:mass,division:0.5}).ok).toBe(true);
+      const h=s.resolve().frontHardware[0];
+      expect(h.selection.selected?.planning?.blockers).toEqual([]);
+      expect(h.operations.filter(o=>o.partId==="corpus-1/side-left/0").map(o=>valueOf(o.entry)))
+        .toEqual(expected.map(([z,y])=>[18,height-y,332-z]));
+      expect(s.resolve().productionReady).toBe(false);
+    }
+  });
+  it("offers Blum 110 screw-on full and half overlay without inventing mounting pilots",()=>{
+    const full=basicHingeReferences().find(d=>d.product.sku==="71B3550")!;
+    const half=basicHingeReferences().find(d=>d.product.sku==="71B3650")!;
+    for(const d of [full,half])expect(()=>compileFrontSystem(d)).not.toThrow();
+    expect(full.hingeRows?.map(row=>[compileFrontSystem(full).facts.n(row.overlay),compileFrontSystem(full).facts.n(row.k)]))
+      .toEqual([[14,3],[15,4],[16,5],[17,6],[18,7]]);
+    expect(half.hingeRows?.map(row=>[compileFrontSystem(half).facts.n(row.overlay),compileFrontSystem(half).facts.n(row.k)]))
+      .toEqual([[4.5,3],[5.5,4],[6.5,5],[7.5,6],[8.5,7]]);
+    expect(half.compatibility.fits).toEqual(["partial"]);
+    const s=setup();
+    expect(s.set({hardwareSystem:{mode:"manual",definition:full},gap:3}).ok).toBe(true);
+    const r=s.resolve(),h=r.frontHardware[0];
+    expect(h.selection.selected?.definition.product.sku).toBe("71B3550");
+    expect(h.operations.filter(o=>o.kind==="cup")).toHaveLength(2);
+    expect(h.operations.filter(o=>o.templateKey.startsWith("cup-pilot")||o.templateKey.startsWith("plate-pilot"))
+      .every(o=>o.diameter.state==="unknown")).toBe(true);
+    expect(h.selection.selected?.components.find(c=>c.role==="plate")?.product?.sku).toBe("173H7100");
+    expect(r.technology.scene.motions.find(m=>m.partIds.includes(s.front().panels[0].id))?.max).toBe(110);
+    expect(r.productionReady).toBe(false);
+    expect(s.set({hardwareSystem:{mode:"manual",definition:half}}).ok).toBe(true);
+    expect(s.resolve().frontHardware[0].selection.selected).toBeNull();
+    expect(s.resolve().frontHardware[0].selection.candidates[0].reasons).toContain("FIT_MISMATCH");
   });
   it("supports a declared prismatic hardware member without pretending it is a hinge", () => {
     const d = syntheticFrontSystem();
