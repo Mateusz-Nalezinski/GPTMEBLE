@@ -1221,3 +1221,13 @@ Test `selected-tip-on`:7/7 PASS; TypeScript build i ESLint zmienionych plików
 PASS. Pełny Vitest przed tym przyrostem:598/598; po zmianie wykonano test
 celowany. Następny krok: dalej realizować pozycje możliwe do obsłużenia bez
 nieistniejącej geometrii narożnej i nie zgadywać kotew.
+## 2026-12-14 — Pełna regresja selektorów na bieżącym stanie PR #26
+
+Po commicie `0b899d20afc67118ae89cc74acff6df68409e4fe` pełny Vitest: **599/599
+PASS (26 plików)**, TypeScript build PASS, ESLint zmienionych plików PASS,
+Vite build PASS (272 moduły). Zmiana ostatniego commita usuwała nieużywane
+wymiary wejściowe z resolvera +45°; nie dodano pól publicznych.
+
+GitHub Actions dla wcześniejszego head `f04526d` zakończył się SUCCESS (run
+104); nie jest to wynik bieżącego SHA. Automatyczny CI dla najnowszego head
+trzeba jeszcze zweryfikować. Worktree pozostaje na PR#26, bez merge/deploy.
