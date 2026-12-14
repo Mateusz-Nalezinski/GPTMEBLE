@@ -281,24 +281,37 @@ export function selectFrontHardware(
             reasons.push("NF_K_OR_THICKNESS_UNCONFIRMED");
           }
         }
-      const components = d.components.map((k) => ({
-        id: k.id,
-        product: d.product.version === 4 && planning?.family === "HK" && k.id === "mechanism"
-          ? planning.liftSku
-            ? {manufacturer:"Blum",sku:planning.liftSku,version:1}
-            : null
-          : k.product ?? null,
-        label: k.label,
-        quantity:
-          (d.product.version === 4 && planning?.family === "HK" && k.id === "mechanism" && !planning.liftSku) ||
-          !c.facts.resolve(k.quantity).trusted ||
-          c.facts.n(k.quantity) === undefined
-            ? null
-            : c.facts.n(k.quantity)! *
-              (d.hinge ? front.definition.hingeCount * front.panels.length : 1),
-        required: k.required,
-        role: k.role,
-      }));
+      const components = d.components.map((k) => {
+        const plannedFamily = d.product.version === 4 && planning !== undefined;
+        const plannedSku = plannedFamily &&
+          ((k.id === "mechanism" && planning.family !== undefined) ||
+            (k.id === "arm" && planning.family !== undefined));
+        const sku = k.id === "mechanism" ? planning?.liftSku : k.id === "arm" ? planning?.armSku : null;
+        const plannedHingeCount = plannedFamily && planning?.family === "HF" &&
+          ["upper-hinge","middle-hinge","upper-plate","middle-plate"].includes(k.id)
+          ? planning.hingeCount
+          : d.product.version === 4 && planning?.family === "HKXS" &&
+              (k.id === "hinge" || k.id === "hinge-plate")
+            ? planning.hingeCount
+            : null;
+        return {
+          id: k.id,
+          product: plannedSku
+            ? sku
+              ? {manufacturer:"Blum",sku,version:1}
+              : null
+            : k.product ?? null,
+          label: k.label,
+          quantity:
+            (plannedSku && !sku) ||
+            (plannedHingeCount === null && (!c.facts.resolve(k.quantity).trusted || c.facts.n(k.quantity) === undefined))
+              ? null
+              : plannedHingeCount ?? c.facts.n(k.quantity)! *
+                (d.hinge ? front.definition.hingeCount * front.panels.length : 1),
+          required: k.required,
+          role: k.role,
+        };
+      });;
       if (
         components.some(
           (k) => k.required && (!k.product || k.quantity === null),

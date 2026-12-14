@@ -162,7 +162,7 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     s.set({ massKg: 5 });
     const chosen=()=>s.resolve().frontHardware[0].selection.selected!;
     expect(chosen().definition.product.sku).toBe("AVENTOS-BASIC-HF");
-    expect(chosen().missing).toContain("INCOMPLETE_SET");
+    expect(chosen().missing).not.toContain("INCOMPLETE_SET");
     s.set({ division: 0.4 });
     expect(chosen().planning?.blockers).toContain("AVENTOS_HF_PANEL_RATIO");
     expect(chosen().planning?.liftSku).toBeNull();
@@ -450,7 +450,7 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(chosen().powerFactor).toBe(400 * 3.2);
     expect(chosen().missing).not.toContain("INCOMPLETE_SET");
     expect(chosen().components.map(c=>[c.product?.sku,c.quantity])).toEqual([
-      [chosen().planning?.liftSku,2],["20S4200",2],["22K8000",2],
+      [chosen().planning?.liftSku,1],["20S4200",1],["22K8000",1],
     ]);
     s.set({ handleMassKg: undefined });
     expect(chosen().planning?.lf).toBeNull();
@@ -554,7 +554,7 @@ describe("front hardware authoring v2 in the shared assembly", () => {
       expect(h.selection.selected?.missing).not.toContain("MANUFACTURER_LOAD_RULE_REQUIRED");
       expect(h.selection.selected?.missing).not.toContain("INCOMPLETE_SET");
       expect(h.selection.selected?.components.map(c=>[c.product?.sku,c.quantity])).toEqual([
-        [plan.liftSku,2],["20S4200",2],["22K8000",2],
+        [plan.liftSku,1],["20S4200",1],["22K8000",1],
       ]);
       expect(h.operations).toHaveLength(16);
       const side=h.operations.filter(o=>o.partId==="corpus-1/side-left/0");
@@ -568,7 +568,47 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(s.set({massKg:1.5,handleMassKg:0.2}).ok).toBe(true);
     const lighter=s.resolve().frontHardware[0].selection.selected!;
     expect(lighter.planning?.liftSku).toBe("22K2310");
-    expect(lighter.components[0]).toMatchObject({product:{manufacturer:"Blum",sku:"22K2310",version:1},quantity:2});
+    expect(lighter.components[0]).toMatchObject({product:{manufacturer:"Blum",sku:"22K2310",version:1},quantity:1});
+  });
+  it("resolves the HK-XS lift set and hinge quantities from the documented two-sided load rows", () => {
+    const s=setup("lift-up"), d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HKXS")!;
+    expect(d.product.version).toBe(4);
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:300,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
+    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",massKg:3,handleMassKg:0.2}).ok).toBe(true);
+    const components=()=>s.resolve().frontHardware[0].selection.selected!.components;
+    expect(s.resolve().frontHardware[0].selection.selected!.planning?.lf).toBeCloseTo(960);
+    expect(components().map(c=>[c.id,c.product?.sku,c.quantity])).toEqual([
+      ["mechanism","20K1101",2],
+      ["cabinet-fixing","20K5101",2],
+      ["front-fixing","20K4101",2],
+      ["hinge","71B3550",2],
+      ["hinge-plate","175H3100",2],
+    ]);
+    expect(s.resolve().frontHardware[0].selection.selected!.missing).toContain("FASTENING_QUALIFICATION_REQUIRED");
+    expect(s.resolve().frontHardware[0].selection.selected!.missing).not.toContain("INCOMPLETE_SET");
+    expect(s.resolve().productionReady).toBe(false);
+    expect(s.set({massKg:3.5,handleMassKg:0.2}).ok).toBe(true);
+    const higher=s.resolve().frontHardware[0].selection.selected!;
+    expect(higher.planning?.liftSku).toBe("20K1301");
+    expect(higher.components.find(c=>c.id==="mechanism")).toMatchObject({product:{manufacturer:"Blum",sku:"20K1301",version:1},quantity:2});
+    expect(higher.components.find(c=>c.id==="hinge")?.quantity).toBe(2);
+  });
+  it.each([
+    ["fold-up","HF",600,700,5,"22F2511","22F3501"],
+    ["up-over","HS",600,600,5,"22S2511","22S3501"],
+    ["parallel-up","HL",600,400,4,"22L2511","22L3801"],
+  ] as const)("shows resolved %s lift and arm SKUs in the BOM", (mechanism,family,width,height,mass,liftSku,armSku) => {
+    const s=setup(mechanism), d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-"+family)!;
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width,height,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
+    expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",massKg:mass,division:0.5}).ok).toBe(true);
+    const result=s.resolve().frontHardware[0], selected=result.selection.selected!;
+    expect(selected.planning?.blockers).toEqual([]);
+    expect(selected.planning?.liftSku).toBe(liftSku);
+    expect(selected.planning?.armSku).toBe(armSku);
+    expect(selected.components.find(c=>c.id==="mechanism")).toMatchObject({product:{manufacturer:"Blum",sku:liftSku,version:1},quantity:1});
+    expect(selected.components.find(c=>c.id==="arm")).toMatchObject({product:{manufacturer:"Blum",sku:armSku,version:1},quantity:1});
+    expect(selected.missing).not.toContain("INCOMPLETE_SET");
+    expect(s.resolve().productionReady).toBe(false);
   });
   it("keeps the HF top cup and screw offsets tied to the panel top and adds the separate middle hinges", () => {
     const s=setup("fold-up"),d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HF")!;

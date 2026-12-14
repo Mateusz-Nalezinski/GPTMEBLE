@@ -242,7 +242,7 @@ test("built-in AVENTOS presets are selectable in Studio without importing a file
   const hardware = page.getByRole("combobox",{name:"Dobór zestawu",exact:true});
   const types = ["HF", "HS", "HL", "HK", "HKS", "HKXS", "HKI"];
   for (const type of types) {
-    const version=["HF","HS","HL","HK"].includes(type)?4:3;
+    const version=["HF","HS","HL","HK","HKXS"].includes(type)?4:3;
     await hardware.selectOption("GPTMEBLE/AVENTOS-BASIC-" + type + "@" + version);
     await expect(hardware).toHaveValue("GPTMEBLE/AVENTOS-BASIC-" + type + "@" + version);
     const saved = JSON.parse(await page.evaluate(() => window.gptmeble.serializeProject()));

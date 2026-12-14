@@ -16,10 +16,10 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | blum-79b3558 | MISSING | Brak runtime dokładnego SKU | Dobór sytuacji 9 (MD0) lub 24 (MD18) do rzeczywistej konstrukcji i mapy kotew na podporze narożnej |
 | gtv-horizon-sc | MISSING | Brak runtime dokładnego zestawu | Brak dokładnych kotew i geometrii pozycji końcowej |
 | blum-hk-top | PARTIAL — praktyczny przekrój implementowany | Wspólny resolver liczy power factor z frontu i uchwytu, wybiera wariant lift SKU, aktualizuje BOM po zmianie masy oraz przelicza 16 punktów operacyjnych na wymiarowanych bokach/frontach; test obejmuje zmianę szerokości/wysokości i dobór 22K2510 → 22K2310 | Główny edytor niezweryfikowany przeglądarkowo w tej iteracji; pozycje wkrętów są znacznikami bez obowiązkowego pilota; pozycja otwarta pozostaje poglądowa, `productionReady=false` |
-| blum-hk-xs | PARTIAL | Podgląd rodzinny i dobór w ograniczonym zakresie | Wiercenia obu mocowań, zawias, pozycja końcowa |
-| blum-hf-top | PARTIAL | Dwie płyty, podgląd i nowe kotwy boku @4 | Sprzężony ruch i pełny zestaw zawiasów |
-| blum-hs-top | PARTIAL | Podgląd, dobór i nowe kotwy boku @4 | Dokładne otwarcie ponad korpusem |
-| blum-hl-top | PARTIAL | Podgląd, dobór i nowe kotwy boku @4 | Dokładne uniesienie, stabilizator |
+| blum-hk-xs | PARTIAL | Authoring @4: dobór 20K1101/1301/1501 według dwustronnego LF, BOM 2×20K5101 + 2×20K4101 oraz zalecane 71B3550/175H3100 w liczbie zależnej od KB/LF; wybór dostępny w Studio | Zwymiarowane współrzędne mocowań na płytach, operacje zawiasu i pozycja końcowa; FASTENING_QUALIFICATION_REQUIRED pozostaje |
+| blum-hf-top | PARTIAL | Dwie płyty, kotwy boku @4, dobór SKU mechanizmu/ramion oraz liczby zawiasów i płyt w BOM; SKU katalogowych zestawów raportowane jako ilość zamówieniowa 1 | Sprzężony ruch OEM, pełna kwalifikacja zawiasów i operacji frontów |
+| blum-hs-top | PARTIAL | Podgląd, dobór SKU mechanizmu/ramion i kotwy boku @4; zestawy Blum liczone jako jednostka zamówieniowa | Pozycje skrajne i pełne wymagania montażowe |
+| blum-hl-top | PARTIAL | Podgląd, dobór SKU mechanizmu/ramion i kotwy boku @4; zestawy Blum liczone jako jednostka zamówieniowa | Dokładne uniesienie oraz montaż stabilizatora |
 | gtv-modern-box-a | MISSING | Brak publicznego podobiektu Drawer | Bramka FRONT COMPLETE; komplet montażu |
 | gtv-modern-box-b | MISSING | Jak wyżej | Jak wyżej |
 | gtv-modern-box-c | MISSING | Jak wyżej | Jak wyżej |
@@ -51,7 +51,7 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | blum-hk-tip-on | MISSING | Brak dokładnego zestawu | Wariant siłownika i TIP-ON |
 | blum-hk-xs-tip-on | MISSING | Brak dokładnego zestawu | Wariant siłownika i TIP-ON |
 
-Bilans po zastosowaniu praktycznego standardu właściciela: **4 PASS (praktyczny zakres), 6 PARTIAL, 36 MISSING (46 kart)**. Wcześniejsze FCHC090/080/070 i pozostałe katalogi nie zastępują odrębnych SKU z listy. PRESTIGE H04, HCKT45, 71B7550, 79B3558 i HORIZON SC pozostają do oceny kolejno; braki pozycji montażowych blokują tylko daną kartę. Wpisy Drawer są kontrolą zakresu, nie zleceniem rozpoczęcia E2.
+Bilans po zastosowaniu praktycznego standardu właściciela: **4 PASS (praktyczny zakres), 6 PARTIAL, 36 MISSING (46 kart)**. Wcześniejsze FCHC090/080/070 i pozostałe katalogi nie zastępują odrębnych SKU z listy. PRESTIGE H04, HCKT45, 71B7550, 79B3558 i HORIZON SC pozostają do oceny kolejno; braki pozycji montażowych blokują tylko daną kartę. Wpisy Drawer pozostają ograniczone do wewnętrznego przygotowania silnika; lista okuć właściciela dopuszcza teraz kontynuację ich integracji bez publicznego formatu zapisu.
 
 ## Wspólny standard wkrętów MATRIX — 2026-12-13
 Dodano wersjonowaną bibliotekę `src/hardware/screws/matrix.ts`: GP3516SBO@1 (Ø3,5×16) jako projektowy domyślny wkręt puszki oraz GP3517SBO@1 (Ø3,5×17) jako projektowy domyślny wkręt prowadnika. Wdrożono nowe, zgodnościowe wersje Blum 71B3550/3650/3750 `@3` oraz GTV FCHC090/080/070 `@4`; wcześniejsze wersje pozostają niezmienione. Oba produkty mają BOM-y oraz bryły nominalnych trzpieni przy rzeczywistych punktach i kierunkach operacji. Pozycja, oś i wymiar nominalny są dane; łeb, konwencja długości, stos, głębokość osadzenia i dokładna kompatybilność w konkretnym otworze pozostają nieznane. Dlatego exact penetration nadal jest unknown/null, kolizje trzpieni mają confidence `partial` i mogą zwracać wyłącznie potencjalny konflikt. Nie tworzono otworów pilotujących. Pełny zakres i źródła: [MATRIX_SCREW_STANDARD](../MATRIX_SCREW_STANDARD.md).

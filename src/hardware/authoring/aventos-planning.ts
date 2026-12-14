@@ -35,6 +35,10 @@ export function aventosPlanningSources(family: string): D["sources"] {
     {id:"hs-side",kind:"technical-sheet",title:"Blum TD-144/4 EN 04.26 – side drilling",url:"https://d2.blum.com/services/BEC003/me55579283_td_dok_bau_%24sen_%24aof_%24v4.pdf",pdfPage:5,checkedAt:"2026-12-09"},
     {id:"hs-front",kind:"technical-sheet",title:"Blum TD-144/4 EN 04.26 – front fixing",url:"https://d2.blum.com/services/BEC003/me55579283_td_dok_bau_%24sen_%24aof_%24v4.pdf",pdfPage:6,checkedAt:"2026-12-09"},
   );
+  if(family==="HKXS") sources.push(
+    {id:"hkxs-order",kind:"catalog",title:"Blum catalogue PL 2027/28 – AVENTOS HK-XS",url:"https://publications.blum.com/2026/catalogue/pl/56/",checkedAt:"2026-12-14"},
+    {id:"hkxs-install",kind:"technical-sheet",title:"Blum AVENTOS HK-XS standard installation – screw-on cabinet and front fixings",url:"https://d2.blum.com/services/BEC003/aventoshk-xsnarrowalum_ma_dok_bus_%24sen-us_%24aof_%24v1.pdf",pdfPage:2,checkedAt:"2026-12-14"},
+  );
   if(family==="HKS") sources.push(
     {id:"hks-pins",kind:"technical-sheet",title:"Blum AVENTOS HK-S standard assembly – locating pins",url:"https://d2.blum.com/services/BEC003/kla0006-md-006_md_dok_bau_%24sall_%24aof_%24v2.pdf",pdfPage:3,checkedAt:"2026-12-09"},
     {id:"hks-front",kind:"technical-sheet",title:"Blum AVENTOS HK-S standard assembly – front fixing",url:"https://d2.blum.com/services/BEC003/kla0006-md-006_md_dok_bau_%24sall_%24aof_%24v2.pdf",pdfPage:6,checkedAt:"2026-12-09"},

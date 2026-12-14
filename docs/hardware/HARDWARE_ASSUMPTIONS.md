@@ -27,7 +27,7 @@ Rejestr dotyczy niejasności wpływających na montaż, fit lub dobór. Unknown 
 
 ## Blum AVENTOS HK top — BOM w ograniczonym przekroju
 
-- Wykorzystano istniejące planowanie AVENTOS HK top: zakres obciążenia wybiera SKU mechanizmu; w standardowej konfiguracji obudowa jest parą lewego/prawego mechanizmu, mocowań frontu i osłon. Jednostki ilościowe są parametryczne (2 sztuki każdej pozycji), a identyfikator mechanizmu jest zastępowany wyłącznie wynikiem deterministycznego resolvera.
+- Wykorzystano istniejące planowanie AVENTOS HK top: zakres obciążenia wybiera SKU mechanizmu; w standardowej konfiguracji obudowa jest parą lewego/prawego mechanizmu, mocowań frontu i osłon. BOM raportuje jednostki zamawiania SKU: katalogowe zestawy 22K…/20S4200/22K8000 obejmują odpowiednie elementy lewy/prawy i są ilością 1; SKU mechanizmu jest zastępowany wyłącznie wynikiem deterministycznego resolvera. Nie mylić ilości SKU-zestawu z fizyczną liczbą części w parze.
 - Przy nieznanej masie/uchwycie lub poza zakresem nie zwracamy produktu mechanizmu ani ilości w BOM. Punkty montażowe są widoczne jako znaczniki, gdy średnica/głębokość pilota nie jest podana; nie stają się one CNC.
 - **Źródło i zakres:** katalog Blum 2027/28 (strony planning 38/40 oraz aktualny rysunek montażowy boku) i zachowana karta planowania TD-113/1. Wartości obsługuje `src/hardware/authoring/aventos-planning.ts` przez istniejący Cabinet front resolver. Odbiór ogranicza się do standardowego korpusu overlay, wymiarów i obciążeń w zakresie HK top; motion pozostaje poglądowe.
 - **Ograniczenia:** śruby wkręcane w płytę, piloty i fizyczne osadzenie nie są kwalifikowane; `productionReady=false`. Przeglądarkowa kontrola głównego edytora pozostaje do wykonania.

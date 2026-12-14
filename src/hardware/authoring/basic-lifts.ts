@@ -111,7 +111,7 @@ export function basicLiftReferences(): D[] {
     const d=make(key,rows[key]);
     const drawingPage: Partial<Record<Family,number>>={HF:16,HS:28,HL:34,HK:40};
     const page=drawingPage[key];
-    d.product.version=page?4:3;
+    d.product.version=page||key==="HKXS"?4:3;
     if(page)d.sources.push({id:"blum-pl-2027-side-"+key.toLowerCase(),kind:"catalog",
       title:`Blum catalogue PL 2027/28, printed page ${page}: screw-on side mounting`,
       url:`https://publications.blum.com/2026/catalogue/pl/${page}/`,
@@ -144,15 +144,61 @@ export function basicLiftReferences(): D[] {
     }
     d.operations=[]; // Runtime pattern is derived from actual boards, never the old sample.
     d.components=d.components.map(k=>({...k,product:undefined}));
-    if(key==="HK"){
-      // The shared planning resolver selects the exact lift SKU from the
-      // documented power-factor rows. Keep the two physical sides and their
-      // companion front fixings/covers visible in the BOM.
+    if(key==="HKXS"){
+      d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
+      d.parameters.hingeCount={status:"unknown",unit:"count",reason:"Blum hinge quantity depends on cabinet width and power factor; resolved from the planning table."};
+      d.components=[
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"20K1101",version:1},label:"AVENTOS HK-XS lift mechanism (SKU selected from power factor)",quantity:"two",required:true,role:"mechanism"},
+        {id:"cabinet-fixing",product:{manufacturer:"Blum",sku:"20K5101",version:1},label:"HK-XS screw-on cabinet fixing",quantity:"two",required:true,role:"plate"},
+        {id:"front-fixing",product:{manufacturer:"Blum",sku:"20K4101",version:1},label:"HK-XS screw-on wooden-front fixing",quantity:"two",required:true,role:"plate"},
+        {id:"hinge",product:{manufacturer:"Blum",sku:"71B3550",version:3},label:"Recommended screw-on CLIP top BLUMOTION hinge; count by Blum width/load rule",quantity:"hingeCount",required:true,role:"hinge"},
+        {id:"hinge-plate",product:{manufacturer:"Blum",sku:"175H3100",version:1},label:"Recommended screw-on hinge mounting plate",quantity:"hingeCount",required:true,role:"plate"},
+      ];
+    }
+    if(key==="HF"){
+      d.parameters.one={status:"documented",value:1,unit:"count",source:"catalog"};
+      d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
+      d.parameters.hingeCount={status:"unknown",unit:"count",reason:"Blum recommends hinge count by width and front mass; resolver computes it from the documented planning rule."};
+      d.components=[
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"22F2211",version:1},label:"AVENTOS HF top mechanism (SKU selected from power factor)",quantity:"one",required:true,role:"mechanism"},
+        {id:"arm",product:{manufacturer:"Blum",sku:"22F3201",version:1},label:"HF top telescopic arm set (SKU selected from cabinet height)",quantity:"one",required:true,role:"arm"},
+        {id:"upper-hinge",product:{manufacturer:"Blum",sku:"70T5550.TL",version:1},label:"HF top upper hinge",quantity:"hingeCount",required:true,role:"hinge"},
+        {id:"middle-hinge",product:{manufacturer:"Blum",sku:"78Z5500T",version:1},label:"HF top middle hinge",quantity:"hingeCount",required:true,role:"middle-hinge"},
+        {id:"upper-plate",product:{manufacturer:"Blum",sku:"175H3100",version:1},label:"HF top upper-hinge mounting plate",quantity:"hingeCount",required:true,role:"plate"},
+        {id:"middle-plate",product:{manufacturer:"Blum",sku:"175H3100",version:1},label:"HF top middle-hinge mounting plate",quantity:"hingeCount",required:true,role:"plate"},
+        {id:"cover",product:{manufacturer:"Blum",sku:"22.8001",version:1},label:"AVENTOS HF top cover set",quantity:"two",required:true,role:"cover"},
+      ];
+    }
+    if(key==="HS"){
+      d.parameters.one={status:"documented",value:1,unit:"count",source:"catalog"};
       d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
       d.components=[
-        {id:"mechanism",product:{manufacturer:"Blum",sku:"22K2510",version:1},label:"AVENTOS HK top lift mechanism (SKU selected from power factor)",quantity:"two",required:true,role:"mechanism"},
-        {id:"front-fixing",product:{manufacturer:"Blum",sku:"20S4200",version:1},label:"AVENTOS HK top front fixing",quantity:"two",required:true,role:"plate"},
-        {id:"cover",product:{manufacturer:"Blum",sku:"22K8000",version:1},label:"AVENTOS HK top cover",quantity:"two",required:true,role:"cover"},
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"22S2510",version:1},label:"AVENTOS HS top mechanism (SKU selected from front/height range)",quantity:"one",required:true,role:"mechanism"},
+        {id:"arm",product:{manufacturer:"Blum",sku:"22S3501",version:1},label:"AVENTOS HS top arm set",quantity:"one",required:true,role:"arm"},
+        {id:"front-fixing",product:{manufacturer:"Blum",sku:"20S4200",version:1},label:"HS top wooden-front fixing",quantity:"one",required:true,role:"plate"},
+        {id:"cover",product:{manufacturer:"Blum",sku:"22.8000",version:1},label:"AVENTOS HS top cover set",quantity:"one",required:true,role:"cover"},
+      ];
+    }
+    if(key==="HL"){
+      d.parameters.one={status:"documented",value:1,unit:"count",source:"catalog"};
+      d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
+      d.components=[
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"22L2510",version:1},label:"AVENTOS HL top mechanism (SKU selected from cabinet height)",quantity:"one",required:true,role:"mechanism"},
+        {id:"arm",product:{manufacturer:"Blum",sku:"22L3800",version:1},label:"AVENTOS HL top arm set (SKU selected from cabinet height/front mass)",quantity:"one",required:true,role:"arm"},
+        {id:"front-fixing",product:{manufacturer:"Blum",sku:"20S4200",version:1},label:"HL top wooden-front fixing",quantity:"one",required:true,role:"plate"},
+        {id:"cover",product:{manufacturer:"Blum",sku:"22.8000",version:1},label:"AVENTOS HL top cover set",quantity:"one",required:true,role:"cover"},
+      ];
+    }
+    if(key==="HK"){
+      // The shared planning resolver selects the exact lift SKU from the
+      // documented power-factor rows. Catalog SKUs here are ordering sets; one
+      // SKU provides the left/right pair shown in the model.
+      d.parameters.one={status:"documented",value:1,unit:"count",source:"catalog"};
+      d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
+      d.components=[
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"22K2510",version:1},label:"AVENTOS HK top lift mechanism (SKU selected from power factor)",quantity:"one",required:true,role:"mechanism"},
+        {id:"front-fixing",product:{manufacturer:"Blum",sku:"20S4200",version:1},label:"AVENTOS HK top front fixing",quantity:"one",required:true,role:"plate"},
+        {id:"cover",product:{manufacturer:"Blum",sku:"22K8000",version:1},label:"AVENTOS HK top cover",quantity:"one",required:true,role:"cover"},
       ];
     }
     d.notes=[`${page?"Version 4: catalogue side stations; ":"Version 3: "}documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.`,"Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."];
