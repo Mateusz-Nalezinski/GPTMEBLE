@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resolveCabinet } from "../src/engine/cabinet";
 import { generateResolvedCabinet } from "../src/engine/cabinet/generate";
 import { resolveDrawer } from "../src/engine/cabinet/modules/drawers";
-import { resolveAxisProPanels, resolveAxisProP2o, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels, resolveTandemboxTipOnBlumotion, resolveTandem560fTipOn } from "../src/engine/cabinet/modules/system-drawers";
+import { resolveAxisProPanels, resolveAxisProP2o, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels, resolveModernBoxP2o, resolveTandemboxTipOnBlumotion, resolveTandem560fTipOn } from "../src/engine/cabinet/modules/system-drawers";
 import { gtvLibrary } from "../src/hardware/gtv";
 import { selectedHardwareCatalogueInput } from "../src/hardware/catalogue/gtv";
 import { loadCatalogue } from "../src/hardware/catalogue/library";
@@ -11,13 +11,13 @@ import { createModel } from "../src/render/model";
 import { coreEquipmentProjectExamples } from "../src/ai/equipment-contract";
 import { createApi } from "../src/api";
 const slide = gtvLibrary.products.find((p) => p.family === "slide.ball")!;
-const cabinet = (width = 450) =>
+const cabinet = (width = 450, depth?: number) =>
   resolveCabinet({
     id: "cab",
     profile: { id: "base", version: 1 },
     instance: {
       modules: {
-        dimensions: { width },
+        dimensions: { width, ...(depth === undefined ? {} : { depth }) },
         shelves: { count: 0 },
         fronts: { enabled: false },
       },
@@ -238,6 +238,33 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
     expect(() => resolveAxisProP2o({
       type: "A", nominalLength: 300, finish: "anthracite", innerCabinetWidth: 1328, synchronize: true,
     })).toThrow("1–1200 mm");
+  });
+
+  it("resolves only documented classic GTV MODERN BOX P2O set heights and optional stabilizer", () => {
+    const low = resolveModernBoxP2o(cabinet(450), { key: "mb-p2o-a", type: "A", nominalLength: 450, floorY: 0 });
+    expect(low.bom[0]).toEqual({
+      sku: "PB-D-P2O450A", quantity: 1, unit: "set",
+      role: "drawer kit including left-right slides, metal sides, connectors and fasteners",
+    });
+    expect(low.panels).toEqual([
+      { role: "drawer-bottom", width: 328, height: 426, thickness: 16 },
+      { role: "drawer-back", width: 317, height: 84, thickness: 16 },
+    ]);
+    expect(low.fit).toMatchObject({ minimumDepth: 455, loadLimit: 40, testedCycles: 60_000 });
+    const high = resolveModernBoxP2o(cabinet(450), {
+      key: "mb-p2o-c", type: "C", nominalLength: 450, floorY: 0, addRecommendedStabilizer: true,
+    });
+    expect(high.bom[1]).toEqual({
+      sku: "PB-D-MBSTAB-00", quantity: 1, unit: "set", role: "optional left-right P2O stabilizer",
+    });
+    expect(high.panels[1].height).toBe(199);
+    expect(high.productionReady).toBe(false);
+    expect(() => resolveModernBoxP2o(cabinet(450), {
+      key: "mb-p2o-b", type: "B", nominalLength: 450, floorY: 0,
+    })).toThrow();
+    expect(() => resolveModernBoxP2o(cabinet(450, 500), {
+      key: "mb-p2o-depth", type: "A", nominalLength: 550, floorY: 0,
+    })).toThrow("NL+5");
   });
 
   it("sizes the wooden box from GTV MODERN SLIDE PRO planning data", () => {

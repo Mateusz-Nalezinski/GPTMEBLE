@@ -208,6 +208,54 @@ export function resolveModernBoxPanels(cabinet: ResolvedCabinet, input: unknown)
   });
 }
 
+const modernBoxP2oSchema = z.strictObject({
+  key: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$/),
+  type: z.enum(["A", "C"]),
+  nominalLength: z.union([250, 300, 350, 400, 450, 500, 550].map((n) => z.literal(n))),
+  floorY: z.number().finite().min(0),
+  addRecommendedStabilizer: z.boolean().default(false),
+});
+
+/** Internal source-backed selector for the classic GTV MODERN BOX P2O sets. */
+export function resolveModernBoxP2o(cabinet: ResolvedCabinet, input: unknown) {
+  const params = modernBoxP2oSchema.parse(input);
+  const panels = resolveModernBoxPanels(cabinet, {
+    key: params.key,
+    type: params.type,
+    nominalLength: params.nominalLength,
+    floorY: params.floorY,
+    boardThickness: 16,
+  });
+  const sku = `PB-D-P2O${params.nominalLength}${params.type}`;
+  return freezeDeep({
+    cabinetId: cabinet.id,
+    key: params.key,
+    family: "GTV MODERN BOX P2O" as const,
+    type: params.type,
+    nominalLength: params.nominalLength,
+    finish: "grey" as const,
+    panels: panels.panels,
+    fit: { ...panels.fit, loadLimit: 40, testedCycles: 60_000 },
+    bom: [
+      { sku, quantity: 1, unit: "set" as const, role: "drawer kit including left-right slides, metal sides, connectors and fasteners" },
+      ...(params.addRecommendedStabilizer
+        ? [{ sku: "PB-D-MBSTAB-00", quantity: 1, unit: "set" as const, role: "optional left-right P2O stabilizer" }]
+        : []),
+    ],
+    sources: [
+      "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf#page=1",
+      "https://gtv.com.pl/produkt/PB-D-P2O500A/",
+    ],
+    notes: [
+      "Producent wymienia warianty P2O A i C, kolor szary, NL250–550 co 50 mm; brak wariantu B P2O w tabeli SKU.",
+      "Wymiary dna i drewnianego tyłu są liczone tym samym źródłowym profilem klasycznego MODERN BOX: płyta16, dno LW−86 × NL−24, tył LW−97 × H, minimalna głębokość NL+5.",
+      "Stabilizator PB-D-MBSTAB-00 jest opcjonalny i zalecany szczególnie dla szerokich szuflad; katalog nie podaje w tym źródle progu szerokości ani jego współrzędnych montażowych.",
+      "Nie generuje otworów, pozycji mocowań ani ruchu. To przygotowanie E2 bez publicznego UI/zapisu.",
+    ],
+    productionReady: false as const,
+  });
+}
+
 export type ResolvedModernBoxPanels = ReturnType<typeof resolveModernBoxPanels>;
 
 const BLUM_BOX_DATA = {

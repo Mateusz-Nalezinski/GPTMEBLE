@@ -1,3 +1,9 @@
+## 2026-12-14 — GTV MODERN BOX P2O (PARTIAL)
+
+Wspólny resolver dodaje wewnętrzny dobór klasycznych zestawów GTV MODERN BOX P2O: szare SKU `PB-D-P2O{NL}A/C`, długości NL250–550 co 50 mm. Tabela producenta nie wymienia wysokości B dla P2O, więc nie została udostępniona. Wymiary dna i drewnianego tyłu korzystają bez duplikacji z wcześniej dodanego resolvera MODERN BOX; wynik zawiera także limit katalogowy40 kg/60 000 cykli. Opcjonalnie można dodać lewy/prawy zestaw stabilizatora `PB-D-MBSTAB-00`.
+
+Status gtv-modern-box-p2o MISSING→PARTIAL; licznik 46: 4 PASS / 30 PARTIAL / 12 MISSING. Stabilizator nie ma współrzędnych, obowiązkowego zakresu szerokości ani operacji, zatem pozostaje opcjonalną pozycją BOM bez montażu; brak też wierceń, ruchu i publicznego UI/zapisu. Źródła: oficjalna karta GTV 2020 drukowana s.188–192 i aktualna strona produktu PB-D-P2O500A. Testy celowane pokrywają A/C, formatki, długość, głębokość i dobór opcjonalny. `productionReady=false`.
+
 ## 2026-12-14 — GTV AXIS PRO P2O (PARTIAL)
 
 Wspólny resolver Drawer wybiera teraz zestaw GTV AXIS PRO Push-to-Open według wysokości A–D, długości 250–600 mm (krok50) i wykończenia antracyt/biały. Wylicza SKU kompletu, potwierdzone elementy zestawu A×4 i B×18, FS3,5 mm oraz – na żądanie – synchronizator `PB-AXISPRO-SYNCHRO-P2O` z cięciem `LW−127` dla pręta1200 mm. Do wyniku dołączono katalogowy luz mechanizmu2,5 mm, nieprzeliczany na pilot ani otwór.
