@@ -117,6 +117,16 @@ export function basicLiftReferences(): D[] {
       url:`https://publications.blum.com/2026/catalogue/pl/${page}/`,
       checkedAt:"2026-12-13"});
     d.sources.push(...aventosPlanningSources(key));
+    const matrixFrontFasteners = ["HF","HS","HL","HK"].includes(key);
+    if(matrixFrontFasteners) {
+      d.sources.push({id:"matrix-project-fasteners",kind:"workshop",title:"GPTMEBLE MATRIX screw choice for standard 18 mm wooden fronts and mounting plates",checkedAt:"2026-12-14"});
+      d.parameters.frontScrewDiameter={status:"workshop",value:3.5,unit:"mm",source:"matrix-project-fasteners",note:"Project choice GP3517SBO for standard 18 mm wooden-front fixings; not asserted as an OEM-supplied screw."};
+      d.parameters.frontScrewLength={status:"workshop",value:17,unit:"mm",source:"matrix-project-fasteners",note:"Project choice GP3517SBO for the 18 mm front only; stack and head seating are not production-qualified."};
+      d.parameters.unknownScrewHeadDiameter={status:"unknown",unit:"mm",reason:"Head geometry and seating are not required for this visual screw marker."};
+      d.parameters.unknownScrewHeadHeight={status:"unknown",unit:"mm",reason:"Head geometry and seating are not required for this visual screw marker."};
+      d.parameters.unknownSystemThickness={status:"unknown",unit:"mm",reason:"Fitting thickness is not qualified; no penetration is inferred."};
+      d.parameters.unknownFrontFixingThickness={status:"unknown",unit:"mm",reason:"Front-fixing thickness is not qualified; no penetration is inferred."};
+    }
     d.parameters.basicLiftPreview={status:"visual",value:3,unit:"scalar",source:"visual"};
     const source=key==="HF"?"hf-side":key==="HL"?"hl-side":key==="HK"?"hk-drill":key==="HS"?"hs-side":undefined;
     if(source&&!page){
@@ -133,6 +143,10 @@ export function basicLiftReferences(): D[] {
       d.parameters.caseScrewCount={status:"documented",value:3,unit:"count",source:"hks-screws",note:"Per mechanism; exact screw axes pending"};
     }
     if(key==="HF"){
+      d.parameters.systemScrewDiameter={status:"documented",value:4,unit:"mm",source:"hf-side",note:"Nominal supplied screw diameter for the screw-on mechanism set; screw direction and stack remain unqualified."};
+      d.parameters.systemScrewLength={status:"documented",value:35,unit:"mm",source:"hf-side",note:"4 × 4×35 mm per side, 8 total for the pair; no pilot geometry is inferred."};
+      d.parameters.cupScrewDiameter={status:"workshop",value:3.5,unit:"mm",source:"matrix-project-fasteners",note:"MATRIX GP3516SBO selected for the standard 18 mm cup-hinge mount."};
+      d.parameters.cupScrewLength={status:"workshop",value:16,unit:"mm",source:"matrix-project-fasteners",note:"MATRIX GP3516SBO selected for the standard 18 mm cup-hinge mount."};
       d.parameters.cupDiameter={status:"documented",value:35,unit:"mm",source:"hf-front"};
       d.parameters.cupDepthMin={status:"documented",value:12.6,unit:"mm",source:"hf-front"};
       d.parameters.cupPitch={status:"documented",value:45,unit:"mm",source:"hf-upper-hinge"};
@@ -154,6 +168,10 @@ export function basicLiftReferences(): D[] {
         {id:"hinge",product:{manufacturer:"Blum",sku:"71B3550",version:3},label:"Recommended screw-on CLIP top BLUMOTION hinge; count by Blum width/load rule",quantity:"hingeCount",required:true,role:"hinge"},
         {id:"hinge-plate",product:{manufacturer:"Blum",sku:"175H3100",version:1},label:"Recommended screw-on hinge mounting plate",quantity:"hingeCount",required:true,role:"plate"},
       ];
+    }
+    if(key==="HS"){
+      d.parameters.unknownSideScrewDiameter={status:"unknown",unit:"mm",reason:"The selected screw-on set is confirmed, but the reviewed manufacturer sheet does not expose the nominal cabinet-side screw size."};
+      d.parameters.unknownSideScrewLength={status:"unknown",unit:"mm",reason:"The selected screw-on set is confirmed, but the reviewed manufacturer sheet does not expose the nominal cabinet-side screw length."};
     }
     if(key==="HF"){
       d.parameters.one={status:"documented",value:1,unit:"count",source:"catalog"};
@@ -190,9 +208,12 @@ export function basicLiftReferences(): D[] {
       ];
     }
     if(key==="HK"){
-      // The shared planning resolver selects the exact lift SKU from the
-      // documented power-factor rows. Catalog SKUs here are ordering sets; one
-      // SKU provides the left/right pair shown in the model.
+      // The shared resolver selects the documented screw-on order set; one
+      // SKU represents the left/right pair in the practical cabinet preview.
+      d.parameters.systemScrewDiameter={status:"documented",value:4,unit:"mm",source:"hk-drill",note:"Nominal supplied wood-screw diameter; no pilot geometry is inferred."};
+      d.parameters.systemScrewLength={status:"documented",value:35,unit:"mm",source:"hk-drill",note:"Four supplied screws per mechanism."};
+      for(const key of ["unknownSystemThickness","unknownFrontFixingThickness"])
+        d.parameters[key]={status:"unknown",unit:"mm",reason:"Head geometry or fitting thickness is not qualified; the model shows only a visual screw-head marker."};
       d.parameters.one={status:"documented",value:1,unit:"count",source:"catalog"};
       d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
       d.components=[
@@ -200,6 +221,11 @@ export function basicLiftReferences(): D[] {
         {id:"front-fixing",product:{manufacturer:"Blum",sku:"20S4200",version:1},label:"AVENTOS HK top front fixing",quantity:"one",required:true,role:"plate"},
         {id:"cover",product:{manufacturer:"Blum",sku:"22K8000",version:1},label:"AVENTOS HK top cover",quantity:"one",required:true,role:"cover"},
       ];
+    }
+    if(key==="HL"){
+      d.parameters.systemScrewDiameter={status:"documented",value:4,unit:"mm",source:"hl-side",note:"Nominal supplied screw diameter for the screw-on mechanism pair; direction and board stack remain unqualified."};
+      d.parameters.systemScrewLength={status:"documented",value:35,unit:"mm",source:"hl-side",note:"8 × 4×35 mm supplied for the pair; no pilot geometry is inferred."};
+      d.parameters.unknownSystemThickness={status:"unknown",unit:"mm",reason:"Fitting thickness is not qualified; no penetration is inferred."};
     }
     d.notes=[`${page?"Version 4: catalogue side stations; ":"Version 3: "}documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.`,"Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."];
     return frontSystemSchema.parse(d);

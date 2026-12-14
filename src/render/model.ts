@@ -2,7 +2,7 @@ import { motionTransform, anglesToMotionState } from "../hardware/motion";
 import { point } from "../hardware/math";
 import * as THREE from "three";
 import type { Project } from "../domain/schema";
-import { generateParts } from "../engine";
+import { generateParts, resolveProjectDrawers } from "../engine";
 
 /** Shared geometry/materials per model; positions are converted from mm here. */
 export function createModel(
@@ -43,6 +43,13 @@ export function createModel(
     axis: "x" | "y";
   }[] = [];
   const articulated: { part: (typeof parts)[number]; mesh: THREE.Mesh }[] = [];
+  const articulatedDrawerRunners: {
+    mesh: THREE.Mesh;
+    objectId: string;
+    base: [number, number, number];
+    graph: NonNullable<(typeof parts)[number]["frontMotion"]>["graph"];
+    motionId: string;
+  }[] = [];
   const meshes: THREE.Mesh[] = [];
   const partMeshes = new Map<string, THREE.Mesh>();
   const batches = new Map<string, THREE.Mesh[]>();
@@ -98,6 +105,60 @@ export function createModel(
       }
     }
     if (part.hinge || part.frontMotion || !useInstances) meshes.push(mesh);
+  }
+  // Schematic renderer-only tracks: use the resolved drawer envelope and motion
+  // graph, but keep these meshes out of cutlists and do not imply OEM dimensions.
+  const runnerMaterials = [
+    new THREE.MeshStandardMaterial({ color: "#53636a", metalness: 0.72, roughness: 0.38 }),
+    new THREE.MeshStandardMaterial({ color: "#a5b1b5", metalness: 0.68, roughness: 0.42 }),
+  ];
+  if (project.schemaVersion === 3) {
+    for (const layout of project.layouts) {
+      if (layout.layoutVersion !== 4 || !layout.drawers.length) continue;
+      const parent = objects.get(layout.cabinetId);
+      if (!parent) continue;
+      for (const drawer of resolveProjectDrawers(project, layout.cabinetId)) {
+        const assemblyId = `${layout.cabinetId}/drawers/${drawer.key}`;
+        const movingPart = parts.find((part) => part.frontMotion?.assemblyId === assemblyId);
+        const graph = movingPart?.frontMotion?.graph;
+        const motionId = graph?.find((motion) => motion.kind === "slide")?.id;
+        if (!graph || !motionId) continue;
+        const railLength = drawer.fit.railLength;
+        const railWidth = 6;
+        const railY = drawer.params.floorY + Math.min(drawer.params.height * 0.35, 40);
+        const z = drawer.z + railLength / 2;
+        const leftFixedX = drawer.x - drawer.fit.clearance / 2;
+        const rightFixedX = drawer.x + drawer.fit.outerWidth + drawer.fit.clearance / 2;
+        const leftMovingX = drawer.x - railWidth / 2 - 2;
+        const rightMovingX = drawer.x + drawer.fit.outerWidth + railWidth / 2 + 2;
+        const addRunner = (
+          side: "left" | "right",
+          member: "fixed" | "moving",
+          x: number,
+          y: number,
+        ) => {
+          const mesh = new THREE.Mesh(geometry, runnerMaterials[member === "fixed" ? 0 : 1]);
+          mesh.name = `${layout.cabinetId}/hardware/drawer/${drawer.key}/runner-${side}-${member}`;
+          mesh.userData = {
+            objectId: layout.cabinetId,
+            partId: mesh.name,
+            hardwareKind: "drawer-runner-schematic",
+            approximate: true,
+          };
+        mesh.scale.set(railWidth, 10, railLength);
+          mesh.position.set(x, y, z);
+          parent.add(mesh);
+          if (member === "moving")
+            articulatedDrawerRunners.push({ mesh, objectId: layout.cabinetId, base: [x, y, z], graph, motionId });
+        };
+        // The side-mounted strips are visible stand-ins, not OEM runner profiles.
+        // Mounting stations, section geometry and drilling remain source-gated.
+        addRunner("left", "fixed", leftFixedX, railY);
+        addRunner("right", "fixed", rightFixedX, railY);
+        addRunner("left", "moving", leftMovingX, railY);
+        addRunner("right", "moving", rightMovingX, railY);
+      }
+    }
   }
   for (const [materialId, batch] of batches) {
     const instanced = new THREE.InstancedMesh(
@@ -190,6 +251,21 @@ export function createModel(
           ),
         );
       }
+      for (const runner of articulatedDrawerRunners) {
+        const frame = motionTransform(
+          runner.graph,
+          runner.motionId,
+          anglesToMotionState(runner.graph, angles, runner.objectId),
+        );
+        runner.mesh.position.fromArray(point(frame, runner.base));
+        runner.mesh.quaternion.setFromRotationMatrix(
+          new THREE.Matrix4().makeBasis(
+            new THREE.Vector3(...frame.x),
+            new THREE.Vector3(...frame.y),
+            new THREE.Vector3(...frame.z),
+          ),
+        );
+      }
       for (const hinge of hinges)
         hinge.pivot.rotation[hinge.axis] =
           THREE.MathUtils.degToRad(
@@ -203,6 +279,7 @@ export function createModel(
       geometry.dispose();
       edgeGeometry?.dispose();
       edgeMaterial.dispose();
+      runnerMaterials.forEach((material) => material.dispose());
       materials.forEach((m) => m.dispose());
       instances.forEach((instance) => instance.dispose());
     },

@@ -335,7 +335,8 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
     expect("nominalLength" in d.fit ? d.fit.nominalLength : null).toBe(300);
     expect(d.fit.railLength).toBe(290);
     expect("minCabinetDepth" in d.fit ? d.fit.minCabinetDepth : null).toBe(310);
-    expect(generateResolvedCabinet(c,0,[d]).filter(p=>p.role.startsWith("drawer-"))).toHaveLength(5);
+    expect(generateResolvedCabinet(c,0,[d]).filter(p=>p.role.startsWith("drawer-"))).toHaveLength(6);
+    expect(generateResolvedCabinet(c,0,[d]).find(p=>p.role === "drawer-front")?.frontMotion).toBeDefined();
     expect(d.productionReady).toBe(false);
     expect(d.limitations.join(" ")).toContain("wiercenia");
     expect(()=>resolveDrawer(c,{key:"too-thick",floorY:40,wall:20},product)).toThrow("grubość");
@@ -348,7 +349,7 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
     const c = cabinet(),
       d = resolveDrawer(c, { key: "socks", floorY: 40 }, slide);
     const parts = generateResolvedCabinet(c, 0, [d]);
-    expect(parts.filter((p) => p.role.startsWith("drawer-"))).toHaveLength(5);
+    expect(parts.filter((p) => p.role.startsWith("drawer-"))).toHaveLength(6);
     expect(d.fit.outerWidth).toBeCloseTo(388.6);
     expect(d.fit.innerWidth).toBeCloseTo(356.6);
     const hardware = resolveHardware(c, {

@@ -2,7 +2,7 @@ import { installFrontHardware } from "./front-hardware";
 import { describeFrontAssembly } from "./front-assembly";
 import { buildFrontMotions } from "./front-motion";
 import type { Project } from "../../domain/schema";
-import { resolveCabinetLayout } from "../../domain/layout";
+import { resolveCabinetLayout, isSectionDoorLayout } from "../../domain/layout";
 import {
   resolveDoorSettings,
   cabinetEquipmentSchema,
@@ -38,7 +38,7 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
   const object = project.objects.find((o) => o.id === cabinetId);
   if (
     !layout ||
-    layout.layoutVersion !== 3 ||
+    !isSectionDoorLayout(layout) ||
     !object ||
     object.type !== "cabinet.basic"
   )
@@ -462,7 +462,7 @@ export function resolveProjectSectionDoors(project: Project) {
   const result =
     project.schemaVersion === 3
       ? project.layouts
-          .filter((l) => l.layoutVersion === 3 && l.fronts.length)
+      .filter((l) => isSectionDoorLayout(l) && l.fronts.length)
           .map((l) => resolveSectionDoors(project, l.cabinetId))
       : [];
   if (deeplyFrozen(project)) {

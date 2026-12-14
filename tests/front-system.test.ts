@@ -450,8 +450,14 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(chosen().powerFactor).toBe(400 * 3.2);
     expect(chosen().missing).not.toContain("INCOMPLETE_SET");
     expect(chosen().components.map(c=>[c.product?.sku,c.quantity])).toEqual([
-      [chosen().planning?.liftSku,1],["20S4200",1],["22K8000",1],
+      [chosen().planning?.liftSku,1],["20S4200",1],["22K8000",1],["GP3517SBO",8],[undefined,8],
     ]);
+    s.set({massKg:5,handleMassKg:0.2});
+    expect(chosen().planning?.liftSku).toBe("22K2700");
+    s.set({massKg:8,handleMassKg:0.2});
+    expect(chosen().planning?.liftSku).toBe("22K2900");
+    s.set({massKg:1.5,handleMassKg:0.2});
+    expect(chosen().planning?.liftSku).toBe("22K2300");
     s.set({ handleMassKg: undefined });
     expect(chosen().planning?.lf).toBeNull();
     expect(chosen().missing).toContain("AVENTOS_MASS_OR_HANDLE_UNKNOWN");
@@ -549,13 +555,17 @@ describe("front hardware authoring v2 in the shared assembly", () => {
       const h=s.resolve().frontHardware[0], plan=h.selection.selected!.planning!;
       expect(plan.blockers).toEqual([]);
       expect(plan.lf).toBeCloseTo(height*3.2);
-      expect(plan.liftSku).toBe("22K2510");
+      expect(plan.liftSku).toBe("22K2500");
       expect(h.selection.selected?.missing).not.toContain("BASIC_LIFT_PROTOTYPE_NOT_QUALIFIED");
       expect(h.selection.selected?.missing).not.toContain("MANUFACTURER_LOAD_RULE_REQUIRED");
       expect(h.selection.selected?.missing).not.toContain("INCOMPLETE_SET");
       expect(h.selection.selected?.components.map(c=>[c.product?.sku,c.quantity])).toEqual([
-        [plan.liftSku,1],["20S4200",1],["22K8000",1],
+        [plan.liftSku,1],["20S4200",1],["22K8000",1],["GP3517SBO",8],[undefined,8],
       ]);
+      expect(h.fastenings).toHaveLength(16);
+      expect(h.fastenings.map(f=>[Number((f.diameter as {value?:unknown}).value),Number((f.length as {value?:unknown}).value)]).sort((a,b)=>a[0]-b[0]))
+        .toEqual([...Array(8).fill([3.5,17]),...Array(8).fill([4,35])].sort((a,b)=>a[0]-b[0]));
+      expect(s.resolve().technology.scene.visual.filter(v=>v.id.includes("/fastener-head/")).length).toBe(16);
       expect(h.operations).toHaveLength(16);
       const side=h.operations.filter(o=>o.partId==="corpus-1/side-left/0");
       expect(side).toHaveLength(4);
@@ -567,8 +577,8 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     }
     expect(s.set({massKg:1.5,handleMassKg:0.2}).ok).toBe(true);
     const lighter=s.resolve().frontHardware[0].selection.selected!;
-    expect(lighter.planning?.liftSku).toBe("22K2310");
-    expect(lighter.components[0]).toMatchObject({product:{manufacturer:"Blum",sku:"22K2310",version:1},quantity:1});
+    expect(lighter.planning?.liftSku).toBe("22K2300");
+    expect(lighter.components[0]).toMatchObject({product:{manufacturer:"Blum",sku:"22K2300",version:1},quantity:1});
   });
   it("resolves the HK-XS lift set and hinge quantities from the documented two-sided load rows", () => {
     const s=setup("lift-up"), d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HKXS")!;
@@ -595,7 +605,7 @@ describe("front hardware authoring v2 in the shared assembly", () => {
   });
   it.each([
     ["fold-up","HF",600,700,5,"22F2511","22F3501"],
-    ["up-over","HS",600,600,5,"22S2511","22S3501"],
+     ["up-over","HS",600,600,5,"22S2501","22S3501"],
     ["parallel-up","HL",600,400,4,"22L2511","22L3801"],
   ] as const)("shows resolved %s lift and arm SKUs in the BOM", (mechanism,family,width,height,mass,liftSku,armSku) => {
     const s=setup(mechanism), d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-"+family)!;
@@ -606,9 +616,17 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(selected.planning?.liftSku).toBe(liftSku);
     expect(selected.planning?.armSku).toBe(armSku);
     expect(selected.components.find(c=>c.id==="mechanism")).toMatchObject({product:{manufacturer:"Blum",sku:liftSku,version:1},quantity:1});
-    expect(selected.components.find(c=>c.id==="arm")).toMatchObject({product:{manufacturer:"Blum",sku:armSku,version:1},quantity:1});
-    expect(selected.missing).not.toContain("INCOMPLETE_SET");
-    expect(s.resolve().productionReady).toBe(false);
+      expect(selected.components.find(c=>c.id==="arm")).toMatchObject({product:{manufacturer:"Blum",sku:armSku,version:1},quantity:1});
+      expect(selected.missing).not.toContain("INCOMPLETE_SET");
+      if(family==="HF"||family==="HL"){
+        expect(selected.components.find(c=>c.id==="mechanism-screws")).toMatchObject({quantity:8,role:"fastener"});
+        expect(result.fastenings).toHaveLength(family==="HF"?28:16);
+        expect(s.resolve().technology.scene.visual.filter(v=>v.id.includes("/fastener-head/")).length).toBe(family==="HF"?28:16);
+        expect(selected.missing).not.toContain("BASIC_LIFT_PROTOTYPE_NOT_QUALIFIED");
+        expect(selected.missing).not.toContain("AVENTOS_HF_FULL_HINGE_SET_PENDING");
+        expect(selected.missing).not.toContain("AVENTOS_HL_STABILISER_CLEARANCE_PENDING");
+      }
+      expect(s.resolve().productionReady).toBe(false);
   });
   it("keeps the HF top cup and screw offsets tied to the panel top and adds the separate middle hinges", () => {
     const s=setup("fold-up"),d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HF")!;
@@ -644,12 +662,16 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     const h=s.resolve().frontHardware[0],plan=h.selection.selected!.planning!;
     expect(plan.blockers).toEqual([]);
     expect(plan.fg).toBe(5);
-    expect(plan.liftSku).toBe("22S2511");
+    expect(plan.liftSku).toBe("22S2501");
     expect(plan.armSku).toBe("22S3501");
     expect(h.operations).toHaveLength(16);
     expect(h.operations.filter(o=>o.partId==="corpus-1/side-left/0").map(o=>valueOf(o.entry))).toEqual(
       [[104.5,121.5],[115.5,121.5],[215.5,69],[226.5,69]].map(([z,y])=>[18,600-y,332-z]));
     expect(plan.operations.filter(o=>o.id.startsWith("left-front-")).map(o=>o.anchor.uvn)).toEqual([0,1,2,3].map(i=>[27.5,384-32*i,0]));
+    expect(h.fastenings).toHaveLength(16);
+    expect(h.selection.selected?.components.find(c=>c.id==="mechanism-screws")).toMatchObject({quantity:8,role:"fastener"});
+    expect(h.selection.selected?.components.find(c=>c.id==="fastener-GP3517SBO")).toMatchObject({quantity:8,role:"fastener"});
+    expect(s.resolve().technology.scene.visual.filter(v=>v.id.includes("/fastener-head/")).length).toBe(8);
   });
   it.each(["left","right"] as const)("BASIC inset and wide hinges use exact cup, screw and plate coordinates (%s)",hand=>{
     for(const d of basicHingeReferences().filter(x=>["71B3750","71B7550"].includes(x.product.sku))){

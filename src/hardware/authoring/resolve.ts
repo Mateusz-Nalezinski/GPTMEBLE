@@ -1,5 +1,5 @@
 import { BASIC_DOOR_POLICY } from "../../domain/equipment-policy";
-import { resolveCabinetLayout } from "../../domain/layout";
+import { resolveCabinetLayout, isSectionDoorLayout } from "../../domain/layout";
 import { generateParts, type Part } from "../../engine";
 import { resolveCabinetV1 } from "../../engine/cabinet";
 import type { Project } from "../../domain/schema";
@@ -704,7 +704,7 @@ export function resolveAuthoredProject(
             project.schemaVersion === 3
               ? project.layouts.find((l) => l.cabinetId === object.id)
               : undefined;
-          if (layout?.layoutVersion === 3) {
+      if (layout && isSectionDoorLayout(layout)) {
             const front = resolveCabinetLayout(
               object.params,
               layout,

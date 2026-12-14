@@ -28,6 +28,7 @@ import {
 } from "../../hardware/technology/schema";
 import { add, scale, identityFrame } from "../../hardware/math";
 import { BASIC_DOOR_POLICY } from "../../domain/equipment-policy";
+import { matrixScrewLibrary } from "../../hardware/screws/matrix";
 const refs = automaticFrontReferences();
 const defaultLifts: Partial<Record<ResolvedSectionFront["mechanism"], string>> = {
   "lift-up": "HK", "fold-up": "HF", "up-over": "HS", "parallel-up": "HL",
@@ -173,15 +174,19 @@ export function selectFrontHardware(
       // Never silently reuse its drilling after editing the furniture.
       const basicMode = c.facts.n("basicLiftPreview");
       const planning = planAventos(d,front,object,parts);
-      const practicalHKTop = d.product.version === 4 && planning?.family === "HK" &&
-        planning.blockers.length === 0 && planning.liftSku !== null;
+      const practicalAventos = d.product.version === 4 && planning?.blockers.length === 0 &&
+        planning.liftSku !== null && (
+          planning.family === "HK" ||
+          (planning.family === "HF" && planning.armSku !== null && planning.hingeCount !== null) ||
+          (planning.family === "HL" && planning.armSku !== null)
+        );
       if (basicMode === 1 || basicMode === 2 || basicMode === 3) {
         const exact = exactBasicLiftLayout(front, object, parts, c.facts);
         if ((basicMode !== 3 && choice.mode !== "manual") || (basicMode === 1 && !exact))
           reasons.push("BASIC_LIFT_SAMPLE_LAYOUT_MISMATCH");
         if (basicMode === 2 && !exact)
           missing.push("BASIC_LIFT_VISUAL_ONLY_NO_DRILLING");
-        if (!practicalHKTop) missing.push("BASIC_LIFT_PROTOTYPE_NOT_QUALIFIED");
+        if (!practicalAventos) missing.push("BASIC_LIFT_PROTOTYPE_NOT_QUALIFIED");
       }
       if(planning) {
         missing.push(...planning.blockers,...planning.warnings);
@@ -311,7 +316,30 @@ export function selectFrontHardware(
           required: k.required,
           role: k.role,
         };
-      });;
+      });
+      if (planning && ["HK","HF","HS","HL"].includes(planning.family) && planning.blockers.length === 0) {
+        const bySku = new Map<string, number>();
+        for (const op of planning.operations) {
+          const sku = op.fastener?.product?.sku;
+          if (sku) bySku.set(sku, (bySku.get(sku) ?? 0) + 1);
+        }
+        for (const [sku, quantity] of bySku) {
+          const screw = matrixScrewLibrary.products.find((item) => item.product.sku === sku);
+          if (screw) components.push({
+            id:"fastener-"+sku, product:screw.product,
+            label:`MATRIX ${sku} Ø${screw.nominal.diameterMm} × ${screw.nominal.lengthMm} mm — wkręty mocujące front i prowadniki`,
+            quantity, required:true, role:"fastener",
+          });
+        }
+        const included = planning.operations.filter((op) => /^(left|right)-screw-/.test(op.id) && op.fastener && !op.fastener.product).length;
+        if (included) components.push({
+          id:"mechanism-screws", product:null,
+          label:planning.family === "HS"
+            ? "Wkręty do mocowania AVENTOS HS — pozycje są zwymiarowane, średnica i długość unknown"
+            : "Wkręty do mechanizmu Ø4 × 35 mm — dołączone do zestawu; pokazano miejsca wkręcania",
+          quantity:included, required:false, role:"fastener",
+        });
+      }
       if (
         components.some(
           (k) => k.required && (!k.product || k.quantity === null),
@@ -738,6 +766,31 @@ export function installFrontHardware(
     );
     operations.push(operation);
     if (op.fastener && trusted) {
+      const screwDiameter = facts.n(op.fastener.diameter);
+      if (screwDiameter !== undefined && screwDiameter > 0) {
+        // Exact mounting point, simplified visible head only. The screw axis
+        // and head profile are not documented well enough to model a shank.
+        const headDiameter = 6, headHeight = 1.2;
+        const headFrame = axisFrame(
+          add(a.face.entry, scale(a.face.inward, -headHeight)),
+          a.face.inward,
+        );
+        headFrame.origin = add(
+          headFrame.origin,
+          add(scale(headFrame.x, -headDiameter / 2), scale(headFrame.z, -headDiameter / 2)),
+        );
+        scene.visual.push({
+          id: owner + "/fastener-head/" + op.id,
+          ownerId: owner,
+          mountedPartId: a.part.id,
+          shape: "cylinder",
+          size: [headDiameter, headHeight, headDiameter],
+          frame: headFrame,
+          motionId: motionFor(a.part),
+          representation: "authored-proxy",
+          authoringGeometry: {kind:"cylinder",proxy:true},
+        });
+      }
       const f = op.fastener,
         diam = facts.n(f.diameter),
         len = facts.n(f.length),

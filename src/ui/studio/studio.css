@@ -817,6 +817,31 @@
   font-size: 11px;
   line-height: 1.6;
 }
+.studio-drawer-drawings {
+  border-top: 1px solid var(--studio-line);
+  border-bottom: 1px solid var(--studio-line);
+  padding: 10px 0;
+  margin-top: 16px;
+}
+.studio-drawer-drawings summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--studio-secondary);
+  padding: 5px 0;
+}
+.studio-drawer-drawings p {
+  color: var(--studio-secondary);
+  font-size: 11px;
+}
+.studio-shell .studio-drawer-drawing {
+  display: block;
+  width: 100%;
+  min-height: 34px;
+  height: auto;
+  margin: 4px 0;
+  text-align: left;
+  font-size: 11px;
+}
 .studio-footer {
   height: 30px;
   flex-shrink: 0;

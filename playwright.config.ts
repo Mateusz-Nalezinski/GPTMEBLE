@@ -20,8 +20,8 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: `npm run preview -- --port ${port} --strictPort`,
+    command: `"${process.execPath}" node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port ${port} --strictPort --bypass-lock`,
     url,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: process.env.GPTMEBLE_REUSE_PREVIEW === "1" && !process.env.CI,
   },
 });

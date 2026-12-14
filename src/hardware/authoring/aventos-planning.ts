@@ -10,7 +10,7 @@ type Hole = D["operations"][number];
 type PowerRow = readonly [number,number,string];
 const powerRows: Partial<Record<Family,readonly PowerRow[]>> = {
   HF:[[1350,6750,"22F2211"],[2700,13500,"22F2511"],[10000,19300,"22F2811"]],
-  HK:[[420,1610,"22K2310"],[930,2800,"22K2510"],[1730,5200,"22K2710"],[3200,9000,"22K2910"]],
+  HK:[[420,1610,"22K2300"],[930,2800,"22K2500"],[1730,5200,"22K2700"],[3200,9000,"22K2900"]],
   HKS:[[220,500,"20K2B00.06"],[400,1000,"20K2C00.06"],[960,2215,"20K2E00.06"]],
   HKXS:[[400,2000,"20K1101"],[1000,3000,"20K1301"],[1600,3600,"20K1501"]],
   HKI:[[420,1610,"24K2300"],[930,2800,"24K2500"],[1730,5200,"24K2700"],[2600,7800,"24K2800"]],
@@ -31,7 +31,7 @@ export function aventosPlanningSources(family: string): D["sources"] {
     {id:"hf-stations",kind:"workshop",title:"GPTMEBLE equal station spacing, 100 mm edge inset; not OEM station coordinates",checkedAt:"2026-12-09"},
   );
   if(family==="HS") sources.push(
-    {id:"hs-order",kind:"technical-sheet",title:"Blum TD-144/4 EN 04.26 – system screw mechanisms and lever arms",url:"https://d2.blum.com/services/BEC003/me55579283_td_dok_bau_%24sen_%24aof_%24v4.pdf",pdfPage:2,checkedAt:"2026-12-09"},
+    {id:"hs-order",kind:"technical-sheet",title:"Blum TD-144/4 EN 04.26 – chipboard-screw mechanisms with positioning system and lever arms",url:"https://d2.blum.com/services/BEC003/me55579283_td_dok_bau_%24sen_%24aof_%24v4.pdf",pdfPage:2,checkedAt:"2026-12-14"},
     {id:"hs-side",kind:"technical-sheet",title:"Blum TD-144/4 EN 04.26 – side drilling",url:"https://d2.blum.com/services/BEC003/me55579283_td_dok_bau_%24sen_%24aof_%24v4.pdf",pdfPage:5,checkedAt:"2026-12-09"},
     {id:"hs-front",kind:"technical-sheet",title:"Blum TD-144/4 EN 04.26 – front fixing",url:"https://d2.blum.com/services/BEC003/me55579283_td_dok_bau_%24sen_%24aof_%24v4.pdf",pdfPage:6,checkedAt:"2026-12-09"},
   );
@@ -44,7 +44,12 @@ export function aventosPlanningSources(family: string): D["sources"] {
     {id:"hks-front",kind:"technical-sheet",title:"Blum AVENTOS HK-S standard assembly – front fixing",url:"https://d2.blum.com/services/BEC003/kla0006-md-006_md_dok_bau_%24sall_%24aof_%24v2.pdf",pdfPage:6,checkedAt:"2026-12-09"},
     {id:"hks-screws",kind:"technical-sheet",title:"Blum AVENTOS HK-S standard assembly – mechanism fasteners",url:"https://d2.blum.com/services/BEC003/kla0006-md-006_md_dok_bau_%24sall_%24aof_%24v2.pdf",pdfPage:4,checkedAt:"2026-12-09"},
   );
-  if(family==="HK") sources.push({id:"hk-drill",kind:"technical-sheet",title:"Blum TD-113/1 EN-CA – planning, system screws",url:"https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",pdfPage:4,checkedAt:"2026-12-09"});
+  if(family==="HK") sources.push(
+    {id:"hk-drill",kind:"technical-sheet",title:"Blum TD-113/1 EN-CA – mechanism screw mounting positions",url:"https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",pdfPage:4,checkedAt:"2026-12-09"},
+    {id:"hk-front",kind:"technical-sheet",title:"Blum TD-113/1 EN-CA – wooden-front fixing positions",url:"https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",pdfPage:4,checkedAt:"2026-12-14"},
+    {id:"hk-order",kind:"catalog",title:"Blum PO-128/1 PL/01.22 – screw-on power-factor sets",url:"https://d2.blum.com/services/BEC003/me25006426_po_dok_bau_%24spl_%24aof_%24v1.pdf",pdfPage:2,checkedAt:"2026-12-14"},
+    {id:"hk-front-workshop",kind:"workshop",title:"GPTMEBLE front fastener length choice for the 18 mm HK top preview",checkedAt:"2026-12-14"},
+  );
   if(family==="HL") sources.push(
     {id:"hl-order",kind:"technical-sheet",title:"Blum TD-145/3 EN 04.26 – order",url:"https://d2.blum.com/services/BEC003/me55579287_td_dok_bau_%24sen_%24aof_%24v3.pdf",pdfPage:2,checkedAt:"2026-12-09"},
     {id:"hl-side",kind:"technical-sheet",title:"Blum TD-145/3 – side drilling",url:"https://d2.blum.com/services/BEC003/me55579287_td_dok_bau_%24sen_%24aof_%24v3.pdf",pdfPage:5,checkedAt:"2026-12-09"},
@@ -86,6 +91,7 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
   if(f.target!=="root"||f.covers?.length||f.size||f.overhang||Math.abs(kh-p.height)>1e-6||Math.abs(kb-p.width)>1e-6)blockers.push("AVENTOS_STANDARD_ROOT_ONLY");
   if(f.fit==="inset"||f.opening==="push")blockers.push("AVENTOS_STANDARD_OVERLAY_ONLY");
   if(a.thickness<16||a.thickness>28|| (b&&(b.thickness<16||b.thickness>28)))blockers.push("AVENTOS_BOARD_THICKNESS_UNQUALIFIED");
+  if(d.product.version===4&&["HF","HS","HL","HK"].includes(family)&&(a.thickness!==18||(b&&b.thickness!==18)))blockers.push("AVENTOS_MATRIX_FRONT_SCREW_SCOPE");
   if(family==="HF" && (!b||a.height+1e-6<b.height||tkh>1200))blockers.push("AVENTOS_HF_PANEL_RATIO");
   if(family==="HS"&&lh<307)blockers.push("AVENTOS_HS_INTERNAL_HEIGHT");
   if(family==="HK"&&(lh<173||overlay("top")>25.4))blockers.push("AVENTOS_HK_TOP_CLEARANCE");
@@ -103,7 +109,7 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
   }
   if(family==="HS"&&fg!==null) {
     // TD-144/4: individual system screw mechanisms, two pieces required.
-    const options=[[350,450,2,11.5,"22S2211"],[450,540,2.5,12.5,"22S2211"],[480,660,2.75,15.25,"22S2511"],[650,800,3.5,18.5,"22S2811"]] as const;
+    const options=[[350,450,2,11.5,"22S2201"],[450,540,2.5,12.5,"22S2201"],[480,660,2.75,15.25,"22S2501"],[650,800,3.5,18.5,"22S2801"]] as const;
     armSku="22S3501";
     liftSku=options.filter(([lo,hi,mn,mx])=>kh>=lo&&kh<=hi&&fg>=mn&&fg<=mx).at(-1)?.[4]??null;
   }
@@ -123,23 +129,27 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
   }
   if(family==="HKXS"&&lf!==null)hingeCount=kb>=1200||lf>=2700?4:kb>=900||lf>=1800?3:2;
   if(fg!==null&&!liftSku)blockers.push("AVENTOS_LOAD_OUT_OF_RANGE");
-  if(family==="HF"||family==="HKXS")warnings.push("AVENTOS_HINGE_STATIONS_WORKSHOP");
+  if(family==="HKXS")warnings.push("AVENTOS_HINGE_STATIONS_WORKSHOP");
   if(family==="HKI")warnings.push("AVENTOS_HKI_MILLING_UNQUALIFIED");
   if(family==="HS")warnings.push("AVENTOS_HS_WALL_GAP_CHECK");
   if(family==="HKXS")warnings.push("AVENTOS_DRILLING_NOT_YET_QUALIFIED");
   if(family==="HKS")warnings.push("AVENTOS_HKS_SIDE_SCREW_AXES_PENDING");
-  if(family==="HF")warnings.push("AVENTOS_HF_FULL_HINGE_SET_PENDING");
-  if(family==="HL")warnings.push("AVENTOS_HL_STABILISER_CLEARANCE_PENDING");
+  if(family==="HL"&&(front.space.width>=1190||kb>=1228))warnings.push("AVENTOS_HL_STABILISER_CLEARANCE_PENDING");
   // Only for the explicitly supported standard board construction; no extrapolation of
   // fixed samples, no guessing pilot diameter or depth for chipboard screws.
-  const push=(id:string,role:Hole["anchor"]["role"],face:Hole["anchor"]["face"],u:number,v:number,source:string,kind:Hole["kind"]="pilot",diameter="pilotDiameter",depth="pilotDepth")=>{
+  const push=(id:string,role:Hole["anchor"]["role"],face:Hole["anchor"]["face"],u:number,v:number,source:string,kind:Hole["kind"]="pilot",diameter="pilotDiameter",depth="pilotDepth",fastener?:Hole["fastener"])=>{
     const board=role==="panel.a"?parts.find(q=>q.id===a.id):role==="panel.b"?parts.find(q=>q.id===b?.id):part(role.split(".")[1]);
     const radius=kind==="cup"?17.5:kind==="blind"||kind==="dowel"?2.5:0;
     if(!board||u<radius||v<radius||u>board.width-radius||v>board.height-radius||(kind==="cup"&&board.thickness<12.6)||(kind==="blind"&&board.thickness<11.5)||(kind==="dowel"&&board.thickness<5)){
       warnings.push("AVENTOS_DRILL_OUTSIDE_BOARD");return;
     }
-    operations.push({id,anchor:{role,face,uvn:[u,v,0]},kind,diameter,depth,through:false,source});
+    operations.push({id,anchor:{role,face,uvn:[u,v,0]},kind,diameter,depth,through:false,source,...(fastener?{fastener}:{})});
   };
+  const screw=(sku:string|undefined,diameter:string,length:string):Hole["fastener"]=>({...((sku)?{product:{manufacturer:"MATRIX",sku,version:1}}:{}),diameter,length,headDiameter:"unknownScrewHeadDiameter",headHeight:"unknownScrewHeadHeight",hardwareThickness:"unknownSystemThickness",lengthConvention:"unknown"});
+  const frontFastener=d.product.version===4&&["HF","HS","HL","HK"].includes(family)?screw("GP3517SBO","frontScrewDiameter","frontScrewLength"):undefined;
+  const cupFastener=family==="HF"?screw("GP3516SBO","cupScrewDiameter","cupScrewLength"):undefined;
+  const sideFastener=["HK","HF","HL"].includes(family)?screw(undefined,"systemScrewDiameter","systemScrewLength"):
+    family==="HS"?screw(undefined,"unknownSideScrewDiameter","unknownSideScrewLength"):undefined;
   if(!blockers.length && (family==="HF"||family==="HL"||family==="HK"||family==="HS")) {
     for(const hand of ["left","right"] as const){
       const side=hand==="left"?left!:right!,role=hand==="left"?"support.left":"support.right",face=hand==="left"?"B":"A";
@@ -157,7 +167,7 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
           // The PL drawing specifies screw positions, not a Ø5 system-screw
           // pilot. Keep both drill dimensions unknown until the wood stack is
           // qualified for the exact mechanism revision.
-          push(hand+"-screw-"+i,role,face,side.width-dist,topY-drop,sideSource,"pilot","pilotDiameter","pilotDepth"));
+          push(hand+"-screw-"+i,role,face,side.width-dist,topY-drop,sideSource,"pilot","pilotDiameter","pilotDepth",sideFastener));
       }else{
         // Historical @3 definitions retain their saved planning semantics.
         const drops=family==="HK"?[36]:family==="HF"?[kh<520?93.5:116,(kh<520?93.5:116)+64]:[63,127];
@@ -170,7 +180,7 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
       const z=family==="HF"?(kh<520?170:189):family==="HK"?62+overlay("top"):family==="HS"?195+overlay("top"):armOffset===null?null:armOffset+overlay("top");
       if(family==="HF" && z!==null && panel.height-z-32<17+overlay("bottom")) warnings.push("AVENTOS_DRILL_OUTSIDE_BOARD");
       if(z!==null)for(let i=0;i<(family==="HF"?2:4);i++)
-        push(hand+"-front-"+i,panelRole,"B",x,panel.height-z-32*i,family==="HF"?"hf-front":family==="HL"?"hl-front":family==="HS"?"hs-front":"hk-drill");
+        push(hand+"-front-"+i,panelRole,"B",x,panel.height-z-32*i,family==="HF"?"hf-front":family==="HL"?"hl-front":family==="HS"?"hs-front":family==="HK"?"hk-front":"hk-drill","pilot","pilotDiameter","pilotDepth",frontFastener);
     }
     if(family==="HF"&&b&&hingeCount!==null&&a.width>=240){
       const tb=overlay("top")-11, middleTb=9-gap("between");
@@ -182,16 +192,16 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
         if(rowOk){
           const y=a.height-17.5-tb;
           push("upper-cup-"+i,"panel.a","B",x,y,"hf-stations","cup","cupDiameter","cupDepthMin");
-          for(const [j,dx] of [-22.5,22.5].entries())push("upper-cup-screw-"+i+"-"+j,"panel.a","B",x+dx,y-9.5,"hf-stations");
+          for(const [j,dx] of [-22.5,22.5].entries())push("upper-cup-screw-"+i+"-"+j,"panel.a","B",x+dx,y-9.5,"hf-stations","pilot","pilotDiameter","pilotDepth",cupFastener);
           // Top panel horizontal 20/32 plate; X is aligned to the cup station.
           const worldX=a.x+x;
-          for(const [j,dist] of [20,52].entries())push("upper-plate-"+i+"-"+j,"support.top","A",worldX-top!.position[0],top!.height-dist,"hf-stations");
+          for(const [j,dist] of [20,52].entries())push("upper-plate-"+i+"-"+j,"support.top","A",worldX-top!.position[0],top!.height-dist,"hf-stations","pilot","pilotDiameter","pilotDepth",frontFastener);
         }
         if(middleOk){
           const y=b.height-17.5-middleTb;
           push("middle-cup-"+i,"panel.b","B",x,y,"hf-stations","cup","cupDiameter","cupDepthMin");
-          for(const [j,dx] of [-22.5,22.5].entries())push("middle-cup-screw-"+i+"-"+j,"panel.b","B",x+dx,y-9.5,"hf-stations");
-          for(const [j,dist] of [20,52].entries())push("middle-plate-"+i+"-"+j,"panel.a","B",x,dist,"hf-stations");
+          for(const [j,dx] of [-22.5,22.5].entries())push("middle-cup-screw-"+i+"-"+j,"panel.b","B",x+dx,y-9.5,"hf-stations","pilot","pilotDiameter","pilotDepth",cupFastener);
+          for(const [j,dist] of [20,52].entries())push("middle-plate-"+i+"-"+j,"panel.a","B",x,dist,"hf-stations","pilot","pilotDiameter","pilotDepth",frontFastener);
         }
       }
     }

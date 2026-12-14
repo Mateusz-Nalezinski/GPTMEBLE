@@ -6,6 +6,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { Project } from "../domain/schema";
 import { createModel } from "./model";
 import { fitViewDistance } from "./fit";
+import { isSectionDoorLayout } from "../domain/layout";
 export type CameraView = "iso" | "front" | "side" | "top";
 export class ViewportController {
   private renderer: THREE.WebGLRenderer;
@@ -169,7 +170,7 @@ export class ViewportController {
       : undefined;
     const hasDoors =
       project.schemaVersion === 3 &&
-      project.layouts.some((l) => l.layoutVersion === 3 && l.fronts.length);
+      project.layouts.some((l) => isSectionDoorLayout(l) && l.fronts.length);
     const hasEquipment =
       (project.schemaVersion !== 1 && project.equipment.length > 0) ||
       hasDoors ||

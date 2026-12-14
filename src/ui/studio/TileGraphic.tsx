@@ -42,6 +42,13 @@ export function TileGraphic({ kind }: { kind: GraphicKind }) {
           {cabinet}
           <path d="M43 29H47V71H43Z" fill="#91a4b7" />
         </>
+      ) : kind === "drawer" ? (
+        <>
+          {cabinet}
+          <path d="M30 50H56V67H30Z" fill="#d5b88e" />
+          <path d="M35 54H51V56H35ZM35 61H51V63H35Z" fill="#a9865e" stroke="none" />
+          <path d="M40 59H46" stroke="#697c91" strokeWidth="2.5" />
+        </>
       ) : kind === "door" || kind === "open" ? (
         <>
           <path d="M26 18 36 12H73L63 18Z" fill="#ede3d5" />

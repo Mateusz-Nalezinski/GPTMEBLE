@@ -2,7 +2,6 @@ import { syntheticFrontSystem } from "../fixtures/front-system";
 import { test, expect } from "@playwright/test";
 import { enter, details } from "./product-ui-helpers";
 import { mkdir } from "node:fs/promises";
-test.use({ video: { mode: "on", size: { width: 1280, height: 720 } } });
 const out = "docs/screenshots/front-complete";
 async function create(page: import("@playwright/test").Page, variant: string) {
   await enter(page);
@@ -265,6 +264,101 @@ test("built-in AVENTOS presets are selectable in Studio without importing a file
   await expect(page.locator(".studio-canvas > svg")).toHaveAttribute("data-view-ready","true");
   const restored=JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()));
   expect(restored.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("AVENTOS-BASIC-HF");
+});
+test("AVENTOS HK top resolves its screw-on set, mounting BOM, drawings and live movement in Studio", async ({page}) => {
+  await create(page,"lift-up");
+  await page.evaluate(()=>{
+    const r=window.gptmeble.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:400,depth:350,thickness:18,backThickness:3}}});
+    if(!r.ok)throw Error(JSON.stringify(r.errors));
+  });
+  await page.getByText("Wymiary, podział i masa",{exact:true}).click();
+  const assemblyMass=page.getByLabel("Masa całego zespołu z akcesoriami (kg)",{exact:true});
+  await assemblyMass.fill("3");
+  await assemblyMass.press("Enter");
+  const handleMass=page.getByLabel("Masa samego uchwytu (kg, dodatkowe wejście reguły HK)",{exact:true});
+  await handleMass.fill("0.2");
+  await handleMass.press("Enter");
+  await page.getByText("Okucia zespołu",{exact:true}).click();
+  const choice=page.getByRole("combobox",{name:"Dobór zestawu",exact:true});
+  await choice.selectOption("GPTMEBLE/AVENTOS-BASIC-HK@4");
+  const resolved=await page.evaluate(async()=>{
+    const r=await window.gptmeble.resolveSectionDoors("corpus-1");
+    if(!r.ok)throw Error(JSON.stringify(r.errors));
+    return r.data;
+  });
+  const hardware=resolved.frontHardware[0], selected=hardware.selection.selected;
+  expect(selected?.planning?.liftSku).toBe("22K2500");
+  expect(selected?.components.filter(c=>c.role==="fastener").map(c=>[c.product?.sku,c.quantity]))
+    .toEqual([["GP3517SBO",8],[undefined,8]]);
+  expect(hardware.fastenings).toHaveLength(16);
+  expect(resolved.technology.scene.visual.filter(v=>v.id.includes("/fastener-head/")).length).toBe(16);
+  expect(resolved.drawings.some(d=>d.operations.some(o=>o.id.includes("hardware-system/op/left-screw-")))).toBe(true);
+  expect(resolved.drawings.some(d=>d.operations.some(o=>o.id.includes("hardware-system/op/left-front-")))).toBe(true);
+  expect(resolved.technology.scene.motions.some(m=>m.max===107)).toBe(true);
+  expect(resolved.productionReady).toBe(false);
+  const closed=await bounds(page);
+  await page.locator("input[type=range]").first().fill("50");
+  await expect.poll(async()=>JSON.stringify(await bounds(page))).not.toBe(JSON.stringify(closed));
+  const saved=JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()));
+  expect(saved.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("AVENTOS-BASIC-HK");
+  await page.reload();
+  await expect(page.locator(".studio-canvas > svg")).toHaveAttribute("data-view-ready","true");
+  expect(JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()))
+    .layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("AVENTOS-BASIC-HK");
+});
+
+test("AVENTOS HF top resolves its screw-on side fixings, hinge BOM, drawings and coupled motion in Studio",async({page})=>{
+  await create(page,"fold-up");
+  await page.evaluate(()=>{const r=window.gptmeble.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:600,depth:350,thickness:18,backThickness:3}}});if(!r.ok)throw Error(JSON.stringify(r.errors));});
+  await page.getByText("Wymiary, podział i masa",{exact:true}).click();
+  const mass=page.getByLabel("Masa całego zespołu z akcesoriami (kg)",{exact:true});await mass.fill("5");await mass.press("Enter");
+  await page.getByText("Okucia zespołu",{exact:true}).click();
+  await page.getByRole("combobox",{name:"Dobór zestawu",exact:true}).selectOption("GPTMEBLE/AVENTOS-BASIC-HF@4");
+  const resolved=await page.evaluate(async()=>{const r=await window.gptmeble.resolveSectionDoors("corpus-1");if(!r.ok)throw Error(JSON.stringify(r.errors));return r.data});
+  const h=resolved.frontHardware[0],selected=h.selection.selected;
+  expect(selected?.planning?.blockers).toEqual([]);expect(selected?.components.find(c=>c.id==="mechanism-screws")).toMatchObject({quantity:8,role:"fastener"});
+  expect(h.fastenings).toHaveLength(28);expect(resolved.technology.scene.visual.filter(v=>v.id.includes("/fastener-head/")).length).toBe(28);
+  expect(resolved.drawings.some(d=>d.operations.some(o=>o.id.includes("hardware-system/op/left-screw-")))).toBe(true);
+  const closed=await bounds(page);await page.getByRole("slider",{name:"Otwieranie niezależne Otwórz cały zespół",exact:true}).fill("60");
+  await expect.poll(async()=>JSON.stringify(await bounds(page))).not.toBe(JSON.stringify(closed));expect(Object.keys(await bounds(page))).toHaveLength(2);
+  const saved=JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()));expect(saved.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("AVENTOS-BASIC-HF");
+  await page.reload();await expect(page.locator(".studio-canvas > svg")).toHaveAttribute("data-view-ready","true");
+});
+test("AVENTOS HL top resolves its screw-on fixings, BOM, drawings and parallel live motion in Studio",async({page})=>{
+  await create(page,"parallel-up");
+  await page.evaluate(()=>{const r=window.gptmeble.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:400,depth:350,thickness:18,backThickness:3}}});if(!r.ok)throw Error(JSON.stringify(r.errors));});
+  await page.getByText("Wymiary, podział i masa",{exact:true}).click();
+  const mass=page.getByLabel("Masa całego zespołu z akcesoriami (kg)",{exact:true});await mass.fill("4");await mass.press("Enter");
+  await page.getByText("Okucia zespołu",{exact:true}).click();
+  await page.getByRole("combobox",{name:"Dobór zestawu",exact:true}).selectOption("GPTMEBLE/AVENTOS-BASIC-HL@4");
+  const resolved=await page.evaluate(async()=>{const r=await window.gptmeble.resolveSectionDoors("corpus-1");if(!r.ok)throw Error(JSON.stringify(r.errors));return r.data});
+  const h=resolved.frontHardware[0],selected=h.selection.selected;
+  expect(selected?.planning?.blockers).toEqual([]);expect(selected?.components.find(c=>c.id==="mechanism-screws")).toMatchObject({quantity:8,role:"fastener"});
+  expect(h.fastenings).toHaveLength(16);expect(resolved.technology.scene.visual.filter(v=>v.id.includes("/fastener-head/")).length).toBe(16);
+  expect(resolved.drawings.some(d=>d.operations.some(o=>o.id.includes("hardware-system/op/left-screw-")))).toBe(true);
+  const closed=await bounds(page);await page.getByRole("slider",{name:"Otwieranie niezależne Człon 1",exact:true}).fill("60");
+  await expect.poll(async()=>JSON.stringify(await bounds(page))).not.toBe(JSON.stringify(closed));
+  const saved=JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()));expect(saved.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("AVENTOS-BASIC-HL");
+  await page.reload();await expect(page.locator(".studio-canvas > svg")).toHaveAttribute("data-view-ready","true");
+});
+test("AVENTOS HS top resolves its screw-on set and documented front fixings in Studio",async({page})=>{
+  await create(page,"up-over");
+  await page.evaluate(()=>{const r=window.gptmeble.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:600,depth:350,thickness:18,backThickness:3}}});if(!r.ok)throw Error(JSON.stringify(r.errors));});
+  await page.getByText("Wymiary, podział i masa",{exact:true}).click();
+  const mass=page.getByLabel("Masa całego zespołu z akcesoriami (kg)",{exact:true});await mass.fill("5");await mass.press("Enter");
+  await page.getByText("Okucia zespołu",{exact:true}).click();
+  await page.getByRole("combobox",{name:"Dobór zestawu",exact:true}).selectOption("GPTMEBLE/AVENTOS-BASIC-HS@4");
+  const resolved=await page.evaluate(async()=>{const r=await window.gptmeble.resolveSectionDoors("corpus-1");if(!r.ok)throw Error(JSON.stringify(r.errors));return r.data});
+  const h=resolved.frontHardware[0],selected=h.selection.selected;
+  expect(selected?.planning?.blockers).toEqual([]);expect(selected?.planning?.liftSku).toBe("22S2501");expect(selected?.planning?.armSku).toBe("22S3501");
+  expect(selected?.components.find(c=>c.id==="mechanism-screws")).toMatchObject({quantity:8,role:"fastener"});
+  expect(selected?.components.find(c=>c.id==="fastener-GP3517SBO")).toMatchObject({quantity:8,role:"fastener"});
+  expect(h.fastenings).toHaveLength(16);expect(resolved.technology.scene.visual.filter(v=>v.id.includes("/fastener-head/")).length).toBe(8);
+  expect(resolved.drawings.some(d=>d.operations.some(o=>o.id.includes("hardware-system/op/left-screw-")))).toBe(true);
+  const closed=await bounds(page);await page.locator("input[type=range]").first().fill("60");
+  await expect.poll(async()=>JSON.stringify(await bounds(page))).not.toBe(JSON.stringify(closed));
+  const saved=JSON.parse(await page.evaluate(()=>window.gptmeble.serializeProject()));expect(saved.layouts[0].fronts[0].hardwareSystem.definition.product.sku).toBe("AVENTOS-BASIC-HS");
+  await page.reload();await expect(page.locator(".studio-canvas > svg")).toHaveAttribute("data-view-ready","true");
 });
 test("Blum 71B3550 version 2 resolves the documented plate and screw BOM in Studio",async ({page})=>{
   await create(page,"left");

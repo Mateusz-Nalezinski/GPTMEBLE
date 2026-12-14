@@ -1,3 +1,31 @@
+## 2026-12-14 — szuflada drewniana w głównym Studio (PARTIAL)
+
+W istniejącym Cabinet dodano trwały moduł `layoutVersion:4` dla skrzynki
+drewnianej: wybór GTV MODERN SLIDE PRO albo Blum TANDEM 560F, zapis/import,
+formatki, undo/redo, podgląd pełnego wysuwu i zestawienie zamówieniowe. Studio
+pokazuje renderer-only stałe/ruchome człony prowadnicy i pozwala pobrać osobny
+SVG wymiarowy każdej formatki przez wspólny Drawing DTO. SVG jawnie nie zawiera
+niepotwierdzonych wierceń.
+
+Prowadnice w 3D są symbolem 6×10 mm, a nie modelem OEM ani podstawą montażu.
+Nie dodano otworów ani wkrętów. Dla Blum znana jest para L/P i jednostka SKU;
+dla GTV jednostka handlowa nadal unknown. Oba produkty pozostają PARTIAL, a
+bilans listy 46 bez zmian: **7 PASS / 35 PARTIAL / 4 MISSING**. Dokładna mapa
+stacji montażu do lokalnego datum i rysunki mocowania pozostają następną pracą.
+
+Node ujednolicono do24 (`.nvmrc`, `engines.node`, `engine-strict`, runtime guard);
+Playwright uruchamia Vite tym samym `process.execPath`.
+
+Weryfikacja Node24: generator schematów PASS; `tsc -b` PASS; testy celowane
+`drawer-preparation`, `drawer-studio`, `engine`, `front-system`, `api`: **101/101
+PASS**; ESLint PASS; Vite build PASS; Chromium drawer 1/1 PASS, w tym ręczny
+wybór 560F5000B, korekta grubości boku do18 mm, pobranie SVG, wysuw i ponowne
+otwarcie zapisanego layout v4. `git diff --check` PASS. Pełne CI tego SHA: NOT_RUN.
+
+Kolejny krok: zmapować zwymiarowane stacje Blum 560F na formatki szuflady,
+wyemitować wyłącznie potwierdzone znaczniki/wkręty i rysunek montażowy; następnie
+powielić ten wspólny przepływ na GTV MODERN SLIDE PRO i systemy BOX/AXIS.
+
 ## 2026-12-14 — GTV MODERN SLIDE PRO P2O (dalszy przekrój; status PARTIAL)
 
 Rozszerzono wspólny wewnętrzny Drawer o odrębny selector P2O `PB-3D0FPO18-{NL}-PRO` dla NL250–600 co50, boków16–19 mm i obciążenia35 kg. Liczy `SKW=LW−49`, `SKL=NL−10`, minimalną głębokość standard NL+5 oraz wewnętrzną NL+X+5. Synchronizator `PB-SYNCHROP2O-PRO` może być jawnie dodany do BOM, lecz jego pozycja i cięcie pozostają unknown. Nie jest to wariant Soft Move 2w1.
