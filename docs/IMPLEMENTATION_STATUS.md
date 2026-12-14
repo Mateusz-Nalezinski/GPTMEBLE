@@ -1,3 +1,9 @@
+## 2026-12-14 — GTV AXIS PRO P2O (PARTIAL)
+
+Wspólny resolver Drawer wybiera teraz zestaw GTV AXIS PRO Push-to-Open według wysokości A–D, długości 250–600 mm (krok50) i wykończenia antracyt/biały. Wylicza SKU kompletu, potwierdzone elementy zestawu A×4 i B×18, FS3,5 mm oraz – na żądanie – synchronizator `PB-AXISPRO-SYNCHRO-P2O` z cięciem `LW−127` dla pręta1200 mm. Do wyniku dołączono katalogowy luz mechanizmu2,5 mm, nieprzeliczany na pilot ani otwór.
+
+To kwalifikuje wyłącznie zestaw i długość poprzeczki, bez wierceń, położeń mocowań, pełnego ruchu i publicznego UI/zapisu. Karta gtv-axis-p2o zmieniła się z MISSING na PARTIAL; licznik 46: 4 PASS / 29 PARTIAL / 13 MISSING. Źródła: oficjalna karta GTV AXIS PRO, strony PDF3 i11; oficjalna karta produktu poprzeczki. Testy celowane weryfikują SKU, A×4/B×18, synchronizator, FS/luz i granice zakresu. `productionReady=false`.
+
 ## 2026-12-14 — Blum TANDEM 560F TIP-ON (PARTIAL)
 
 Rozszerzono wspólne przygotowanie Drawer o deterministyczny zestaw prowadnic 560F TIP-ON dla długości NL250–600 i boków 17–19 mm. Wynik zawiera parę SKU `560F{NL}0T` 30 kg, parę blokad `T51.1700.04`, minimalną głębokość NL+3 oraz szczelinę FS3,5. Opcjonalny synchronizator `T57.1140S` jest cięty do `LW−39` z limitem katalogowym LW1179; dwa regulatory frontu `295.1000` można jawnie dołączyć jako opcjonalne wyposażenie.

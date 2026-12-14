@@ -84,6 +84,55 @@ export function resolveAxisProPanels(cabinet: ResolvedCabinet, input: unknown) {
   });
 }
 
+const axisProP2oSchema = z.strictObject({
+  type: z.enum(["A", "B", "C", "D"]),
+  nominalLength: z.union([250, 300, 350, 400, 450, 500, 550, 600].map((n) => z.literal(n))),
+  finish: z.enum(["anthracite", "white"]),
+  innerCabinetWidth: z.number().finite().min(1),
+  synchronize: z.boolean().default(false),
+});
+
+/** Internal source-backed selector for the documented GTV AXIS PRO P2O drawer set. */
+export function resolveAxisProP2o(input: unknown) {
+  const params = axisProP2oSchema.parse(input);
+  const finishSuffix = params.finish === "white" ? "1" : "";
+  const kitSku = `PB-AXISPRO-P2O-KPL${params.nominalLength}${params.type}${finishSuffix}`;
+  const synchronizationCutLength = params.innerCabinetWidth - 127;
+  if (params.synchronize && (synchronizationCutLength <= 0 || synchronizationCutLength > 1200))
+    throw new Error("Długość poprzeczki synchronizującej AXIS PRO P2O musi mieścić się w zakresie 1–1200 mm.");
+  return freezeDeep({
+    family: "GTV AXIS PRO P2O" as const,
+    type: params.type,
+    nominalLength: params.nominalLength,
+    finish: params.finish,
+    kitSku,
+    fit: {
+      innerCabinetWidth: params.innerCabinetWidth,
+      synchronizationCutLength: params.synchronize ? synchronizationCutLength : null,
+      minimumDepthClearance: 2.5,
+    },
+    recommendedFrontGap: 3.5,
+    bom: [
+      { sku: kitSku, quantity: 1, unit: "set" as const, role: "drawer sides, runners and included fasteners" },
+      ...(params.synchronize
+        ? [{ sku: "PB-AXISPRO-SYNCHRO-P2O", quantity: 1, unit: "set" as const, role: "1200 mm synchronization bar with two mounts", cutLength: synchronizationCutLength }]
+        : []),
+    ],
+    includedFasteners: { A: 4, B: 18 },
+    sources: [
+      "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=3",
+      "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=11",
+      "https://gtv.com.pl/produkt/PB-AXISPRO-SYNCHRO-P2O/",
+    ],
+    notes: [
+      "SKU zestawu obejmuje wybraną wysokość A–D, długość 250–600 mm w krokach 50 mm oraz wersję antracytową lub białą.",
+      "Karta podaje SPP=LW−127 i pręt nominalny 1200 mm; pozycje punktów mocowania i pełna kwalifikacja minimalnej szerokości korpusu nie są jeszcze wyznaczane.",
+      "Nie generuje operacji technologicznych, ruchu ani publicznych pól/UI/zapisu. Wkręty A×4 i B×18 są ilościami elementów zestawu, nie osobną kwalifikacją ich pozycji.",
+    ],
+    productionReady: false as const,
+  });
+}
+
 export type ResolvedAxisProPanels = ReturnType<typeof resolveAxisProPanels>;
 
 const MODERN_BOX_DATA = {

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resolveCabinet } from "../src/engine/cabinet";
 import { generateResolvedCabinet } from "../src/engine/cabinet/generate";
 import { resolveDrawer } from "../src/engine/cabinet/modules/drawers";
-import { resolveAxisProPanels, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels, resolveTandemboxTipOnBlumotion, resolveTandem560fTipOn } from "../src/engine/cabinet/modules/system-drawers";
+import { resolveAxisProPanels, resolveAxisProP2o, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels, resolveTandemboxTipOnBlumotion, resolveTandem560fTipOn } from "../src/engine/cabinet/modules/system-drawers";
 import { gtvLibrary } from "../src/hardware/gtv";
 import { selectedHardwareCatalogueInput } from "../src/hardware/catalogue/gtv";
 import { loadCatalogue } from "../src/hardware/catalogue/library";
@@ -211,6 +211,33 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
     expect(() => resolveTandem560fTipOn({
       nominalLength: 450, innerCabinetWidth: 564, bodyDepth: 453, boardThickness: 16,
     })).toThrow();
+  });
+
+  it("resolves GTV AXIS PRO P2O set SKU, included fasteners and cut synchronization bar", () => {
+    const unsynchronized = resolveAxisProP2o({
+      type: "A", nominalLength: 250, finish: "white", innerCabinetWidth: 464,
+    });
+    expect(unsynchronized.kitSku).toBe("PB-AXISPRO-P2O-KPL250A1");
+    expect(unsynchronized.includedFasteners).toEqual({ A: 4, B: 18 });
+    expect(unsynchronized.bom).toHaveLength(1);
+    const synchronized = resolveAxisProP2o({
+      type: "D", nominalLength: 600, finish: "anthracite", innerCabinetWidth: 464, synchronize: true,
+    });
+    expect(synchronized.kitSku).toBe("PB-AXISPRO-P2O-KPL600D");
+    expect(synchronized.fit.synchronizationCutLength).toBe(337);
+    expect(synchronized.bom[1]).toEqual({
+      sku: "PB-AXISPRO-SYNCHRO-P2O", quantity: 1, unit: "set",
+      role: "1200 mm synchronization bar with two mounts", cutLength: 337,
+    });
+    expect(synchronized.recommendedFrontGap).toBe(3.5);
+    expect(synchronized.fit.minimumDepthClearance).toBe(2.5);
+    expect(synchronized.productionReady).toBe(false);
+    expect(() => resolveAxisProP2o({
+      type: "A", nominalLength: 275, finish: "anthracite", innerCabinetWidth: 464,
+    })).toThrow();
+    expect(() => resolveAxisProP2o({
+      type: "A", nominalLength: 300, finish: "anthracite", innerCabinetWidth: 1328, synchronize: true,
+    })).toThrow("1–1200 mm");
   });
 
   it("sizes the wooden box from GTV MODERN SLIDE PRO planning data", () => {
