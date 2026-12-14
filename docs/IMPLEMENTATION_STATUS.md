@@ -1161,3 +1161,23 @@ Wznowić od danych/mocowań/osi konkretnych HF/HK/dolnych oraz referencji P1
 HS/HL/165°/push/stałych/uchwytu1-punktowego, zgodnie z listą w raporcie.
 Nie zastępować braków ruchem koncepcyjnym. Nie rozpoczynać szuflad bez akceptacji
 FRONT COMPLETE przez użytkownika. Nie scalać ani wdrażać automatycznie.
+## 2026-12-14 — TIP-ON GTV HORIZON i Blum (PARTIAL)
+
+Commit `f7ab18eec1bec9b7267992b9d4d72585901cf19b`. Dodano wewnętrzne, niepubliczne
+selektory Blum door TIP-ON, AVENTOS HK top TIP-ON oraz HK-XS TIP-ON. Dobór
+uwzględnia udokumentowane warianty, zakresy LF, krótką/długą jednostkę, rodzaj
+sprężyny i płytkę magnetyczną. Nie generuje osi wierceń, których źródła nie
+ustalają względem konkretnej płyty/frontu.
+
+Dodano też selector GTV HORIZON P2O na podstawie wysokości, efektywnej masy
+frontu z podwójną masą uchwytu, współczynnika F, grubości i koloru. Wynik zawiera
+SKU kompletu, dwie strony mechanizmu, zakres90–105°, zależności X/Y i liczbę
+wkrętów zestawu; pozycje kotew pozostają unknown. Karty źródłowe zaktualizowano.
+Bilans 46 kart: **4 PASS / 35 PARTIAL / 7 MISSING**; żadna z tych pozycji nie
+awansuje do PASS ani production-ready. Źródła: oficjalny katalog Blum 2027/28,
+katalog/instrukcja GTV HORIZON 22 i oficjalne karty produktów.
+
+Testy celowane `selected-tip-on` + regresja `drawer-preparation`: **22/22 PASS**;
+TypeScript build i ESLint zmienionych plików PASS. Pełna regresja pozostaje w CI.
+Następny krok: kontynuować pojedyncze SKU z pozostałych 7 brakujących i 35
+częściowych kart, bez domyślania brakujących danych i bez publicznego E2.
