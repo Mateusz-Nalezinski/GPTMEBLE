@@ -287,8 +287,6 @@ export function resolveGtvPushDoor(input: unknown) {
 
 const blumPlus45Schema = z.strictObject({
   installationSituation: z.enum(["9", "24"]),
-  cabinetFrontWidth: z.number().finite().positive(),
-  cabinetInnerWidth: z.number().finite().positive(),
 });
 
 /** Planning-only selection for the two documented +45° II corner-cabinet setups. */
@@ -301,8 +299,6 @@ export function resolveBlumPlus45Hinge(input: unknown) {
     family: "Blum CLIP top BLUMOTION +45° II" as const,
     hingeSku: "79B3558",
     installationSituation: params.installationSituation,
-    cabinetFrontWidth: params.cabinetFrontWidth,
-    cabinetInnerWidth: params.cabinetInnerWidth,
     constructionAngle: 45,
     openingAngle: 110,
     mountingPlate: { sku: situation.plateSku, distance: situation.plateDistance },
