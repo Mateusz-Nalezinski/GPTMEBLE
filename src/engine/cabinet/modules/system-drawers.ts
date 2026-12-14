@@ -239,3 +239,59 @@ export function resolveBlumSystemDrawerPanels(cabinet: ResolvedCabinet, input: u
 }
 
 export type ResolvedBlumSystemDrawerPanels = ReturnType<typeof resolveBlumSystemDrawerPanels>;
+
+const legraboxTipOnSchema = z.strictObject({
+  nominalLength: z.number().int().min(270).max(650).multipleOf(50),
+  capacity: z.union([z.literal(40), z.literal(70)]),
+  innerCabinetWidth: z.number().finite().min(1),
+  synchronize: z.boolean().default(false),
+});
+
+/** Source-backed, internal TIP-ON set selection for the LEGRABOX system. */
+export function resolveLegraboxTipOn(input: unknown) {
+  const params = legraboxTipOnSchema.parse(input);
+  const available = params.capacity === 40
+    ? params.nominalLength >= 270 && params.nominalLength <= 600
+    : params.nominalLength >= 450 && params.nominalLength <= 650;
+  if (!available)
+    throw new Error("Nie ma prowadnicy LEGRABOX TIP-ON o tej długości i nośności.");
+  if (params.innerCabinetWidth > 1389)
+    throw new Error("Szerokość korpusu przekracza zakres drążka synchronizującego LEGRABOX.");
+  const family = params.capacity === 40 ? "750" : "753";
+  const runnerSku = `${family}.${params.nominalLength}1T`;
+  const synchronized = params.synchronize;
+  const syncItems = synchronized
+    ? [
+        { sku: "T57.7400.01", quantity: 1, unit: "set" as const },
+        {
+          sku: "ZST.1160W",
+          quantity: 1,
+          unit: "piece" as const,
+          cutLength: params.innerCabinetWidth - 229,
+          maximumCabinetWidth: 1389,
+        },
+      ]
+    : [];
+  if (synchronized && params.innerCabinetWidth <= 229)
+    throw new Error("Korpus jest za wąski dla drążka synchronizującego.");
+  return freezeDeep({
+    family: "Blum LEGRABOX TIP-ON" as const,
+    nominalLength: params.nominalLength,
+    capacity: params.capacity,
+    recommendedFrontGap: 3.5,
+    synchronization: synchronized,
+    bom: [
+      { sku: runnerSku, quantity: 2, unit: "piece" as const, role: "left-right cabinet profiles" },
+      ...syncItems,
+    ],
+    sources: [
+      "https://publications.blum.com/2026/catalogue/pl/414/",
+      "https://publications.blum.com/2026/catalogue/pl/415/",
+    ],
+    notes: [
+      "Dane dotyczą wariantu TIP-ON bez BLUMOTION; nie są zamienne z TIP-ON BLUMOTION.",
+      "Producent zaleca synchronizację dla optymalnego działania; montaż i współrzędne mocowań nadal wymagają osobnego przekroju.",
+    ],
+    productionReady: false as const,
+  });
+}

@@ -1,3 +1,9 @@
+## 2026-12-14 — kontynuacja: Blum LEGRABOX TIP-ON (PARTIAL)
+
+Dodano do wspólnego modułu selekcję wariantu TIP-ON LEGRABOX bez BLUMOTION: para prowadnic `750.{NL}1T` dla 40 kg przy NL270–600 albo `753.{NL}1T` dla 70 kg przy NL450–650. Opcjonalny zestaw synchronizacji składa się z T57.7400.01 i drążka ZST.1160W przycinanego do `LW−229`, z limitem korpusu1389 mm. Uwzględniono szczelinę frontu3,5 mm; odrębność od TIP-ON BLUMOTION jest jawna. Nie generuje to jeszcze otworów, geometrii ruchu ani publicznego UI/zapisu.
+
+Karta `blum-tip-on-legrabox` wzrosła z MISSING do PARTIAL; licznik 46: 4 PASS / 27 PARTIAL / 15 MISSING. Test `drawer-preparation.test.ts`: 11/11 PASS, w tym zgodność NL/nośności, synchronizator, długość cięcia i odrzucenie przekroczenia zakresu.
+
 ## 2026-12-14 — kontynuacja: formatki systemów Blum (PARTIAL)
 
 Rozszerzono wspólny wewnętrzny resolver Drawer o klasyczne skrzynki Blum LEGRABOX N/M/K/C/F i TANDEMBOX N/M/K/C/D. Wykorzystano osobne dane źródłowe rodzin: LEGRABOX płyta16 ma dno `LW−38 × NL−10` i tył `LW−38 × H` (39/63/101/148/212 mm), TANDEMBOX dno `LW−75 × NL−24` i tył `LW−87 × H` (69/84/116/167/199 mm). Oba wymagają głębokości korpusu co najmniej `NL+3`. Dokładna prowadnica i wariant nośności pozostają wyborem do dalszej implementacji.

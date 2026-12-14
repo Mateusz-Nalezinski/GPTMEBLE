@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resolveCabinet } from "../src/engine/cabinet";
 import { generateResolvedCabinet } from "../src/engine/cabinet/generate";
 import { resolveDrawer } from "../src/engine/cabinet/modules/drawers";
-import { resolveAxisProPanels, resolveBlumSystemDrawerPanels, resolveModernBoxPanels } from "../src/engine/cabinet/modules/system-drawers";
+import { resolveAxisProPanels, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels } from "../src/engine/cabinet/modules/system-drawers";
 import { gtvLibrary } from "../src/hardware/gtv";
 import { selectedHardwareCatalogueInput } from "../src/hardware/catalogue/gtv";
 import { loadCatalogue } from "../src/hardware/catalogue/library";
@@ -110,6 +110,29 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
     expect(() => resolveBlumSystemDrawerPanels(cabinet(450), {
       key: "deep", family: "TANDEMBOX", type: "N", nominalLength: 650, floorY: 0,
     })).toThrow("NL+3");
+  });
+
+  it("selects a compatible LEGRABOX TIP-ON rail pair and optional synchronization set", () => {
+    const basic = resolveLegraboxTipOn({ nominalLength: 450, capacity: 40, innerCabinetWidth: 564 });
+    expect(basic.bom).toEqual([
+      { sku: "750.4501T", quantity: 2, unit: "piece", role: "left-right cabinet profiles" },
+    ]);
+    const synchronized = resolveLegraboxTipOn({
+      nominalLength: 650, capacity: 70, innerCabinetWidth: 800, synchronize: true,
+    });
+    expect(synchronized.bom).toEqual([
+      { sku: "753.6501T", quantity: 2, unit: "piece", role: "left-right cabinet profiles" },
+      { sku: "T57.7400.01", quantity: 1, unit: "set" },
+      { sku: "ZST.1160W", quantity: 1, unit: "piece", cutLength: 571, maximumCabinetWidth: 1389 },
+    ]);
+    expect(synchronized.recommendedFrontGap).toBe(3.5);
+    expect(synchronized.productionReady).toBe(false);
+    expect(() => resolveLegraboxTipOn({
+      nominalLength: 650, capacity: 40, innerCabinetWidth: 800,
+    })).toThrow("długości i nośności");
+    expect(() => resolveLegraboxTipOn({
+      nominalLength: 450, capacity: 40, innerCabinetWidth: 1400,
+    })).toThrow("drążka synchronizującego");
   });
 
   it("sizes the wooden box from GTV MODERN SLIDE PRO planning data", () => {
