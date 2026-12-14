@@ -1208,3 +1208,16 @@ pozostałe ilości i SKU pozostają unknown. Bilans: **4 PASS / 37 PARTIAL /
 Testy `selected-tip-on`:6/6 PASS; TypeScript build i ESLint zmienionych plików
 PASS. Źródła: bieżące strony produktów GTV. Następny krok: kolejny SKU z listy;
 nie przenosić tej selekcji do publicznego edytora ani projektu.
+## 2026-12-14 — Blum CLIP top BLUMOTION +45° II (PARTIAL)
+
+Commit `720ab6e2322db72017ee125e21292baf50c4fbea`. Dodano wewnętrzny resolver
+dokładnego SKU `79B3558`, odróżniający katalogową sytuację9/MD0 (`173H7100`)
+od sytuacji24/MD18 (`175H7190.22`). Wynik zachowuje kąt konstrukcji45°, kąt
+otwarcia110° i przypisane do rysunków wymiary, jawnie bez osi. Bilans: **4 PASS /
+38 PARTIAL / 4 MISSING**. Korpus nie ma ukośnej płaszczyzny i datum tej szafki
+narożnej, więc resolver planowania nie emituje mocowań, wierceń ani ruchu OEM.
+
+Test `selected-tip-on`:7/7 PASS; TypeScript build i ESLint zmienionych plików
+PASS. Pełny Vitest przed tym przyrostem:598/598; po zmianie wykonano test
+celowany. Następny krok: dalej realizować pozycje możliwe do obsłużenia bez
+nieistniejącej geometrii narożnej i nie zgadywać kotew.
