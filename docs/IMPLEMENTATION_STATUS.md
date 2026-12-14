@@ -1181,3 +1181,17 @@ Testy celowane `selected-tip-on` + regresja `drawer-preparation`: **22/22 PASS**
 TypeScript build i ESLint zmienionych plików PASS. Pełna regresja pozostaje w CI.
 Następny krok: kontynuować pojedyncze SKU z pozostałych 7 brakujących i 35
 częściowych kart, bez domyślania brakujących danych i bez publicznego E2.
+## 2026-12-14 — GTV HORIZON SC (PARTIAL)
+
+Commit `18c0ade1053f16221b8b137b2b278afba652da27`. Dodano selector wariantów
+SC `PD-H-{LIGHT|MEDIUM|STRONG|STRONG-PLUS}-{10|80}` korzystający ze wspólnej
+reguły doboru HORIZON: F = H × (masa frontu + 2 × masa uchwytu), wymiary frontu,
+zakresy masy i grubość. Wynik zawiera zależności X/Y oraz udokumentowane 6+8
+wkrętów zestawu; bez dopisywania nieznanych SKU i kotew. Bilans 46 kart:
+**4 PASS / 36 PARTIAL / 6 MISSING**. SC pozostaje PARTIAL bez lokalizacji osi
+względem płyt i operacji technologicznych.
+
+Testy `selected-tip-on`:5/5 PASS; razem z przygotowaniem Drawer:23/23 PASS;
+TypeScript i ESLint zmienionych plików PASS. Źródła: oficjalna karta produktu
+GTV i aktualna instrukcja SC. Następny krok: kolejna karta z pozostałych pozycji,
+bez awansowania niezweryfikowanych danych.
