@@ -3,7 +3,8 @@ import type { ResolvedCabinet } from "../model";
 import { freezeDeep } from "../model";
 import { createPart, type Part } from "../../parts";
 import type { Product } from "../../../hardware/schema";
-import { resolveBallSlideFit } from "../../../hardware/slide-fit";
+import { resolveBallSlideFit, resolveUndermountSlideFit } from "../../../hardware/slide-fit";
+import type { CatalogueProduct } from "../../../hardware/catalogue/schema";
 
 /** E2 internal preparation only; not accepted as a field of project v1/v2. */
 export const drawerInputSchema = z.strictObject({
@@ -17,7 +18,7 @@ export const drawerInputSchema = z.strictObject({
 export function resolveDrawer(
   cabinet: ResolvedCabinet,
   input: unknown,
-  slide: Product,
+  slide: Product | CatalogueProduct,
 ) {
   const params = drawerInputSchema.parse(input);
   if (
@@ -26,12 +27,19 @@ export function resolveDrawer(
     2 * params.wall >= cabinet.metrics.bodyDepth
   )
     throw new Error("Skrzynka szuflady nie mieści się w świetle korpusu.");
-  const fit = resolveBallSlideFit(cabinet, slide, {
+  const intent={
     drawerWall: params.wall,
     drawerHeight: params.height,
     frontSetback: params.frontSetback,
     height: params.floorY,
-  });
+  };
+  const fit = (() => {
+    if ("schemaVersion" in slide && slide.schemaVersion === 2 && slide.family === "slide.undermount")
+      return resolveUndermountSlideFit(cabinet, slide, intent);
+    if (slide.schemaVersion === 1 && slide.family === "slide.ball")
+      return resolveBallSlideFit(cabinet, slide, intent);
+    throw new Error("Nieobsługiwana rodzina prowadnicy do drewnianej szuflady.");
+  })();
   if (fit.railLength <= 2 * params.wall) throw new Error("Za krótka skrzynka.");
   return freezeDeep({
     cabinetId: cabinet.id,
@@ -54,6 +62,7 @@ export function resolveDrawer(
     limitations: [
       "Własna nominalna konstrukcja skrzynki, bez rowka dna i bez kwalifikacji złączy.",
       "Niepotwierdzone pionowe bazowanie i piloty prowadnicy; brak produkcyjnych wierceń.",
+      ...(slide.family === "slide.undermount" ? ["Dane wymiarowe prowadnicy ukrytej są dopasowaniem skrzynki wg producenta; wiercenia okuć pozostają niekwalifikowane."] : []),
       "Brak publicznego zapisu, UI, zewnętrznego frontu i przypięcia ruchu skrzynki.",
     ],
     productionReady: false as const,

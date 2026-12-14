@@ -3,6 +3,8 @@ import { resolveCabinet } from "../src/engine/cabinet";
 import { generateResolvedCabinet } from "../src/engine/cabinet/generate";
 import { resolveDrawer } from "../src/engine/cabinet/modules/drawers";
 import { gtvLibrary } from "../src/hardware/gtv";
+import { selectedHardwareCatalogueInput } from "../src/hardware/catalogue/gtv";
+import { loadCatalogue } from "../src/hardware/catalogue/library";
 import { resolveHardware } from "../src/hardware/assembly";
 import { createModel } from "../src/render/model";
 import { coreEquipmentProjectExamples } from "../src/ai/equipment-contract";
@@ -21,6 +23,21 @@ const cabinet = (width = 450) =>
     },
   });
 describe("E2 preparation: actual box module inside one cabinet", () => {
+  it("sizes the wooden box from GTV MODERN SLIDE PRO planning data", () => {
+    const c=cabinet(450), catalogue=loadCatalogue(selectedHardwareCatalogueInput()),
+      product=catalogue.get({manufacturer:"GTV",sku:"PB-3D0SHX18-300-PRO",version:1}).product,
+      d=resolveDrawer(c,{key:"modern-slide",floorY:40,wall:16},product);
+    expect(d.fit.innerWidth).toBe(c.metrics.innerWidth-49);
+    expect(d.fit.outerWidth).toBeCloseTo(d.fit.innerWidth+32);
+    expect("nominalLength" in d.fit ? d.fit.nominalLength : null).toBe(300);
+    expect(d.fit.railLength).toBe(290);
+    expect("minCabinetDepth" in d.fit ? d.fit.minCabinetDepth : null).toBe(310);
+    expect(generateResolvedCabinet(c,0,[d]).filter(p=>p.role.startsWith("drawer-"))).toHaveLength(5);
+    expect(d.productionReady).toBe(false);
+    expect(d.limitations.join(" ")).toContain("wiercenia");
+    expect(()=>resolveDrawer(c,{key:"too-thick",floorY:40,wall:20},product)).toThrow("grubość");
+  });
+
   it("generates five actual plates and shares slide fit with the hardware resolver", () => {
     const c = cabinet(),
       d = resolveDrawer(c, { key: "socks", floorY: 40 }, slide);

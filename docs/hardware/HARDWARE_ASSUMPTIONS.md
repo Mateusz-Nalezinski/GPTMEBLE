@@ -31,3 +31,8 @@ Rejestr dotyczy niejasności wpływających na montaż, fit lub dobór. Unknown 
 - Przy nieznanej masie/uchwycie lub poza zakresem nie zwracamy produktu mechanizmu ani ilości w BOM. Punkty montażowe są widoczne jako znaczniki, gdy średnica/głębokość pilota nie jest podana; nie stają się one CNC.
 - **Źródło i zakres:** katalog Blum 2027/28 (strony planning 38/40 oraz aktualny rysunek montażowy boku) i zachowana karta planowania TD-113/1. Wartości obsługuje `src/hardware/authoring/aventos-planning.ts` przez istniejący Cabinet front resolver. Odbiór ogranicza się do standardowego korpusu overlay, wymiarów i obciążeń w zakresie HK top; motion pozostaje poglądowe.
 - **Ograniczenia:** śruby wkręcane w płytę, piloty i fizyczne osadzenie nie są kwalifikowane; `productionReady=false`. Przeglądarkowa kontrola głównego edytora pozostaje do wykonania.
+
+## Blum TANDEM 560F — dopasowanie skrzynki a wariant mocowania
+
+- Oficjalny katalog [str. 454](https://publications.blum.com/2026/catalogue/pl/454/) potwierdza SKU 560F2500B–560F6000B jako parę prowadnic BLUMOTION 30 kg; [str. 455](https://publications.blum.com/2026/catalogue/pl/455/) potwierdza ściany17–19 mm, SKW=LW−49 (+0/−1,5), SKL=NL−10 i minimalną zabudowę NL+3. [Str. 477](https://publications.blum.com/2026/catalogue/pl/477/) pokazuje warianty wkrętów A/B, ale konfiguracja produktu i długość korpusu nie wyznaczają same bezpiecznie wybranego wariantu ani wszystkich lokalnych punktów UVN.
+- Wspólny wewnętrzny generator Cabinet wykorzystuje tylko powyższe równania do skrzynki; dane wierceń prowadnicy, wkręty rzeczywiście użyte i zakres ruchu pozostają unknown. Nie kopiować wzorów innych długości.
