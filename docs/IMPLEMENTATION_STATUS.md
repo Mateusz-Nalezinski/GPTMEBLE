@@ -1,3 +1,9 @@
+## 2026-12-14 — GTV MODERN SLIDE PRO P2O (dalszy przekrój; status PARTIAL)
+
+Rozszerzono wspólny wewnętrzny Drawer o odrębny selector P2O `PB-3D0FPO18-{NL}-PRO` dla NL250–600 co50, boków16–19 mm i obciążenia35 kg. Liczy `SKW=LW−49`, `SKL=NL−10`, minimalną głębokość standard NL+5 oraz wewnętrzną NL+X+5. Synchronizator `PB-SYNCHROP2O-PRO` może być jawnie dodany do BOM, lecz jego pozycja i cięcie pozostają unknown. Nie jest to wariant Soft Move 2w1.
+
+Karta gtv-modern-slide-pro pozostaje PARTIAL; licznik bez zmian (4 PASS / 31 PARTIAL / 11 MISSING). Wykorzystano oficjalną kartę P2O GTV 2024/25 oraz bieżącą stronę produktu, które zawierają wymiary skrzynki i SKU długości. Nie dodano wierceń, ruchu ani UI/zapisu. Testy celowane pokrywają standard/inner, limit głębokości, bok, długość i opcjonalny synchronizator; `productionReady=false`.
+
 ## 2026-12-14 — GTV MODERN SLIDE PRO Soft Move 2w1 (PARTIAL)
 
 Dodano wewnętrzny selector kompletnego systemu 2w1: prowadnice 450/500 mm, dodatkowy mechanizm `PB-2IN1-MOTION` i poprzeczkę dobieraną z trzech zakresów KB 520–600, 600–820, 820–1000 mm. Wynik zawiera udokumentowane 35 kg, boki16–19 mm, pełny wysuw, 50 000 cykli oraz zakresy regulacji 0–3 mm, ±1,5 mm i 0–6 mm. Selector nie jest mylony z samym MODERN SLIDE PRO P2O.

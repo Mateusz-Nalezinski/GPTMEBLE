@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resolveCabinet } from "../src/engine/cabinet";
 import { generateResolvedCabinet } from "../src/engine/cabinet/generate";
 import { resolveDrawer } from "../src/engine/cabinet/modules/drawers";
-import { resolveAxisProPanels, resolveAxisProP2o, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels, resolveModernBoxP2o, resolveModernSlideSoftMove, resolveTandemboxTipOnBlumotion, resolveTandem560fTipOn } from "../src/engine/cabinet/modules/system-drawers";
+import { resolveAxisProPanels, resolveAxisProP2o, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels, resolveModernBoxP2o, resolveModernSlideProP2o, resolveModernSlideSoftMove, resolveTandemboxTipOnBlumotion, resolveTandem560fTipOn } from "../src/engine/cabinet/modules/system-drawers";
 import { gtvLibrary } from "../src/hardware/gtv";
 import { selectedHardwareCatalogueInput } from "../src/hardware/catalogue/gtv";
 import { loadCatalogue } from "../src/hardware/catalogue/library";
@@ -290,6 +290,40 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
       .toThrow("poniżej 520 mm");
     expect(() => resolveModernSlideSoftMove({ nominalLength: 550, cabinetWidth: 800, boardThickness: 18 })).toThrow();
     expect(() => resolveModernSlideSoftMove({ nominalLength: 450, cabinetWidth: 800, boardThickness: 20 })).toThrow();
+  });
+
+  it("sizes GTV MODERN SLIDE PRO P2O independently from Soft Move and respects inner-front depth", () => {
+    const standard = resolveModernSlideProP2o({
+      nominalLength: 450, innerCabinetWidth: 464, bodyDepth: 455, boardThickness: 18,
+    });
+    expect(standard.bom[0]).toEqual({
+      sku: "PB-3D0FPO18-450-PRO", quantity: 1, unit: "set",
+      role: "left-right undermount P2O slides, clutches and included clutch screws",
+    });
+    expect(standard.fit).toEqual({
+      innerCabinetWidth: 464, drawerInnerWidth: 415, drawerLength: 440,
+      minimumDepth: 455, maximumDrawerSideThickness: 19,
+    });
+    expect(standard.loadLimit).toBe(35);
+    const inner = resolveModernSlideProP2o({
+      nominalLength: 450, innerCabinetWidth: 464, bodyDepth: 473, boardThickness: 18,
+      drawerKind: "inner", innerFrontThickness: 18, synchronize: true,
+    });
+    expect(inner.fit.minimumDepth).toBe(473);
+    expect(inner.bom[1]).toEqual({
+      sku: "PB-SYNCHROP2O-PRO", quantity: 1, unit: "piece", role: "optional 1100 mm P2O synchronizer",
+    });
+    expect(() => resolveModernSlideProP2o({
+      nominalLength: 450, innerCabinetWidth: 464, bodyDepth: 472, boardThickness: 18,
+      drawerKind: "inner", innerFrontThickness: 18,
+    })).toThrow("NL+X+5");
+    expect(() => resolveModernSlideProP2o({
+      nominalLength: 450, innerCabinetWidth: 464, bodyDepth: 473, boardThickness: 18,
+      drawerKind: "inner",
+    })).toThrow("grubości frontu X");
+    expect(() => resolveModernSlideProP2o({
+      nominalLength: 600, innerCabinetWidth: 464, bodyDepth: 550, boardThickness: 18,
+    })).toThrow("NL+5");
   });
 
   it("sizes the wooden box from GTV MODERN SLIDE PRO planning data", () => {

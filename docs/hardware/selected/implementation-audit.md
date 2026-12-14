@@ -27,7 +27,7 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | gtv-axis-pro-b | PARTIAL | Jak A, wysokość boku120, tyłu116/100 i min. otwór147 | Mocowania, pełny BOM/ruch oraz publiczne UI i zapis |
 | gtv-axis-pro-c | PARTIAL | Jak A, wysokość boku168, tyłu167/151 i min. otwór198 | Mocowania, pełny BOM/ruch oraz publiczne UI i zapis |
 | gtv-axis-pro-d | PARTIAL | Jak A, wysokość boku200, tyłu199/183 i min. otwór230 | Mocowania, pełny BOM/ruch oraz publiczne UI i zapis |
-| gtv-modern-slide-pro | PARTIAL | Wspólny wewnętrzny Drawer przyjmuje konfiguracje PB-3D0SHX18 L300–550; SKW=LW−49, SKL=NL−10, korpus NL+10 i boki16–19 przeliczają szerokość/skrzynkę | Bez publicznego edytora/zapisu, wierceń okuć i pozycji ruchu; obciążenie i regulacja źródłowo sprzeczne |
+| gtv-modern-slide-pro | PARTIAL | Wspólny wewnętrzny Drawer liczy 3D0SHX18 oraz osobny P2O `PB-3D0FPO18-{NL}-PRO`: SKW=LW−49, SKL=NL−10, głębokość standard NL+5 / inner NL+X+5, boki16–19; P2O może dołączyć opcjonalny synchronizator1100 | Brak publicznego edytora/zapisu, pozycji mocowania/wierceń i ruchu; synchronizator nie ma pozycji ani cięcia kwalifikowanego |
 | blum-legrabox-n | PARTIAL | Wspólny wewnętrzny moduł Drawer liczy panele 16 mm: dno LW−38 × NL−10, tył LW−38 ×39; głębokość minimalna NL+3 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |
 | blum-legrabox-m | PARTIAL | Jak N, wysokość tyłu63 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |
 | blum-legrabox-k | PARTIAL | Jak N, wysokość tyłu101 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |

@@ -178,6 +178,63 @@ export function resolveModernSlideSoftMove(input: unknown) {
   });
 }
 
+const modernSlideProP2oSchema = z.strictObject({
+  nominalLength: z.union([250, 300, 350, 400, 450, 500, 550, 600].map((n) => z.literal(n))),
+  innerCabinetWidth: z.number().finite().min(50),
+  bodyDepth: z.number().finite().min(0),
+  boardThickness: z.number().finite().min(16).max(19),
+  drawerKind: z.enum(["standard", "inner"]).default("standard"),
+  innerFrontThickness: z.number().finite().min(1).max(30).optional(),
+  synchronize: z.boolean().default(false),
+});
+
+/** Internal GTV MODERN SLIDE PRO P2O sizing; separate from 2-in-1 Soft Move. */
+export function resolveModernSlideProP2o(input: unknown) {
+  const params = modernSlideProP2oSchema.parse(input);
+  if (params.drawerKind === "inner" && params.innerFrontThickness === undefined)
+    throw new Error("Dla szuflady wewnętrznej wymagaj grubości frontu X.");
+  const minimumDepth = params.nominalLength + (params.drawerKind === "inner" ? params.innerFrontThickness! + 5 : 5);
+  if (params.bodyDepth < minimumDepth)
+    throw new Error(`Głębokość korpusu mniejsza niż ${params.drawerKind === "inner" ? "NL+X+5" : "NL+5"} mm dla MODERN SLIDE PRO P2O.`);
+  const drawerInnerWidth = params.innerCabinetWidth - 49;
+  if (drawerInnerWidth <= 0)
+    throw new Error("Wewnętrzna szerokość szuflady MODERN SLIDE PRO musi być dodatnia (LW−49).");
+  const sku = `PB-3D0FPO18-${params.nominalLength}-PRO`;
+  return freezeDeep({
+    family: "GTV MODERN SLIDE PRO P2O" as const,
+    nominalLength: params.nominalLength,
+    boardThickness: params.boardThickness,
+    drawerKind: params.drawerKind,
+    fit: {
+      innerCabinetWidth: params.innerCabinetWidth,
+      drawerInnerWidth,
+      drawerLength: params.nominalLength - 10,
+      minimumDepth,
+      maximumDrawerSideThickness: 19,
+    },
+    loadLimit: 35,
+    testedCycles: 60_000,
+    fullExtension: true,
+    adjustments: { vertical: [0, 3] as const, lateral: [-1.5, 1.5] as const },
+    bom: [
+      { sku, quantity: 1, unit: "set" as const, role: "left-right undermount P2O slides, clutches and included clutch screws" },
+      ...(params.synchronize
+        ? [{ sku: "PB-SYNCHROP2O-PRO", quantity: 1, unit: "piece" as const, role: "optional 1100 mm P2O synchronizer" }]
+        : []),
+    ],
+    sources: [
+      "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/MODERN_SLIDE_PRO_P2O_karta_produktowa_24_5.pdf",
+      "https://gtv.com.pl/produkt/PB-3D0FPO18-450-PRO/",
+    ],
+    limitations: [
+      "Zatwierdzono tylko źródłowo opisaną szerokość wewnętrzną LW−49, długość NL−10 oraz minimalną głębokość standard NL+5 / inner NL+X+5.",
+      "Synchronizator PB-SYNCHROP2O-PRO jest opcjonalny; jego lokalne pozycje i warunki przycięcia nie są wyliczane.",
+      "Pozycje otworów, wymagane wkręty do korpusu, mechanika wysuwu i pełne płyty szuflady nie są generowane; brak publicznego UI/zapisu.",
+    ],
+    productionReady: false as const,
+  });
+}
+
 export type ResolvedAxisProPanels = ReturnType<typeof resolveAxisProPanels>;
 
 const MODERN_BOX_DATA = {
