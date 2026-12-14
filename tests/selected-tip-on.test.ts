@@ -6,6 +6,7 @@ import {
   resolveGtvHorizonP2o,
   resolveGtvHorizonSc,
   resolveGtvPushDoor,
+  resolveBlumPlus45Hinge,
 } from "../src/engine/cabinet/modules/system-tip-on";
 
 describe("selected Blum TIP-ON internal selectors", () => {
@@ -80,5 +81,16 @@ describe("selected Blum TIP-ON internal selectors", () => {
       .toThrow("co najmniej 2.5 mm");
     expect(() => resolveGtvPushDoor({ mounting: "recessed", plunger: "long-magnetic", hingeAction: "unsprung", availableGap: 4 }))
       .toThrow("nie jest potwierdzony");
+  });
+
+  it("keeps the two documented Blum +45° II installation situations separate", () => {
+    const md0 = resolveBlumPlus45Hinge({ installationSituation: "9", cabinetFrontWidth: 450, cabinetInnerWidth: 600 });
+    expect(md0).toMatchObject({ hingeSku: "79B3558", constructionAngle: 45, openingAngle: 110, mountingPlate: { sku: "173H7100", distance: 0 } });
+    expect(md0.sourceDimensionSet).toEqual({ values: [74, 45.5, 32.5], axes: "unassigned" });
+    const md18 = resolveBlumPlus45Hinge({ installationSituation: "24", cabinetFrontWidth: 450, cabinetInnerWidth: 600 });
+    expect(md18.mountingPlate).toEqual({ sku: "175H7190.22", distance: 18 });
+    expect(md18.sourceDimensionSet.values).toEqual([84.5, 56, 31]);
+    expect(md18.productionReady).toBe(false);
+    expect(() => resolveBlumPlus45Hinge({ installationSituation: "9", cabinetFrontWidth: 450, cabinetInnerWidth: 600, plateDistance: 18 })).toThrow();
   });
 });

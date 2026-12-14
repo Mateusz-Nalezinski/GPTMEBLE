@@ -284,3 +284,42 @@ export function resolveGtvPushDoor(input: unknown) {
     productionReady: false as const,
   });
 }
+
+const blumPlus45Schema = z.strictObject({
+  installationSituation: z.enum(["9", "24"]),
+  cabinetFrontWidth: z.number().finite().positive(),
+  cabinetInnerWidth: z.number().finite().positive(),
+});
+
+/** Planning-only selection for the two documented +45° II corner-cabinet setups. */
+export function resolveBlumPlus45Hinge(input: unknown) {
+  const params = blumPlus45Schema.parse(input);
+  const situation = params.installationSituation === "9"
+    ? { plateSku: "173H7100", plateDistance: 0, referenceDimensions: [74, 45.5, 32.5] as const }
+    : { plateSku: "175H7190.22", plateDistance: 18, referenceDimensions: [84.5, 56, 31] as const };
+  return freezeDeep({
+    family: "Blum CLIP top BLUMOTION +45° II" as const,
+    hingeSku: "79B3558",
+    installationSituation: params.installationSituation,
+    cabinetFrontWidth: params.cabinetFrontWidth,
+    cabinetInnerWidth: params.cabinetInnerWidth,
+    constructionAngle: 45,
+    openingAngle: 110,
+    mountingPlate: { sku: situation.plateSku, distance: situation.plateDistance },
+    sourceDimensionSet: { values: situation.referenceDimensions, axes: "unassigned" as const },
+    bom: [
+      { sku: "79B3558", quantity: 1, unit: "piece" as const, role: "+45 degree corner hinge with BLUMOTION" },
+      { sku: situation.plateSku, quantity: 1, unit: "piece" as const, role: "mounting plate for selected Blum situation" },
+    ],
+    sources: [
+      "https://publications.blum.com/2026/catalogue/pl/120/",
+      "https://publications.blum.com/2026/catalogue/pl/121/",
+    ],
+    limitations: [
+      "The catalog specifies separate situation 9 (MD0) and situation 24 (MD18); these are not interchangeable based on angle alone.",
+      "The Cabinet model has no matching angled corner support plane/datum. Do not project these raw drawing dimensions onto a flat side or emit fastening/drilling operations.",
+      "Factory-default dimensions only; deviations require a trial fitting. Visualization must not imply OEM kinematics or collision clearance.",
+    ],
+    productionReady: false as const,
+  });
+}
