@@ -1,3 +1,9 @@
+## 2026-12-14 — GTV MODERN SLIDE PRO Soft Move 2w1 (PARTIAL)
+
+Dodano wewnętrzny selector kompletnego systemu 2w1: prowadnice 450/500 mm, dodatkowy mechanizm `PB-2IN1-MOTION` i poprzeczkę dobieraną z trzech zakresów KB 520–600, 600–820, 820–1000 mm. Wynik zawiera udokumentowane 35 kg, boki16–19 mm, pełny wysuw, 50 000 cykli oraz zakresy regulacji 0–3 mm, ±1,5 mm i 0–6 mm. Selector nie jest mylony z samym MODERN SLIDE PRO P2O.
+
+Nie ma dedykowanej poprzeczki w udostępnionej tabeli dla KB350–519 mm, więc ten zakres jest jawnie odrzucany zamiast konfigurowany na domysłach. Brak obliczeń formatek, operacji mocowania i publicznej integracji nadal blokuje PASS. Status gtv-soft-move MISSING→PARTIAL, licznik 46: 4 PASS / 31 PARTIAL / 11 MISSING. Źródła: bieżące strony produktów GTV, oficjalna instrukcja 2IN1 i katalog GTV prowadnic 2025. Testy obejmują SKU, wybór poprzeczki na granicach, NL, szerokość i grubość boku; `productionReady=false`.
+
 ## 2026-12-14 — GTV MODERN BOX P2O (PARTIAL)
 
 Wspólny resolver dodaje wewnętrzny dobór klasycznych zestawów GTV MODERN BOX P2O: szare SKU `PB-D-P2O{NL}A/C`, długości NL250–550 co 50 mm. Tabela producenta nie wymienia wysokości B dla P2O, więc nie została udostępniona. Wymiary dna i drewnianego tyłu korzystają bez duplikacji z wcześniej dodanego resolvera MODERN BOX; wynik zawiera także limit katalogowy40 kg/60 000 cykli. Opcjonalnie można dodać lewy/prawy zestaw stabilizatora `PB-D-MBSTAB-00`.

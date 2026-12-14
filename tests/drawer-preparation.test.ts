@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resolveCabinet } from "../src/engine/cabinet";
 import { generateResolvedCabinet } from "../src/engine/cabinet/generate";
 import { resolveDrawer } from "../src/engine/cabinet/modules/drawers";
-import { resolveAxisProPanels, resolveAxisProP2o, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels, resolveModernBoxP2o, resolveTandemboxTipOnBlumotion, resolveTandem560fTipOn } from "../src/engine/cabinet/modules/system-drawers";
+import { resolveAxisProPanels, resolveAxisProP2o, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels, resolveModernBoxP2o, resolveModernSlideSoftMove, resolveTandemboxTipOnBlumotion, resolveTandem560fTipOn } from "../src/engine/cabinet/modules/system-drawers";
 import { gtvLibrary } from "../src/hardware/gtv";
 import { selectedHardwareCatalogueInput } from "../src/hardware/catalogue/gtv";
 import { loadCatalogue } from "../src/hardware/catalogue/library";
@@ -265,6 +265,31 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
     expect(() => resolveModernBoxP2o(cabinet(450, 500), {
       key: "mb-p2o-depth", type: "A", nominalLength: 550, floorY: 0,
     })).toThrow("NL+5");
+  });
+
+  it("selects the GTV MODERN SLIDE PRO Soft Move 2-in-1 set and width-specific crossbar", () => {
+    const narrow = resolveModernSlideSoftMove({ nominalLength: 450, cabinetWidth: 520, boardThickness: 16 });
+    expect(narrow.bom).toEqual([
+      { sku: "PB-2IN1-3D0SHX18-450-PRO", quantity: 1, unit: "set", role: "left-right undermount runners and clutches" },
+      { sku: "PB-2IN1-MOTION", quantity: 1, unit: "piece", role: "combined push-to-open and soft-close mechanism" },
+      { sku: "PB-2IN1-SYNCHROPRO-520-600", quantity: 1, unit: "piece", role: "2-in-1 mechanism mounting crossbar for cabinet width range" },
+    ]);
+    expect(narrow.loadLimit).toBe(35);
+    expect(narrow.adjustments).toEqual({ vertical: [0, 3], lateral: [-1.5, 1.5], depth: [0, 6] });
+    expect(resolveModernSlideSoftMove({ nominalLength: 500, cabinetWidth: 600, boardThickness: 19 }).bom[2].sku)
+      .toBe("PB-2IN1-SYNCHROPRO-520-600");
+    expect(resolveModernSlideSoftMove({ nominalLength: 500, cabinetWidth: 601, boardThickness: 18 }).bom[2].sku)
+      .toBe("PB-2IN1-SYNCHROPRO-600-820");
+    expect(resolveModernSlideSoftMove({ nominalLength: 500, cabinetWidth: 820, boardThickness: 18 }).bom[2].sku)
+      .toBe("PB-2IN1-SYNCHROPRO-600-820");
+    expect(resolveModernSlideSoftMove({ nominalLength: 500, cabinetWidth: 821, boardThickness: 18 }).bom[2].sku)
+      .toBe("PB-2IN1-SYNCHROPRO-820-1000");
+    expect(resolveModernSlideSoftMove({ nominalLength: 450, cabinetWidth: 1000, boardThickness: 18 }).bom[2].sku)
+      .toBe("PB-2IN1-SYNCHROPRO-820-1000");
+    expect(() => resolveModernSlideSoftMove({ nominalLength: 450, cabinetWidth: 519, boardThickness: 18 }))
+      .toThrow("poniżej 520 mm");
+    expect(() => resolveModernSlideSoftMove({ nominalLength: 550, cabinetWidth: 800, boardThickness: 18 })).toThrow();
+    expect(() => resolveModernSlideSoftMove({ nominalLength: 450, cabinetWidth: 800, boardThickness: 20 })).toThrow();
   });
 
   it("sizes the wooden box from GTV MODERN SLIDE PRO planning data", () => {

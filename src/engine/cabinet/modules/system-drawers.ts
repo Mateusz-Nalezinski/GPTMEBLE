@@ -133,6 +133,51 @@ export function resolveAxisProP2o(input: unknown) {
   });
 }
 
+const modernSlideSoftMoveSchema = z.strictObject({
+  nominalLength: z.union([z.literal(450), z.literal(500)]),
+  cabinetWidth: z.number().finite().min(1).max(1000),
+  boardThickness: z.number().finite().min(16).max(19),
+});
+
+/** Internal SKU/BOM selection for the GTV MODERN SLIDE PRO Soft Move 2-in-1 system. */
+export function resolveModernSlideSoftMove(input: unknown) {
+  const params = modernSlideSoftMoveSchema.parse(input);
+  if (params.cabinetWidth < 520)
+    throw new Error("Nie ma udokumentowanego zestawu poprzeczki Soft Move dla szerokości korpusu poniżej 520 mm.");
+  const crossbarSku = params.cabinetWidth <= 600
+    ? "PB-2IN1-SYNCHROPRO-520-600"
+    : params.cabinetWidth <= 820
+      ? "PB-2IN1-SYNCHROPRO-600-820"
+      : "PB-2IN1-SYNCHROPRO-820-1000";
+  const railSku = `PB-2IN1-3D0SHX18-${params.nominalLength}-PRO`;
+  return freezeDeep({
+    family: "GTV MODERN SLIDE PRO Soft Move" as const,
+    nominalLength: params.nominalLength,
+    cabinetWidth: params.cabinetWidth,
+    boardThickness: params.boardThickness,
+    loadLimit: 35,
+    testedCycles: 50_000,
+    fullExtension: true,
+    adjustments: { vertical: [0, 3] as const, lateral: [-1.5, 1.5] as const, depth: [0, 6] as const },
+    bom: [
+      { sku: railSku, quantity: 1, unit: "set" as const, role: "left-right undermount runners and clutches" },
+      { sku: "PB-2IN1-MOTION", quantity: 1, unit: "piece" as const, role: "combined push-to-open and soft-close mechanism" },
+      { sku: crossbarSku, quantity: 1, unit: "piece" as const, role: "2-in-1 mechanism mounting crossbar for cabinet width range" },
+    ],
+    sources: [
+      "https://gtv.com.pl/produkt/PB-2IN1-3D0SHX18-500-PRO/",
+      "https://gtv.com.pl/produkt/PB-2IN1-MOTION/",
+      "https://assets.gtv.com.pl/assets/attachments/instrukcja/PB-2IN1-3D0SHX18-..-PRO__Instrukcja.pdf#page=1",
+    ],
+    limitations: [
+      "Producent podaje system jako przeznaczony dla korpusów 350–1000 mm, ale dedykowane SKU poprzeczek w dostępnej tabeli zaczynają się od 520 mm; zakres 350–519 mm nie jest automatycznie rozwiązywany.",
+      "Brak obliczeń formatek i pozycji mocowania poprzeczki/mechanizmu w Cabinet; istniejący moduł Drawer oraz osobna kwalifikacja technologii pozostają wymagane.",
+      "Dane dotyczą wariantu 2w1 push-to-open + soft-close, nie samego PRO P2O PB-3D0FPO18.",
+    ],
+    productionReady: false as const,
+  });
+}
+
 export type ResolvedAxisProPanels = ReturnType<typeof resolveAxisProPanels>;
 
 const MODERN_BOX_DATA = {
