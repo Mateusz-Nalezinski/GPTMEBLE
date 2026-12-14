@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resolveCabinet } from "../src/engine/cabinet";
 import { generateResolvedCabinet } from "../src/engine/cabinet/generate";
 import { resolveDrawer } from "../src/engine/cabinet/modules/drawers";
-import { resolveAxisProPanels, resolveModernBoxPanels } from "../src/engine/cabinet/modules/system-drawers";
+import { resolveAxisProPanels, resolveBlumSystemDrawerPanels, resolveModernBoxPanels } from "../src/engine/cabinet/modules/system-drawers";
 import { gtvLibrary } from "../src/hardware/gtv";
 import { selectedHardwareCatalogueInput } from "../src/hardware/catalogue/gtv";
 import { loadCatalogue } from "../src/hardware/catalogue/library";
@@ -75,6 +75,41 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
       key: "classic-b-too-short", type: "B", nominalLength: 250, floorY: 0,
     })).toThrow("zaczyna się od długości");
     expect(a.productionReady).toBe(false);
+  });
+
+  it("resolves all selected LEGRABOX and TANDEMBOX panel height families", () => {
+    const c = cabinet(450);
+    const legraboxHeights = { N: 39, M: 63, K: 101, C: 148, F: 212 } as const;
+    for (const [type, backHeight] of Object.entries(legraboxHeights)) {
+      const plan = resolveBlumSystemDrawerPanels(c, {
+        key: `legrabox-${type}`, family: "LEGRABOX", type, nominalLength: 450, floorY: 0,
+      });
+      expect(plan.panels).toEqual([
+        { role: "drawer-bottom", width: 376, height: 440, thickness: 16 },
+        { role: "drawer-back", width: 376, height: backHeight, thickness: 16 },
+      ]);
+      expect(plan.fit.minimumDepth).toBe(453);
+      expect(plan.productionReady).toBe(false);
+    }
+    const tandemHeights = { N: 69, M: 84, K: 116, C: 167, D: 199 } as const;
+    for (const [type, backHeight] of Object.entries(tandemHeights)) {
+      const plan = resolveBlumSystemDrawerPanels(c, {
+        key: `tandembox-${type}`, family: "TANDEMBOX", type, nominalLength: 450, floorY: 0,
+      });
+      expect(plan.panels).toEqual([
+        { role: "drawer-bottom", width: 339, height: 426, thickness: 16 },
+        { role: "drawer-back", width: 327, height: backHeight, thickness: 16 },
+      ]);
+    }
+  });
+
+  it("rejects unsupported Blum drawer variants and insufficient carcass depth", () => {
+    expect(() => resolveBlumSystemDrawerPanels(cabinet(450), {
+      key: "legrabox-d", family: "LEGRABOX", type: "D", nominalLength: 450, floorY: 0,
+    })).toThrow("Nieobsługiwany wariant");
+    expect(() => resolveBlumSystemDrawerPanels(cabinet(450), {
+      key: "deep", family: "TANDEMBOX", type: "N", nominalLength: 650, floorY: 0,
+    })).toThrow("NL+3");
   });
 
   it("sizes the wooden box from GTV MODERN SLIDE PRO planning data", () => {

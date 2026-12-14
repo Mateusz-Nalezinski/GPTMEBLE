@@ -28,16 +28,16 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | gtv-axis-pro-c | PARTIAL | Jak A, wysokość boku168, tyłu167/151 i min. otwór198 | Mocowania, pełny BOM/ruch oraz publiczne UI i zapis |
 | gtv-axis-pro-d | PARTIAL | Jak A, wysokość boku200, tyłu199/183 i min. otwór230 | Mocowania, pełny BOM/ruch oraz publiczne UI i zapis |
 | gtv-modern-slide-pro | PARTIAL | Wspólny wewnętrzny Drawer przyjmuje konfiguracje PB-3D0SHX18 L300–550; SKW=LW−49, SKL=NL−10, korpus NL+10 i boki16–19 przeliczają szerokość/skrzynkę | Bez publicznego edytora/zapisu, wierceń okuć i pozycji ruchu; obciążenie i regulacja źródłowo sprzeczne |
-| blum-legrabox-n | MISSING | Jak wyżej | Jak wyżej |
-| blum-legrabox-m | MISSING | Jak wyżej | Jak wyżej |
-| blum-legrabox-k | MISSING | Jak wyżej | Jak wyżej |
-| blum-legrabox-c | MISSING | Jak wyżej | Jak wyżej |
-| blum-legrabox-f | MISSING | Jak wyżej | Jak wyżej |
-| blum-tandembox-n | MISSING | Jak wyżej | Jak wyżej |
-| blum-tandembox-m | MISSING | Jak wyżej | Jak wyżej |
-| blum-tandembox-k | MISSING | Jak wyżej | Jak wyżej |
-| blum-tandembox-c | MISSING | Jak wyżej | Jak wyżej |
-| blum-tandembox-d | MISSING | Jak wyżej | Jak wyżej |
+| blum-legrabox-n | PARTIAL | Wspólny wewnętrzny moduł Drawer liczy panele 16 mm: dno LW−38 × NL−10, tył LW−38 ×39; głębokość minimalna NL+3 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |
+| blum-legrabox-m | PARTIAL | Jak N, wysokość tyłu63 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |
+| blum-legrabox-k | PARTIAL | Jak N, wysokość tyłu101 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |
+| blum-legrabox-c | PARTIAL | Jak N, wysokość tyłu148 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |
+| blum-legrabox-f | PARTIAL | Jak N, wysokość tyłu212 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |
+| blum-tandembox-n | PARTIAL | Wspólny wewnętrzny moduł Drawer liczy panele16 mm: dno LW−75 × NL−24, tył LW−87 ×69; głębokość minimalna NL+3 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |
+| blum-tandembox-m | PARTIAL | Jak N, wysokość tyłu84 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |
+| blum-tandembox-k | PARTIAL | Jak N, wysokość tyłu116 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |
+| blum-tandembox-c | PARTIAL | Jak N, wysokość tyłu167 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |
+| blum-tandembox-d | PARTIAL | Jak N, wysokość tyłu199 | Dokładny dobór prowadnicy/konfiguracji, montaż, BOM i publiczna integracja |
 | blum-tandem-560f | PARTIAL | Katalog łączony @2.1.0 ma SKU 560F2500B–600B, limit ścianek17–19, SKW=LW−49, SKL=NL−10, D≥NL+3; wspólny wewnętrzny Drawer przelicza nominalną skrzynkę | Mocowanie A/B wybierane osobno; współrzędne otworów, śruby faktycznie wybrane, operacje skrzynki i skok niekwalifikowane; brak publicznego UI/zapisu |
 | gtv-soft-move | MISSING | Jak wyżej | Jak wyżej |
 | gtv-axis-p2o | MISSING | Jak wyżej | Jak wyżej |
@@ -51,7 +51,7 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | blum-hk-tip-on | MISSING | Brak dokładnego zestawu | Wariant siłownika i TIP-ON |
 | blum-hk-xs-tip-on | MISSING | Brak dokładnego zestawu | Wariant siłownika i TIP-ON |
 
-Bilans po zastosowaniu praktycznego standardu właściciela i częściowej integracji: **4 PASS (praktyczny zakres), 16 PARTIAL, 26 MISSING (46 kart)**. Wcześniejsze FCHC090/080/070 i pozostałe katalogi nie zastępują odrębnych SKU z listy. PRESTIGE H04, HCKT45, 71B7550, 79B3558 i HORIZON SC nadal wymagają kolejnych przekrojów. Wspólny wewnętrzny Drawer wylicza teraz panele klasycznego GTV MODERN BOX oraz AXIS PRO, a dla drewnianych prowadnic MODERN SLIDE PRO i Blum TANDEM 560F także wymiary skrzynki. Brak publicznego zapisu/UI, części wierceń, ruchu oraz pełnej kwalifikacji montażu pozostaje jawny; produkcyjna gotowość pozostaje false.
+Bilans po zastosowaniu praktycznego standardu właściciela i częściowej integracji: **4 PASS (praktyczny zakres), 26 PARTIAL, 16 MISSING (46 kart)**. Wcześniejsze FCHC090/080/070 i pozostałe katalogi nie zastępują odrębnych SKU z listy. PRESTIGE H04, HCKT45, 71B7550, 79B3558 i HORIZON SC nadal wymagają kolejnych przekrojów. Wspólny wewnętrzny Drawer wylicza panele klasycznego GTV MODERN BOX, AXIS PRO, Blum LEGRABOX i TANDEMBOX, a dla drewnianych prowadnic MODERN SLIDE PRO i Blum TANDEM 560F także wymiary skrzynki. Brak publicznego zapisu/UI, części wierceń, ruchu oraz pełnej kwalifikacji montażu pozostaje jawny; produkcyjna gotowość pozostaje false.
 
 ## Wspólny standard wkrętów MATRIX — 2026-12-13
 Dodano wersjonowaną bibliotekę `src/hardware/screws/matrix.ts`: GP3516SBO@1 (Ø3,5×16) jako projektowy domyślny wkręt puszki oraz GP3517SBO@1 (Ø3,5×17) jako projektowy domyślny wkręt prowadnika. Wdrożono nowe, zgodnościowe wersje Blum 71B3550/3650/3750 `@3` oraz GTV FCHC090/080/070 `@4`; wcześniejsze wersje pozostają niezmienione. Oba produkty mają BOM-y oraz bryły nominalnych trzpieni przy rzeczywistych punktach i kierunkach operacji. Pozycja, oś i wymiar nominalny są dane; łeb, konwencja długości, stos, głębokość osadzenia i dokładna kompatybilność w konkretnym otworze pozostają nieznane. Dlatego exact penetration nadal jest unknown/null, kolizje trzpieni mają confidence `partial` i mogą zwracać wyłącznie potencjalny konflikt. Nie tworzono otworów pilotujących. Pełny zakres i źródła: [MATRIX_SCREW_STANDARD](../MATRIX_SCREW_STANDARD.md).

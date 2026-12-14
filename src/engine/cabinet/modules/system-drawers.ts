@@ -160,3 +160,82 @@ export function resolveModernBoxPanels(cabinet: ResolvedCabinet, input: unknown)
 }
 
 export type ResolvedModernBoxPanels = ReturnType<typeof resolveModernBoxPanels>;
+
+const BLUM_BOX_DATA = {
+  "LEGRABOX": {
+    N: { backHeight: 39, backWidthReduction: 38, baseWidthReduction: 38, lengthReduction: 10 },
+    M: { backHeight: 63, backWidthReduction: 38, baseWidthReduction: 38, lengthReduction: 10 },
+    K: { backHeight: 101, backWidthReduction: 38, baseWidthReduction: 38, lengthReduction: 10 },
+    C: { backHeight: 148, backWidthReduction: 38, baseWidthReduction: 38, lengthReduction: 10 },
+    F: { backHeight: 212, backWidthReduction: 38, baseWidthReduction: 38, lengthReduction: 10 },
+  },
+  "TANDEMBOX": {
+    N: { backHeight: 69, backWidthReduction: 87, baseWidthReduction: 75, lengthReduction: 24 },
+    M: { backHeight: 84, backWidthReduction: 87, baseWidthReduction: 75, lengthReduction: 24 },
+    K: { backHeight: 116, backWidthReduction: 87, baseWidthReduction: 75, lengthReduction: 24 },
+    C: { backHeight: 167, backWidthReduction: 87, baseWidthReduction: 75, lengthReduction: 24 },
+    D: { backHeight: 199, backWidthReduction: 87, baseWidthReduction: 75, lengthReduction: 24 },
+  },
+} as const;
+
+const blumSystemInputSchema = z.strictObject({
+  key: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$/),
+  family: z.enum(["LEGRABOX", "TANDEMBOX"]),
+  type: z.string().regex(/^[NMKCFD]$/),
+  nominalLength: z.number().int().min(270).max(650).multipleOf(50),
+  floorY: z.number().finite().min(0),
+  boardThickness: z.literal(16).default(16),
+});
+
+/** Internal E2 cut-list calculations for the selected standard Blum box families. */
+export function resolveBlumSystemDrawerPanels(cabinet: ResolvedCabinet, input: unknown) {
+  const params = blumSystemInputSchema.parse(input);
+  const family = BLUM_BOX_DATA[params.family] as Record<string, {
+    backHeight: number; backWidthReduction: number; baseWidthReduction: number; lengthReduction: number;
+  }>;
+  const type = family[params.type];
+  if (!type) throw new Error(`Nieobsługiwany wariant ${params.family} ${params.type}.`);
+  const innerWidth = cabinet.metrics.innerWidth;
+  const minimumDepth = params.nominalLength + 3;
+  if (params.floorY + type.backHeight > cabinet.effective.height - cabinet.effective.thickness)
+    throw new Error(`Brak miejsca na ściankę ${params.family} ${params.type}.`);
+  if (cabinet.metrics.bodyDepth < minimumDepth)
+    throw new Error(`Głębokość korpusu mniejsza niż NL+3 mm dla ${params.family}.`);
+  const baseWidth = innerWidth - type.baseWidthReduction;
+  const backWidth = innerWidth - type.backWidthReduction;
+  const panelLength = params.nominalLength - type.lengthReduction;
+  if (baseWidth <= 0 || backWidth <= 0 || panelLength <= 0)
+    throw new Error("Wewnętrzny wymiar korpusu jest za mały dla formatek szuflady.");
+  return freezeDeep({
+    cabinetId: cabinet.id,
+    cabinetSignature: JSON.stringify(cabinet.effective),
+    key: params.key,
+    family: `Blum ${params.family}` as const,
+    type: params.type,
+    nominalLength: params.nominalLength,
+    boardThickness: params.boardThickness,
+    fit: { innerWidth, minimumDepth },
+    panels: [
+      { role: "drawer-bottom" as const, width: baseWidth, height: panelLength, thickness: params.boardThickness },
+      { role: "drawer-back" as const, width: backWidth, height: type.backHeight, thickness: params.boardThickness },
+    ],
+    includedSet: {
+      family: params.family,
+      type: params.type,
+      nominalLength: params.nominalLength,
+      sourceBacked: true,
+      exactRailAndSetSkuSelected: false,
+    },
+    sources: params.family === "LEGRABOX"
+      ? ["https://publications.blum.com/2026/catalogue/pl/197/", "https://publications.blum.com/2026/catalogue/pl/199/", "https://publications.blum.com/2026/catalogue/pl/203/", "https://publications.blum.com/2026/catalogue/pl/207/", "https://publications.blum.com/2026/catalogue/pl/213/"]
+      : ["https://publications.blum.com/2026/catalogue/pl/298/", "https://publications.blum.com/2026/catalogue/pl/300/", "https://publications.blum.com/2026/catalogue/pl/304/", "https://publications.blum.com/2026/catalogue/pl/308/", "https://publications.blum.com/2026/catalogue/pl/312/"],
+    limitations: [
+      "Formatki drewniane są wyliczane dla płyty 16 mm według katalogu producenta.",
+      "Nie wybrano dokładnego zestawu prowadnic/SKU ani wariantu nośności; pozycje mocowań, pełny BOM i ruch nie są gotowe.",
+      "To wewnętrzne przygotowanie E2 bez publicznego zapisu, UI i operacji technologicznych.",
+    ],
+    productionReady: false as const,
+  });
+}
+
+export type ResolvedBlumSystemDrawerPanels = ReturnType<typeof resolveBlumSystemDrawerPanels>;

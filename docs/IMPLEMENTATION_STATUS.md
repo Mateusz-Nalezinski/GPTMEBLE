@@ -1,3 +1,11 @@
+## 2026-12-14 — kontynuacja: formatki systemów Blum (PARTIAL)
+
+Rozszerzono wspólny wewnętrzny resolver Drawer o klasyczne skrzynki Blum LEGRABOX N/M/K/C/F i TANDEMBOX N/M/K/C/D. Wykorzystano osobne dane źródłowe rodzin: LEGRABOX płyta16 ma dno `LW−38 × NL−10` i tył `LW−38 × H` (39/63/101/148/212 mm), TANDEMBOX dno `LW−75 × NL−24` i tył `LW−87 × H` (69/84/116/167/199 mm). Oba wymagają głębokości korpusu co najmniej `NL+3`. Dokładna prowadnica i wariant nośności pozostają wyborem do dalszej implementacji.
+
+Nie dodano danych do publicznego kontraktu ani UI, technologicznych otworów, BOM zestawu lub wysuwu; to wewnętrzne przygotowanie E2, a `productionReady` pozostaje false. Statusy 10 kart wzrosły do PARTIAL; bieżący bilans 46 wynosi 4 PASS / 26 PARTIAL / 16 MISSING.
+
+Test `drawer-preparation.test.ts`: 10/10 PASS; obejmuje dziesięć wysokości systemowych, wzory formatki, minimalną głębokość i odrzucenie niewspieranego wariantu LEGRABOX D. `tsc -b`, ESLint zmienionych plików i build po poprzednim kroku były PASS; pełna regresja pozostaje w CI.
+
 ## 2026-12-14 — kontynuacja: moduły GTV MODERN BOX i AXIS PRO (PARTIAL)
 
 Rozszerzono ten sam wewnętrzny Cabinet Drawer o źródłowo oparte formatki dla klasycznego GTV MODERN BOX A/B/C oraz AXIS PRO A–D. Klasyczny MODERN BOX liczy dno `LW−86 × NL−24` i tył `LW−97 × H` z wysokościami 84/135/199 mm; AXIS PRO liczy dno `LW−75 × NL−24` (wariant tylnej ścianki na dnie: `NL−10`) oraz tył `LW−87 × H`. Uwzględniono min. głębokość `NL+5` vs `NL+10`, limity długości rodzin, minimalny otwór AXIS PRO 115/147/198/230 mm, limit szerokości szuflady względem NL i potwierdzony BOM zawartych elementów `A ×4/8, B ×18` dla AXIS PRO.
