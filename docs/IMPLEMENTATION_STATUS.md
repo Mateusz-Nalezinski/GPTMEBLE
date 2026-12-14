@@ -1237,3 +1237,9 @@ trzeba jeszcze zweryfikować. Worktree pozostaje na PR#26, bez merge/deploy.
 Uzupełniono wewnętrzny selector SC o dane zestawu z instrukcji producenta: 6 wkrętów do korpusu Ø4×38 mm oraz 8 wkrętów do frontu Ø3,5×16 mm. SKU pozostaje unknown; nie przypisano ich do płyty, bo osie X/Y nie są jeszcze zmapowane na lokalne płaszczyzny Cabinet, a długość Ø4×38 wymaga kontroli grubości i kierunku rzeczywistego podłoża. Karta SC została poprawiona po bezpośrednim odczycie instrukcji s.1–4. HORIZON SC pozostaje PARTIAL; bilans bez zmian: 4 PASS / 38 PARTIAL / 4 MISSING.
 
 Test celowany selected-tip-on: 7/7 PASS; TypeScript build i ESLint zmienionych plików PASS. Nie wygenerowano otworów, śrub ani danych publicznego projektu.
+
+## 2026-12-14 — AVENTOS: dynamic mounting plan in shared resolver
+
+Poprawiono kwalifikację w front-hardware: brak authored operation nie jest już traktowany jako brak mocowania, gdy wersjonowany plan AVENTOS dostarczył operacje montażowe. Dodano regresję dla historycznej wersji HK oraz dla mapowania pozycji w aktualnym planie. To usuwa fałszywy brak diagnostyczny, ale nie zmienia statusu katalogowego: nie potwierdza wkrętów, wszystkich punktów mocowania ani kinematyki OEM. Bilans 46 kart bez zmian.
+
+Testy celowane front-system: 58/58 PASS; TypeScript build, ESLint zmienionych plików i Vite build PASS. Przeglądarkowy AVENTOS: 1/1 PASS, w tym wybór w Studio, zapis/ponowne otwarcie i ruch HF. Następny krok: zamykać kolejne pozycje według źródeł i bez awansowania niezweryfikowanych parametrów.

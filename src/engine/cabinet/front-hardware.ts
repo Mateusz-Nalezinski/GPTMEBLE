@@ -318,7 +318,7 @@ export function selectFrontHardware(
         )
       )
         missing.push("INCOMPLETE_SET");
-      if (!d.operations.length)
+      if (!d.operations.length && !planning?.operations.length)
         missing.push("FASTENING_QUALIFICATION_REQUIRED");
       if (d.mechanics.mode === "unknown") missing.push("OEM_MECHANICS_UNKNOWN");
       return {

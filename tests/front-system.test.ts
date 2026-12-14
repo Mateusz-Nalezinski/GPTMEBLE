@@ -739,6 +739,9 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(current.map(o=>valueOf(o.entry))).toEqual([[28,33],[39,33],[130,75],[141,75]]
       .map(([z,y])=>[18,400-y,332-z]));
     expect(current.every(o=>o.sources.includes("blum-pl-2027-side-hk"))).toBe(true);
+    const planned=s.resolve().frontHardware[0].selection.selected;
+    expect(planned?.planning?.operations.length).toBeGreaterThan(0);
+    expect(planned?.missing).not.toContain("FASTENING_QUALIFICATION_REQUIRED");
     const prior=structuredClone(newer);
     prior.product.version=3;
     prior.sources=prior.sources.filter(x=>x.id!=="blum-pl-2027-side-hk");
