@@ -1,3 +1,9 @@
+## 2026-12-14 — Blum TANDEM 560F TIP-ON (PARTIAL)
+
+Rozszerzono wspólne przygotowanie Drawer o deterministyczny zestaw prowadnic 560F TIP-ON dla długości NL250–600 i boków 17–19 mm. Wynik zawiera parę SKU `560F{NL}0T` 30 kg, parę blokad `T51.1700.04`, minimalną głębokość NL+3 oraz szczelinę FS3,5. Opcjonalny synchronizator `T57.1140S` jest cięty do `LW−39` z limitem katalogowym LW1179; dwa regulatory frontu `295.1000` można jawnie dołączyć jako opcjonalne wyposażenie.
+
+Status blum-tandem-tip-on pozostaje PARTIAL: brak mapy mocowań, wierceń, ruchu i publicznej integracji. Źródła: oficjalny katalog Blum 2027/28, drukowane s.536–537. Test `drawer-preparation.test.ts` obejmuje krańcowe NL, grubość boku, minimalną głębokość, synchronizator i opcjonalne regulatory. `productionReady=false`.
+
 ## 2026-12-14 — TANDEMBOX TIP-ON BLUMOTION (PARTIAL)
 
 W istniejącym wewnętrznym module Drawer dodano deterministyczny dobór zestawów Blum TANDEMBOX TIP-ON BLUMOTION według długości nominalnej i deklarowanej masy załadowanej szuflady: S0/S1 dla NL270–300, L1/L3 dla NL350–600 oraz L5 dla NL450–650. Wynik zawiera zgodne pary prowadnic 578 (30 kg) lub 576 (65 kg), szczelinę frontu 2,5 mm i źródłowo opisany synchronizator: T60.300D dla LW238–286 albo T60.1125W + 2×T60.000D od LW287 do 1365, z długością cięcia. Uwzględniono także katalogowe elementy stabilizacji, z warunkowym wspornikiem relingu dla szuflady nad dnem/trawersem od KB750.

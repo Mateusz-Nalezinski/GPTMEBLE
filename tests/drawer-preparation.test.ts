@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resolveCabinet } from "../src/engine/cabinet";
 import { generateResolvedCabinet } from "../src/engine/cabinet/generate";
 import { resolveDrawer } from "../src/engine/cabinet/modules/drawers";
-import { resolveAxisProPanels, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels, resolveTandemboxTipOnBlumotion } from "../src/engine/cabinet/modules/system-drawers";
+import { resolveAxisProPanels, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels, resolveTandemboxTipOnBlumotion, resolveTandem560fTipOn } from "../src/engine/cabinet/modules/system-drawers";
 import { gtvLibrary } from "../src/hardware/gtv";
 import { selectedHardwareCatalogueInput } from "../src/hardware/catalogue/gtv";
 import { loadCatalogue } from "../src/hardware/catalogue/library";
@@ -176,6 +176,41 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
     expect(() => resolveTandemboxTipOnBlumotion({
       nominalLength: 450, loadedWeight: 12, innerCabinetWidth: 237, synchronize: true,
     })).toThrow("co najmniej 238 mm");
+  });
+
+  it("selects the Blum 560F TIP-ON pair, locking devices and optional cut-to-length synchronizer", () => {
+    const basic = resolveTandem560fTipOn({
+      nominalLength: 450, innerCabinetWidth: 564, bodyDepth: 453, boardThickness: 18,
+    });
+    expect(basic.bom).toEqual([
+      { sku: "560F4500T", quantity: 2, unit: "piece", role: "left-right 30 kg TANDEM 560F TIP-ON runners" },
+      { sku: "T51.1700.04", quantity: 2, unit: "piece", role: "left-right locking devices" },
+    ]);
+    expect(basic.recommendedFrontGap).toBe(3.5);
+    const synchronized = resolveTandem560fTipOn({
+      nominalLength: 600, innerCabinetWidth: 1179, bodyDepth: 603, boardThickness: 19,
+      synchronize: true, addFrontAdjusters: true,
+    });
+    expect(synchronized.bom).toContainEqual({
+      sku: "T57.1140S", quantity: 1, unit: "piece", role: "TIP-ON synchronization linkage",
+      cutLength: 1140, maximumInnerWidth: 1179,
+    });
+    expect(synchronized.bom).toContainEqual({
+      sku: "295.1000", quantity: 2, unit: "piece", role: "optional left-right front adjusters",
+    });
+    expect(() => resolveTandem560fTipOn({
+      nominalLength: 650, innerCabinetWidth: 564, bodyDepth: 653, boardThickness: 18,
+    })).toThrow();
+    expect(() => resolveTandem560fTipOn({
+      nominalLength: 450, innerCabinetWidth: 564, bodyDepth: 452, boardThickness: 18,
+    })).toThrow("NL+3");
+    expect(() => resolveTandem560fTipOn({
+      nominalLength: 450, innerCabinetWidth: 1180, bodyDepth: 453, boardThickness: 18,
+      synchronize: true,
+    })).toThrow("1179 mm");
+    expect(() => resolveTandem560fTipOn({
+      nominalLength: 450, innerCabinetWidth: 564, bodyDepth: 453, boardThickness: 16,
+    })).toThrow();
   });
 
   it("sizes the wooden box from GTV MODERN SLIDE PRO planning data", () => {

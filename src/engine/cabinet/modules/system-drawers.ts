@@ -393,3 +393,55 @@ export function resolveTandemboxTipOnBlumotion(input: unknown) {
     productionReady: false as const,
   });
 }
+
+const tandem560fTipOnSchema = z.strictObject({
+  nominalLength: z.union([250, 270, 300, 350, 400, 450, 500, 550, 600].map((n) => z.literal(n))),
+  innerCabinetWidth: z.number().finite().min(1),
+  bodyDepth: z.number().finite().min(0),
+  boardThickness: z.union([z.literal(17), z.literal(18), z.literal(19)]),
+  synchronize: z.boolean().default(false),
+  addFrontAdjusters: z.boolean().default(false),
+});
+
+/** Internal SKU/BOM selection for Blum 560F wooden drawer runners with TIP-ON. */
+export function resolveTandem560fTipOn(input: unknown) {
+  const params = tandem560fTipOnSchema.parse(input);
+  const minimumDepth = params.nominalLength + 3;
+  if (params.bodyDepth < minimumDepth)
+    throw new Error("Głębokość korpusu mniejsza niż NL+3 mm dla TANDEM 560F TIP-ON.");
+  if (params.innerCabinetWidth <= 39)
+    throw new Error("Szerokość wewnętrzna nie pozwala obliczyć długości profilu szuflady.");
+  const synchronizationCutLength = params.innerCabinetWidth - 39;
+  if (params.synchronize && params.innerCabinetWidth > 1179)
+    throw new Error("Szerokość wewnętrzna przekracza zakres drążka synchronizującego 560F TIP-ON (1179 mm).");
+  const nominalLength = params.nominalLength;
+  const bom = [
+    { sku: `560F${nominalLength}0T`, quantity: 2, unit: "piece" as const, role: "left-right 30 kg TANDEM 560F TIP-ON runners" },
+    { sku: "T51.1700.04", quantity: 2, unit: "piece" as const, role: "left-right locking devices" },
+    ...(params.addFrontAdjusters
+      ? [{ sku: "295.1000", quantity: 2, unit: "piece" as const, role: "optional left-right front adjusters" }]
+      : []),
+    ...(params.synchronize
+      ? [{ sku: "T57.1140S", quantity: 1, unit: "piece" as const, role: "TIP-ON synchronization linkage", cutLength: synchronizationCutLength, maximumInnerWidth: 1179 }]
+      : []),
+  ];
+  return freezeDeep({
+    family: "Blum TANDEM 560F TIP-ON" as const,
+    nominalLength,
+    boardThickness: params.boardThickness,
+    fit: { minimumDepth, innerCabinetWidth: params.innerCabinetWidth, synchronizationCutLength: params.synchronize ? synchronizationCutLength : null },
+    recommendedFrontGap: 3.5,
+    synchronization: params.synchronize,
+    bom,
+    sources: [
+      "https://publications.blum.com/2026/catalogue/pl/536/",
+      "https://publications.blum.com/2026/catalogue/pl/537/",
+    ],
+    notes: [
+      "Prowadnica 560F TIP-ON 30 kg do drewnianych boków 17–19 mm; katalog podaje skok pełny oraz minimalną głębokość NL+3 mm.",
+      "Zestaw T51.1700.04 zamawia się lewy/prawy. Synchronizacja T57.1140S jest zalecana, nie obowiązkowa; długość cięcia LW−39 mm, maksymalna LW1179 mm.",
+      "Nie są generowane pozycje mocowań, wiercenia prowadnicy/sprzęgła, pełna skrzynka ani ruch. To przygotowanie E2 bez publicznego UI/zapisu.",
+    ],
+    productionReady: false as const,
+  });
+}

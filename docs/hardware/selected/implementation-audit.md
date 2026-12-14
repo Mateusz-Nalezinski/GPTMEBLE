@@ -47,7 +47,7 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | blum-tip-on-door | MISSING | Brak dokładnego zestawu w edytorze | Wariant, szczelina i mocowanie |
 | blum-tip-on-tandembox | PARTIAL | Wspólny wewnętrzny resolver wybiera zestawy T60B3030/3130/3330/3530/3560 i zgodne profile 578/576 według NL oraz masy; liczy FS2,5 i wariant synchronizacji 238–286 / ≥287 mm | Brak publicznego Drawer, pozycji montażowych, wierceń, ruchu i kwalifikacji wszystkich wymiarów zabudowy |
 | blum-tip-on-legrabox | PARTIAL | Wewnętrzny dobór LEGRABOX TIP-ON: pary profili 750/753.1T wg NL/nośności, szczelina FS3,5 oraz opcjonalny zestaw synchronizacji T57.7400.01 i cięty ZST.1160W (LW−229) | Pozycje mocowań, pełny BOM technologiczny/ruch oraz publiczna integracja |
-| blum-tandem-tip-on | PARTIAL | Katalog łączony @2.1.0 ma warianty 560F2500T–600T; wspólny wewnętrzny Drawer liczy skrzynkę, a produkt deklaruje TIP-ON bez BLUMOTION i zestaw synchronizatora T57.1140S | Dobór i ilość sprzęgła/synchronizatora, wiercenia, ruch i publiczny UI/zapis niezakwalifikowane |
+| blum-tandem-tip-on | PARTIAL | Wspólny resolver wybiera parę 560F{NL}0T (30 kg), 2×T51.1700.04, głębokość NL+3 i FS3,5; opcjonalnie liczy T57.1140S do LW−39 (maks. LW1179) oraz 2×295.1000 | Pozycje mocowania i wiercenia prowadnic/sprzęgieł, ruch i publiczny UI/zapis nadal niekwalifikowane |
 | blum-hk-tip-on | MISSING | Brak dokładnego zestawu | Wariant siłownika i TIP-ON |
 | blum-hk-xs-tip-on | MISSING | Brak dokładnego zestawu | Wariant siłownika i TIP-ON |
 
