@@ -316,7 +316,7 @@ function validateWithSchema(
       }
       if (layout.layoutVersion === 4 || layout.layoutVersion === 5)
         partCount += layout.drawers.reduce(
-          (sum, drawer) => sum + ("construction" in drawer && drawer.construction === "gtv-modern-box@1" ? 3 : 6),
+          (sum, drawer) => sum + ("construction" in drawer && drawer.construction !== "wooden-box@1" ? 3 : 6),
           0,
         );
       try {

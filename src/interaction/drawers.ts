@@ -18,6 +18,8 @@ const withDrawerLayout = (layout: CabinetLayout): DrawerLayout => {
   const drawers: DrawerAssemblyV5[] = ("drawers" in section ? structuredClone(section.drawers) : []).map((drawer) =>
     ("construction" in drawer && drawer.construction === "gtv-modern-box@1"
       ? { ...drawer, construction: "gtv-modern-box@1" as const }
+      : "construction" in drawer && drawer.construction === "gtv-axis-pro@1"
+        ? { ...drawer, construction: "gtv-axis-pro@1" as const }
       : { ...drawer, construction: "wooden-box@1" as const }) as DrawerAssemblyV5,
   );
   return {
@@ -74,8 +76,9 @@ export function updateDrawer(
   cabinetId: string,
   drawerId: string,
   patch: Partial<Pick<DrawerAssembly, "floorY" | "height" | "frontHeight" | "wall" | "bottom" | "frontSetback" | "slide">> & {
-    construction?: "wooden-box@1" | "gtv-modern-box@1";
+    construction?: "wooden-box@1" | "gtv-modern-box@1" | "gtv-axis-pro@1";
     modernBox?: { type: "A" | "B" | "C"; nominalLength: 250 | 300 | 350 | 400 | 450 | 500 | 550 };
+    axisPro?: { type: "A" | "B" | "C" | "D"; nominalLength: 250 | 300 | 350 | 400 | 450 | 500 | 550 | 600 };
   },
 ): Command {
   const layout = currentLayout(project, cabinetId),

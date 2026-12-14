@@ -88,14 +88,20 @@ const layoutV4Schema = layoutV3Schema.extend({
   drawers: z.array(drawerAssemblySchema).max(25).default([]),
 });
 const drawerAssemblyV5Schema = drawerAssemblySchema.extend({
-  construction: z.enum(["wooden-box@1", "gtv-modern-box@1"]).default("wooden-box@1"),
+  construction: z.enum(["wooden-box@1", "gtv-modern-box@1", "gtv-axis-pro@1"]).default("wooden-box@1"),
   modernBox: z.strictObject({
     type: z.enum(["A", "B", "C"]),
     nominalLength: z.union([250, 300, 350, 400, 450, 500, 550].map((n) => z.literal(n))),
   }).optional(),
+  axisPro: z.strictObject({
+    type: z.enum(["A", "B", "C", "D"]),
+    nominalLength: z.union([250, 300, 350, 400, 450, 500, 550, 600].map((n) => z.literal(n))),
+  }).optional(),
 }).superRefine((drawer, context) => {
   if (drawer.construction === "gtv-modern-box@1" && !drawer.modernBox)
     context.addIssue({ code: "custom", path: ["modernBox"], message: "Wybierz wariant i długość GTV MODERN BOX." });
+  if (drawer.construction === "gtv-axis-pro@1" && !drawer.axisPro)
+    context.addIssue({ code: "custom", path: ["axisPro"], message: "Wybierz wariant i długość GTV AXIS PRO." });
 });
 const layoutV5Schema = layoutV3Schema.extend({
   layoutVersion: z.literal(5),

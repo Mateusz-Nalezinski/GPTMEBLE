@@ -1,6 +1,6 @@
 # AXIS PRO A
 
-**Producent:** GTV · **SKU / rodzina:** `PB-AXISPRO-KPL{NL}A` · **Stan:** PARTIAL · **Data audytu:** 2026-12-13
+**Producent:** GTV · **SKU / rodzina:** `PB-AXISPRO-KPL{NL}A` · **Stan:** PASS* · **Data audytu:** 2026-12-14
 
 ## Źródła i strony do analizy
 - [GTV 2025, strony drukowane 173](https://ebook.gtv.com.pl/flip-book/226949/2168951/page/1) — index verified; deep page not retrieved
@@ -18,9 +18,11 @@ Rozplanuj grupy mocowań, zmontuj tył i boki, dno, zaczepy frontu i prowadnice;
 ## Pozycje skrajne
 0% / pełny wysuw, nominalnie NL w podglądzie wg opisu producenta.
 
-## Braki do kwalifikacji
-Wymiary śrub, wybór punktów i rzeczywisty skok. Oba stany skrajne i operacje wymagają niezależnej kontroli. Nie deklaruj production-ready.
+## Praktyczny zakres Studio v5
+Wspólny Drawer wykorzystuje źródłowy resolver formatek i integruje SKU PB-AXISPRO-KPL{NL}A, komplet BOM, cztery warsztatowe znaczniki MATRIX na bokach korpusu, znaczniki Ø2×12 frontu wg układu pionowego karty, rysunki SVG, uproszczone profile 3D, zaczepy frontu i poglądowy wysuw. Zakres: NL250–600 co50, płyta16, głębokość co najmniej NL+10, wewnętrzna szerokość nie większa niż NL oraz minimalne otwarcie tego wariantu.
 
+## Ograniczenia
+Dwa punkty wkrętów do korpusu, pionowe datum prowadnic i poziome odsunięcie frontu15,5 mm są regułami warsztatowymi. Wkręty A/B w zestawie mają nieznane wymiary. Znaczniki nie tworzą otworów CNC; ruch i profile pozostają schematyczne. productionReady=false; przed produkcją zweryfikować zestaw na próbce.
 ## Dokumentacja liczbowa / audyt
 - [Karta źródłowa z tabelami i historią audytu](../gtv-drawers.md)
 - [Wspólny kontrakt i testy](../qualification.md)

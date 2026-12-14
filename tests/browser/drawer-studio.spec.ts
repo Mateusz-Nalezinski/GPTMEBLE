@@ -111,7 +111,7 @@ test("configures GTV MODERN BOX A in the main editor with panels, mounting marks
   const region = page.getByRole("region", { name: "Szuflada", exact: true });
   await region.getByLabel("Rodzaj skrzynki").selectOption("gtv-modern-box@1");
   await region.getByLabel("Wariant GTV MODERN BOX").selectOption("A");
-  await region.getByLabel("Długość prowadnicy").selectOption("450");
+  await region.getByLabel("Długość nominalna zestawu").selectOption("450");
   await expect(page.getByText("1 × GTV PB-D-KPL450A · kompletny zestaw L/P")).toBeVisible();
   await expect(page.locator('[data-mounting-mark-count="4"]')).toBeVisible();
   await expect(page.getByText(/4 × MATRIX GP3516SBO Ø3,5 × 16 mm/)).toBeVisible();
@@ -143,6 +143,13 @@ test("configures GTV MODERN BOX A in the main editor with panels, mounting marks
   const drawingSvg = await readFile(drawingPath, "utf8");
   expect(drawingSvg).toContain("Oznaczenia montażowe");
   expect(drawingSvg.match(/class="mount"/g)).toHaveLength(6);
+  const frontDrawingDownload = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Pobierz rysunek mocowania: Front szuflady d-1/ }).click();
+  const frontDrawingPath = await (await frontDrawingDownload).path();
+  if (!frontDrawingPath) throw new Error("Brak rysunku mocowania frontu AXIS PRO");
+  const frontSvg = await readFile(frontDrawingPath, "utf8");
+  expect(frontSvg).toContain("Otwór zaczepu frontu Ø2 × 12 mm");
+  expect(frontSvg.match(/class="mount"/g)).toHaveLength(12);
   expect(drawingSvg).toContain("bez otworów pilotujących");
 
   await travel.press("Home");
@@ -164,6 +171,78 @@ test("configures GTV MODERN BOX A in the main editor with panels, mounting marks
   expect(restoredLayout?.layoutVersion === 5 && restoredLayout.drawers[0]).toMatchObject({
     construction: "gtv-modern-box@1",
     modernBox: { type: "C", nominalLength: 450 },
+  });
+  expect(errors).toEqual([]);
+});
+
+test("configures GTV AXIS PRO A-D through the shared Drawer in the main editor", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/");
+  const resize = await page.evaluate(() => window.gptmeble.execute({
+    op: "update_params",
+    payload: { id: "corpus-1", params: { width: 600, depth: 650 } },
+  }));
+  expect(resize.ok).toBe(true);
+  await page.locator('[data-action="interior"]').waitFor();
+  await page.locator('[data-cabinet-id="corpus-1"]').click();
+  await expect(page.locator('[data-space-id="root"]')).toBeVisible();
+  await page.locator('[data-action="drawer"]').click();
+  await expect(page.locator('[data-drawer-id="d-1"]').first()).toBeVisible();
+  await page.locator('.product-tile[data-action="dimensions"]').click();
+  const region = page.getByRole("region", { name: "Szuflada", exact: true });
+  await region.getByLabel("Rodzaj skrzynki").selectOption("gtv-axis-pro@1");
+  await region.getByLabel("Wariant GTV AXIS PRO").selectOption("A");
+  await region.getByLabel("Długość nominalna zestawu").selectOption("600");
+  await expect(page.getByText("1 × GTV PB-AXISPRO-KPL600A · kompletny zestaw L/P")).toBeVisible();
+  await expect(page.getByText(/4 × wkręt A \+ 18 × wkręt B/)).toBeVisible();
+  await expect(page.locator('[data-mounting-mark-count="4"]')).toBeVisible();
+  await expect(page.getByText(/4 × MATRIX GP3516SBO Ø3,5 × 16 mm/)).toBeVisible();
+  await expect(page.getByText(/Minimalna głębokość × wysokość otwarcia korpusu: 610 × 115 mm/)).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath("gtv-axis-pro-a.png"), fullPage: true });
+  const travel = region.getByRole("slider", { name: "Poglądowy wysuw" });
+  await travel.focus();
+  await travel.press("End");
+  await expect.poll(() => page.evaluate(() => window.gptmeble.getSnapshot().doorAngles["corpus-1/drawers/d-1"])).toBe(90);
+
+  await page.locator(".studio-drawer-drawings summary").click();
+  const drawingDownload = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Pobierz rysunek mocowania: Bok lewy/ }).click();
+  const drawingPath = await (await drawingDownload).path();
+  if (!drawingPath) throw new Error("Brak pliku rysunku mocowania AXIS PRO");
+  const drawingSvg = await readFile(drawingPath, "utf8");
+  expect(drawingSvg).toContain("Oznaczenia montażowe");
+  expect(drawingSvg.match(/class="mount"/g)).toHaveLength(6);
+
+  for (const [type, sku, kitFasteners] of [
+    ["B", "PB-AXISPRO-KPL600B", /4 × wkręt A/],
+    ["C", "PB-AXISPRO-KPL600C", /8 × wkręt A/],
+    ["D", "PB-AXISPRO-KPL600D", /8 × wkręt A/],
+  ] as const) {
+    await region.getByLabel("Wariant GTV AXIS PRO").selectOption(type);
+    await expect(page.getByText(`1 × GTV ${sku} · kompletny zestaw L/P`)).toBeVisible();
+    await expect(page.getByText(kitFasteners)).toBeVisible();
+  }
+  const project = await page.evaluate(() => window.gptmeble.getSnapshot().project);
+  if (project.schemaVersion !== 3) throw new Error("Project layout upgrade failed");
+  const layout = project.layouts.find((item) => item.cabinetId === "corpus-1");
+  expect(layout?.layoutVersion).toBe(5);
+  await expect(page.locator('[data-front-mark-count="8"]')).toBeVisible();
+  expect(layout?.layoutVersion === 5 && layout.drawers[0]).toMatchObject({
+    construction: "gtv-axis-pro@1",
+    axisPro: { type: "D", nominalLength: 600 },
+  });
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Pobierz projekt", exact: true }).click();
+  expect(await (await download).path()).toBeTruthy();
+  await page.reload();
+  const restored = await page.evaluate(() => window.gptmeble.getSnapshot().project);
+  if (restored.schemaVersion !== 3) throw new Error("Project was not restored as v3");
+  const restoredLayout = restored.layouts.find((item) => item.cabinetId === "corpus-1");
+  expect(restoredLayout?.layoutVersion).toBe(5);
+  expect(restoredLayout?.layoutVersion === 5 && restoredLayout.drawers[0]).toMatchObject({
+    construction: "gtv-axis-pro@1",
+    axisPro: { type: "D", nominalLength: 600 },
   });
   expect(errors).toEqual([]);
 });

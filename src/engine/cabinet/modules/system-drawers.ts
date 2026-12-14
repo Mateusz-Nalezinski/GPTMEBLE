@@ -3,8 +3,8 @@ import type { ResolvedCabinet } from "../model";
 import { freezeDeep } from "../model";
 
 /**
- * Internal E2 preparation for the documented GTV AXIS PRO A–D board panels.
- * This is deliberately not a project/API field until FRONT COMPLETE is accepted.
+ * Source-backed GTV AXIS PRO A–D panel calculation used by the shared Drawer v5
+ * resolver. Persisted family intent and Studio controls are defined in layout.ts.
  */
 export const systemDrawerInputSchema = z.strictObject({
   key: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$/),

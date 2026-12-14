@@ -196,6 +196,43 @@ export function createModel(
             });
           }
         }
+        if (drawer.system?.family === "GTV AXIS PRO") {
+          for (const side of ["left", "right"] as const) {
+            const x = side === "left"
+              ? drawer.x + drawer.system.sideThickness / 2
+              : drawer.x + drawer.fit.outerWidth - drawer.system.sideThickness / 2,
+              y = drawer.params.floorY + drawer.system.sideHeight / 2,
+              sideBody = new THREE.Mesh(geometry, runnerMaterials[0]);
+            sideBody.name = `${layout.cabinetId}/hardware/drawer/${drawer.key}/axis-pro-side-${side}`;
+            sideBody.userData = { objectId: layout.cabinetId, hardwareKind: "gtv-axis-pro-side-schematic", approximate: true };
+            sideBody.scale.set(drawer.system.sideThickness, drawer.system.sideHeight, drawer.system.sideLength);
+            sideBody.position.set(x, y, drawer.z + drawer.system.sideLength / 2);
+            parent.add(sideBody);
+            articulatedDrawerRunners.push({
+              mesh: sideBody,
+              objectId: layout.cabinetId,
+              base: [x, y, drawer.z + drawer.system.sideLength / 2],
+              graph,
+              motionId,
+            });
+          }
+        }
+        if (drawer.system) {
+          for (const side of ["left", "right"] as const) {
+            const x = side === "left"
+              ? drawer.x + 14
+              : drawer.x + drawer.fit.outerWidth - 14,
+              y = drawer.params.floorY + drawer.params.frontHeight / 2,
+              z = drawer.z + railLength - 6,
+              clip = new THREE.Mesh(geometry, drawerLockMaterial);
+            clip.name = `${layout.cabinetId}/hardware/drawer/${drawer.key}/front-clip-${side}`;
+            clip.userData = { objectId: layout.cabinetId, hardwareKind: "drawer-front-clip-schematic", approximate: true };
+            clip.scale.set(16, 24, 8);
+            clip.position.set(x, y, z);
+            parent.add(clip);
+            articulatedDrawerRunners.push({ mesh: clip, objectId: layout.cabinetId, base: [x, y, z], graph, motionId });
+          }
+        }
         for (const mark of drawer.mounting?.marks ?? []) {
           const fixedX = mark.side === "left" ? leftFixedX : rightFixedX,
             headX = fixedX + (mark.side === "left" ? railWidth / 2 : -railWidth / 2),

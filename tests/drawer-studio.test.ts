@@ -256,6 +256,7 @@ describe("shared Cabinet drawer in Studio", () => {
     expect(resolvedA.mounting?.marks).toHaveLength(4);
     expect(resolvedA.mounting?.marks.map((mark) => mark.distanceFromFrontMm)).toEqual([37, 413, 37, 413]);
     expect(resolvedA.mounting?.fastener).toMatchObject({ manufacturer: "MATRIX", sku: "GP3516SBO", diameterMm: 3.5, lengthMm: 16, sourceOption: "workshop" });
+    expect(resolvedA.system.frontMarks).toHaveLength(4);
     expect(resolvedA.productionReady).toBe(false);
 
     const panelsA = generateParts(project).filter((part) => part.id.includes(`/drawer/${added.drawerId}/`));
@@ -271,6 +272,14 @@ describe("shared Cabinet drawer in Studio", () => {
     const svg = renderSheetSvg(buildSheetDrawing(leftSide, [], identityFrame, marks));
     expect(svg).toContain("Oznaczenia montażowe");
     expect(svg.match(/class="mount"/g)).toHaveLength(6);
+    const frontA = panelsA.find((part) => part.role === "drawer-front")!,
+      frontMarksA = resolvedA.system.frontMarks.map(({ id, hardwareId, face, uv, sourceId, diameterMm, depthMm }) => ({
+        id, hardwareId, face, uv: [...uv] as [number, number], sourceId,
+        fastenerLabel: `Otwór zaczepu frontu Ø${diameterMm} × ${depthMm} mm; pozioma pozycja warsztatowa`,
+      })),
+      frontSvgA = renderSheetSvg(buildSheetDrawing(frontA, [], identityFrame, frontMarksA));
+    expect(frontSvgA).toContain("Otwór zaczepu frontu Ø2 × 12 mm");
+    expect(frontSvgA.match(/class="mount"/g)).toHaveLength(12);
 
     const model = createModel(project),
       metalSide = model.root.getObjectByName(`corpus-1/hardware/drawer/${added.drawerId}/modern-box-side-left`),
@@ -303,5 +312,72 @@ describe("shared Cabinet drawer in Studio", () => {
     expect(resolveProjectDrawers(api.getSnapshot().project, "corpus-1")[0].system?.type).toBe("B");
     expect(api.execute({ op: "redo", payload: {} }).ok).toBe(true);
     expect(resolveProjectDrawers(api.getSnapshot().project, "corpus-1")[0].system?.type).toBe("C");
+  });
+
+  it("connects existing GTV AXIS PRO panel calculations to shared Drawer A-D", () => {
+    const initial = studioProject(), cabinet = initial.objects[0];
+    if (cabinet.type !== "cabinet.basic") throw new Error("Expected a cabinet fixture");
+    initial.objects[0] = { ...cabinet, params: { ...cabinet.params, width: 600, depth: 650 } };
+    const api = createApi(initial), added = addDrawer(api.getSnapshot().project, "corpus-1");
+    expect(api.execute(added.command).ok).toBe(true);
+    const selected = updateDrawer(api.getSnapshot().project, "corpus-1", added.drawerId, {
+      construction: "gtv-axis-pro@1",
+      axisPro: { type: "A", nominalLength: 600 },
+    });
+    expect(api.execute(selected).ok).toBe(true);
+    let project = api.getSnapshot().project,
+      resolved = resolveProjectDrawers(project, "corpus-1")[0];
+    if (!resolved.system || resolved.system.family !== "GTV AXIS PRO")
+      throw new Error("Expected a resolved GTV AXIS PRO set");
+    expect(resolved.product.sku).toBe("PB-AXISPRO-KPL600A");
+    expect(resolved.system).toMatchObject({ sideHeight: 86, sideLength: 593, sideThickness: 14, bottomWidth: 489, bottomLength: 576, backWidth: 477, backHeight: 84, includedFastenersA: 4, includedFastenersB: 18 });
+    expect(resolved.fit).toMatchObject({ nominalLength: 600, minimumDepth: 610, minimumOpening: 115 });
+    expect(resolved.mounting?.marks).toHaveLength(4);
+    expect(resolved.mounting?.fastener).toMatchObject({ manufacturer: "MATRIX", sku: "GP3516SBO", diameterMm: 3.5, lengthMm: 16, sourceOption: "workshop" });
+    expect(resolved.system.frontMarks).toHaveLength(4);
+    const panels = generateParts(project).filter((part) => part.id.includes(`/drawer/${added.drawerId}/`));
+    expect(panels.map((part) => part.role)).toEqual(["drawer-bottom", "drawer-back", "drawer-front"]);
+    expect(panels.find((part) => part.role === "drawer-bottom")?.size).toEqual([489, 16, 576]);
+    expect(panels.find((part) => part.role === "drawer-back")?.size).toEqual([477, 84, 16]);
+    const front = panels.find((part) => part.role === "drawer-front")!,
+      frontMarks = resolved.system.frontMarks.map(({ id, hardwareId, face, uv, sourceId, diameterMm, depthMm }) => ({
+        id, hardwareId, face, uv: [...uv] as [number, number], sourceId,
+        fastenerLabel: `Otwór zaczepu frontu Ø${diameterMm} × ${depthMm} mm; pozioma pozycja warsztatowa`,
+      })),
+      frontSvg = renderSheetSvg(buildSheetDrawing(front, [], identityFrame, frontMarks));
+    expect(frontSvg).toContain("Otwór zaczepu frontu Ø2 × 12 mm");
+    expect(frontSvg.match(/class="mount"/g)).toHaveLength(12);
+    const model = createModel(project),
+      side = model.root.getObjectByName(`corpus-1/hardware/drawer/${added.drawerId}/axis-pro-side-left`),
+      frontClip = model.root.getObjectByName(`corpus-1/hardware/drawer/${added.drawerId}/front-clip-left`),
+      motionKey = `corpus-1/drawers/${added.drawerId}`;
+    expect(side?.userData.hardwareKind).toBe("gtv-axis-pro-side-schematic");
+    expect(frontClip?.userData.hardwareKind).toBe("drawer-front-clip-schematic");
+    model.setAngles({ [motionKey]: 0 });
+    const closedZ = side!.position.z;
+    model.setAngles({ [motionKey]: 90 });
+    expect(side!.position.z - closedZ).toBeCloseTo(593, 5);
+    model.dispose();
+
+    for (const [type, sideHeight, backHeight, screwA] of [
+      ["B", 120, 116, 4],
+      ["C", 168, 167, 8],
+      ["D", 200, 199, 8],
+    ] as const) {
+      const change = updateDrawer(project, "corpus-1", added.drawerId, {
+        axisPro: { type, nominalLength: 600 },
+        ...(type === "C" || type === "D" ? { frontHeight: 192 } : {}),
+      });
+      expect(api.execute(change).ok).toBe(true);
+      project = api.getSnapshot().project;
+      resolved = resolveProjectDrawers(project, "corpus-1")[0];
+      if (!resolved.system || resolved.system.family !== "GTV AXIS PRO")
+        throw new Error("Expected a resolved GTV AXIS PRO set");
+      expect(resolved.system).toMatchObject({ sideHeight, backHeight, includedFastenersA: screwA, includedFastenersB: 18 });
+      expect(resolved.system.frontMarks).toHaveLength(type === "C" || type === "D" ? 8 : 4);
+      expect(resolved.product.sku).toBe(`PB-AXISPRO-KPL600${type}`);
+    }
+    const incompatible = updateDrawer(project, "corpus-1", added.drawerId, { axisPro: { type: "D", nominalLength: 500 } });
+    expect(api.preview(incompatible).ok).toBe(false);
   });
 });

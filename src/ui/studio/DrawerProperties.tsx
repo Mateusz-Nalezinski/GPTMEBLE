@@ -24,8 +24,9 @@ export function DrawerProperties({
   parts: Part[];
   opening: number;
   onUpdate: (patch: Partial<Pick<DrawerAssembly, "height" | "frontHeight" | "floorY" | "wall" | "bottom" | "slide">> & {
-    construction?: "wooden-box@1" | "gtv-modern-box@1";
+    construction?: "wooden-box@1" | "gtv-modern-box@1" | "gtv-axis-pro@1";
     modernBox?: { type: "A" | "B" | "C"; nominalLength: 250 | 300 | 350 | 400 | 450 | 500 | 550 };
+    axisPro?: { type: "A" | "B" | "C" | "D"; nominalLength: 250 | 300 | 350 | 400 | 450 | 500 | 550 | 600 };
   }) => boolean;
   onOpening: (progress: number) => void;
   onRemove: () => void;
@@ -33,9 +34,14 @@ export function DrawerProperties({
   const { t } = useI18n(),
     options = drawerSlideOptions(),
     isModernBox = "construction" in definition && definition.construction === "gtv-modern-box@1",
+    isAxisPro = "construction" in definition && definition.construction === "gtv-axis-pro@1",
+    isSystemBox = isModernBox || isAxisPro,
     modernBox = "modernBox" in definition && definition.modernBox
       ? definition.modernBox
       : { type: "A" as const, nominalLength: 450 as const },
+    axisPro = "axisPro" in definition && definition.axisPro
+      ? definition.axisPro
+      : { type: "A" as const, nominalLength: 600 as const },
     selectedValue = definition.slide.mode === "auto"
       ? "auto"
       : `${definition.slide.manufacturer}/${definition.slide.sku}@${definition.slide.version}`;
@@ -63,7 +69,7 @@ export function DrawerProperties({
   const product = options.find((item: SlideOption) => item.sku === resolved.product.sku);
   const isBlumTipOn = resolved.product.manufacturer === "Blum" && resolved.product.sku.startsWith("560F") && resolved.product.sku.endsWith("T");
   const downloadDrawing = (part: Part) => {
-    const marks: SheetMountingMark[] = resolved.mounting?.marks
+    const carcassMarks: SheetMountingMark[] = resolved.mounting?.marks
       .filter((mark) => mark.partId === part.id)
       .map(({ id, hardwareId, face, uv, distanceFromFrontMm, fastenerLabel, sourceId }) => ({
         id,
@@ -74,6 +80,17 @@ export function DrawerProperties({
         fastenerLabel,
         sourceId,
       })) ?? [];
+    const frontMarks: SheetMountingMark[] = resolved.system?.frontMarks
+      .filter((mark) => mark.partId === part.id)
+      .map(({ id, hardwareId, face, uv, sourceId, diameterMm, depthMm }) => ({
+        id,
+        hardwareId,
+        face,
+        uv: [...uv] as [number, number],
+        fastenerLabel: `Otwór zaczepu frontu Ø${diameterMm} × ${depthMm} mm; pozioma pozycja warsztatowa`,
+        sourceId,
+      })) ?? [];
+    const marks = [...carcassMarks, ...frontMarks];
     const svg = renderSheetSvg(buildSheetDrawing(part, [], identityFrame, marks));
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     const link = document.createElement("a");
@@ -98,40 +115,67 @@ export function DrawerProperties({
       <label className="studio-module-policy">
         {t("drawer.construction")}
         <select
-          value={isModernBox ? "gtv-modern-box@1" : "wooden-box@1"}
+          value={isModernBox ? "gtv-modern-box@1" : isAxisPro ? "gtv-axis-pro@1" : "wooden-box@1"}
           onChange={(event) => onUpdate(event.target.value === "gtv-modern-box@1"
             ? { construction: "gtv-modern-box@1", modernBox: { type: "A", nominalLength: 450 } }
-            : { construction: "wooden-box@1" })}
+            : event.target.value === "gtv-axis-pro@1"
+              ? { construction: "gtv-axis-pro@1", axisPro: { type: "A", nominalLength: 600 } }
+              : { construction: "wooden-box@1" })}
         >
           <option value="wooden-box@1">{t("drawer.woodenBox")}</option>
           <option value="gtv-modern-box@1">GTV MODERN BOX</option>
+          <option value="gtv-axis-pro@1">GTV AXIS PRO</option>
         </select>
       </label>
-      {isModernBox ? (
+      {isSystemBox ? (
         <div className="studio-field-grid">
           <label className="studio-module-policy">
-            {t("drawer.systemHeight")}
+            {isAxisPro ? t("drawer.axisProVariant") : t("drawer.systemHeight")}
             <select
-              value={modernBox.type}
-              onChange={(event) => {
-                const type = event.target.value as "A" | "B" | "C";
-                const nominalLength = (type === "B" && modernBox.nominalLength < 300 ? 300 : modernBox.nominalLength) as 250 | 300 | 350 | 400 | 450 | 500 | 550;
-                onUpdate({ modernBox: { type, nominalLength } });
+              value={isAxisPro ? axisPro.type : modernBox.type}
+    onChange={(event) => {
+                if (isAxisPro) {
+                  const type = event.target.value as "A" | "B" | "C" | "D";
+                  const frontHeight = (type === "C" || type === "D") && definition.frontHeight < 191
+                    ? 192
+                    : definition.frontHeight;
+                  onUpdate({
+                    axisPro: { type, nominalLength: axisPro.nominalLength as 250 | 300 | 350 | 400 | 450 | 500 | 550 | 600 },
+                    ...(frontHeight === definition.frontHeight ? {} : { frontHeight }),
+                  });
+                } else {
+                  const type = event.target.value as "A" | "B" | "C";
+                  const nominalLength = (type === "B" && modernBox.nominalLength < 300 ? 300 : modernBox.nominalLength) as 250 | 300 | 350 | 400 | 450 | 500 | 550;
+                  onUpdate({ modernBox: { type, nominalLength } });
+                }
               }}
             >
-              <option value="A">A · 83 mm</option>
-              <option value="B">B · 146 mm</option>
-              <option value="C">C · 210 mm</option>
+              {isAxisPro ? (
+                <>
+                  <option value="A">A · 86 mm</option>
+                  <option value="B">B · 120 mm</option>
+                  <option value="C">C · 168 mm</option>
+                  <option value="D">D · 200 mm</option>
+                </>
+              ) : (
+                <>
+                  <option value="A">A · 83 mm</option>
+                  <option value="B">B · 146 mm</option>
+                  <option value="C">C · 210 mm</option>
+                </>
+              )}
             </select>
           </label>
           <label className="studio-module-policy">
-            {t("drawer.slideLength")}
+            {t("drawer.nominalLength")}
             <select
-              value={modernBox.nominalLength}
-              onChange={(event) => onUpdate({ modernBox: { ...modernBox, nominalLength: Number(event.target.value) as 250 | 300 | 350 | 400 | 450 | 500 | 550 } })}
+              value={isAxisPro ? axisPro.nominalLength : modernBox.nominalLength}
+              onChange={(event) => isAxisPro
+                ? onUpdate({ axisPro: { ...axisPro, nominalLength: Number(event.target.value) as 250 | 300 | 350 | 400 | 450 | 500 | 550 | 600 } })
+                : onUpdate({ modernBox: { ...modernBox, nominalLength: Number(event.target.value) as 250 | 300 | 350 | 400 | 450 | 500 | 550 } })}
             >
-              {[250, 300, 350, 400, 450, 500, 550]
-                .filter((length) => modernBox.type !== "B" || length >= 300)
+              {(isAxisPro ? [250, 300, 350, 400, 450, 500, 550, 600] : [250, 300, 350, 400, 450, 500, 550])
+                .filter((length) => isAxisPro || modernBox.type !== "B" || length >= 300)
                 .map((length) => <option key={length} value={length}>{length} mm</option>)}
             </select>
           </label>
@@ -150,7 +194,7 @@ export function DrawerProperties({
         </>
       )}
       <div className="studio-field-grid">
-        {!isModernBox && <NumberField
+        {!isSystemBox && <NumberField
             key={`${definition.id}-height-${definition.height}`}
             label={t("drawer.height")}
             value={definition.height}
@@ -163,7 +207,7 @@ export function DrawerProperties({
           onCommit={(value) => onUpdate({ frontHeight: value })}
         />
       </div>
-      {!isModernBox && <label className="studio-module-policy">
+      {!isSystemBox && <label className="studio-module-policy">
         {t("drawer.slide")}
         <select value={selectedValue} onChange={(event) => setSlide(event.target.value)}>
           <option value="auto">{t("drawer.auto")}</option>
@@ -179,6 +223,9 @@ export function DrawerProperties({
         <div><dt>{t("drawer.innerWidth")}</dt><dd>{formatMm(resolved.fit.innerWidth)} mm</dd></div>
         <div><dt>{t("drawer.slideLength")}</dt><dd>{formatMm(resolved.system?.nominalLength ?? resolved.fit.railLength)} mm</dd></div>
       </dl>
+      {resolved.system && "minimumDepth" in resolved.fit && (
+        <p className="studio-format-note">{t("drawer.systemFit")} {formatMm(resolved.fit.minimumDepth)} × {formatMm(resolved.fit.minimumOpening)} mm.</p>
+      )}
       <fieldset className="studio-motion-control">
         <legend>{t("drawer.travel")}</legend>
         <input
@@ -196,12 +243,16 @@ export function DrawerProperties({
           </button>
         )}
       </fieldset>
-      <section className="studio-drawer-bom" aria-label={t("drawer.bom")} data-mounting-mark-count={resolved.mounting?.marks.length ?? 0}>
+      <section className="studio-drawer-bom" aria-label={t("drawer.bom")} data-mounting-mark-count={resolved.mounting?.marks.length ?? 0} data-front-mark-count={resolved.system?.frontMarks.length ?? 0}>
         <h2>{t("drawer.bom")}</h2>
         {resolved.system ? (
           <>
             <p><strong>1 × GTV {resolved.system.kitSku} · kompletny zestaw L/P</strong></p>
+            {resolved.system.family === "GTV AXIS PRO" && (
+              <p>{resolved.system.includedFastenersA} × wkręt A + {resolved.system.includedFastenersB} × wkręt B · {t("drawer.kitScrewLimit")}</p>
+            )}
             <p>{resolved.mounting?.marks.length ?? 0} × MATRIX GP3516SBO Ø3,5 × 16 mm · {t("drawer.workshopChoice")}</p>
+            <p>{resolved.system.frontMarks.length} × Ø2 × 12 mm · {t("drawer.systemFrontMarks")}</p>
           </>
         ) : (
           <>
@@ -225,9 +276,13 @@ export function DrawerProperties({
         <summary>{t("drawer.drawings")} · {parts.length}</summary>
         <p>{resolved.mounting ? t("drawer.drawingWithMountingMarks") : t("drawer.drawingNoMounting")}</p>
         {parts.map((part) => (
-          <button key={part.id} type="button" className="studio-drawer-drawing" data-drawing-part={part.id} onClick={() => downloadDrawing(part)}>
-            {t(resolved.mounting?.marks.some((mark) => mark.partId === part.id) ? "drawer.downloadMountingDrawing" : "drawer.downloadDrawing")}: {part.name}
-          </button>
+          (() => {
+            const hasMounting = resolved.mounting?.marks.some((mark) => mark.partId === part.id) ||
+              resolved.system?.frontMarks.some((mark) => mark.partId === part.id);
+            return <button key={part.id} type="button" className="studio-drawer-drawing" data-drawing-part={part.id} onClick={() => downloadDrawing(part)}>
+              {t(hasMounting ? "drawer.downloadMountingDrawing" : "drawer.downloadDrawing")}: {part.name}
+            </button>;
+          })()
         ))}
       </details>
       <details className="studio-more">

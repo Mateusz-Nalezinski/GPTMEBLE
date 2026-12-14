@@ -8,6 +8,7 @@ import type { CatalogueProduct } from "../../../hardware/catalogue/schema";
 import { loadCatalogue } from "../../../hardware/catalogue/library";
 import { selectedHardwareCatalogueInput } from "../../../hardware/catalogue/gtv";
 import type { DrawerAssembly } from "../../../domain/layout";
+import { resolveAxisProPanels } from "./system-drawers";
 
 /** Shared wooden box module. Persisted intent lives in explicitly versioned layout4. */
 export const drawerInputSchema = z.strictObject({
@@ -187,7 +188,7 @@ function resolveDrawerMountingPlan(
         ]
       : [
           "Pozycje wzdłużne znaczenia wywodzą się z rysunku GTV: 37 mm od krawędzi oraz kolejne rozstawy 128 i 96 mm; zaznaczono po jednym punkcie w wybranym otworze/szczelinie na każdą stację.",
-          "Rysunek GTV pokazuje 12 otworów Ø6 i rozstaw 32 mm; wybór trzech punktów na prowadnicę jest założeniem montażowym, nie obowiązkowym wzorem wiercenia.",
+      "Rysunek GTV pokazuje 12 otworów Ø6 i rozstaw 32 mm; wybór trzech punktów na prowadnicę jest założeniem montażowym, nie obowiązkowym wzorem wiercenia.",
           "Wysokość znacznika jest warsztatowym środkiem uproszczonej prowadnicy; karta nie wiąże go z poziomem dna skrzynki. Znaczniki nie tworzą otworów CNC.",
           "MATRIX GP3516SBO Ø3,5×16 mm to kompatybilny wybór warsztatowy dla boku 18–19 mm; karta GTV nie podaje mocowania do boku ani wymiaru tych wkrętów.",
           "Para sprzęgieł L/P i ich wkręty jest wymieniona w zestawie GTV; nie dodano osobnego SKU ani niezweryfikowanych otworów sprzęgieł.",
@@ -260,6 +261,33 @@ const modernBoxData: Readonly<Record<ModernBoxType, { sideHeight: number; minimu
   C: { sideHeight: 210, minimumOpening: 224, backHeight: 199, minimumLength: 250 },
 };
 const modernBoxLengthSchema = z.union([250, 300, 350, 400, 450, 500, 550].map((n) => z.literal(n)));
+type DrawerFrontMountingMark = {
+  id: string;
+  hardwareId: string;
+  partId: string;
+  face: "A";
+  uv: readonly [number, number];
+  diameterMm: 2;
+  depthMm: 12;
+  sourceId: string;
+};
+function makeDrawerFrontMarks(
+  cabinet: ResolvedCabinet,
+  drawerKey: string,
+  frontHeight: number,
+  elevations: readonly number[],
+  sourceId: string,
+): DrawerFrontMountingMark[] {
+  const partId = `${cabinet.id}/root/drawer/${drawerKey}/front`,
+    hardwareId = `${cabinet.id}/hardware/drawer/${drawerKey}/front-clips`,
+    edgeDatum = 15.5;
+  if (frontHeight < Math.max(...elevations) + edgeDatum)
+    throw new Error("Front jest za niski na zwymiarowane punkty mocowania systemowej szuflady.");
+  return elevations.flatMap((v) => [
+    { id: `${hardwareId}/left/${v}`, hardwareId, partId, face: "A" as const, uv: [edgeDatum, v] as const, diameterMm: 2 as const, depthMm: 12 as const, sourceId },
+    { id: `${hardwareId}/right/${v}`, hardwareId, partId, face: "A" as const, uv: [cabinet.metrics.innerWidth - 2 * cabinet.effective.gap - edgeDatum, v] as const, diameterMm: 2 as const, depthMm: 12 as const, sourceId },
+  ]);
+}
 
 /** Resolved GTV MODERN BOX set in the same drawer assembly and motion pipeline. */
 export function resolveModernBoxDrawer(cabinet: ResolvedCabinet, definition: DrawerAssembly) {
@@ -294,6 +322,7 @@ export function resolveModernBoxDrawer(cabinet: ResolvedCabinet, definition: Dra
       frontGap: cabinet.effective.gap,
     }),
     sourceId = "gtv-modern-box-2020-tech-sheet-p6-p7",
+    frontMarks = makeDrawerFrontMarks(cabinet, definition.id, definition.frontHeight, [47.5, 79.5], "gtv-modern-box-2020-tech-sheet-p6"),
     fastenerLabel = "MATRIX GP3516SBO Ø3,5 × 16 mm (wybór warsztatowy)",
     marks: DrawerMountingMark[] = [];
   for (const [side, face, x, axis] of [
@@ -330,6 +359,7 @@ export function resolveModernBoxDrawer(cabinet: ResolvedCabinet, definition: Dra
       "Zestaw GTV MODERN BOX obejmuje boki i prowadnice L/P; pozycje wkrętów do korpusu nie są kompletnie zwymiarowane dla każdego NL.",
       "Pierwszy datum 37 mm pochodzi z rysunku GTV. Tylna stacja NL−37 mm i pionowy środek boku są założeniem warsztatowym; znaczniki nie tworzą otworów CNC.",
       "MATRIX GP3516SBO Ø3,5×16 mm jest wyborem warsztatowym dla boku 18 mm; dokument GTV nie przypisuje SKU ani wymiaru tych wkrętów.",
+      "Punkty zaczepów frontu Ø2×12 i ich pionowe datum są z karty GTV; poziome 15,5 mm od krawędzi jest założeniem warsztatowym. SVG pokazuje markery, nie CNC.",
       "Warunek OEM szerokości skrzynki względem NL ma niejednoznaczne datum; szerokość formatek wynika z opublikowanych formuł LW−86 i LW−97, wymaga kontroli próbnej przed produkcją.",
     ],
   };
@@ -362,6 +392,7 @@ export function resolveModernBoxDrawer(cabinet: ResolvedCabinet, definition: Dra
       bottomLength: nominalLength - 24,
       backWidth,
       backHeight: spec.backHeight,
+      frontMarks,
     },
     x: cabinet.effective.thickness,
     z: drawerZ,
@@ -374,8 +405,133 @@ export function resolveModernBoxDrawer(cabinet: ResolvedCabinet, definition: Dra
     productionReady: false as const,
   });
 }
+/** Connects the existing AXIS PRO panel resolver to the same persisted Drawer assembly. */
+export function resolveAxisProDrawer(cabinet: ResolvedCabinet, definition: DrawerAssembly) {
+  if (!("construction" in definition) || definition.construction !== "gtv-axis-pro@1" || !definition.axisPro)
+    throw new Error("Wybierz wariant i długość GTV AXIS PRO.");
+  const input = z.strictObject({
+    type: z.enum(["A", "B", "C", "D"]),
+    nominalLength: z.union([250, 300, 350, 400, 450, 500, 550, 600].map((n) => z.literal(n))),
+  }).parse(definition.axisPro),
+    calculation = resolveAxisProPanels(cabinet, {
+      key: definition.id,
+      type: input.type,
+      nominalLength: input.nominalLength,
+      floorY: definition.floorY,
+      backMount: "behind-bottom",
+      boardThickness: 16,
+    }),
+    sideLength = input.nominalLength - 7,
+    frontZ = cabinet.effective.backThickness + cabinet.metrics.bodyDepth,
+    drawerZ = frontZ - sideLength,
+    bottom = calculation.panels.find((panel) => panel.role === "drawer-bottom")!,
+    back = calculation.panels.find((panel) => panel.role === "drawer-back")!,
+    params = drawerInputSchema.parse({
+      key: definition.id,
+      floorY: definition.floorY,
+      height: calculation.fit.sideHeight,
+      wall: 14,
+      bottom: 16,
+      frontSetback: definition.frontSetback,
+      frontHeight: definition.frontHeight,
+      frontGap: cabinet.effective.gap,
+    }),
+    sourceId = "gtv-axis-pro-tech-sheet-p9",
+    fastenerLabel = "MATRIX GP3516SBO Ø3,5 × 16 mm (wybór warsztatowy)",
+    marks: DrawerMountingMark[] = [];
+  for (const [side, face, x, axis] of [
+    ["left", "B", cabinet.effective.thickness, [-1, 0, 0]],
+    ["right", "A", cabinet.effective.width - cabinet.effective.thickness, [1, 0, 0]],
+  ] as const) {
+    const sideRole = side === "left" ? "side-left" : "side-right",
+      partId = cabinet.bindings.find((binding) => binding.role === sideRole && binding.index === 0)?.id
+        ?? `${cabinet.id}/${sideRole}/0`;
+    for (const station of [...new Set([37, input.nominalLength - 37])]) {
+      marks.push({
+        id: `${cabinet.id}/hardware/drawer/${definition.id}/axis-pro/${side}/${station}`,
+        hardwareId: `${cabinet.id}/hardware/drawer/${definition.id}/axis-pro`,
+        partId,
+        side,
+        face,
+        uv: [cabinet.metrics.bodyDepth - station, definition.floorY + calculation.fit.sideHeight / 2],
+        position: [x, definition.floorY + calculation.fit.sideHeight / 2, frontZ - station],
+        axis,
+        distanceFromFrontMm: station,
+        fastenerLabel,
+        sourceId: "gptmeble-workshop-axis-pro-carcass-stations",
+      });
+    }
+  }
+  const mounting: DrawerMountingPlan = {
+    sourceId,
+    stationReference: "cabinet-front-edge",
+    verticalDatum: "schematic-runner-centre",
+    fastener: { manufacturer: "MATRIX", sku: "GP3516SBO", kind: "chipboard-screw", diameterMm: 3.5, lengthMm: 16, sourceOption: "workshop" },
+    accessories: [],
+    marks,
+    limitations: [
+      "Wkręty do boku korpusu nie mają kompletnego, per-NL mapowania producenta. Wszystkie cztery pozycje są regułą warsztatową; nie generują pilotów ani CNC.",
+      "MATRIX GP3516SBO Ø3,5×16 mm jest wyborem warsztatowym dla płyty 18 mm, nie elementem potwierdzonego zestawu GTV.",
+      "Punkty frontu Ø2×12 z pionowym układem wg karty są widoczne na SVG. Poziome 15,5 mm od krawędzi jest założeniem warsztatowym, nie pomiarem producenta.",
+    ],
+  };
+  return freezeDeep({
+    cabinetId: cabinet.id,
+    cabinetSignature: JSON.stringify(cabinet.effective),
+    key: definition.id,
+    params,
+    product: { manufacturer: "GTV", sku: `PB-AXISPRO-KPL${input.nominalLength}${input.type}`, version: 1 },
+    fit: {
+      clearance: 0,
+      railLength: sideLength,
+      railHeight: calculation.fit.sideHeight,
+      outerWidth: calculation.fit.drawerWidth,
+      innerWidth: bottom.width,
+      rear: 0,
+      nominalLength: input.nominalLength,
+      minimumDepth: calculation.fit.minimumDepth,
+      minimumOpening: calculation.fit.minimumOpening,
+    },
+    mounting,
+    system: {
+      family: "GTV AXIS PRO" as const,
+      type: input.type,
+      nominalLength: input.nominalLength,
+      kitSku: `PB-AXISPRO-KPL${input.nominalLength}${input.type}`,
+      sideHeight: calculation.fit.sideHeight,
+      sideLength,
+      sideThickness: 14,
+      bottomWidth: bottom.width,
+      bottomLength: bottom.height,
+      backWidth: back.width,
+      backHeight: back.height,
+      includedFastenersA: calculation.includedSet.fastenersA,
+      includedFastenersB: calculation.includedSet.fastenersB,
+      frontMarks: makeDrawerFrontMarks(
+        cabinet,
+        definition.id,
+        definition.frontHeight,
+        input.type === "C" || input.type === "D" ? [47.5, 79.5, 143.5, 175.5] : [47.5, 79.5],
+        "gtv-axis-pro-tech-sheet-p6",
+      ),
+    },
+    x: cabinet.effective.thickness,
+    z: drawerZ,
+    construction: "gtv-axis-pro@1" as const,
+    limitations: [
+      ...calculation.limitations.filter((item) => !item.startsWith("Pozycje otworów, BOM wkrętów do korpusu, frontu zewnętrznego oraz ruch")),
+      "Metalowe boki i ich wymiary pochodzą z karty GTV; renderer upraszcza profil do jednej bryły na stronę.",
+      "Wysuw NL jest wyłącznie poglądowy. Rzeczywisty skok i pełna kinematyka pozostają niepotwierdzone.",
+      "Pionowe punkty frontu 47,5 + 32/96/128 pochodzą z karty; poziome 15,5 mm odwzorowano od krawędzi jako warsztatowe datum. SVG pokazuje markery Ø2×12, nie programuje CNC.",
+      ...mounting.limitations,
+    ],
+    productionReady: false as const,
+  });
+}
 export type ResolvedModernBoxDrawer = ReturnType<typeof resolveModernBoxDrawer>;
-export type ResolvedDrawer = ReturnType<typeof resolveDrawer> | ResolvedModernBoxDrawer;
+export type ResolvedAxisProDrawer = ReturnType<typeof resolveAxisProDrawer>;
+export type ResolvedSystemDrawer = ResolvedModernBoxDrawer | ResolvedAxisProDrawer;
+export type ResolvedDrawer = ReturnType<typeof resolveDrawer> | ResolvedSystemDrawer;
 
 /** A module of the one Cabinet generator. Never a replacement Cabinet or a separate mesh source. */
 export function generateDrawerParts(
@@ -569,6 +725,8 @@ export function resolveDrawerAssemblies(
   return definitions.map((definition) => {
     if ("construction" in definition && definition.construction === "gtv-modern-box@1")
       return resolveModernBoxDrawer(cabinet, definition);
+    if ("construction" in definition && definition.construction === "gtv-axis-pro@1")
+      return resolveAxisProDrawer(cabinet, definition);
     const manualRef = definition.slide.mode === "manual" ? definition.slide : undefined;
     const candidates = manualRef
       ? products.filter((p) =>

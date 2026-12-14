@@ -1310,3 +1310,14 @@ Założenia montażowe i ograniczenia: pierwszy datum 37 mm pochodzi z rysunku G
 Node `v24.22.3`: generator schematów PASS; TypeScript PASS; ESLint zmienionych plików PASS; pełny Vitest **606/606 PASS (27 plików)**; Vite build PASS. Chromium: MODERN BOX w głównym Studio **1/1 PASS**, dotychczasowy drewniany Drawer/Blum **1/1 PASS** — ruch, SVG, project save/reload; niezależne uruchomienia uniknęły konkurencyjnego timeoutu w jednej równoległej próbie. `git diff --check` PASS. CI GitHub dla tego SHA oczekuje push.
 
 Następny krok: GTV AXIS PRO A–D w tym samym Drawer; korzystać z istniejącego `resolveAxisProPanels`, podłączyć wymiarowane formatki, oznaczenia, BOM i uproszczone człony. Nie rozpoczynać osobnego generatora.
+
+
+## 2026-12-14 — GTV AXIS PRO A–D we wspólnym Drawer
+
+W worktree PR #26 ukończono praktyczną integrację GTV AXIS PRO A–D z layout v5 oraz istniejącym generatorem Drawer. Resolver używa `resolveAxisProPanels`, tworzy płytę dna i tyłu według danych GTV oraz wspólne formatki frontu; Studio udostępnia wybór wariantu/długości, BOM zestawu i warsztatowych wkrętów MATRIX, rysunki z punktami na stabilnych bokach i frontach, uproszczone profile/bryły i poglądowy wysuw. Zachowana jest wsteczna obsługa layout v4; zapis v5 jest jawny.
+
+Założenia i ograniczenia: boczne stacje korpusu 37/NL−37 oraz pozioma pozycja frontu 15,5 mm są warsztatowe; pionowe układy zaczepów Ø2×12 pochodzą z karty GTV. Znaczniki nie są operacjami CNC. Profile i wysuw są schematyczne, brak gwarancji rzeczywistego skoku OEM, `productionReady=false`. Braki opisano w `docs/hardware/HARDWARE_ASSUMPTIONS.md` i kartach AXIS PRO A–D. Checklista: 19 PASS / 23 PARTIAL / 4 MISSING.
+
+Node 24.22.3: schema PASS, TypeScript PASS, ESLint PASS, Vitest **607/607 PASS (27 plików)**, Vite build PASS, Chromium Drawer Studio **3/3 PASS** (drewniany/Blum, MODERN BOX A, AXIS PRO A–D), `git diff --check` PASS. CI GitHub dla nowego SHA nie został potwierdzony i pozostaje PENDING.
+
+Następny krok: integracja rodziny Blum LEGRABOX N–F przez wspólny Drawer; następnie TANDEMBOX N–D.
