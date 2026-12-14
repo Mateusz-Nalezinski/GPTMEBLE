@@ -221,14 +221,18 @@ export function resolveGtvHorizonSc(input: unknown) {
       maximumWidth: 1200,
     },
     bom: [{ sku: setSku, quantity: 1, unit: "set" as const, role: "paired soft-close lift mechanisms, front connectors and included screws" }],
-    includedFasteners: { cabinet: 6, front: 8, exactSkuAndCoordinates: "unknown" as const },
+    includedFasteners: {
+      cabinet: { quantity: 6, diameterMm: 4, lengthMm: 38, sku: "unknown" as const },
+      front: { quantity: 8, diameterMm: 3.5, lengthMm: 16, sku: "unknown" as const },
+      axesAndBoardFit: "unknown" as const,
+    },
     sources: [
       "https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/PD-H_podnosnik_Horizon_SC_instrukcja_7.pdf#page=1",
       "https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/PD-H_podnosnik_Horizon_SC_instrukcja_7.pdf#page=2",
       "https://gtv.com.pl/produkt/PD-H-MEDIUM-10/",
     ],
     limitations: [
-      "X/Y mounting relations and kit screw counts are source-backed, but mounting coordinates are not resolved against Cabinet side/top panels.",
+      "The SC instruction identifies included wood screws (6 × Ø4×38 cabinet, 8 × Ø3.5×16 front), but not a verified SKU or resolved Cabinet axes; do not assign them to a board face until the assembly frame is established.",
       "The catalog describes an approximate opening range of 90–105 degrees and stay-at-any-position; motion remains illustrative.",
       "No production drilling is generated; the set does not require separate hinges.",
     ],

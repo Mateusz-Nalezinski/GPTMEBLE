@@ -66,7 +66,11 @@ describe("selected Blum TIP-ON internal selectors", () => {
     expect(selection.setSku).toBe("PD-H-MEDIUM-80");
     expect(selection.powerFactor).toBe(2100);
     expect(selection.geometry).toMatchObject({ frontOffsetX: 49, openingAngle: { minimum: 90, maximum: 105 } });
-    expect(selection.includedFasteners).toMatchObject({ cabinet: 6, front: 8, exactSkuAndCoordinates: "unknown" });
+    expect(selection.includedFasteners).toEqual({
+      cabinet: { quantity: 6, diameterMm: 4, lengthMm: 38, sku: "unknown" },
+      front: { quantity: 8, diameterMm: 3.5, lengthMm: 16, sku: "unknown" },
+      axesAndBoardFit: "unknown",
+    });
     expect(selection.productionReady).toBe(false);
   });
 

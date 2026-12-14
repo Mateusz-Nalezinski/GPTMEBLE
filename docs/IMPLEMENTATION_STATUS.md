@@ -1231,3 +1231,9 @@ wymiary wejściowe z resolvera +45°; nie dodano pól publicznych.
 GitHub Actions dla wcześniejszego head `f04526d` zakończył się SUCCESS (run
 104); nie jest to wynik bieżącego SHA. Automatyczny CI dla najnowszego head
 trzeba jeszcze zweryfikować. Worktree pozostaje na PR#26, bez merge/deploy.
+
+## 2026-12-14 — GTV HORIZON SC: źródłowe wymiary wkrętów
+
+Uzupełniono wewnętrzny selector SC o dane zestawu z instrukcji producenta: 6 wkrętów do korpusu Ø4×38 mm oraz 8 wkrętów do frontu Ø3,5×16 mm. SKU pozostaje unknown; nie przypisano ich do płyty, bo osie X/Y nie są jeszcze zmapowane na lokalne płaszczyzny Cabinet, a długość Ø4×38 wymaga kontroli grubości i kierunku rzeczywistego podłoża. Karta SC została poprawiona po bezpośrednim odczycie instrukcji s.1–4. HORIZON SC pozostaje PARTIAL; bilans bez zmian: 4 PASS / 38 PARTIAL / 4 MISSING.
+
+Test celowany selected-tip-on: 7/7 PASS; TypeScript build i ESLint zmienionych plików PASS. Nie wygenerowano otworów, śrub ani danych publicznego projektu.
