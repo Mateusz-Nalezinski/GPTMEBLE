@@ -21,6 +21,8 @@ montażowe pozostają unknown.
 - Ostatni przebieg po integracji szuflady: generator schematów, typecheck,
   lint, build, 101/101 testów celowanych i Chromium drawer 1/1 PASS. Przeglądarka
   pobrała SVG formatki, zmieniła wysuw i odtworzyła zapisany projekt.
+- Po wykryciu przez GitHub CI starego zakazu akcji `drawer` zaktualizowano
+  `product-ui.test.ts`; Product UI + Drawer Studio: 15/15 PASS. Rerun CI: PENDING.
 - Live 3D pokazuje po dwa renderer-only człony stałe/ruchome; to schemat 6×10 mm,
   nie geometria OEM. Ruchome korzystają z grafu wysuwu.
 - Wspólny Drawer jest teraz w głównym Studio z trwałym zapisem layout v4,

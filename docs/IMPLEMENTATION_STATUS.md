@@ -20,7 +20,11 @@ Weryfikacja Node24: generator schematów PASS; `tsc -b` PASS; testy celowane
 `drawer-preparation`, `drawer-studio`, `engine`, `front-system`, `api`: **101/101
 PASS**; ESLint PASS; Vite build PASS; Chromium drawer 1/1 PASS, w tym ręczny
 wybór 560F5000B, korekta grubości boku do18 mm, pobranie SVG, wysuw i ponowne
-otwarcie zapisanego layout v4. `git diff --check` PASS. Pełne CI tego SHA: NOT_RUN.
+otwarcie zapisanego layout v4. `git diff --check` PASS. GitHub Actions dla
+`9b5e4c6` wykrył tylko przestarzałą asercję w `product-ui.test.ts`, która
+zabraniała akcji `drawer`; test aktualizuje teraz rejestr oraz sprawdza
+dodanie/cofnięcie szuflady. Testy celowane po poprawce: 15/15 PASS. Rerun CI po
+poprawce: PENDING.
 
 Kolejny krok: zmapować zwymiarowane stacje Blum 560F na formatki szuflady,
 wyemitować wyłącznie potwierdzone znaczniki/wkręty i rysunek montażowy; następnie
