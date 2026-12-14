@@ -8,31 +8,44 @@ montażowe pozostają unknown.
 ## Punkt kontrolny
 
 - PR: #26; gałąź `docs/selected-hardware-dossiers`; baza `origin/main`.
-- Punkt bazowy przed obecnymi zmianami: `aedbc7461dc67790e1f27899b331340a09a49314`.
+- Punkt bazowy zmian w tej sesji: `2b1365fdbebc208aa77b6e828c7f017a010cf2af` (remote SHA potwierdzony fetch przez Schannel).
 - Obecny lokalny worktree ma niezapisane zmiany kodu AVENTOS, wspólnego Drawer,
   renderer-only prowadnic oraz wymuszenie Node 24. Nie resetować ani nie
   zastępować tych zmian.
-- Weryfikacja ostatniego runtime: HK top, HF top, HL top i HS top przeszły
-  celowane ścieżki Chromium; testy jednostkowe `front-system` 58/58, build,
-  typecheck i Vite build PASS. Pełne CI bieżącego SHA: NOT_RUN.
+- Runtime Node24.22.3: pełny Vitest 605/605 (27 plików); TypeScript, ESLint
+  zmienionych plików i Vite build PASS. Chromium Drawer 1/1 PASS dla GTV
+  MODERN SLIDE PRO, Blum 560F TIP-ON i BLUMOTION: BOM, SVG, ruch i zapis/odczyt.
 - Środowisko testowe: Node `v24.22.3`; `.nvmrc=24`, `engines.node=^24.0.0`,
   `.npmrc engine-strict=true`, `scripts/require-node24.mjs`. Zawsze uruchamiaj npm
   pod Node 24; `playwright.config.ts` startuje Vite przez bieżący `process.execPath`.
-- Ostatni przebieg po integracji szuflady: generator schematów, typecheck,
-  lint, build, 101/101 testów celowanych i Chromium drawer 1/1 PASS. Przeglądarka
-  pobrała SVG formatki, zmieniła wysuw i odtworzyła zapisany projekt.
+- `npm run schema` PASS; testy wstecznej zgodności opcjonalnych `mountingMarks` PASS.
+  GTV MODERN SLIDE PRO NL300–550/bok18–19 ma po trzy stacje na boku, MATRIX
+  BOM, sprzęgła L/P, SVG, uproszczone człony pod dnem i live ruch.
 - Po wykryciu przez GitHub CI starego zakazu akcji `drawer` zaktualizowano
   `product-ui.test.ts`; Product UI + Drawer Studio: 15/15 PASS. Rerun CI: PENDING.
 - Live 3D pokazuje po dwa renderer-only człony stałe/ruchome; to schemat 6×10 mm,
   nie geometria OEM. Ruchome korzystają z grafu wysuwu.
-- Wspólny Drawer jest teraz w głównym Studio z trwałym zapisem layout v4,
-  wyborem GTV MODERN SLIDE PRO/Blum TANDEM 560F, listą zamówieniową,
-  formatkami skrzynki i podglądem ruchu. Rysunki mocowań, wkręty oraz otwory
-  pozostają nierozwiązane; 3D prowadnic nie jest geometrią producenta.
-- Ograniczony praktyczny PASS: HK top, HF top i HL top. HS pozostaje PARTIAL,
-  bo obecny runtime nie potwierdza wymiaru wkrętu korpusowego; nie rysuj dla niego
-  fikcyjnego wkrętu. HK-XS pozostaje PARTIAL z powodu nieustalonego wymiarowego
-  wzoru mocowania płyty 20K5101. Ruch tych rodzin pozostaje poglądowy.
+- Wspólny Drawer jest w głównym Studio z layout v4, listą zamówieniową,
+  formatkami i ruchem. Blum TANDEM 560F NL250–600 ma mapę stacji, znaczniki,
+  MATRIX BOM i schematyczne prowadnice/wkręty. Blum 560F TIP-ON jest ręcznie
+  wybierany z tym samym mapowaniem mocowań; dobór automatyczny pozostaje przy
+  wariancie bez TIP-ON. Przycisk „naciśnij front” uruchamia poglądowy wysuw.
+- HK-XS: MD0/K0/SOB18 wybiera 20K11/13/15, wyznacza 2–4 stacje zawiasów,
+  generuje puszki 71B3550 Ø35×11,7 na froncie i płytki 175H3100 20/32 na wieńcu,
+  MATRIX 3,5×16/17, znaczniki, rysunki, BOM oraz uproszczone modele i wspólny
+  ruch105°. Chromium bieżącego buildu i `front-system` 58/58 PASS. Rozstaw
+  zawiasów jest warsztatowy: inset100 mm i równy podział; praktyczny PASS jest
+  ograniczony do standardu600×300×350/front18.
+- Zmiana Drawing DTO pozostaje wstecznie zgodna: `mountingMarks` jest opcjonalne,
+  a renderer normalizuje stare dane; generator schematu i test importu są PASS.
+  Publiczny kontrakt projektu v1/v2 nie został zmieniony w tym przekroju.
+- Ograniczony praktyczny PASS: AVENTOS HK/HF/HL/HS/HK-XS, TANDEM 560F,
+  GTV MODERN SLIDE PRO i Blum TANDEM TIP-ON. Pięć ostatnich konfiguracji ma
+  jawne ograniczone zakresy, założenia i `productionReady=false`. HS używa
+  warsztatowego transferu wymiaru Ø4×35 (22S2500→22S2501); HK-XS ma warsztatowy
+  inset zawiasów100 mm; prowadnice mają poglądowy pionowy datum, a GTV także
+  warsztatowy dobór stacji i MATRIX GP3516SBO. GTV nośność ogranicza do30kg
+  przy rozbieżności katalogowej30/35; nie generujemy fikcyjnych pilotów.
 - Nie zmieniaj statusu na PASS na podstawie samego selektora lub planszy 3D.
   PASS wymaga działającego Studio, montażu, rysunków, BOM, ruchu i testu zapisu/
   odczytu w deklarowanym zakresie.
@@ -53,12 +66,12 @@ montażowe pozostają unknown.
 | 10 | GTV HCKT 45 | MISSING | Potwierdzony montaż na płaszczyźnie 45° |
 | 11 | GTV HORIZON SC | PARTIAL | Mapowanie potwierdzonych X/Y na Cabinet i operacje |
 | 12 | Blum AVENTOS HK top | PASS | Bez zmian |
-| 13 | Blum AVENTOS HK-XS | PARTIAL | Pozyskać wymiarowany wzór mocowania korpusu; nie zgadywać |
+| 13 | Blum AVENTOS HK-XS | PASS* | Standard 600×300×350, front18; warsztatowy równy rozstaw zawiasów |
 | 14 | Blum AVENTOS HF top | PASS | Bez zmian |
-| 15 | Blum AVENTOS HS top | PARTIAL | Ustalić rzeczywisty wymiar/produkt wkrętu bocznego |
+| 15 | Blum AVENTOS HS top | PASS* | Standard 600×600×350, płyta18; jawne założenie w HARDWARE_ASSUMPTIONS.md |
 | 16 | Blum AVENTOS HL top | PASS | Bez zmian |
-| 17 | GTV MODERN SLIDE PRO | PARTIAL | Uzupełnić źródłową mapę montażu; rozstrzygnąć nośność kart 35/30 kg |
-| 18 | Blum TANDEM 560F | PARTIAL | Wizualnie sprawdzić tabelę stacji NL250–600 i przypisać otwory/wkręty do lokalnej formatki |
+| 17 | GTV MODERN SLIDE PRO | PASS* | NL300–550, bok18–19; Studio, 3 stacje/stronę, MATRIX BOM, sprzęgła w zestawie, SVG, 3D i poglądowy ruch |
+| 18 | Blum TANDEM 560F | PASS* | Praktyczny zakres NL250–600; marka montażu, BOM, 3D, test Studio; datum pionowe warsztatowe |
 | 19 | GTV MODERN BOX A | PARTIAL | Wspólny generator rodziny: montaż, BOM i Studio |
 | 20 | GTV MODERN BOX B | PARTIAL | Wspólny generator rodziny: montaż, BOM i Studio |
 | 21 | GTV MODERN BOX C | PARTIAL | Wspólny generator rodziny: montaż, BOM i Studio |
@@ -84,17 +97,16 @@ montażowe pozostają unknown.
 | 41 | Blum TIP-ON do drzwi | PARTIAL | Integracja kotew i styku w Cabinet |
 | 42 | Blum TIP-ON TANDEMBOX | PARTIAL | Integracja z drewnianą/systemową szufladą |
 | 43 | Blum TIP-ON LEGRABOX | PARTIAL | Integracja z wariantami LEGRABOX |
-| 44 | Blum TANDEM TIP-ON | PARTIAL | Integracja z drewnianą szufladą |
+| 44 | Blum TANDEM TIP-ON | PASS* | Ręczny SKU 560F{NL}0T; Drawer, stacje 560F, T51 BOM, przycisk podglądu nacisku i zapis |
 | 45 | Blum HK TIP-ON | PARTIAL | Integracja z AVENTOS HK top |
 | 46 | Blum HK-XS TIP-ON | PARTIAL | Integracja z AVENTOS HK-XS |
 
-**Stan checkpointu: 7 PASS / 35 PARTIAL / 4 MISSING.**
+**Stan checkpointu: 12 PASS / 30 PARTIAL / 4 MISSING.** Pięć PASS* ma ograniczone zakresy i założenia opisane w kartach; żaden nie oznacza `productionReady`.
 
 ## Następny krok
 
-Nie powtarzaj pełnej analizy AVENTOS. Najbliższy krok to zamknąć mapę montażu
-560F na podstawie zapisanych stacji źródłowych, potem zastosować wspólny przepływ
-do GTV MODERN SLIDE PRO. Następnie integrować systemy szuflad19–46 przez ten sam
-Cabinet i wspólny moduł, zaczynając od GTV MODERN BOX/AXIS PRO. Nie dodawaj
-selektorów bez ścieżki Studio; nie awansuj na PASS bez działającego montażu,
-rysunków, BOM i zapisu/importu.
+AVENTOS HK top, HF, HS, HL i HK-XS są zamknięte w opisanych zakresach.
+TANDEM560F NL250–600, GTV MODERN SLIDE PRO NL300–550 i Blum 560F TIP-ON są
+zintegrowane w Studio. Kolejne: rodziny wspólnego Drawer (MODERN BOX, AXIS PRO,
+LEGRABOX i TANDEMBOX), tylko z kompletnym przekrojem montażu, BOM, rysunku
+i poglądowego ruchu.

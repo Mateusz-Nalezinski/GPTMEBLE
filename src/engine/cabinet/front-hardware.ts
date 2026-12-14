@@ -18,6 +18,15 @@ import { resolveHingeFit } from "../../hardware/hinge-fit";
 import { resolveCabinetV1 } from "./adapter-v1";
 import type { FurnitureObject } from "../../domain/schema";
 type Cabinet = Extract<FurnitureObject, { type: "cabinet.basic" }>;
+export type FrontMountingMark = {
+  id: string;
+  hardwareId: string;
+  partId: string;
+  face: FrontSystemDefinition["operations"][number]["anchor"]["face"];
+  uv: [number, number];
+  fastenerLabel: string;
+  sourceId: string;
+};
 import type { Assembly, Motion } from "../../hardware/assembly";
 import { known, unknown, type Vec } from "../../hardware/schema";
 import { faceSpace } from "../../hardware/technology/frames";
@@ -178,7 +187,9 @@ export function selectFrontHardware(
         planning.liftSku !== null && (
           planning.family === "HK" ||
           (planning.family === "HF" && planning.armSku !== null && planning.hingeCount !== null) ||
-          (planning.family === "HL" && planning.armSku !== null)
+          (planning.family === "HL" && planning.armSku !== null) ||
+          (planning.family === "HS" && planning.armSku !== null) ||
+          (planning.family === "HKXS" && planning.hingeCount !== null)
         );
       if (basicMode === 1 || basicMode === 2 || basicMode === 3) {
         const exact = exactBasicLiftLayout(front, object, parts, c.facts);
@@ -317,7 +328,7 @@ export function selectFrontHardware(
           role: k.role,
         };
       });
-      if (planning && ["HK","HF","HS","HL"].includes(planning.family) && planning.blockers.length === 0) {
+      if (planning && ["HK","HF","HS","HL","HKXS"].includes(planning.family) && planning.blockers.length === 0) {
         const bySku = new Map<string, number>();
         for (const op of planning.operations) {
           const sku = op.fastener?.product?.sku;
@@ -327,7 +338,7 @@ export function selectFrontHardware(
           const screw = matrixScrewLibrary.products.find((item) => item.product.sku === sku);
           if (screw) components.push({
             id:"fastener-"+sku, product:screw.product,
-            label:`MATRIX ${sku} Ø${screw.nominal.diameterMm} × ${screw.nominal.lengthMm} mm — wkręty mocujące front i prowadniki`,
+            label:`MATRIX ${sku} Ø${screw.nominal.diameterMm} × ${screw.nominal.lengthMm} mm — ${planning.family === "HKXS" ? "mocowanie systemu i frontu" : "wkręty mocujące front i prowadniki"}`,
             quantity, required:true, role:"fastener",
           });
         }
@@ -335,7 +346,7 @@ export function selectFrontHardware(
         if (included) components.push({
           id:"mechanism-screws", product:null,
           label:planning.family === "HS"
-            ? "Wkręty do mocowania AVENTOS HS — pozycje są zwymiarowane, średnica i długość unknown"
+            ? `Wkręty korpusowe AVENTOS HS ${c.facts.n("systemScrewDiameter") ?? "?"} × ${c.facts.n("systemScrewLength") ?? "?"} mm — wymiar przyjęty z zestawu 22S2500; zgodność z 22S2501 do potwierdzenia`
             : "Wkręty do mechanizmu Ø4 × 35 mm — dołączone do zestawu; pokazano miejsca wkręcania",
           quantity:included, required:false, role:"fastener",
         });
@@ -398,11 +409,13 @@ export function installFrontHardware(
 ) {
   const selection = selectFrontHardware(front, object, parts),
     selected = selection.selected,
-    operations: OperationV2[] = [];
+    operations: OperationV2[] = [],
+    mountingMarks: FrontMountingMark[] = [];
   if (!selected)
     return {
       selection,
       operations,
+      mountingMarks,
       sources: [] as FrontSystemDefinition["sources"],
       fastenings: [] as {
         id: string;
@@ -413,6 +426,8 @@ export function installFrontHardware(
       }[],
     };
   const d = selected.definition,
+    markOnlyFasteners = d.product.version === 4 &&
+      (selected.planning?.family === "HS" || selected.planning?.family === "HKXS"),
     ctx = context(front, object, parts),
     compiled = compileFrontSystem(d, ctx),
     owner = front.panels[0].id.slice(0, -2) + "/hardware-system",
@@ -439,7 +454,7 @@ export function installFrontHardware(
       trusted: r.every((x) => x.trusted),
     };
   };
-  const cup = cupDefinition(d);
+  const cup=cupDefinition(d);
   if (cup) {
     const intents = front.panels.map((p) => {
       const door = parts.find((k) => k.id === p.id)!,
@@ -552,7 +567,7 @@ export function installFrontHardware(
       kind: j.kind === "prismatic" ? "slide" : "hinge",
       axis: j.axis === "z" ? undefined : j.axis,
       pivot: a.point,
-      max: angle,
+      max: selected.planning?.family === "HKXS" ? Math.min(angle,105) : angle,
       direction: j.direction,
       partIds: part ? [part.id] : [],
       approximate: true,
@@ -605,7 +620,7 @@ export function installFrontHardware(
     const main = scene.motions.find(m => m.partIds.includes(first.id));
     const angle = compiled.facts.n("previewOpeningAngle");
     if (main && angle !== undefined && angle > 0 && angle <= 180) {
-      main.max = angle;
+      main.max = selected.planning?.family === "HKXS" ? Math.min(angle,105) : angle;
       if (front.mechanism === "up-over")
         main.trajectory = {kind: "over", rise: 0.16 * first.height + 25,
           reach: 0.12 * first.height, backtrack: 0.58 * first.height};
@@ -622,7 +637,31 @@ export function installFrontHardware(
   }
   const motionFor = (part: Part) =>
     scene.motions.find((m) => m.partIds.includes(part.id))?.id;
+  if(selected.planning?.family==="HKXS") {
+    const cups=activeOperations.filter(op=>/^hkxs-hinge-cup-\d+$/.test(op.id));
+    for(const [index,op] of cups.entries()) {
+      const a=anchor(op.anchor), diameter=compiled.facts.n(op.diameter), depth=compiled.facts.n(op.depth);
+      if(!a||diameter===undefined||depth===undefined)continue;
+      const frame=axisFrame(a.point,a.face.inward);
+      frame.origin=add(frame.origin,add(scale(frame.x,-diameter/2),scale(frame.z,-diameter/2)));
+      scene.visual.push({id:owner+"/solid/hkxs-hinge-cup-"+index,ownerId:owner,mountedPartId:a.part.id,shape:"cylinder",size:[diameter,depth,diameter],frame,motionId:motionFor(a.part),representation:"authored-proxy",authoringGeometry:{kind:"cylinder",proxy:true}});
+    }
+    const plates=new Map<number,typeof activeOperations>();
+    for(const op of activeOperations) {
+      const match=/^hkxs-hinge-plate-(\d+)-\d+$/.exec(op.id);
+      if(!match)continue;
+      const index=Number(match[1]),group=plates.get(index)??[];group.push(op);plates.set(index,group);
+    }
+    for(const [index,ops] of plates) {
+      const anchors=ops.flatMap(op=>{const a=anchor(op.anchor);return a?[a]:[];});
+      if(anchors.length!==2)continue;
+      const center=scale(add(anchors[0].point,anchors[1].point),0.5), frame=axisFrame(center,scale(anchors[0].face.inward,-1));
+      frame.origin=add(center,add(scale(frame.x,-4),add(scale(frame.y,-1),scale(frame.z,-20))));
+      scene.visual.push({id:owner+"/solid/hkxs-hinge-plate-"+index,ownerId:owner,mountedPartId:anchors[0].part.id,shape:"box",size:[8,2,40],frame,representation:"authored-proxy",authoringGeometry:{kind:"box",proxy:true}});
+    }
+  }
   for (const g of d.geometry) {
+    if(selected.planning?.family==="HKXS"&&g.id.startsWith("top-hinge-"))continue;
     // At other dimensions, adapt only the visual origin. Never rescale a
     // manufacturer's drilling or pretend a fixed sample fits a new cabinet.
     let visualAnchor = g.anchor;
@@ -734,6 +773,26 @@ export function installFrontHardware(
         number,
         number,
       ];
+    const screwDiameter = op.fastener ? facts.n(op.fastener.diameter) : undefined,
+      screwLength = op.fastener ? facts.n(op.fastener.length) : undefined,
+      markerOnly = Boolean(
+        markOnlyFasteners && op.fastener &&
+          (!facts.resolve(op.diameter).trusted || !facts.resolve(op.depth).trusted),
+      );
+    if (markerOnly && op.fastener) {
+      mountingMarks.push({
+        id: owner + "/mount-mark/" + op.id,
+        hardwareId: owner,
+        partId: a.part.id,
+        face: op.anchor.face,
+        uv,
+        fastenerLabel:
+          screwDiameter !== undefined && screwLength !== undefined
+            ? `Miejsce wkręcania · wkręt Ø${screwDiameter} × ${screwLength} mm`
+            : "Miejsce wkręcania · wymiar wkrętu nieznany",
+        sourceId: source.id,
+      });
+    }
     const operation = operationV2Schema.parse(
       deriveEntry(a.part, {
         schemaVersion: 2,
@@ -764,7 +823,7 @@ export function installFrontHardware(
         sources: [source.id],
       }),
     );
-    operations.push(operation);
+    if (!markerOnly) operations.push(operation);
     if (op.fastener && trusted) {
       const screwDiameter = facts.n(op.fastener.diameter);
       if (screwDiameter !== undefined && screwDiameter > 0) {
@@ -894,5 +953,5 @@ export function installFrontHardware(
       diameter: compiled.facts.fact(o.fastener!.diameter),
       length: compiled.facts.fact(o.fastener!.length),
     }));
-  return { selection, operations, sources, fastenings };
+  return { selection, operations, mountingMarks, sources, fastenings };
 }

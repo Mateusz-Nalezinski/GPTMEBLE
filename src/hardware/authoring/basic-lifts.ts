@@ -117,7 +117,7 @@ export function basicLiftReferences(): D[] {
       url:`https://publications.blum.com/2026/catalogue/pl/${page}/`,
       checkedAt:"2026-12-13"});
     d.sources.push(...aventosPlanningSources(key));
-    const matrixFrontFasteners = ["HF","HS","HL","HK"].includes(key);
+    const matrixFrontFasteners = ["HF","HS","HL","HK","HKXS"].includes(key);
     if(matrixFrontFasteners) {
       d.sources.push({id:"matrix-project-fasteners",kind:"workshop",title:"GPTMEBLE MATRIX screw choice for standard 18 mm wooden fronts and mounting plates",checkedAt:"2026-12-14"});
       d.parameters.frontScrewDiameter={status:"workshop",value:3.5,unit:"mm",source:"matrix-project-fasteners",note:"Project choice GP3517SBO for standard 18 mm wooden-front fixings; not asserted as an OEM-supplied screw."};
@@ -126,6 +126,33 @@ export function basicLiftReferences(): D[] {
       d.parameters.unknownScrewHeadHeight={status:"unknown",unit:"mm",reason:"Head geometry and seating are not required for this visual screw marker."};
       d.parameters.unknownSystemThickness={status:"unknown",unit:"mm",reason:"Fitting thickness is not qualified; no penetration is inferred."};
       d.parameters.unknownFrontFixingThickness={status:"unknown",unit:"mm",reason:"Front-fixing thickness is not qualified; no penetration is inferred."};
+    }
+    if(key==="HKXS") {
+      d.parameters.cabinetPlateScrewDiameter={status:"workshop",value:3.5,unit:"mm",source:"matrix-project-fasteners",
+        note:"Project screw-on plate choice GP3517SBO for a standard 18 mm cabinet side; not an OEM-supplied size."};
+      d.parameters.cabinetPlateScrewLength={status:"workshop",value:17,unit:"mm",source:"matrix-project-fasteners",
+        note:"Project screw-on plate choice GP3517SBO for a standard 18 mm cabinet side; not an OEM-supplied size."};
+      d.parameters.hkxsMd={status:"documented",value:0,unit:"mm",source:"hkxs-order",
+        note:"Standard screw-on fixing with 175H3100 uses MD0 in the catalog planning diagram."};
+      d.parameters.hkxsK={status:"documented",value:0,unit:"mm",source:"hkxs-order",
+        note:"Standard overlay planning row; nonzero K rows are not selected by this configuration."};
+      d.parameters.hkxsHingeK={status:"documented",value:4,unit:"mm",source:"hkxs-hinge-cup",note:"The 71B3550 cup centre uses the standard K=4 row; the top-flap station distribution is a separate workshop rule."};
+      d.parameters.cupDiameter={status:"documented",value:35,unit:"mm",source:"hkxs-hinge-cup"};
+      d.parameters.cupDepthMin={status:"documented",value:11.7,unit:"mm",source:"hkxs-hinge-cup"};
+      d.parameters.cupPitch={status:"documented",value:45,unit:"mm",source:"hkxs-hinge-cup"};
+      d.parameters.cupOffset={status:"documented",value:9.5,unit:"mm",source:"hkxs-hinge-cup"};
+      d.parameters.plateSetback={status:"documented",value:20,unit:"mm",source:"hkxs-hinge-plate"};
+      d.parameters.platePitch={status:"documented",value:32,unit:"mm",source:"hkxs-hinge-plate"};
+      d.parameters.cupScrewDiameter={status:"workshop",value:3.5,unit:"mm",source:"matrix-project-fasteners",note:"Project MATRIX GP3516SBO choice for the 71B3550 cup on an 18 mm wooden flap."};
+      d.parameters.cupScrewLength={status:"workshop",value:16,unit:"mm",source:"matrix-project-fasteners",note:"Project MATRIX GP3516SBO choice for the 71B3550 cup on an 18 mm wooden flap."};
+    }
+    if(key==="HS") {
+      d.sources.push({id:"hs-screw-size-assumption",kind:"workshop",
+        title:"Project assumption: apply the documented 22S2500 screw size to current screw-on 22S2501 positions",checkedAt:"2026-12-14"});
+      d.parameters.systemScrewDiameter={status:"workshop",value:4,unit:"mm",source:"hs-screw-size-assumption",
+        note:"Ø4 is documented for the 22S2500 screw-on positioning set; its transfer to 22S2501 is a project assumption."};
+      d.parameters.systemScrewLength={status:"workshop",value:35,unit:"mm",source:"hs-screw-size-assumption",
+        note:"35 mm is documented for the 22S2500 screw-on positioning set; its transfer to 22S2501 is a project assumption."};
     }
     d.parameters.basicLiftPreview={status:"visual",value:3,unit:"scalar",source:"visual"};
     const source=key==="HF"?"hf-side":key==="HL"?"hl-side":key==="HK"?"hk-drill":key==="HS"?"hs-side":undefined;

@@ -2,7 +2,8 @@ import type { DrawerAssembly } from "../../domain/layout";
 import type { ResolvedDrawer } from "../../engine/cabinet/modules/drawers";
 import { drawerSlideOptions } from "../../engine/cabinet/modules/drawers";
 import type { Part } from "../../engine/parts";
-import { buildSheetDrawing, renderSheetSvg } from "../../hardware/technology/drawing";
+import { identityFrame } from "../../hardware/math";
+import { buildSheetDrawing, renderSheetSvg, type SheetMountingMark } from "../../hardware/technology/drawing";
 import { useI18n } from "../i18n";
 import { NumberField } from "./NumberField";
 import { formatMm } from "./labels";
@@ -53,8 +54,20 @@ export function DrawerProperties({
     });
   };
   const product = options.find((item: SlideOption) => item.sku === resolved.product.sku);
+  const isBlumTipOn = resolved.product.manufacturer === "Blum" && resolved.product.sku.startsWith("560F") && resolved.product.sku.endsWith("T");
   const downloadDrawing = (part: Part) => {
-    const svg = renderSheetSvg(buildSheetDrawing(part, []));
+    const marks: SheetMountingMark[] = resolved.mounting?.marks
+      .filter((mark) => mark.partId === part.id)
+      .map(({ id, hardwareId, face, uv, distanceFromFrontMm, fastenerLabel, sourceId }) => ({
+        id,
+        hardwareId,
+        face,
+        uv: [...uv] as [number, number],
+        distanceFromFrontMm,
+        fastenerLabel,
+        sourceId,
+      })) ?? [];
+    const svg = renderSheetSvg(buildSheetDrawing(part, [], identityFrame, marks));
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     const link = document.createElement("a");
     link.href = url;
@@ -125,27 +138,41 @@ export function DrawerProperties({
           value={opening}
           onChange={(event) => onOpening(Number(event.target.value))}
         />
+        {isBlumTipOn && (
+          <button type="button" className="studio-tipon-action" onClick={() => onOpening(opening >= 0.5 ? 0 : 1)}>
+            {opening >= 0.5 ? t("drawer.tipOnClose") : t("drawer.tipOnAction")}
+          </button>
+        )}
       </fieldset>
-      <section className="studio-drawer-bom" aria-label={t("drawer.bom")}>
+      <section className="studio-drawer-bom" aria-label={t("drawer.bom")} data-mounting-mark-count={resolved.mounting?.marks.length ?? 0}>
         <h2>{t("drawer.bom")}</h2>
         <p><strong>{product?.packageQuantity === 1 ? `1 × ${resolved.product.manufacturer} ${resolved.product.sku} (para L/P)` : `2 strony L/P · ${resolved.product.manufacturer} ${resolved.product.sku}`}</strong></p>
         {product?.packageQuantity !== 1 && <p>{t("drawer.packageUnknown")}</p>}
         <p>{t("drawer.pair")}</p>
-        <p className="studio-compatibility">{t("drawer.mountingUnknown")}</p>
+        {resolved.mounting ? (
+          <>
+            {resolved.mounting.accessories.map((item) => (
+              <p key={`${item.manufacturer}/${item.sku ?? item.label}`}><strong>{item.quantity} × {item.manufacturer} {item.sku ?? item.label} (L/P)</strong> · {t(item.included ? "drawer.accessoryIncluded" : "drawer.accessorySeparate")}</p>
+            ))}
+            <p><strong>{resolved.mounting.marks.length} × {resolved.mounting.fastener.manufacturer && resolved.mounting.fastener.sku ? `${resolved.mounting.fastener.manufacturer} ${resolved.mounting.fastener.sku} · ` : ""}{resolved.mounting.fastener.kind === "chipboard-screw" ? "wkręt do płyty" : "wkręt"} Ø{resolved.mounting.fastener.diameterMm} × {resolved.mounting.fastener.lengthMm} mm</strong></p>
+            <p>{resolved.mounting.marks.length / 2} {t("drawer.mountingMarksPerSide")}</p>
+            <p className="studio-compatibility">{t(resolved.mounting.fastener.sku ? "drawer.mountingMarksWorkshop" : "drawer.mountingMarkLimit")}</p>
+          </>
+        ) : <p className="studio-compatibility">{t("drawer.mountingUnknown")}</p>}
       </section>
       <details className="studio-drawer-drawings">
         <summary>{t("drawer.drawings")} · {parts.length}</summary>
-        <p>{t("drawer.drawingNoMounting")}</p>
+        <p>{resolved.mounting ? t("drawer.drawingWithMountingMarks") : t("drawer.drawingNoMounting")}</p>
         {parts.map((part) => (
-          <button key={part.id} type="button" className="studio-drawer-drawing" onClick={() => downloadDrawing(part)}>
-            {t("drawer.downloadDrawing")}: {part.name}
+          <button key={part.id} type="button" className="studio-drawer-drawing" data-drawing-part={part.id} onClick={() => downloadDrawing(part)}>
+            {t(resolved.mounting?.marks.some((mark) => mark.partId === part.id) ? "drawer.downloadMountingDrawing" : "drawer.downloadDrawing")}: {part.name}
           </button>
         ))}
       </details>
       <details className="studio-more">
         <summary>{t("drawer.limitations")}</summary>
         <p>{t("drawer.visualApproximation")}</p>
-        <p>{t("drawer.noMounting")}</p>
+        {!resolved.mounting && <p>{t("drawer.noMounting")}</p>}
         <p>{t("drawer.notProduction")}</p>
         {resolved.limitations.map((limitation) => <p key={limitation}>{limitation}</p>)}
       </details>

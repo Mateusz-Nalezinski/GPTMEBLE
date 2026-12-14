@@ -112,6 +112,18 @@ export function createModel(
     new THREE.MeshStandardMaterial({ color: "#53636a", metalness: 0.72, roughness: 0.38 }),
     new THREE.MeshStandardMaterial({ color: "#a5b1b5", metalness: 0.68, roughness: 0.42 }),
   ];
+  const drawerScrewGeometry = new THREE.CylinderGeometry(2, 2, 15, 8),
+    drawerScrewHeadGeometry = new THREE.CylinderGeometry(2.6, 2.6, 1.4, 12),
+    drawerScrewMaterial = new THREE.MeshStandardMaterial({
+      color: "#67747a",
+      metalness: 0.82,
+      roughness: 0.32,
+    }),
+    drawerLockMaterial = new THREE.MeshStandardMaterial({
+      color: "#d88734",
+      metalness: 0.28,
+      roughness: 0.52,
+    });
   if (project.schemaVersion === 3) {
     for (const layout of project.layouts) {
       if (layout.layoutVersion !== 4 || !layout.drawers.length) continue;
@@ -123,14 +135,20 @@ export function createModel(
         const graph = movingPart?.frontMotion?.graph;
         const motionId = graph?.find((motion) => motion.kind === "slide")?.id;
         if (!graph || !motionId) continue;
-        const railLength = drawer.fit.railLength;
-        const railWidth = 6;
-        const railY = drawer.params.floorY + Math.min(drawer.params.height * 0.35, 40);
+        const railLength = drawer.fit.railLength,
+          isGtvUndermount = drawer.product.manufacturer === "GTV" && drawer.product.sku.startsWith("PB-3D0SHX18-"),
+          railWidth = isGtvUndermount ? 8 : 6,
+          railY = isGtvUndermount
+            ? drawer.params.floorY - 5
+            : drawer.params.floorY + Math.min(drawer.params.height * 0.35, 40),
+          movingRailY = isGtvUndermount ? railY + 3 : railY;
         const z = drawer.z + railLength / 2;
-        const leftFixedX = drawer.x - drawer.fit.clearance / 2;
-        const rightFixedX = drawer.x + drawer.fit.outerWidth + drawer.fit.clearance / 2;
-        const leftMovingX = drawer.x - railWidth / 2 - 2;
-        const rightMovingX = drawer.x + drawer.fit.outerWidth + railWidth / 2 + 2;
+        const leftFixedX = isGtvUndermount ? drawer.x + drawer.params.wall / 2 : drawer.x - drawer.fit.clearance / 2;
+        const rightFixedX = isGtvUndermount
+          ? drawer.x + drawer.fit.outerWidth - drawer.params.wall / 2
+          : drawer.x + drawer.fit.outerWidth + drawer.fit.clearance / 2;
+        const leftMovingX = isGtvUndermount ? leftFixedX + 3 : drawer.x - railWidth / 2 - 2;
+        const rightMovingX = isGtvUndermount ? rightFixedX - 3 : drawer.x + drawer.fit.outerWidth + railWidth / 2 + 2;
         const addRunner = (
           side: "left" | "right",
           member: "fixed" | "moving",
@@ -151,12 +169,57 @@ export function createModel(
           if (member === "moving")
             articulatedDrawerRunners.push({ mesh, objectId: layout.cabinetId, base: [x, y, z], graph, motionId });
         };
-        // The side-mounted strips are visible stand-ins, not OEM runner profiles.
+        // The visible tracks are schematic stand-ins, not OEM runner profiles.
         // Mounting stations, section geometry and drilling remain source-gated.
         addRunner("left", "fixed", leftFixedX, railY);
         addRunner("right", "fixed", rightFixedX, railY);
-        addRunner("left", "moving", leftMovingX, railY);
-        addRunner("right", "moving", rightMovingX, railY);
+        addRunner("left", "moving", leftMovingX, movingRailY);
+        addRunner("right", "moving", rightMovingX, movingRailY);
+        for (const mark of drawer.mounting?.marks ?? []) {
+          const fixedX = mark.side === "left" ? leftFixedX : rightFixedX,
+            headX = fixedX + (mark.side === "left" ? railWidth / 2 : -railWidth / 2),
+            direction = mark.axis[0];
+          const shaft = new THREE.Mesh(drawerScrewGeometry, drawerScrewMaterial),
+            head = new THREE.Mesh(drawerScrewHeadGeometry, drawerScrewMaterial);
+          shaft.name = `${mark.id}/shaft`;
+          head.name = `${mark.id}/head`;
+          shaft.userData = { objectId: layout.cabinetId, hardwareKind: "drawer-screw-schematic", approximate: true };
+          head.userData = { objectId: layout.cabinetId, hardwareKind: "drawer-screw-schematic", approximate: true };
+          shaft.rotation.z = direction < 0 ? -Math.PI / 2 : Math.PI / 2;
+          head.rotation.z = shaft.rotation.z;
+          shaft.position.set(headX + direction * 8.2, mark.position[1], mark.position[2]);
+          head.position.set(headX + direction * 0.75, mark.position[1], mark.position[2]);
+          parent.add(shaft, head);
+        }
+        if (drawer.mounting) {
+          for (const accessory of drawer.mounting.accessories) {
+          for (const side of ["left", "right"] as const) {
+            const lock = new THREE.Mesh(geometry, drawerLockMaterial),
+              x = side === "left"
+                ? drawer.x + drawer.params.wall / 2
+                : drawer.x + drawer.fit.outerWidth - drawer.params.wall / 2,
+              y = isGtvUndermount
+                ? drawer.params.floorY - 3
+                : drawer.params.floorY + Math.min(drawer.params.height / 3, 32),
+              lockZ = drawer.z + railLength - 55;
+            lock.name = `${layout.cabinetId}/hardware/drawer/${drawer.key}/${accessory.manufacturer === "Blum" ? "lock" : "coupling"}-${side}`;
+            lock.userData = {
+              objectId: layout.cabinetId,
+              hardwareKind: "drawer-coupling-schematic",
+              manufacturer: accessory.manufacturer,
+              sku: accessory.sku,
+              label: accessory.label,
+              included: accessory.included,
+              sourceId: accessory.sourceId,
+              approximate: true,
+            };
+            lock.scale.set(12, isGtvUndermount ? 8 : 18, isGtvUndermount ? 14 : 8);
+            lock.position.set(x, y, lockZ);
+            parent.add(lock);
+            articulatedDrawerRunners.push({ mesh: lock, objectId: layout.cabinetId, base: [x, y, lockZ], graph, motionId });
+          }
+          }
+        }
       }
     }
   }
@@ -280,6 +343,10 @@ export function createModel(
       edgeGeometry?.dispose();
       edgeMaterial.dispose();
       runnerMaterials.forEach((material) => material.dispose());
+      drawerScrewGeometry.dispose();
+      drawerScrewHeadGeometry.dispose();
+      drawerScrewMaterial.dispose();
+      drawerLockMaterial.dispose();
       materials.forEach((m) => m.dispose());
       instances.forEach((instance) => instance.dispose());
     },

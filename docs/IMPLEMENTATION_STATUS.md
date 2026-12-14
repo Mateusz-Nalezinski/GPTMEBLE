@@ -1,4 +1,15 @@
-## 2026-12-14 — szuflada drewniana w głównym Studio (PARTIAL)
+## 2026-12-14 — GTV MODERN SLIDE PRO i Blum TANDEM 560F TIP-ON w głównym Drawer (PR #26)
+
+Kontynuacja na `docs/selected-hardware-dossiers`, bazowy remote SHA `2b1365fdbebc208aa77b6e828c7f017a010cf2af`; fetch potwierdził, że gałąź PR nie przesunęła się. Nie zmieniono architektury Cabinet ani publicznego formatu projektu; używany jest wspólny `layoutVersion:4` i selekcja dokładnego SKU.
+
+- GTV MODERN SLIDE PRO NL300–550 / korpus18 mm jest podłączony do głównego Studio: po trzy znaczniki na stabilnym ID każdego boku w stacjach 37/165/261 mm, MATRIX GP3516SBO Ø3,5×16 BOM, sprzęgła L/P w zestawie, rysunki SVG, skrzynka, schematyczne człony prowadnic pod dnem, sprzęgła poruszające się ze skrzynką, live wysuw i zapis/odczyt. Wysokość montażu, wybrane miejsca w otworach i MATRIX są jawnymi założeniami warsztatowymi; nie powstają piloty CNC.
+- Konflikt nośności GTV 30/35 kg rozstrzygnięto konserwatywnie na 30 kg. W tej karcie `PASS` oznacza ograniczony praktyczny zakres; fizyczny montaż nie został pomierzony, a `productionReady=false`.
+- Blum TANDEM 560F TIP-ON `560F{NL}0T` można wybrać ręcznie z katalogu w Studio. Automatyczny dobór pozostaje przy wariancie bez TIP-ON. Wspólny Drawer wykorzystuje mapę stacji 560F, rysunki i BOM wariantu A Ø4×15 oraz osobną parę T51.1700.04; przycisk „naciśnij front” uruchamia i zamyka poglądowy wysuw. Otwory sprzęgieł pozostają unknown, a ruch nie modeluje sprężyny/odskoku OEM.
+- Macierz i checklistę zaktualizowano: **12 PASS, 30 PARTIAL, 4 MISSING**; pięć wyników PASS jest ograniczonych zakresem. Kolejnym przekrojem będzie pierwszy rzeczywiście zintegrowany standardowy system metalowej szuflady na wspólnym Cabinet/Drawer, począwszy od GTV MODERN BOX A; nie dodawać samych selectorów.
+
+Node `v24.22.3`: pełny Vitest **605/605** (27 plików); TypeScript, ESLint zmienionych plików i Vite build PASS. Chromium Drawer **1/1** PASS sprawdza GTV MODERN SLIDE PRO, 560F TIP-ON i BLUMOTION, w tym znaczniki/BOM/SVG, naciśnięcie frontu, wysuw i zapis/odczyt. Celowane `drawer-studio` + `front-system`: **62/62** PASS. `git diff --check` końcowo PASS. GitHub CI nowego SHA nie jest jeszcze uruchomiony; `productionReady=false`.
+
+## Historia — początkowa integracja drewnianej szuflady (PARTIAL w tamtym stanie)
 
 W istniejącym Cabinet dodano trwały moduł `layoutVersion:4` dla skrzynki
 drewnianej: wybór GTV MODERN SLIDE PRO albo Blum TANDEM 560F, zapis/import,
@@ -1275,3 +1286,16 @@ Test celowany selected-tip-on: 7/7 PASS; TypeScript build i ESLint zmienionych p
 Poprawiono kwalifikację w front-hardware: brak authored operation nie jest już traktowany jako brak mocowania, gdy wersjonowany plan AVENTOS dostarczył operacje montażowe. Dodano regresję dla historycznej wersji HK oraz dla mapowania pozycji w aktualnym planie. To usuwa fałszywy brak diagnostyczny, ale nie zmienia statusu katalogowego: nie potwierdza wkrętów, wszystkich punktów mocowania ani kinematyki OEM. Bilans 46 kart bez zmian.
 
 Testy celowane front-system: 58/58 PASS; TypeScript build, ESLint zmienionych plików i Vite build PASS. Przeglądarkowy AVENTOS: 1/1 PASS, w tym wybór w Studio, zapis/ponowne otwarcie i ruch HF. Następny krok: zamykać kolejne pozycje według źródeł i bez awansowania niezweryfikowanych parametrów.
+
+## 2026-12-14 — praktyczne domknięcie AVENTOS HS i TANDEM 560F (PR #26)
+
+Kontynuacja na docs/selected-hardware-dossiers od bazy 2b1365fdbebc208aa77b6e828c7f017a010cf2af. Zastosowano złagodzone kryteria właściciela, bez zmiany wspólnego Hardware Engine.
+
+- AVENTOS HS top ma praktyczny PASS wyłącznie dla standardu 600×600×350 mm, płyt/frontu 18 mm i obciążenia przykładu: w Studio dobór SKU/ramienia, 16 punktów, znaczniki, BOM, rysunki, uproszczone bryły i poglądowy ruch up-and-over do 105° oraz zapis/odczyt. Ø4×35 dla mechanizmu jest jawnym założeniem warsztatowym przeniesionym z 22S2500 do 22S2501, opisanym w docs/hardware/HARDWARE_ASSUMPTIONS.md; nie jest parametrem potwierdzonym dla 22S2501. productionReady=false.
+- Blum TANDEM 560F ma praktyczny PASS dla NL250–600: wspólny Drawer w głównym Studio, dobór SKU, stacje katalogu s.477 przypisane do stabilnych ID boków, znaczniki bez fikcyjnych pilotów, BOM Ø4×15 wariant A + 2×T51.1700.04, rysunki, widoczne uproszczone śruby/prowadnice, wysuw live i zapis/odczyt layout v4. Pionowe datum prowadnicy jest warsztatowe; producent i SKU wkrętu nie są przypisane, a productionReady=false. Szczegóły w karcie 560F i HARDWARE_ASSUMPTIONS.md.
+- AVENTOS HK-XS ma praktyczny PASS dla standardu 600×300×350 mm/front18: oddzielne zawiasy 71B3550 i płytki175H3100 są na poziomej osi, z punktami 20/32, MATRIX3,5×16/17, BOM, rysunkami, prostymi 3D proxy oraz wspólnym ruchem105°. Stacje po szerokości są warsztatowym równym podziałem z odsunięciem100 mm; ruch pozostaje poglądowy.
+- Checklista trwałego wznowienia: docs/hardware/selected/IMPLEMENTATION_CHECKLIST.md. Bilans po tych trzech praktycznych domknięciach: 10 PASS (trzy w zakresie ograniczonym), 32 PARTIAL, 4 MISSING; żaden PASS nie oznacza productionReady.
+
+Weryfikacja Node 24.22.3: generator schematów PASS; TypeScript tsc -b PASS; pełny ESLint PASS; Vitest 603/603 PASS (27 plików); Vite build 275 modułów PASS. Chromium: Drawer Studio 1/1 PASS na bieżącym worktree; AVENTOS tests: 6/6 PASS dla suite oraz późniejszy celowany HS + HK-XS 2/2 PASS. Przeglądarkowe testy sprawdzają wybór w Studio, ruch oraz zapis/odczyt. Git diff --check PASS. GitHub CI nowego SHA: PENDING po push; nie traktować starszego wyniku jako bieżącego.
+
+Ograniczenia: brak pomiaru fizycznego; HS potrzebuje potwierdzenia przeniesionego rozmiaru wkrętu; 560F ma warsztatowe pionowe bazowanie i brak przypisanego SKU wkrętu; HK-XS wymaga jeszcze montażu dodatkowego zawiasu. Pozostałe rodziny prowadnic i warianty wspólnego Drawer są kolejnym krokiem; nie dodawać selektorów odłączonych od głównego Studio.

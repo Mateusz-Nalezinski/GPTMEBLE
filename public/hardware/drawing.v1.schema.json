@@ -110,6 +110,13 @@
         "$ref": "#/$defs/__schema10"
       }
     },
+    "mountingMarks": {
+      "maxItems": 500,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema11"
+      }
+    },
     "diagnostics": {
       "type": "array",
       "items": {
@@ -1019,6 +1026,69 @@
         "hardwareId",
         "operationIds",
         "fastenings"
+      ],
+      "additionalProperties": false
+    },
+    "__schema11": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "hardwareId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "face": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "U0",
+            "U1",
+            "V0",
+            "V1"
+          ]
+        },
+        "uv": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "distanceFromFrontMm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fastenerLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "id",
+        "hardwareId",
+        "face",
+        "uv",
+        "fastenerLabel",
+        "sourceId"
       ],
       "additionalProperties": false
     }

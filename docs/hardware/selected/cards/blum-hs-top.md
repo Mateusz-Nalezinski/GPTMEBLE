@@ -1,6 +1,6 @@
 # AVENTOS HS top
 
-**Producent:** Blum · **SKU / rodzina:** `22S2200/2500/2800` · **Stan:** PARTIAL · **Data audytu:** 2026-12-13
+**Producent:** Blum · **SKU / rodzina:** `22S2200/2500/2800` · **Stan:** PASS — praktyczny, ograniczony zakres · **Data audytu:** 2026-12-13
 
 ## Źródła i strony do analizy
 - [Blum 2027/28, s. 26](https://publications.blum.com/2026/catalogue/pl/26/) — page reference; image may be unavailable

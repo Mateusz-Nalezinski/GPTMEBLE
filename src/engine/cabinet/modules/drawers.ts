@@ -20,6 +20,180 @@ export const drawerInputSchema = z.strictObject({
   frontHeight: z.number().finite().min(60).max(500).default(150),
   frontGap: z.number().finite().min(0).max(20).default(3),
 });
+
+const blumTandem560fStationsByNominalLength: Readonly<Record<number, readonly number[]>> = {
+  250: [19, 37, 69, 133, 197],
+  270: [19, 37, 69, 133, 197],
+  300: [19, 37, 69, 165, 261],
+  350: [19, 37, 69, 165, 261],
+  400: [19, 37, 69, 165, 229],
+  450: [19, 37, 69, 165, 261],
+  500: [19, 37, 69, 243, 261, 284],
+  550: [19, 37, 69, 243, 261, 284],
+  600: [19, 37, 69, 243, 261, 325],
+};
+
+export type DrawerMountingMark = {
+  id: string;
+  hardwareId: string;
+  partId: string;
+  side: "left" | "right";
+  face: "A" | "B";
+  uv: readonly [number, number];
+  position: readonly [number, number, number];
+  axis: readonly [-1, 0, 0] | readonly [1, 0, 0];
+  distanceFromFrontMm: number;
+  fastenerLabel: string;
+  sourceId: string;
+};
+
+export type DrawerMountingPlan = {
+  sourceId: string;
+  stationReference: "cabinet-front-edge";
+  verticalDatum: "schematic-runner-centre";
+  fastener: {
+    manufacturer: "MATRIX" | null;
+    sku: "GP3516SBO" | null;
+    kind: "chipboard-screw";
+    diameterMm: 3.5 | 4;
+    lengthMm: 15 | 16;
+    sourceOption: "A" | "workshop";
+  };
+  accessories: readonly {
+    manufacturer: "Blum" | "GTV";
+    sku: "T51.1700.04" | null;
+    label: string;
+    quantity: 2;
+    handedness: "left-and-right";
+    included: boolean;
+    sourceId: string;
+  }[];
+  marks: readonly DrawerMountingMark[];
+  limitations: readonly string[];
+};
+
+/** Mounting plans are marking guides; only dimensions stated by the cited source are used. */
+function resolveDrawerMountingPlan(
+  cabinet: ResolvedCabinet,
+  params: z.infer<typeof drawerInputSchema>,
+  railLength: number,
+  slide: Product | CatalogueProduct,
+): DrawerMountingPlan | null {
+  const isBlum560f = slide.manufacturer === "Blum" && slide.sku.startsWith("560F") && /[BT]$/.test(slide.sku),
+    isBlum560fTipOn = isBlum560f && slide.sku.endsWith("T"),
+    skuSegments = slide.sku.split("-"),
+    gtvNominalLength = slide.manufacturer === "GTV" && skuSegments[0] === "PB" && skuSegments[1] === "3D0SHX18" && skuSegments[3] === "PRO"
+      ? Number(skuSegments[2])
+      : 0,
+    isGtvModernSlidePro = gtvNominalLength > 0;
+  if (!isBlum560f && !isGtvModernSlidePro) return null;
+
+  const nominalLength = isBlum560f ? Number(slide.sku.slice(4, 7)) || railLength : gtvNominalLength,
+    stations = isBlum560f
+      ? blumTandem560fStationsByNominalLength[nominalLength]
+      : nominalLength >= 300 && nominalLength <= 550 && nominalLength % 50 === 0
+        ? [37, 165, 261]
+        : undefined;
+  if (!stations)
+    throw new Error("Brak mapy mocowania " + (isBlum560f ? "Blum TANDEM 560F" : "GTV MODERN SLIDE PRO") + " dla NL" + nominalLength + ".");
+  if (isBlum560f && cabinet.effective.thickness < 16)
+    throw new Error("Mocowanie Blum TANDEM 560F wkrętem 4×15 wymaga boku korpusu o grubości co najmniej 16 mm.");
+  if (isGtvModernSlidePro && (cabinet.effective.thickness < 18 || cabinet.effective.thickness > 19))
+    throw new Error("GTV MODERN SLIDE PRO 3D 18 wymaga boku korpusu o grubości 18–19 mm.");
+  if (isGtvModernSlidePro && stations.some((station) => station > railLength))
+    throw new Error("Punkty mocowania GTV MODERN SLIDE PRO wykraczają poza prowadnicę NL" + nominalLength + ".");
+
+  const sourceId = isBlum560f ? "blum-2027-28-catalogue-p477" : "gtv-modern-slide-pro-tech-sheet-p2",
+    hardwareKey = isBlum560f ? "560f" : "gtv-modern-slide-pro",
+    bodyDepth = cabinet.metrics.bodyDepth,
+    frontZ = cabinet.effective.backThickness + bodyDepth,
+    v = isBlum560f
+      ? params.floorY + Math.min(params.height * 0.35, 40)
+      : params.floorY + params.bottom + 20,
+    fastenerLabel = isBlum560f
+      ? "Wkręt do płyty wiórowej Ø4 × 15 mm (wariant A; SKU producenta nieprzypisany)"
+      : "MATRIX GP3516SBO Ø3,5 × 16 mm (wybór warsztatowy; bez pilota)",
+    marks: DrawerMountingMark[] = [];
+  for (const [side, face, x, axis] of [
+    ["left", "B", cabinet.effective.thickness, [-1, 0, 0]],
+    ["right", "A", cabinet.effective.width - cabinet.effective.thickness, [1, 0, 0]],
+  ] as const) {
+    const sideRole = side === "left" ? "side-left" : "side-right",
+      partId = cabinet.bindings.find((binding) => binding.role === sideRole && binding.index === 0)?.id
+        ?? cabinet.id + "/" + sideRole + "/0";
+    for (const station of stations) {
+      marks.push({
+        id: cabinet.id + "/hardware/drawer/" + params.key + "/" + hardwareKey + "/" + side + "/" + station,
+        hardwareId: cabinet.id + "/hardware/drawer/" + params.key + "/" + hardwareKey,
+        partId,
+        side,
+        face,
+        uv: [bodyDepth - station, v],
+        position: [x, v, frontZ - station],
+        axis,
+        distanceFromFrontMm: station,
+        fastenerLabel,
+        sourceId,
+      });
+    }
+  }
+  return freezeDeep({
+    sourceId,
+    stationReference: "cabinet-front-edge" as const,
+    verticalDatum: "schematic-runner-centre" as const,
+    fastener: isBlum560f
+      ? {
+          manufacturer: null,
+          sku: null,
+          kind: "chipboard-screw" as const,
+          diameterMm: 4 as const,
+          lengthMm: 15 as const,
+          sourceOption: "A" as const,
+        }
+      : {
+          manufacturer: "MATRIX" as const,
+          sku: "GP3516SBO" as const,
+          kind: "chipboard-screw" as const,
+          diameterMm: 3.5 as const,
+          lengthMm: 16 as const,
+          sourceOption: "workshop" as const,
+        },
+    accessories: isBlum560f
+      ? [{
+          manufacturer: "Blum" as const,
+          sku: "T51.1700.04" as const,
+          label: "T51.1700.04",
+          quantity: 2 as const,
+          handedness: "left-and-right" as const,
+          included: false,
+          sourceId: isBlum560fTipOn ? "blum-2027-28-catalogue-p536" : "blum-2027-28-catalogue-p454",
+        }]
+      : [{
+          manufacturer: "GTV" as const,
+          sku: null,
+          label: "sprzęgła prowadnicy L/P",
+          quantity: 2 as const,
+          handedness: "left-and-right" as const,
+          included: true,
+          sourceId: "gtv-modern-slide-pro-tech-sheet-p1",
+        }],
+    marks,
+    limitations: isBlum560f
+      ? [
+          "Wzdłużne stacje dla NL pochodzą z tabeli Blum 2027/28, drukowana strona 477; użyto jednego oznaczenia na każdą stację i stronę.",
+          "Pozioma baza oznaczeń jest regułą podglądu Studio; katalog nie podaje jej względem dna skrzynki ani osi pionowych otworów.",
+          "Ø4×15 mm jest katalogowym wariantem A; producent i SKU wkrętu pozostają nieprzypisane, a pilot nie jest generowany.",
+          "Dwie blokady T51.1700.04 są zamawiane osobno L/P; ich otwory w skrzynce nie są generowane bez pewnego datum z szablonu T65.1000.02.",
+        ]
+      : [
+          "Pozycje wzdłużne znaczenia wywodzą się z rysunku GTV: 37 mm od krawędzi oraz kolejne rozstawy 128 i 96 mm; zaznaczono po jednym punkcie w wybranym otworze/szczelinie na każdą stację.",
+          "Rysunek GTV pokazuje 12 otworów Ø6 i rozstaw 32 mm; wybór trzech punktów na prowadnicę jest założeniem montażowym, nie obowiązkowym wzorem wiercenia.",
+          "Wysokość znacznika jest warsztatowym środkiem uproszczonej prowadnicy; karta nie wiąże go z poziomem dna skrzynki. Znaczniki nie tworzą otworów CNC.",
+          "MATRIX GP3516SBO Ø3,5×16 mm to kompatybilny wybór warsztatowy dla boku 18–19 mm; karta GTV nie podaje mocowania do boku ani wymiaru tych wkrętów.",
+          "Para sprzęgieł L/P i ich wkręty jest wymieniona w zestawie GTV; nie dodano osobnego SKU ani niezweryfikowanych otworów sprzęgieł.",
+        ],
+  });
+}
 export function resolveDrawer(
   cabinet: ResolvedCabinet,
   input: unknown,
@@ -48,6 +222,7 @@ export function resolveDrawer(
     throw new Error("Nieobsługiwana rodzina prowadnicy do drewnianej szuflady.");
   })();
   if (fit.railLength <= 2 * params.wall) throw new Error("Za krótka skrzynka.");
+  const mounting = resolveDrawerMountingPlan(cabinet, params, fit.railLength, slide);
   return freezeDeep({
     cabinetId: cabinet.id,
     cabinetSignature: JSON.stringify(cabinet.effective),
@@ -59,6 +234,7 @@ export function resolveDrawer(
       version: slide.version,
     },
     fit,
+    mounting,
     x: cabinet.effective.thickness + fit.clearance,
     z:
       cabinet.effective.backThickness +
@@ -70,7 +246,8 @@ export function resolveDrawer(
       "Własna nominalna konstrukcja skrzynki, bez rowka dna i bez kwalifikacji złączy.",
       "Niepotwierdzone pionowe bazowanie i piloty prowadnicy; brak produkcyjnych wierceń.",
       ...(slide.family === "slide.undermount" ? ["Dane wymiarowe prowadnicy ukrytej są dopasowaniem skrzynki wg producenta; wiercenia okuć pozostają niekwalifikowane."] : []),
-      "Rozstaw i wkręty mocujące prowadnicę nie są generowane, dopóki nie wynikają z potwierdzonej mapy montażu.",
+      ...(!mounting ? ["Rozstaw i wkręty mocujące prowadnicę nie są generowane, dopóki nie wynikają z mapy montażu."] : []),
+      ...(mounting?.limitations ?? []),
     ],
     productionReady: false as const,
   });
@@ -189,8 +366,11 @@ function drawerCatalogue() {
 }
 
 function supportsWoodenBoxRunner(product: CatalogueProduct) {
-  return (product.family === "slide.undermount" || product.family === "slide.ball") &&
-    !(product.features.state === "known" && product.features.value.includes("push-to-open"));
+  return product.family === "slide.undermount" || product.family === "slide.ball";
+}
+
+function isPushToOpenRunner(product: CatalogueProduct) {
+  return product.features.state === "known" && product.features.value.includes("push-to-open");
 }
 
 export function drawerSlideOptions() {
@@ -233,7 +413,7 @@ export function resolveDrawerAssemblies(
           p.sku === manualRef.sku &&
           p.version === manualRef.version,
         )
-      : products.slice().sort((a, b) => {
+      : products.filter((product) => !isPushToOpenRunner(product)).slice().sort((a, b) => {
           const familyRank = (p: CatalogueProduct) => p.family === "slide.undermount" ? 0 : 1;
           const preferredBrand = (p: CatalogueProduct) => p.manufacturer === "GTV" ? 0 : 1;
           const length = (p: CatalogueProduct) => catalogue.get(p).index.length ?? 0;

@@ -24,9 +24,33 @@ test("adds a real drawer in Studio, selects its boards, moves it in 3D and persi
   await expect(page.getByRole("region", { name: "Szuflada", exact: true })).toBeVisible();
   await expect(page.getByText(/2 strony L\/P · GTV PB-/)).toBeVisible();
   await expect(page.getByText(/Liczba jednostek handlowych SKU nie jest potwierdzona/)).toBeVisible();
-  await expect(page.getByText(/Pozycje mocowań i wkręty nie są tu zweryfikowane/)).toBeVisible();
+  await expect(page.locator('[data-mounting-mark-count="6"]')).toBeVisible();
+  await expect(page.getByText(/6 × MATRIX GP3516SBO/)).toBeVisible();
+  await expect(page.getByText(/2 × GTV sprzęgła prowadnicy L\/P/)).toBeVisible();
+  await expect(page.getByText(/w zestawie prowadnic/)).toBeVisible();
+  const gtvRange = page.getByRole("slider", { name: "Poglądowy wysuw" });
+  await gtvRange.focus();
+  await gtvRange.press("End");
+  await expect.poll(() => page.evaluate(() => window.gptmeble.getSnapshot().doorAngles["corpus-1/drawers/d-1"])).toBe(90);
+  await expect(page.locator(".studio-live-host canvas")).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath("gtv-modern-slide-pro-open.png"), fullPage: true });
+  await gtvRange.press("Home");
+  await page.locator(".studio-module-properties select").selectOption("Blum/560F5000T@1");
+  await expect(page.getByText(/1 × Blum 560F5000T \(para L\/P\)/)).toBeVisible();
+  await expect(page.locator('[data-mounting-mark-count="12"]')).toBeVisible();
+  await expect(page.getByText(/2 × Blum T51\.1700\.04 \(L\/P\)/)).toBeVisible();
+  const tipOnAction = page.getByRole("button", { name: "Poglądowo naciśnij front, aby otworzyć" });
+  await expect(tipOnAction).toBeVisible();
+  await tipOnAction.click();
+  await expect.poll(() => page.evaluate(() => window.gptmeble.getSnapshot().doorAngles["corpus-1/drawers/d-1"])).toBe(90);
+  await page.getByRole("button", { name: "Poglądowo zamknij szufladę" }).click();
+  await expect.poll(() => page.evaluate(() => window.gptmeble.getSnapshot().doorAngles["corpus-1/drawers/d-1"])).toBe(0);
+  await gtvRange.press("Home");
   await page.locator(".studio-module-properties select").selectOption("Blum/560F5000B@1");
   await expect(page.getByText(/1 × Blum 560F5000B \(para L\/P\)/)).toBeVisible();
+  await expect(page.locator('[data-mounting-mark-count="12"]')).toBeVisible();
+  await expect(page.getByText(/12 × wkręt do płyty Ø4 × 15 mm/)).toBeVisible();
+  await expect(page.getByText(/2 × Blum T51\.1700\.04 \(L\/P\)/)).toBeVisible();
   await expect(page.getByRole("spinbutton", { name: "Grubość boków skrzynki" })).toHaveValue("18");
 
   const project = await page.evaluate(() => window.gptmeble.getSnapshot().project);
@@ -50,12 +74,15 @@ test("adds a real drawer in Studio, selects its boards, moves it in 3D and persi
 
   await page.locator(".studio-drawer-drawings summary").click();
   const drawingDownload = page.waitForEvent("download");
-  await page.locator(".studio-drawer-drawing").first().click();
+  await page.getByRole("button", { name: /Pobierz rysunek mocowania: Bok lewy/ }).click();
   const drawingPath = await (await drawingDownload).path();
   if (!drawingPath) throw new Error("Brak pliku rysunku SVG");
   const drawingSvg = await readFile(drawingPath, "utf8");
   expect(drawingSvg).toContain("PODGLĄD");
-  expect(drawingSvg).toContain("drawer/d-1/side-left");
+  expect(drawingSvg).toContain("side-left");
+  expect(drawingSvg).toContain("Oznaczenia montażowe");
+  expect(drawingSvg.match(/class="mount"/g)).toHaveLength(18);
+  expect(drawingSvg).toContain("bez otworów pilotujących");
 
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Pobierz projekt", exact: true }).click();

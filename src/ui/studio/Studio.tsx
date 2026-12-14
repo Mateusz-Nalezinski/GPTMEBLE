@@ -198,9 +198,14 @@ function StudioContent({
     : undefined;
   const selectedDrawerParts = useMemo(
     () => selectedDrawerId
-      ? generateParts(active).filter((part) => part.id.includes(`/drawer/${selectedDrawerId}/`))
+      ? generateParts(active).filter((part) =>
+          part.id.includes(`/drawer/${selectedDrawerId}/`) ||
+          (selectedResolvedDrawer?.mounting !== null &&
+            selectedResolvedDrawer?.mounting !== undefined &&
+            (part.role === "side-left" || part.role === "side-right")),
+        )
       : [],
-    [active, selectedDrawerId],
+    [active, selectedDrawerId, selectedResolvedDrawer],
   );
   const selectedPart =
     interiorSelection?.kind === "part"

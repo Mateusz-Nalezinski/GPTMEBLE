@@ -1,12 +1,14 @@
 # AVENTOS HK-XS
 
-**Producent:** Blum · **SKU / rodzina:** `20K1101/1301/1501` · **Stan:** PARTIAL · **Data audytu:** 2026-12-13
+**Producent:** Blum · **SKU / rodzina:** `20K1101/1301/1501` · **Stan:** PASS — praktyczny, ograniczony zakres · **Data audytu:** 2026-12-13
 
 ## Źródła i strony do analizy
 - [Blum 2027/28, s. 54](https://publications.blum.com/2026/catalogue/pl/54/) — page reference; image may be unavailable
 - [Blum 2027/28, s. 56](https://publications.blum.com/2026/catalogue/pl/56/) — page reference; image may be unavailable
 - [Blum 2027/28, s. 60](https://publications.blum.com/2026/catalogue/pl/60/) — page reference; image may be unavailable
 - [Blum 2027/28, s. 70](https://publications.blum.com/2026/catalogue/pl/70/) — page reference; image may be unavailable
+- [Blum CLIP top 71B3550](https://s1.img-b.com/build.com/mediabase/specifications/blum/316646/blum-71b3550-specification-sheet.pdf) — cup geometry and screw layout
+- [Blum 175H3100, s. 144](https://publications.blum.com/2026/catalogue/pl/144/) — straight plate raster20/32
 - [Montaż AVENTOS](https://www.blum.com/pl/pl/products/liftsystems/aventos/assembly-information/) — manufacturer link; verify revision
 - [Konfigurator – kod DQDDVY](https://www.blum.com/configurator) — manufacturer link; verify revision
 

@@ -1,6 +1,6 @@
 # TANDEM 560F BLUMOTION
 
-**Producent:** Blum · **SKU / rodzina:** `560F{NL}0B` · **Stan:** PARTIAL · **Data audytu:** 2026-12-13
+**Producent:** Blum · **SKU / rodzina:** `560F{NL}0B` · **Stan:** PASS — praktyczny zakres NL250–600; nie produkcyjny · **Data audytu:** 2026-12-13
 
 ## Źródła i strony do analizy
 - [Zamawianie](https://publications.blum.com/2026/catalogue/pl/454/) — page reference; image may be unavailable
