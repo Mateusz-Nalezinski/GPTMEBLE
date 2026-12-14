@@ -295,3 +295,101 @@ export function resolveLegraboxTipOn(input: unknown) {
     productionReady: false as const,
   });
 }
+
+const tandemboxTipOnBlumotionSchema = z.strictObject({
+  nominalLength: z.union([270, 300, 350, 400, 450, 500, 550, 600, 650].map((n) => z.literal(n))),
+  loadedWeight: z.number().finite().min(0).max(65),
+  innerCabinetWidth: z.number().finite().min(1),
+  synchronize: z.boolean().default(false),
+  overBottomOrCrossmember: z.boolean().default(false),
+});
+
+/**
+ * Source-backed internal selector for TANDEMBOX TIP-ON BLUMOTION. It only
+ * selects the drawer profile pair and the documented activation set; mounting
+ * operations and public drawer integration remain out of scope here.
+ */
+export function resolveTandemboxTipOnBlumotion(input: unknown) {
+  const params = tandemboxTipOnBlumotionSchema.parse(input);
+  const { nominalLength, loadedWeight, innerCabinetWidth } = params;
+  let unit: "S0" | "S1" | "L1" | "L3" | "L5";
+  let setSku: string;
+  let railCapacity: 30 | 65;
+
+  if (nominalLength <= 300) {
+    if (loadedWeight <= 10) { unit = "S0"; setSku = "T60B3030"; }
+    else if (loadedWeight <= 20) { unit = "S1"; setSku = "T60B3130"; }
+    else throw new Error("Dla TANDEMBOX TIP-ON BLUMOTION NL270–300 zalecane obciążenie zestawu wynosi maks. 20 kg.");
+    railCapacity = 30;
+  } else if (nominalLength <= 600) {
+    if (loadedWeight <= 20) { unit = "L1"; setSku = "T60B3330"; }
+    else if (loadedWeight <= 30) { unit = "L3"; setSku = "T60B3530"; }
+    else if (nominalLength >= 450 && loadedWeight <= 65) { unit = "L5"; setSku = "T60B3560"; }
+    else throw new Error("Dla tej długości TANDEMBOX TIP-ON BLUMOTION nie ma zalecanego zestawu dla podanej masy.");
+    railCapacity = unit === "L5" ? 65 : 30;
+  } else {
+    if (loadedWeight <= 30)
+      throw new Error("Dla TANDEMBOX TIP-ON BLUMOTION NL650 zestaw L5 ma zalecany zakres obciążenia powyżej 30 kg.");
+    unit = "L5";
+    setSku = "T60B3560";
+    railCapacity = 65;
+  }
+
+  let synchronization: { kind: "none" } | { kind: "round-linkage"; sku: "T60.1125W"; cutLength: number; adapters: number } | { kind: "square-unit"; sku: "T60.300D"; cutLength: number };
+  const bom: Array<{ sku: string; quantity: number; unit: "piece" | "set"; role: string; cutLength?: number; maximumInnerWidth?: number }> = [
+    { sku: `578.${nominalLength}1M`, quantity: 2, unit: "piece", role: "left-right 30 kg TANDEMBOX profiles" },
+    { sku: setSku, quantity: 1, unit: "set", role: `TIP-ON BLUMOTION ${unit} activation set` },
+  ];
+  if (unit === "L5") {
+    bom[0] = { sku: `576.${nominalLength}1M`, quantity: 2, unit: "piece", role: "left-right 65 kg TANDEMBOX profiles" };
+  }
+
+  if (params.synchronize) {
+    if (innerCabinetWidth >= 287) {
+      if (innerCabinetWidth > 1365)
+        throw new Error("Szerokość wewnętrzna przekracza zakres drążka synchronizującego TANDEMBOX (1365 mm).");
+      synchronization = { kind: "round-linkage", sku: "T60.1125W", cutLength: innerCabinetWidth - 240, adapters: 2 };
+      bom.push(
+        { sku: "T60.1125W", quantity: 1, unit: "piece", role: "TIP-ON BLUMOTION synchronization linkage", cutLength: innerCabinetWidth - 240, maximumInnerWidth: 1365 },
+        { sku: "T60.000D", quantity: 2, unit: "piece", role: "synchronization linkage adapters" },
+      );
+    } else if (innerCabinetWidth >= 238) {
+      synchronization = { kind: "square-unit", sku: "T60.300D", cutLength: innerCabinetWidth - 214 };
+      bom.push({ sku: "T60.300D", quantity: 1, unit: "piece", role: "TIP-ON BLUMOTION square synchronization unit", cutLength: innerCabinetWidth - 214 });
+    } else {
+      throw new Error("Synchronizacja TANDEMBOX TIP-ON BLUMOTION wymaga szerokości wewnętrznej co najmniej 238 mm.");
+    }
+  } else {
+    synchronization = { kind: "none" };
+  }
+
+  if (params.synchronize && params.overBottomOrCrossmember && innerCabinetWidth >= 750) {
+    bom.push(
+      { sku: "T60B000H", quantity: 1, unit: "piece", role: "synchronization linkage support" },
+      { sku: "Z96.2011", quantity: 1, unit: "piece", role: "drawer base support bracket" },
+    );
+  }
+  bom.push({ sku: "Z96.10E1", quantity: params.innerCabinetWidth >= 750 ? 2 : 1, unit: "piece", role: "front/base stabilizer" });
+
+  return freezeDeep({
+    family: "Blum TANDEMBOX TIP-ON BLUMOTION" as const,
+    nominalLength,
+    unit,
+    loadedWeight,
+    railCapacity,
+    recommendedFrontGap: 2.5,
+    synchronization,
+    bom,
+    sources: [
+      "https://publications.blum.com/2026/catalogue/pl/408/",
+      "https://publications.blum.com/2026/catalogue/pl/409/",
+      "https://publications.blum.com/2026/catalogue/pl/410/",
+    ],
+    notes: [
+      "Zestaw dobierany według zalecanych zakresów masy producenta; L1/L3 zalecane z prowadnicą 30 kg, L5 z prowadnicą 65 kg.",
+      "Korpusy o szerokości wewnętrznej 238–286 mm używają synchronizatora T60.300D; od 287 mm okrągłego drążka z 2 adapterami.",
+      "Mocowania, otwory, technologia, geometria aktywacji i ruch nie są generowane; to wewnętrzne przygotowanie E2 bez publicznego UI/zapisu.",
+    ],
+    productionReady: false as const,
+  });
+}

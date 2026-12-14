@@ -1,3 +1,9 @@
+## 2026-12-14 — TANDEMBOX TIP-ON BLUMOTION (PARTIAL)
+
+W istniejącym wewnętrznym module Drawer dodano deterministyczny dobór zestawów Blum TANDEMBOX TIP-ON BLUMOTION według długości nominalnej i deklarowanej masy załadowanej szuflady: S0/S1 dla NL270–300, L1/L3 dla NL350–600 oraz L5 dla NL450–650. Wynik zawiera zgodne pary prowadnic 578 (30 kg) lub 576 (65 kg), szczelinę frontu 2,5 mm i źródłowo opisany synchronizator: T60.300D dla LW238–286 albo T60.1125W + 2×T60.000D od LW287 do 1365, z długością cięcia. Uwzględniono także katalogowe elementy stabilizacji, z warunkowym wspornikiem relingu dla szuflady nad dnem/trawersem od KB750.
+
+To dobór rekomendowanych zakresów masy, nie weryfikacja rzeczywistej nośności gotowego mebla. Nie generuje punktów mocowania, operacji, geometrii/ruchu ani publicznych pól, UI i zapisu; `productionReady=false`. Karta `blum-tip-on-tandembox` zmieniła się z MISSING na PARTIAL, bilans 46 kart: 4 PASS / 28 PARTIAL / 14 MISSING. Źródła: oficjalny katalog Blum 2027/28, drukowane s.408–410 (`/pl/408/`–`/pl/410/`). Testy celowane dodane dla wariantów siły, par prowadnic, obu progów synchronizacji oraz odrzuceń obciążeń i szerokości.
+
 ## 2026-12-14 — kontynuacja: Blum LEGRABOX TIP-ON (PARTIAL)
 
 Dodano do wspólnego modułu selekcję wariantu TIP-ON LEGRABOX bez BLUMOTION: para prowadnic `750.{NL}1T` dla 40 kg przy NL270–600 albo `753.{NL}1T` dla 70 kg przy NL450–650. Opcjonalny zestaw synchronizacji składa się z T57.7400.01 i drążka ZST.1160W przycinanego do `LW−229`, z limitem korpusu1389 mm. Uwzględniono szczelinę frontu3,5 mm; odrębność od TIP-ON BLUMOTION jest jawna. Nie generuje to jeszcze otworów, geometrii ruchu ani publicznego UI/zapisu.

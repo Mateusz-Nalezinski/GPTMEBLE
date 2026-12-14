@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resolveCabinet } from "../src/engine/cabinet";
 import { generateResolvedCabinet } from "../src/engine/cabinet/generate";
 import { resolveDrawer } from "../src/engine/cabinet/modules/drawers";
-import { resolveAxisProPanels, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels } from "../src/engine/cabinet/modules/system-drawers";
+import { resolveAxisProPanels, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels, resolveTandemboxTipOnBlumotion } from "../src/engine/cabinet/modules/system-drawers";
 import { gtvLibrary } from "../src/hardware/gtv";
 import { selectedHardwareCatalogueInput } from "../src/hardware/catalogue/gtv";
 import { loadCatalogue } from "../src/hardware/catalogue/library";
@@ -133,6 +133,49 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
     expect(() => resolveLegraboxTipOn({
       nominalLength: 450, capacity: 40, innerCabinetWidth: 1400,
     })).toThrow("drążka synchronizującego");
+  });
+
+  it("selects TANDEMBOX TIP-ON BLUMOTION sets and matching 30/65 kg profiles by length and load", () => {
+    const light = resolveTandemboxTipOnBlumotion({ nominalLength: 450, loadedWeight: 18.5, innerCabinetWidth: 564 });
+    expect(light.unit).toBe("L1");
+    expect(light.bom.slice(0, 2)).toEqual([
+      { sku: "578.4501M", quantity: 2, unit: "piece", role: "left-right 30 kg TANDEMBOX profiles" },
+      { sku: "T60B3330", quantity: 1, unit: "set", role: "TIP-ON BLUMOTION L1 activation set" },
+    ]);
+    const medium = resolveTandemboxTipOnBlumotion({ nominalLength: 500, loadedWeight: 25, innerCabinetWidth: 700 });
+    expect(medium.unit).toBe("L3");
+    expect(medium.bom[1].sku).toBe("T60B3530");
+    const heavy = resolveTandemboxTipOnBlumotion({ nominalLength: 650, loadedWeight: 40, innerCabinetWidth: 700 });
+    expect(heavy.unit).toBe("L5");
+    expect(heavy.bom[0].sku).toBe("576.6501M");
+    expect(heavy.bom[1].sku).toBe("T60B3560");
+    expect(heavy.bom.some((item) => item.sku === "578.6501M")).toBe(false);
+    expect(light.recommendedFrontGap).toBe(2.5);
+    expect(heavy.productionReady).toBe(false);
+  });
+
+  it("uses documented narrow or round TIP-ON BLUMOTION synchronizers and rejects unsupported limits", () => {
+    const narrow = resolveTandemboxTipOnBlumotion({
+      nominalLength: 450, loadedWeight: 12, innerCabinetWidth: 286, synchronize: true,
+    });
+    expect(narrow.synchronization).toEqual({ kind: "square-unit", sku: "T60.300D", cutLength: 72 });
+    const round = resolveTandemboxTipOnBlumotion({
+      nominalLength: 450, loadedWeight: 12, innerCabinetWidth: 287, synchronize: true,
+    });
+    expect(round.synchronization).toEqual({ kind: "round-linkage", sku: "T60.1125W", cutLength: 47, adapters: 2 });
+    expect(round.bom.some((item) => item.sku === "T60.000D" && item.quantity === 2)).toBe(true);
+    expect(() => resolveTandemboxTipOnBlumotion({
+      nominalLength: 450, loadedWeight: 12, innerCabinetWidth: 1366, synchronize: true,
+    })).toThrow("1365 mm");
+    expect(() => resolveTandemboxTipOnBlumotion({
+      nominalLength: 300, loadedWeight: 21, innerCabinetWidth: 600,
+    })).toThrow("maks. 20 kg");
+    expect(() => resolveTandemboxTipOnBlumotion({
+      nominalLength: 650, loadedWeight: 20, innerCabinetWidth: 600,
+    })).toThrow("zalecany zakres obciążenia");
+    expect(() => resolveTandemboxTipOnBlumotion({
+      nominalLength: 450, loadedWeight: 12, innerCabinetWidth: 237, synchronize: true,
+    })).toThrow("co najmniej 238 mm");
   });
 
   it("sizes the wooden box from GTV MODERN SLIDE PRO planning data", () => {
