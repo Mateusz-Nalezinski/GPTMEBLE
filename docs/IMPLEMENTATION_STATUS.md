@@ -1,8 +1,16 @@
+## 2026-12-14 — kontynuacja: moduły GTV MODERN BOX i AXIS PRO (PARTIAL)
+
+Rozszerzono ten sam wewnętrzny Cabinet Drawer o źródłowo oparte formatki dla klasycznego GTV MODERN BOX A/B/C oraz AXIS PRO A–D. Klasyczny MODERN BOX liczy dno `LW−86 × NL−24` i tył `LW−97 × H` z wysokościami 84/135/199 mm; AXIS PRO liczy dno `LW−75 × NL−24` (wariant tylnej ścianki na dnie: `NL−10`) oraz tył `LW−87 × H`. Uwzględniono min. głębokość `NL+5` vs `NL+10`, limity długości rodzin, minimalny otwór AXIS PRO 115/147/198/230 mm, limit szerokości szuflady względem NL i potwierdzony BOM zawartych elementów `A ×4/8, B ×18` dla AXIS PRO.
+
+To nadal przygotowanie E2: nie dodano pola do publicznego v1/v2, UI, zapisu, technologii mocowań ani animacji. Wymiary zewnętrznych frontów i wymagane otwory nie są generowane. Statusy siedmiu kart wzrosły z MISSING do PARTIAL; bilans wynosi 4 PASS / 16 PARTIAL / 26 MISSING. Źródła i ograniczenia są przypięte do wyniku resolvera w `src/engine/cabinet/modules/system-drawers.ts` oraz w audycie biblioteki.
+
+Testy `drawer-preparation.test.ts`: 8/8 PASS, obejmują wymiary obu rodzin, wszystkie typy, alternatywną bazę tylnej ścianki AXIS PRO oraz ograniczenia szerokości, głębokości, wysokości i zakresu NL. Pełne CI zostaje dla GitHub Actions.
+
 ## 2026-12-14 — kontynuacja: szuflady drewniane GTV/Blum (PARTIAL)
 
 Wspólny generator wewnętrzny Cabinet obsługuje teraz dopasowanie modułu Drawer także dla katalogowych prowadnic ukrytych. Do katalogu łączonego `selectedHardwareCatalogueInput()` @2.1.0 dodano dziewięć wariantów Blum TANDEM 560F BLUMOTION i TIP-ON (NL250–600) i wpięto wybór do istniejącego panelu technologii; zamrożony katalog GTV `gtvCatalogueInput()` @2.0.0 zachowuje dotychczasowe 95 konfiguracji. GTV MODERN SLIDE PRO i 560F wykorzystują profile producenta do szerokości skrzynki, jej długości i minimalnej głębokości; brakujące otwory, wybrany system wkrętów, wysuw i publiczny UI/zapis nie są fikcyjnie deklarowane.
 
-Testy `front-system.test.ts`, `drawer-preparation.test.ts`, `hardware.test.ts` i `catalogue.test.ts`: 163/163 PASS; `tsc -b`, ESLint zmienionych plików, `npm run build` oraz `git diff --check` PASS. Test przeglądarkowy panelu technologii: 1/1 PASS. Bilans listy 46: 4 praktyczne PASS, 9 PARTIAL, 33 MISSING. Następny krok: kontynuować GTV MODERN BOX/AXIS PRO przez wspólny wewnętrzny moduł Drawer; 560F pozostaje z ograniczeniami montażowymi jawnie oznaczonymi.
+Testy `front-system.test.ts`, `drawer-preparation.test.ts`, `hardware.test.ts` i `catalogue.test.ts`: 163/163 PASS; `tsc -b`, ESLint zmienionych plików, `npm run build` oraz `git diff --check` PASS. Test przeglądarkowy panelu technologii: 1/1 PASS. Bilans listy 46 w tym etapie przed dodaniem obliczeń systemowych: 4 praktyczne PASS, 9 PARTIAL, 33 MISSING. Następny krok: kontynuować pozostałe wybrane zawiasy i GTV HORIZON SC, potem Blum/GTV systemy szuflad; 560F pozostaje z ograniczeniami montażowymi jawnie oznaczonymi.
 
 ## 2026-12-13 — nadrzędny cel zamknięcia 46 okuć
 

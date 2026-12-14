@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resolveCabinet } from "../src/engine/cabinet";
 import { generateResolvedCabinet } from "../src/engine/cabinet/generate";
 import { resolveDrawer } from "../src/engine/cabinet/modules/drawers";
+import { resolveAxisProPanels, resolveModernBoxPanels } from "../src/engine/cabinet/modules/system-drawers";
 import { gtvLibrary } from "../src/hardware/gtv";
 import { selectedHardwareCatalogueInput } from "../src/hardware/catalogue/gtv";
 import { loadCatalogue } from "../src/hardware/catalogue/library";
@@ -23,6 +24,59 @@ const cabinet = (width = 450) =>
     },
   });
 describe("E2 preparation: actual box module inside one cabinet", () => {
+  it("resolves source-backed AXIS PRO A-D panels from the shared cabinet width", () => {
+    const c = cabinet(450);
+    const a = resolveAxisProPanels(c, { key: "axis-a", type: "A", nominalLength: 450, floorY: 0 });
+    const b = resolveAxisProPanels(c, { key: "axis-b", type: "B", nominalLength: 450, floorY: 0 });
+    const cPlan = resolveAxisProPanels(c, { key: "axis-c", type: "C", nominalLength: 450, floorY: 0 });
+    const d = resolveAxisProPanels(c, { key: "axis-d", type: "D", nominalLength: 450, floorY: 0 });
+    expect(a.panels).toEqual([
+      { role: "drawer-bottom", width: 339, height: 426, thickness: 16 },
+      { role: "drawer-back", width: 327, height: 84, thickness: 16 },
+    ]);
+    expect(b.panels[1].height).toBe(116);
+    expect(cPlan.panels[1].height).toBe(167);
+    expect(d.panels[1].height).toBe(199);
+    expect(d.includedSet.fastenersA).toBe(8);
+    expect(d.includedSet.fastenersB).toBe(18);
+    expect(d.productionReady).toBe(false);
+    const onBottom = resolveAxisProPanels(c, {
+      key: "axis-a-on-bottom", type: "A", nominalLength: 450, floorY: 0, backMount: "on-bottom",
+    });
+    expect(onBottom.panels[0].height).toBe(440);
+    expect(onBottom.panels[1].height).toBe(68);
+  });
+
+  it("rejects AXIS PRO mounting when cabinet opening, depth or width is insufficient", () => {
+    expect(() => resolveAxisProPanels(cabinet(450), {
+      key: "too-tall", type: "D", nominalLength: 450, floorY: 700,
+    })).toThrow("wysokości");
+    expect(() => resolveAxisProPanels(cabinet(450), {
+      key: "too-shallow", type: "A", nominalLength: 600, floorY: 0,
+    })).toThrow("NL+10");
+    expect(() => resolveAxisProPanels(cabinet(900), {
+      key: "too-wide", type: "A", nominalLength: 450, floorY: 0,
+    })).toThrow("przekracza");
+  });
+
+  it("keeps classic MODERN BOX sizing distinct from AXIS PRO and MODERN BOX PRO", () => {
+    const c = cabinet(450);
+    const a = resolveModernBoxPanels(c, { key: "classic-a", type: "A", nominalLength: 450, floorY: 0 });
+    const b = resolveModernBoxPanels(c, { key: "classic-b", type: "B", nominalLength: 450, floorY: 0 });
+    const d = resolveModernBoxPanels(c, { key: "classic-c", type: "C", nominalLength: 450, floorY: 0 });
+    expect(a.panels).toEqual([
+      { role: "drawer-bottom", width: 328, height: 426, thickness: 16 },
+      { role: "drawer-back", width: 317, height: 84, thickness: 16 },
+    ]);
+    expect(b.panels[1].height).toBe(135);
+    expect(d.panels[1].height).toBe(199);
+    expect(a.fit.minimumDepth).toBe(455);
+    expect(() => resolveModernBoxPanels(c, {
+      key: "classic-b-too-short", type: "B", nominalLength: 250, floorY: 0,
+    })).toThrow("zaczyna się od długości");
+    expect(a.productionReady).toBe(false);
+  });
+
   it("sizes the wooden box from GTV MODERN SLIDE PRO planning data", () => {
     const c=cabinet(450), catalogue=loadCatalogue(selectedHardwareCatalogueInput()),
       product=catalogue.get({manufacturer:"GTV",sku:"PB-3D0SHX18-300-PRO",version:1}).product,

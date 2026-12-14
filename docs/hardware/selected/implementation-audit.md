@@ -20,13 +20,13 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | blum-hf-top | PARTIAL | Dwie płyty, kotwy boku @4, dobór SKU mechanizmu/ramion oraz liczby zawiasów i płyt w BOM; SKU katalogowych zestawów raportowane jako ilość zamówieniowa 1 | Sprzężony ruch OEM, pełna kwalifikacja zawiasów i operacji frontów |
 | blum-hs-top | PARTIAL | Podgląd, dobór SKU mechanizmu/ramion i kotwy boku @4; zestawy Blum liczone jako jednostka zamówieniowa | Pozycje skrajne i pełne wymagania montażowe |
 | blum-hl-top | PARTIAL | Podgląd, dobór SKU mechanizmu/ramion i kotwy boku @4; zestawy Blum liczone jako jednostka zamówieniowa | Dokładne uniesienie oraz montaż stabilizatora |
-| gtv-modern-box-a | MISSING | Brak publicznego podobiektu Drawer | Bramka FRONT COMPLETE; komplet montażu |
-| gtv-modern-box-b | MISSING | Jak wyżej | Jak wyżej |
-| gtv-modern-box-c | MISSING | Jak wyżej | Jak wyżej |
-| gtv-axis-pro-a | MISSING | Jak wyżej | Jak wyżej |
-| gtv-axis-pro-b | MISSING | Jak wyżej | Jak wyżej |
-| gtv-axis-pro-c | MISSING | Jak wyżej | Jak wyżej |
-| gtv-axis-pro-d | MISSING | Jak wyżej | Jak wyżej |
+| gtv-modern-box-a | PARTIAL | Wspólny wewnętrzny moduł Drawer wylicza dno LW−86 × NL−24 i tył LW−97 × 84 dla płyty16; odrębny wzór klasycznej serii | Mocowania, min. otwór, pełny BOM/ruch oraz publiczne UI i zapis |
+| gtv-modern-box-b | PARTIAL | Jak A, wysokość tyłu135; długość zestawu od NL300 | Mocowania, min. otwór, pełny BOM/ruch oraz publiczne UI i zapis |
+| gtv-modern-box-c | PARTIAL | Jak A, wysokość tyłu199 | Mocowania, min. otwór, pełny BOM/ruch oraz publiczne UI i zapis |
+| gtv-axis-pro-a | PARTIAL | Wspólny wewnętrzny moduł Drawer wylicza dno LW−75 × NL−24 i tył LW−87 ×84/68 dla montażu behind/on-bottom; NL+10, min. otwór115 | Mocowania, pełny BOM/ruch oraz publiczne UI i zapis |
+| gtv-axis-pro-b | PARTIAL | Jak A, wysokość boku120, tyłu116/100 i min. otwór147 | Mocowania, pełny BOM/ruch oraz publiczne UI i zapis |
+| gtv-axis-pro-c | PARTIAL | Jak A, wysokość boku168, tyłu167/151 i min. otwór198 | Mocowania, pełny BOM/ruch oraz publiczne UI i zapis |
+| gtv-axis-pro-d | PARTIAL | Jak A, wysokość boku200, tyłu199/183 i min. otwór230 | Mocowania, pełny BOM/ruch oraz publiczne UI i zapis |
 | gtv-modern-slide-pro | PARTIAL | Wspólny wewnętrzny Drawer przyjmuje konfiguracje PB-3D0SHX18 L300–550; SKW=LW−49, SKL=NL−10, korpus NL+10 i boki16–19 przeliczają szerokość/skrzynkę | Bez publicznego edytora/zapisu, wierceń okuć i pozycji ruchu; obciążenie i regulacja źródłowo sprzeczne |
 | blum-legrabox-n | MISSING | Jak wyżej | Jak wyżej |
 | blum-legrabox-m | MISSING | Jak wyżej | Jak wyżej |
@@ -51,7 +51,7 @@ Zakres: dokładne SKU i warianty z [source-index](cards/source-index.json) w gł
 | blum-hk-tip-on | MISSING | Brak dokładnego zestawu | Wariant siłownika i TIP-ON |
 | blum-hk-xs-tip-on | MISSING | Brak dokładnego zestawu | Wariant siłownika i TIP-ON |
 
-Bilans po zastosowaniu praktycznego standardu właściciela i częściowej integracji dwóch systemów szuflad: **4 PASS (praktyczny zakres), 9 PARTIAL, 33 MISSING (46 kart)**. Wcześniejsze FCHC090/080/070 i pozostałe katalogi nie zastępują odrębnych SKU z listy. PRESTIGE H04, HCKT45, 71B7550, 79B3558 i HORIZON SC pozostają do oceny kolejno; braki pozycji montażowych blokują tylko daną kartę. Drawer jest częściowo podłączony do jednego generatora skrzynki: GTV MODERN SLIDE PRO i Blum TANDEM 560F wyliczają wymiary skrzynki z danych katalogowych. Nadal brak publicznego zapisu/UI, produkcyjnych wierceń, ruchu i kwalifikacji montażu.
+Bilans po zastosowaniu praktycznego standardu właściciela i częściowej integracji: **4 PASS (praktyczny zakres), 16 PARTIAL, 26 MISSING (46 kart)**. Wcześniejsze FCHC090/080/070 i pozostałe katalogi nie zastępują odrębnych SKU z listy. PRESTIGE H04, HCKT45, 71B7550, 79B3558 i HORIZON SC nadal wymagają kolejnych przekrojów. Wspólny wewnętrzny Drawer wylicza teraz panele klasycznego GTV MODERN BOX oraz AXIS PRO, a dla drewnianych prowadnic MODERN SLIDE PRO i Blum TANDEM 560F także wymiary skrzynki. Brak publicznego zapisu/UI, części wierceń, ruchu oraz pełnej kwalifikacji montażu pozostaje jawny; produkcyjna gotowość pozostaje false.
 
 ## Wspólny standard wkrętów MATRIX — 2026-12-13
 Dodano wersjonowaną bibliotekę `src/hardware/screws/matrix.ts`: GP3516SBO@1 (Ø3,5×16) jako projektowy domyślny wkręt puszki oraz GP3517SBO@1 (Ø3,5×17) jako projektowy domyślny wkręt prowadnika. Wdrożono nowe, zgodnościowe wersje Blum 71B3550/3650/3750 `@3` oraz GTV FCHC090/080/070 `@4`; wcześniejsze wersje pozostają niezmienione. Oba produkty mają BOM-y oraz bryły nominalnych trzpieni przy rzeczywistych punktach i kierunkach operacji. Pozycja, oś i wymiar nominalny są dane; łeb, konwencja długości, stos, głębokość osadzenia i dokładna kompatybilność w konkretnym otworze pozostają nieznane. Dlatego exact penetration nadal jest unknown/null, kolizje trzpieni mają confidence `partial` i mogą zwracać wyłącznie potencjalny konflikt. Nie tworzono otworów pilotujących. Pełny zakres i źródła: [MATRIX_SCREW_STANDARD](../MATRIX_SCREW_STANDARD.md).
