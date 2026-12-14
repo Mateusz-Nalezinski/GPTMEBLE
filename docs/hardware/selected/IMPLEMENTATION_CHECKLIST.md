@@ -50,6 +50,14 @@ montażowe pozostają unknown.
   PASS wymaga działającego Studio, montażu, rysunków, BOM, ruchu i testu zapisu/
   odczytu w deklarowanym zakresie.
 
+## Ostatni działający punkt — 2026-12-14
+
+- Commit implementacji: `abceeca4591d43075f9ee4f514ec9cf313f0cadf` na PR #26, gałąź `docs/selected-hardware-dossiers`; baza `origin/main`.
+- GTV MODERN BOX A/B/C działa w głównym Drawer przez jawny layout v5. Formatki, komplet BOM, cztery znaczniki MATRIX, rysunki SVG, lekkie modele boku i wspólny wysuw. Szczegóły źródeł i warsztatowych założeń są w `docs/hardware/HARDWARE_ASSUMPTIONS.md` i kartach A/B/C.
+- Node 24.22.3: schema, TypeScript, zmieniony lint i build PASS; pełny Vitest 606/606; Chromium: system drawer 1/1 i drewniany Drawer/Blum regression 1/1.
+- Ograniczenia: druga stacja i pionowy datum są warsztatowe; brak CNC/pilotów; niejednoznaczny limit szerokości skrzynki względem NL jest pokazany w ograniczeniach; ruch/metalowe profile są schematyczne. `productionReady=false`.
+- Następny krok: użyj istniejącego `resolveAxisProPanels` i zamknij GTV AXIS PRO A–D w tym samym edytorze i generatorze.
+
 ## Lista 46 pozycji
 
 | # | Okucie / wariant | Stan | Następna czynność |
@@ -72,9 +80,9 @@ montażowe pozostają unknown.
 | 16 | Blum AVENTOS HL top | PASS | Bez zmian |
 | 17 | GTV MODERN SLIDE PRO | PASS* | NL300–550, bok18–19; Studio, 3 stacje/stronę, MATRIX BOM, sprzęgła w zestawie, SVG, 3D i poglądowy ruch |
 | 18 | Blum TANDEM 560F | PASS* | Praktyczny zakres NL250–600; marka montażu, BOM, 3D, test Studio; datum pionowe warsztatowe |
-| 19 | GTV MODERN BOX A | PARTIAL | Wspólny generator rodziny: montaż, BOM i Studio |
-| 20 | GTV MODERN BOX B | PARTIAL | Wspólny generator rodziny: montaż, BOM i Studio |
-| 21 | GTV MODERN BOX C | PARTIAL | Wspólny generator rodziny: montaż, BOM i Studio |
+| 19 | GTV MODERN BOX A | PASS* | Wspólny Drawer v5: formatki, zestaw, znaczniki, SVG, schematyczne 3D/ruch, test Studio; ograniczenia w HARDWARE_ASSUMPTIONS.md |
+| 20 | GTV MODERN BOX B | PASS* | Wspólny Drawer v5; NL300–550, minH160, test resolvera i wybór w Studio; jawne założenia montażowe |
+| 21 | GTV MODERN BOX C | PASS* | Wspólny Drawer v5; NL250–550, minH224, test resolvera i wybór w Studio; jawne założenia montażowe |
 | 22 | GTV AXIS PRO A | PARTIAL | Wspólny generator rodziny: montaż, BOM i Studio |
 | 23 | GTV AXIS PRO B | PARTIAL | Wspólny generator rodziny: montaż, BOM i Studio |
 | 24 | GTV AXIS PRO C | PARTIAL | Wspólny generator rodziny: montaż, BOM i Studio |
@@ -101,12 +109,13 @@ montażowe pozostają unknown.
 | 45 | Blum HK TIP-ON | PARTIAL | Integracja z AVENTOS HK top |
 | 46 | Blum HK-XS TIP-ON | PARTIAL | Integracja z AVENTOS HK-XS |
 
-**Stan checkpointu: 12 PASS / 30 PARTIAL / 4 MISSING.** Pięć PASS* ma ograniczone zakresy i założenia opisane w kartach; żaden nie oznacza `productionReady`.
+**Stan checkpointu: 15 PASS / 27 PARTIAL / 4 MISSING.** Osiem PASS* ma ograniczone zakresy i założenia opisane w kartach; żaden nie oznacza `productionReady`.
 
 ## Następny krok
 
 AVENTOS HK top, HF, HS, HL i HK-XS są zamknięte w opisanych zakresach.
-TANDEM560F NL250–600, GTV MODERN SLIDE PRO NL300–550 i Blum 560F TIP-ON są
-zintegrowane w Studio. Kolejne: rodziny wspólnego Drawer (MODERN BOX, AXIS PRO,
-LEGRABOX i TANDEMBOX), tylko z kompletnym przekrojem montażu, BOM, rysunku
-i poglądowego ruchu.
+TANDEM560F NL250–600, GTV MODERN SLIDE PRO NL300–550, Blum 560F TIP-ON oraz
+GTV MODERN BOX A/B/C są zintegrowane z głównym Studio przez wspólny Drawer.
+Następny krok: GTV AXIS PRO A–D, następnie pozostałe systemy szuflad; każdy
+wariant przechodzi przez formatki, BOM, mocowania/rysunek, schematyczny model,
+ruch, zapis/odczyt i test edytora przed zmianą statusu.

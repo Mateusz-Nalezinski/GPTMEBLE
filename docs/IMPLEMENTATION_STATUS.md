@@ -1299,3 +1299,14 @@ Kontynuacja na docs/selected-hardware-dossiers od bazy 2b1365fdbebc208aa77b6e828
 Weryfikacja Node 24.22.3: generator schematów PASS; TypeScript tsc -b PASS; pełny ESLint PASS; Vitest 603/603 PASS (27 plików); Vite build 275 modułów PASS. Chromium: Drawer Studio 1/1 PASS na bieżącym worktree; AVENTOS tests: 6/6 PASS dla suite oraz późniejszy celowany HS + HK-XS 2/2 PASS. Przeglądarkowe testy sprawdzają wybór w Studio, ruch oraz zapis/odczyt. Git diff --check PASS. GitHub CI nowego SHA: PENDING po push; nie traktować starszego wyniku jako bieżącego.
 
 Ograniczenia: brak pomiaru fizycznego; HS potrzebuje potwierdzenia przeniesionego rozmiaru wkrętu; 560F ma warsztatowe pionowe bazowanie i brak przypisanego SKU wkrętu; HK-XS wymaga jeszcze montażu dodatkowego zawiasu. Pozostałe rodziny prowadnic i warianty wspólnego Drawer są kolejnym krokiem; nie dodawać selektorów odłączonych od głównego Studio.
+
+
+## 2026-12-14 — praktyczna integracja GTV MODERN BOX A/B/C w PR #26
+
+Commit `abceeca4591d43075f9ee4f514ec9cf313f0cadf` dodaje jawny `layoutVersion:5` / `drawer-assembly@2`; layout v4 pozostaje odczytywalny bez migracji przy imporcie, a edycja przez Drawer wykonuje jawne przejście. Wspólny resolver obsługuje MODERN BOX A/B/C, formuły formatek, min. głębokość i wysokość, SKU kompletów oraz marks na stabilnych bokach korpusu. Główny Studio udostępnia wybór konstrukcji, wysokości i NL, listę BOM, rysunki SVG, lekkie boki metalowe 3D i wspólny poglądowy wysuw. Formatki metalowych boków nie są dodawane do cutlist.
+
+Założenia montażowe i ograniczenia: pierwszy datum 37 mm pochodzi z rysunku GTV; tylna pozycja NL−37 mm i pionowy środek są warsztatowe. Cztery MATRIX GP3516SBO Ø3,5×16 są pokazane jako wkręty i znaczniki; nie tworzą otworów pilotujących/CNC. Kryterium szerokości skrzynki względem NL ma niejednoznaczne datum i jest zgłaszane jawnie. Ruch i metalowe profile są schematyczne. `productionReady=false`. Szczegóły: `docs/hardware/HARDWARE_ASSUMPTIONS.md` i karty A/B/C. Checkpoint rodziny: 15 PASS / 27 PARTIAL / 4 MISSING; trzy PASS* są ograniczone do jawnie opisanego zakresu, nie oznaczają gotowości CNC.
+
+Node `v24.22.3`: generator schematów PASS; TypeScript PASS; ESLint zmienionych plików PASS; pełny Vitest **606/606 PASS (27 plików)**; Vite build PASS. Chromium: MODERN BOX w głównym Studio **1/1 PASS**, dotychczasowy drewniany Drawer/Blum **1/1 PASS** — ruch, SVG, project save/reload; niezależne uruchomienia uniknęły konkurencyjnego timeoutu w jednej równoległej próbie. `git diff --check` PASS. CI GitHub dla tego SHA oczekuje push.
+
+Następny krok: GTV AXIS PRO A–D w tym samym Drawer; korzystać z istniejącego `resolveAxisProPanels`, podłączyć wymiarowane formatki, oznaczenia, BOM i uproszczone człony. Nie rozpoczynać osobnego generatora.
