@@ -1,10 +1,10 @@
 import type { Command } from "../api/commands";
-import type { CabinetLayout, DrawerAssembly, SectionDoorLayout } from "../domain/layout";
+import type { CabinetLayout, DrawerAssembly, DrawerAssemblyV5, SectionDoorLayout } from "../domain/layout";
 import { isSectionDoorLayout } from "../domain/layout";
 import type { Project } from "../domain/schema";
 import { cabinetIn, layoutCommand, layoutForCabinet, withAutomaticMounting } from "./interior";
 
-type DrawerLayout = Extract<CabinetLayout, { layoutVersion: 4 }>;
+type DrawerLayout = Extract<CabinetLayout, { layoutVersion: 5 }>;
 const withDrawerLayout = (layout: CabinetLayout): DrawerLayout => {
   const mounted = withAutomaticMounting(layout);
   const section: SectionDoorLayout = isSectionDoorLayout(mounted)
@@ -15,11 +15,16 @@ const withDrawerLayout = (layout: CabinetLayout): DrawerLayout => {
         frontPolicy: "section-doors@1",
         fronts: [],
       };
+  const drawers: DrawerAssemblyV5[] = ("drawers" in section ? structuredClone(section.drawers) : []).map((drawer) =>
+    ("construction" in drawer && drawer.construction === "gtv-modern-box@1"
+      ? { ...drawer, construction: "gtv-modern-box@1" as const }
+      : { ...drawer, construction: "wooden-box@1" as const }) as DrawerAssemblyV5,
+  );
   return {
     ...section,
-    layoutVersion: 4,
-    drawerPolicy: "wooden-box@1",
-    drawers: "drawers" in section ? structuredClone(section.drawers) : [],
+    layoutVersion: 5,
+    drawerPolicy: "drawer-assembly@2",
+    drawers,
   };
 };
 
@@ -56,6 +61,7 @@ export function addDrawer(project: Project, cabinetId: string, target = "root") 
     bottom: 6,
     frontSetback: 0,
     slide: { mode: "auto" as const },
+    construction: "wooden-box@1" as const,
   } satisfies DrawerAssembly;
   if (floorY + definition.frontHeight > cabinet.params.height - cabinet.params.thickness - gap)
     throw new Error("Brak miejsca na kolejną szufladę. Zwiększ wysokość korpusu.");
@@ -67,7 +73,10 @@ export function updateDrawer(
   project: Project,
   cabinetId: string,
   drawerId: string,
-  patch: Partial<Pick<DrawerAssembly, "floorY" | "height" | "frontHeight" | "wall" | "bottom" | "frontSetback" | "slide">>,
+  patch: Partial<Pick<DrawerAssembly, "floorY" | "height" | "frontHeight" | "wall" | "bottom" | "frontSetback" | "slide">> & {
+    construction?: "wooden-box@1" | "gtv-modern-box@1";
+    modernBox?: { type: "A" | "B" | "C"; nominalLength: 250 | 300 | 350 | 400 | 450 | 500 | 550 };
+  },
 ): Command {
   const layout = currentLayout(project, cabinetId),
     drawer = layout.drawers.find((item) => item.id === drawerId);

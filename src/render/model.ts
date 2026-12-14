@@ -126,7 +126,7 @@ export function createModel(
     });
   if (project.schemaVersion === 3) {
     for (const layout of project.layouts) {
-      if (layout.layoutVersion !== 4 || !layout.drawers.length) continue;
+      if ((layout.layoutVersion !== 4 && layout.layoutVersion !== 5) || !layout.drawers.length) continue;
       const parent = objects.get(layout.cabinetId);
       if (!parent) continue;
       for (const drawer of resolveProjectDrawers(project, layout.cabinetId)) {
@@ -175,6 +175,27 @@ export function createModel(
         addRunner("right", "fixed", rightFixedX, railY);
         addRunner("left", "moving", leftMovingX, movingRailY);
         addRunner("right", "moving", rightMovingX, movingRailY);
+        if (drawer.system?.family === "GTV MODERN BOX") {
+          for (const side of ["left", "right"] as const) {
+            const x = side === "left"
+              ? drawer.x + 7
+              : drawer.x + drawer.fit.outerWidth - 7,
+              y = drawer.params.floorY + drawer.system.sideHeight / 2,
+              sideBody = new THREE.Mesh(geometry, runnerMaterials[0]);
+            sideBody.name = `${layout.cabinetId}/hardware/drawer/${drawer.key}/modern-box-side-${side}`;
+            sideBody.userData = { objectId: layout.cabinetId, hardwareKind: "gtv-modern-box-side-schematic", approximate: true };
+            sideBody.scale.set(14, drawer.system.sideHeight, drawer.system.sideLength);
+            sideBody.position.set(x, y, drawer.z + drawer.system.sideLength / 2);
+            parent.add(sideBody);
+            articulatedDrawerRunners.push({
+              mesh: sideBody,
+              objectId: layout.cabinetId,
+              base: [x, y, drawer.z + drawer.system.sideLength / 2],
+              graph,
+              motionId,
+            });
+          }
+        }
         for (const mark of drawer.mounting?.marks ?? []) {
           const fixedX = mark.side === "left" ? leftFixedX : rightFixedX,
             headX = fixedX + (mark.side === "left" ? railWidth / 2 : -railWidth / 2),
@@ -187,6 +208,7 @@ export function createModel(
           head.userData = { objectId: layout.cabinetId, hardwareKind: "drawer-screw-schematic", approximate: true };
           shaft.rotation.z = direction < 0 ? -Math.PI / 2 : Math.PI / 2;
           head.rotation.z = shaft.rotation.z;
+          shaft.scale.y = drawer.mounting?.fastener.lengthMm ? drawer.mounting.fastener.lengthMm / 15 : 1;
           shaft.position.set(headX + direction * 8.2, mark.position[1], mark.position[2]);
           head.position.set(headX + direction * 0.75, mark.position[1], mark.position[2]);
           parent.add(shaft, head);

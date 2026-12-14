@@ -87,21 +87,39 @@ const layoutV4Schema = layoutV3Schema.extend({
   drawerPolicy: z.literal("wooden-box@1").default("wooden-box@1"),
   drawers: z.array(drawerAssemblySchema).max(25).default([]),
 });
+const drawerAssemblyV5Schema = drawerAssemblySchema.extend({
+  construction: z.enum(["wooden-box@1", "gtv-modern-box@1"]).default("wooden-box@1"),
+  modernBox: z.strictObject({
+    type: z.enum(["A", "B", "C"]),
+    nominalLength: z.union([250, 300, 350, 400, 450, 500, 550].map((n) => z.literal(n))),
+  }).optional(),
+}).superRefine((drawer, context) => {
+  if (drawer.construction === "gtv-modern-box@1" && !drawer.modernBox)
+    context.addIssue({ code: "custom", path: ["modernBox"], message: "Wybierz wariant i długość GTV MODERN BOX." });
+});
+const layoutV5Schema = layoutV3Schema.extend({
+  layoutVersion: z.literal(5),
+  drawerPolicy: z.literal("drawer-assembly@2").default("drawer-assembly@2"),
+  drawers: z.array(drawerAssemblyV5Schema).max(25).default([]),
+});
 export const cabinetLayoutSchema = z.discriminatedUnion("layoutVersion", [
   layoutV1Schema,
   layoutV2Schema,
   layoutV3Schema,
   layoutV4Schema,
+  layoutV5Schema,
 ]);
 export type InteriorModule = z.infer<typeof layoutV3Schema>["modules"][number];
 export type CabinetLayout = z.infer<typeof cabinetLayoutSchema>;
-export type DrawerAssembly = z.infer<typeof drawerAssemblySchema>;
+export type DrawerAssembly = z.infer<typeof drawerAssemblySchema> | z.infer<typeof drawerAssemblyV5Schema>;
+export type DrawerAssemblyV5 = z.infer<typeof drawerAssemblyV5Schema>;
 export type SectionDoorLayout =
   | z.infer<typeof layoutV3Schema>
-  | z.infer<typeof layoutV4Schema>;
+  | z.infer<typeof layoutV4Schema>
+  | z.infer<typeof layoutV5Schema>;
 export const isSectionDoorLayout = (
   layout: CabinetLayout,
-): layout is SectionDoorLayout => layout.layoutVersion === 3 || layout.layoutVersion === 4;
+): layout is SectionDoorLayout => layout.layoutVersion === 3 || layout.layoutVersion === 4 || layout.layoutVersion === 5;
 export interface InteriorSpace {
   id: string;
   parentModuleId?: string;
@@ -352,8 +370,9 @@ export function resolveCabinetLayout(
         throw Error("Cofnięcie płyty nie pozostawia dodatniej głębokości.");
     }
   }
-  const drawers = layout.layoutVersion === 4
-    ? layout.drawers.map((definition) => {
+  const drawerLayout = layout.layoutVersion === 4 || layout.layoutVersion === 5 ? layout : undefined;
+  const drawers = drawerLayout
+    ? drawerLayout.drawers.map((definition) => {
         if (
           definition.floorY < t + p.gap ||
           definition.floorY + definition.height > p.height - t - p.gap ||

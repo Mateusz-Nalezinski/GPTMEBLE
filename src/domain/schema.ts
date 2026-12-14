@@ -314,7 +314,11 @@ function validateWithSchema(
           0,
         );
       }
-      if (layout.layoutVersion === 4) partCount += layout.drawers.length * 6;
+      if (layout.layoutVersion === 4 || layout.layoutVersion === 5)
+        partCount += layout.drawers.reduce(
+          (sum, drawer) => sum + ("construction" in drawer && drawer.construction === "gtv-modern-box@1" ? 3 : 6),
+          0,
+        );
       try {
         resolveCabinetLayout(object.params, layout);
       } catch (e) {

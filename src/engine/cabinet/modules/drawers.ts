@@ -235,6 +235,7 @@ export function resolveDrawer(
     },
     fit,
     mounting,
+    system: null,
     x: cabinet.effective.thickness + fit.clearance,
     z:
       cabinet.effective.backThickness +
@@ -252,7 +253,129 @@ export function resolveDrawer(
     productionReady: false as const,
   });
 }
-export type ResolvedDrawer = ReturnType<typeof resolveDrawer>;
+type ModernBoxType = "A" | "B" | "C";
+const modernBoxData: Readonly<Record<ModernBoxType, { sideHeight: number; minimumOpening: number; backHeight: number; minimumLength: number }>> = {
+  A: { sideHeight: 83, minimumOpening: 96.5, backHeight: 84, minimumLength: 250 },
+  B: { sideHeight: 146, minimumOpening: 160, backHeight: 135, minimumLength: 300 },
+  C: { sideHeight: 210, minimumOpening: 224, backHeight: 199, minimumLength: 250 },
+};
+const modernBoxLengthSchema = z.union([250, 300, 350, 400, 450, 500, 550].map((n) => z.literal(n)));
+
+/** Resolved GTV MODERN BOX set in the same drawer assembly and motion pipeline. */
+export function resolveModernBoxDrawer(cabinet: ResolvedCabinet, definition: DrawerAssembly) {
+  if (!("construction" in definition) || definition.construction !== "gtv-modern-box@1" || !definition.modernBox)
+    throw new Error("Wybierz wariant i długość GTV MODERN BOX.");
+  const { type, nominalLength } = z.strictObject({ type: z.enum(["A", "B", "C"]), nominalLength: modernBoxLengthSchema }).parse(definition.modernBox),
+    spec = modernBoxData[type],
+    innerWidth = cabinet.metrics.innerWidth,
+    minimumDepth = nominalLength + 5,
+    sideLength = nominalLength - 3,
+    bottomWidth = innerWidth - 86,
+    backWidth = innerWidth - 97,
+    frontZ = cabinet.effective.backThickness + cabinet.metrics.bodyDepth;
+  if (type === "B" && nominalLength < 300)
+    throw new Error("GTV MODERN BOX B zaczyna się od długości NL300.");
+  if (cabinet.metrics.bodyDepth < minimumDepth)
+    throw new Error(`GTV MODERN BOX NL${nominalLength} wymaga głębokości korpusu co najmniej ${minimumDepth} mm.`);
+  if (definition.floorY + spec.minimumOpening > cabinet.effective.height - cabinet.effective.thickness)
+    throw new Error(`GTV MODERN BOX ${type} wymaga co najmniej ${spec.minimumOpening} mm wolnej wysokości.`);
+  if (bottomWidth <= 0 || backWidth <= 0)
+    throw new Error("Szerokość korpusu jest za mała dla formuł formatek GTV MODERN BOX.");
+  const kitSku = `PB-D-KPL${nominalLength}${type}`,
+    drawerZ = frontZ - sideLength,
+    params = drawerInputSchema.parse({
+      key: definition.id,
+      floorY: definition.floorY,
+      height: spec.sideHeight,
+      wall: 16,
+      bottom: 16,
+      frontSetback: definition.frontSetback,
+      frontHeight: definition.frontHeight,
+      frontGap: cabinet.effective.gap,
+    }),
+    sourceId = "gtv-modern-box-2020-tech-sheet-p6-p7",
+    fastenerLabel = "MATRIX GP3516SBO Ø3,5 × 16 mm (wybór warsztatowy)",
+    marks: DrawerMountingMark[] = [];
+  for (const [side, face, x, axis] of [
+    ["left", "B", cabinet.effective.thickness, [-1, 0, 0]],
+    ["right", "A", cabinet.effective.width - cabinet.effective.thickness, [1, 0, 0]],
+  ] as const) {
+    const sideRole = side === "left" ? "side-left" : "side-right",
+      partId = cabinet.bindings.find((binding) => binding.role === sideRole && binding.index === 0)?.id
+        ?? `${cabinet.id}/${sideRole}/0`;
+    for (const station of [...new Set([37, nominalLength - 37])]) {
+      marks.push({
+        id: `${cabinet.id}/hardware/drawer/${definition.id}/modern-box/${side}/${station}`,
+        hardwareId: `${cabinet.id}/hardware/drawer/${definition.id}/modern-box`,
+        partId,
+        side,
+        face,
+        uv: [cabinet.metrics.bodyDepth - station, definition.floorY + spec.sideHeight / 2],
+        position: [x, definition.floorY + spec.sideHeight / 2, frontZ - station],
+        axis,
+        distanceFromFrontMm: station,
+        fastenerLabel,
+        sourceId: station === 37 ? sourceId : "gptmeble-workshop-rear-station",
+      });
+    }
+  }
+  const mounting: DrawerMountingPlan = {
+    sourceId,
+    stationReference: "cabinet-front-edge",
+    verticalDatum: "schematic-runner-centre",
+    fastener: { manufacturer: "MATRIX", sku: "GP3516SBO", kind: "chipboard-screw", diameterMm: 3.5, lengthMm: 16, sourceOption: "workshop" },
+    accessories: [],
+    marks,
+    limitations: [
+      "Zestaw GTV MODERN BOX obejmuje boki i prowadnice L/P; pozycje wkrętów do korpusu nie są kompletnie zwymiarowane dla każdego NL.",
+      "Pierwszy datum 37 mm pochodzi z rysunku GTV. Tylna stacja NL−37 mm i pionowy środek boku są założeniem warsztatowym; znaczniki nie tworzą otworów CNC.",
+      "MATRIX GP3516SBO Ø3,5×16 mm jest wyborem warsztatowym dla boku 18 mm; dokument GTV nie przypisuje SKU ani wymiaru tych wkrętów.",
+      "Warunek OEM szerokości skrzynki względem NL ma niejednoznaczne datum; szerokość formatek wynika z opublikowanych formuł LW−86 i LW−97, wymaga kontroli próbnej przed produkcją.",
+    ],
+  };
+  return freezeDeep({
+    cabinetId: cabinet.id,
+    cabinetSignature: JSON.stringify(cabinet.effective),
+    key: definition.id,
+    params,
+    product: { manufacturer: "GTV", sku: kitSku, version: 1 },
+    fit: {
+      clearance: 0,
+      railLength: sideLength,
+      railHeight: spec.sideHeight,
+      outerWidth: innerWidth,
+      innerWidth: bottomWidth,
+      rear: 0,
+      nominalLength,
+      minimumDepth,
+      minimumOpening: spec.minimumOpening,
+    },
+    mounting,
+    system: {
+      family: "GTV MODERN BOX" as const,
+      type,
+      nominalLength,
+      kitSku,
+      sideHeight: spec.sideHeight,
+      sideLength,
+      bottomWidth,
+      bottomLength: nominalLength - 24,
+      backWidth,
+      backHeight: spec.backHeight,
+    },
+    x: cabinet.effective.thickness,
+    z: drawerZ,
+    construction: "gtv-modern-box@1" as const,
+    limitations: [
+      "Wymiary dna, tyłu, boków i minimalnej zabudowy pochodzą z karty GTV MODERN BOX 2020; materiał płyt wynosi 16 mm.",
+      ...mounting.limitations,
+      "Boki metalowe, zaczepy i profile 3D są uproszczonym symbolem; wysuw jest poglądowy i nie deklaruje skoku OEM.",
+    ],
+    productionReady: false as const,
+  });
+}
+export type ResolvedModernBoxDrawer = ReturnType<typeof resolveModernBoxDrawer>;
+export type ResolvedDrawer = ReturnType<typeof resolveDrawer> | ResolvedModernBoxDrawer;
 
 /** A module of the one Cabinet generator. Never a replacement Cabinet or a separate mesh source. */
 export function generateDrawerParts(
@@ -288,6 +411,44 @@ export function generateDrawerParts(
       role: `drawer-${key}`,
       name: `Szuflada ${drawer.key} — ${key}`,
     });
+  if (drawer.system) {
+    const faceWidth = cabinet.metrics.innerWidth - 2 * params.frontGap;
+    if (faceWidth <= 0) throw new Error("Front szuflady nie mieści się w korpusie.");
+    const generated = [
+      part("bottom", {
+        width: drawer.system.bottomWidth,
+        height: drawer.system.bottomLength,
+        thickness: 16,
+        plane: "xz",
+        position: [x + (outerWidth - drawer.system.bottomWidth) / 2, floorY, z],
+      }),
+      part("back", {
+        width: drawer.system.backWidth,
+        height: drawer.system.backHeight,
+        thickness: 16,
+        plane: "xy",
+        position: [x + (outerWidth - drawer.system.backWidth) / 2, floorY, z + railLength - 16],
+      }),
+      createPart({
+        id: `${cabinet.id}/root/drawer/${drawer.key}/front`,
+        objectId: cabinet.id,
+        role: "drawer-front",
+        name: `Front szuflady ${drawer.key}`,
+        width: faceWidth,
+        height: params.frontHeight,
+        thickness: cabinet.effective.thickness,
+        plane: "xy",
+        position: [cabinet.effective.thickness + params.frontGap, floorY, cabinet.effective.backThickness + cabinet.metrics.bodyDepth],
+        materialId: cabinet.effective.frontMaterialId,
+        grainAxis: "height",
+        edges: { top: "ABS 1 mm", bottom: "ABS 1 mm", left: "ABS 1 mm", right: "ABS 1 mm" },
+      }),
+    ];
+    const motionId = `${cabinet.id}/drawers/${drawer.key}/slide`,
+      assemblyId = `${cabinet.id}/drawers/${drawer.key}`,
+      graph = [{ id: motionId, kind: "slide" as const, max: railLength, pivot: [0, 0, 0] as [number, number, number], direction: 1 as const, partIds: generated.map((item) => item.id), approximate: true as const, driverId: assemblyId }];
+    return generated.map((item) => ({ ...item, frontMotion: { assemblyId, motionId, graph } }));
+  }
   const faceWidth = cabinet.metrics.innerWidth - 2 * params.frontGap;
   if (faceWidth <= 0) throw new Error("Front szuflady nie mieści się w korpusie.");
   const faceId = `${cabinet.id}/root/drawer/${drawer.key}/front`;
@@ -406,6 +567,8 @@ export function resolveDrawerAssemblies(
   const catalogue = drawerCatalogue();
   const products = catalogue.data.products.filter(supportsWoodenBoxRunner);
   return definitions.map((definition) => {
+    if ("construction" in definition && definition.construction === "gtv-modern-box@1")
+      return resolveModernBoxDrawer(cabinet, definition);
     const manualRef = definition.slide.mode === "manual" ? definition.slide : undefined;
     const candidates = manualRef
       ? products.filter((p) =>

@@ -18,7 +18,7 @@ describe("shared Cabinet drawer in Studio", () => {
     expect(project.schemaVersion).toBe(3);
     if (project.schemaVersion !== 3) throw new Error("Expected project v3");
     const layout = project.layouts.find((item) => item.cabinetId === "corpus-1");
-    expect(layout?.layoutVersion).toBe(4);
+    expect(layout?.layoutVersion).toBe(5);
     const drawer = resolveProjectDrawers(project, "corpus-1")[0];
     expect(drawer.product.manufacturer).toBe("GTV");
     expect(drawer.fit.railLength).toBeGreaterThan(0);
@@ -234,5 +234,74 @@ describe("shared Cabinet drawer in Studio", () => {
     const restored = createApi();
     expect(restored.importText(api.serializeProject()).ok).toBe(true);
     expect(resolveProjectDrawers(restored.getSnapshot().project, "corpus-1")[0].product.sku).toBe("560F5000T");
+  });
+
+  it("integrates GTV MODERN BOX A/B/C into the shared drawer, cutlist, mounting drawings and live motion", () => {
+    const api = createApi(studioProject()),
+      added = addDrawer(api.getSnapshot().project, "corpus-1");
+    expect(api.execute(added.command).ok).toBe(true);
+    const selected = updateDrawer(api.getSnapshot().project, "corpus-1", added.drawerId, {
+      construction: "gtv-modern-box@1",
+      modernBox: { type: "A", nominalLength: 450 },
+    });
+    expect(api.execute(selected).ok).toBe(true);
+    let project = api.getSnapshot().project;
+    const layout = project.schemaVersion === 3 ? project.layouts.find((item) => item.cabinetId === "corpus-1") : undefined;
+    expect(layout?.layoutVersion).toBe(5);
+    const resolvedA = resolveProjectDrawers(project, "corpus-1")[0];
+    if (!resolvedA.system) throw new Error("Expected a resolved GTV MODERN BOX assembly");
+    expect(resolvedA.product).toMatchObject({ manufacturer: "GTV", sku: "PB-D-KPL450A" });
+    expect(resolvedA.system).toMatchObject({ sideHeight: 83, sideLength: 447, bottomWidth: 678, bottomLength: 426, backWidth: 667, backHeight: 84 });
+    expect(resolvedA.fit.minimumDepth).toBe(455);
+    expect(resolvedA.mounting?.marks).toHaveLength(4);
+    expect(resolvedA.mounting?.marks.map((mark) => mark.distanceFromFrontMm)).toEqual([37, 413, 37, 413]);
+    expect(resolvedA.mounting?.fastener).toMatchObject({ manufacturer: "MATRIX", sku: "GP3516SBO", diameterMm: 3.5, lengthMm: 16, sourceOption: "workshop" });
+    expect(resolvedA.productionReady).toBe(false);
+
+    const panelsA = generateParts(project).filter((part) => part.id.includes(`/drawer/${added.drawerId}/`));
+    expect(panelsA.map((part) => part.role)).toEqual(["drawer-bottom", "drawer-back", "drawer-front"]);
+    expect(panelsA.find((part) => part.role === "drawer-bottom")?.size).toEqual([678, 16, 426]);
+    expect(panelsA.find((part) => part.role === "drawer-back")?.size).toEqual([667, 84, 16]);
+    const leftSide = generateParts(project).find((part) => part.role === "side-left")!;
+    const marks = resolvedA.mounting!.marks
+      .filter((mark) => mark.partId === leftSide.id)
+      .map(({ id, hardwareId, face, uv, distanceFromFrontMm, fastenerLabel, sourceId }) => ({
+        id, hardwareId, face, uv: [...uv] as [number, number], distanceFromFrontMm, fastenerLabel, sourceId,
+      }));
+    const svg = renderSheetSvg(buildSheetDrawing(leftSide, [], identityFrame, marks));
+    expect(svg).toContain("Oznaczenia montażowe");
+    expect(svg.match(/class="mount"/g)).toHaveLength(6);
+
+    const model = createModel(project),
+      metalSide = model.root.getObjectByName(`corpus-1/hardware/drawer/${added.drawerId}/modern-box-side-left`),
+      motionKey = `corpus-1/drawers/${added.drawerId}`;
+    expect(metalSide?.userData.hardwareKind).toBe("gtv-modern-box-side-schematic");
+    model.setAngles({ [motionKey]: 0 });
+    const closedZ = metalSide!.position.z;
+    model.setAngles({ [motionKey]: 90 });
+    expect(metalSide!.position.z - closedZ).toBeCloseTo(447, 5);
+    model.dispose();
+
+    const saved = api.serializeProject(), restored = createApi();
+    expect(restored.importText(saved).ok).toBe(true);
+    expect(generateParts(restored.getSnapshot().project).map((part) => part.id)).toEqual(generateParts(project).map((part) => part.id));
+    expect(resolveProjectDrawers(restored.getSnapshot().project, "corpus-1")[0].system?.kitSku).toBe("PB-D-KPL450A");
+
+    for (const [type, nominalLength, expectedHeight, expectedBack] of [
+      ["B", 450, 146, 135],
+      ["C", 450, 210, 199],
+    ] as const) {
+      const change = updateDrawer(project, "corpus-1", added.drawerId, { modernBox: { type, nominalLength } });
+      expect(api.execute(change).ok).toBe(true);
+      project = api.getSnapshot().project;
+      const resolved = resolveProjectDrawers(project, "corpus-1")[0];
+      expect(resolved.system?.sideHeight).toBe(expectedHeight);
+      expect(resolved.system?.backHeight).toBe(expectedBack);
+      expect(resolved.product.sku).toBe(`PB-D-KPL${nominalLength}${type}`);
+    }
+    expect(api.execute({ op: "undo", payload: {} }).ok).toBe(true);
+    expect(resolveProjectDrawers(api.getSnapshot().project, "corpus-1")[0].system?.type).toBe("B");
+    expect(api.execute({ op: "redo", payload: {} }).ok).toBe(true);
+    expect(resolveProjectDrawers(api.getSnapshot().project, "corpus-1")[0].system?.type).toBe("C");
   });
 });

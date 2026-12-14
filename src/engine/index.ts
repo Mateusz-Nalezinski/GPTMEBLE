@@ -46,7 +46,7 @@ export function generateParts(project: Project): Part[] {
           params: cabinetLayoutParams(object.params, layout),
         });
       const workspace = resolveCabinetLayout(object.params, layout);
-      const definitions = layout.layoutVersion === 4 ? layout.drawers : [];
+      const definitions = layout.layoutVersion === 4 || layout.layoutVersion === 5 ? layout.drawers : [];
       if (definitions.length && (workspace.modules.length || workspace.fronts.length))
         throw new Error("Na tym etapie szuflada wymaga wolnego, pełnego światła korpusu bez półek, przegród i frontów.");
       return generateResolvedCabinet(
@@ -77,7 +77,7 @@ export function resolveProjectDrawers(project: Project, cabinetId: string) {
   if (!object || object.type !== "cabinet.basic")
     throw new Error("Nie znaleziono korpusu.");
   const layout = project.layouts.find((l) => l.cabinetId === cabinetId);
-  if (layout?.layoutVersion !== 4) return [];
+  if (!layout || (layout.layoutVersion !== 4 && layout.layoutVersion !== 5)) return [];
   const workspace = resolveCabinetLayout(object.params, layout);
   if (workspace.modules.length || workspace.fronts.length)
     throw new Error("Szuflada wymaga wolnego, pełnego światła korpusu bez półek, przegród i frontów.");

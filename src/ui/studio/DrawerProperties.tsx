@@ -23,12 +23,19 @@ export function DrawerProperties({
   resolved: ResolvedDrawer;
   parts: Part[];
   opening: number;
-  onUpdate: (patch: Partial<Pick<DrawerAssembly, "height" | "frontHeight" | "floorY" | "wall" | "bottom" | "slide">>) => boolean;
+  onUpdate: (patch: Partial<Pick<DrawerAssembly, "height" | "frontHeight" | "floorY" | "wall" | "bottom" | "slide">> & {
+    construction?: "wooden-box@1" | "gtv-modern-box@1";
+    modernBox?: { type: "A" | "B" | "C"; nominalLength: 250 | 300 | 350 | 400 | 450 | 500 | 550 };
+  }) => boolean;
   onOpening: (progress: number) => void;
   onRemove: () => void;
 }) {
   const { t } = useI18n(),
     options = drawerSlideOptions(),
+    isModernBox = "construction" in definition && definition.construction === "gtv-modern-box@1",
+    modernBox = "modernBox" in definition && definition.modernBox
+      ? definition.modernBox
+      : { type: "A" as const, nominalLength: 450 as const },
     selectedValue = definition.slide.mode === "auto"
       ? "auto"
       : `${definition.slide.manufacturer}/${definition.slide.sku}@${definition.slide.version}`;
@@ -88,22 +95,67 @@ export function DrawerProperties({
         value={definition.floorY}
         onCommit={(value) => onUpdate({ floorY: value })}
       />
-      <NumberField
-        key={`${definition.id}-wall-${definition.wall}`}
-        label={t("drawer.wall")}
-        value={definition.wall}
-        onCommit={(value) => onUpdate({ wall: value })}
-      />
-      {product?.wallRange && (
-        <p className="studio-format-note">{t("drawer.wallRange")} {product.wallRange.min}–{product.wallRange.max} mm.</p>
+      <label className="studio-module-policy">
+        {t("drawer.construction")}
+        <select
+          value={isModernBox ? "gtv-modern-box@1" : "wooden-box@1"}
+          onChange={(event) => onUpdate(event.target.value === "gtv-modern-box@1"
+            ? { construction: "gtv-modern-box@1", modernBox: { type: "A", nominalLength: 450 } }
+            : { construction: "wooden-box@1" })}
+        >
+          <option value="wooden-box@1">{t("drawer.woodenBox")}</option>
+          <option value="gtv-modern-box@1">GTV MODERN BOX</option>
+        </select>
+      </label>
+      {isModernBox ? (
+        <div className="studio-field-grid">
+          <label className="studio-module-policy">
+            {t("drawer.systemHeight")}
+            <select
+              value={modernBox.type}
+              onChange={(event) => {
+                const type = event.target.value as "A" | "B" | "C";
+                const nominalLength = (type === "B" && modernBox.nominalLength < 300 ? 300 : modernBox.nominalLength) as 250 | 300 | 350 | 400 | 450 | 500 | 550;
+                onUpdate({ modernBox: { type, nominalLength } });
+              }}
+            >
+              <option value="A">A · 83 mm</option>
+              <option value="B">B · 146 mm</option>
+              <option value="C">C · 210 mm</option>
+            </select>
+          </label>
+          <label className="studio-module-policy">
+            {t("drawer.slideLength")}
+            <select
+              value={modernBox.nominalLength}
+              onChange={(event) => onUpdate({ modernBox: { ...modernBox, nominalLength: Number(event.target.value) as 250 | 300 | 350 | 400 | 450 | 500 | 550 } })}
+            >
+              {[250, 300, 350, 400, 450, 500, 550]
+                .filter((length) => modernBox.type !== "B" || length >= 300)
+                .map((length) => <option key={length} value={length}>{length} mm</option>)}
+            </select>
+          </label>
+        </div>
+      ) : (
+        <>
+          <NumberField
+            key={`${definition.id}-wall-${definition.wall}`}
+            label={t("drawer.wall")}
+            value={definition.wall}
+            onCommit={(value) => onUpdate({ wall: value })}
+          />
+          {product?.wallRange && (
+            <p className="studio-format-note">{t("drawer.wallRange")} {product.wallRange.min}–{product.wallRange.max} mm.</p>
+          )}
+        </>
       )}
       <div className="studio-field-grid">
-        <NumberField
-          key={`${definition.id}-height-${definition.height}`}
-          label={t("drawer.height")}
-          value={definition.height}
-          onCommit={(value) => onUpdate({ height: value })}
-        />
+        {!isModernBox && <NumberField
+            key={`${definition.id}-height-${definition.height}`}
+            label={t("drawer.height")}
+            value={definition.height}
+            onCommit={(value) => onUpdate({ height: value })}
+          />}
         <NumberField
           key={`${definition.id}-face-${definition.frontHeight}`}
           label={t("drawer.frontHeight")}
@@ -111,7 +163,7 @@ export function DrawerProperties({
           onCommit={(value) => onUpdate({ frontHeight: value })}
         />
       </div>
-      <label className="studio-module-policy">
+      {!isModernBox && <label className="studio-module-policy">
         {t("drawer.slide")}
         <select value={selectedValue} onChange={(event) => setSlide(event.target.value)}>
           <option value="auto">{t("drawer.auto")}</option>
@@ -121,11 +173,11 @@ export function DrawerProperties({
             </option>
           ))}
         </select>
-      </label>
+      </label>}
       <dl className="studio-module-dimensions">
         <div><dt>{t("drawer.outerWidth")}</dt><dd>{formatMm(resolved.fit.outerWidth)} mm</dd></div>
         <div><dt>{t("drawer.innerWidth")}</dt><dd>{formatMm(resolved.fit.innerWidth)} mm</dd></div>
-        <div><dt>{t("drawer.slideLength")}</dt><dd>{formatMm(resolved.fit.railLength)} mm</dd></div>
+        <div><dt>{t("drawer.slideLength")}</dt><dd>{formatMm(resolved.system?.nominalLength ?? resolved.fit.railLength)} mm</dd></div>
       </dl>
       <fieldset className="studio-motion-control">
         <legend>{t("drawer.travel")}</legend>
@@ -146,9 +198,18 @@ export function DrawerProperties({
       </fieldset>
       <section className="studio-drawer-bom" aria-label={t("drawer.bom")} data-mounting-mark-count={resolved.mounting?.marks.length ?? 0}>
         <h2>{t("drawer.bom")}</h2>
-        <p><strong>{product?.packageQuantity === 1 ? `1 × ${resolved.product.manufacturer} ${resolved.product.sku} (para L/P)` : `2 strony L/P · ${resolved.product.manufacturer} ${resolved.product.sku}`}</strong></p>
-        {product?.packageQuantity !== 1 && <p>{t("drawer.packageUnknown")}</p>}
-        <p>{t("drawer.pair")}</p>
+        {resolved.system ? (
+          <>
+            <p><strong>1 × GTV {resolved.system.kitSku} · kompletny zestaw L/P</strong></p>
+            <p>{resolved.mounting?.marks.length ?? 0} × MATRIX GP3516SBO Ø3,5 × 16 mm · {t("drawer.workshopChoice")}</p>
+          </>
+        ) : (
+          <>
+            <p><strong>{product?.packageQuantity === 1 ? `1 × ${resolved.product.manufacturer} ${resolved.product.sku} (para L/P)` : `2 strony L/P · ${resolved.product.manufacturer} ${resolved.product.sku}`}</strong></p>
+            {product?.packageQuantity !== 1 && <p>{t("drawer.packageUnknown")}</p>}
+            <p>{t("drawer.pair")}</p>
+          </>
+        )}
         {resolved.mounting ? (
           <>
             {resolved.mounting.accessories.map((item) => (

@@ -1,6 +1,6 @@
 # MODERN BOX B
 
-**Producent:** GTV · **SKU / rodzina:** `PB-D-KPL{NL}B` · **Stan:** PARTIAL · **Data audytu:** 2026-12-13
+**Producent:** GTV · **SKU / rodzina:** `PB-D-KPL{NL}B` · **Stan:** PASS* · **Data audytu:** 2026-12-14
 
 ## Źródła i strony do analizy
 - [GTV 2023, strony drukowane 200](https://ebook.gtv.com.pl/flip-book/226949/608154) — index verified; deep page not retrieved
@@ -11,6 +11,9 @@
 
 ## Dane do modelu
 Bok 146; tył H135; minH 160 (z przekroju); dno LW−86 × NL−24, tył LW−97; płyta16; D≥NL+5.
+
+## Praktyczny zakres Studio v5
+Wspólny Cabinet Drawer generuje formatki dna/tyłu/frontu, komplet `PB-D-KPL{NL}B`, cztery znaczniki MATRIX GP3516SBO Ø3,5×16 na bokach korpusu, rysunki SVG, uproszczone profile 3D i poglądowy wysuw. Zakres B: NL300–550 co50, płyta16, głębokość co najmniej NL+5 i wymagane otwarcie160 mm. Wkręty oraz drugi punkt tylni i pionowe bazowanie mają jawny status warsztatowy; brak pilotów/CNC; szerokość-LW/NL i skok wymagają fizycznej kontroli. Nie jest to gotowość produkcyjna.
 
 ## Montaż – skrót własny GPTMEBLE
 Zamocuj prowadnice zgodnie z NL, przykręć uchwyty tyłu, połącz boki z tyłem, wsuń dno i zamocuj, przykręć zaczepy frontu, połącz front i dodaj osłony/reling wg wariantu. To jest orientacyjna kolejność, nie zastępuje instrukcji producenta. Nie generuj niepotwierdzonych wierceń. W aplikacji otwórz właściwy dokument OEM dla rzeczywiście dobranego SKU; nie prezentuj powyższego skrótu jako oryginalnej instrukcji.

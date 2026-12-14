@@ -134,7 +134,7 @@ export class ProjectApi {
     if (
       checkedDraft.data.schemaVersion === 3 &&
       checkedDraft.data.layouts.some(
-        (layout) => layout.layoutVersion === 4 && layout.drawers.length > 0,
+        (layout) => (layout.layoutVersion === 4 || layout.layoutVersion === 5) && layout.drawers.length > 0,
       )
     ) {
       try {

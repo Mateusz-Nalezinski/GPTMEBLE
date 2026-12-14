@@ -97,3 +97,13 @@ Rejestr dotyczy niejasności wpływających na montaż, fit lub dobór. Unknown 
 - Oficjalne pozycje `560F{NL}0T`, dopasowanie skrzynki i zalecenie synchronizatora pochodzą z katalogu Blum 2027/28, strony drukowanej536–537; mapa stacji korpusu używa wspólnej tabeli 560F s.477. SKU TIP-ON jest dostępne w ręcznym wyborze Drawer, ale automatyczny dobór go nie proponuje bez intencji użytkownika.
 - W aplikacji po wybraniu wariantu pokazujemy jego parę prowadnic oraz osobną parę sprzęgieł T51.1700.04, znaczniki wariantu A Ø4×15, rysunki formatki i podgląd 3D. Przycisk „naciśnij front” jedynie uruchamia poglądowy wspólny wysuw do 100% i pozwala go zamknąć.
 - Pozycje pionowe prowadnic i punkty na skrzynce dla sprzęgieł pozostają warsztatowe/unknown. Nie tworzymy pilotów. Ruch nie odwzorowuje sprężyny, odskoku ani skoku OEM i nie jest kontrolą kolizji. `productionReady=false`.
+
+
+## GTV MODERN BOX A/B/C — praktyczny zakres Studio v5
+
+- **Źródło danych katalogowych:** [GTV 2020, karta MODERN BOX, PDF s. 6–8](https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Karta_techniczna_2020_190-197.pdf). Wspólny resolver wykorzystuje bok NL−3, dno (LW−86)×(NL−24), tył (LW−97)×H, płytę 16 mm i minimalną głębokość NL+5; H tyłu A/B/C wynosi 84/135/199 mm. Minimalne otwarcia A/B/C wynoszą 96,5/160/224 mm. Zakres długości A/C: NL250–550; B: NL300–550.
+- **Zestawianie:** `PB-D-KPL{NL}{A|B|C}` jest raportowany jako jeden komplet L/P. Wkręty do korpusu nie są przypisane przez kartę do jednoznacznego SKU i pełnego układu otworów.
+- **Założenia warsztatowe widoczne w aplikacji:** pierwszy punkt 37 mm od przedniej krawędzi pochodzi z rysunku. Drugi punkt NL−37 mm i pionowy środek boku są czytelnie oznaczone jako wybór warsztatowy. Przyjęto po dwa znaczniki na bok oraz MATRIX GP3516SBO Ø3,5×16 mm dla korpusu 18 mm. Znaczniki nie tworzą otworów pilotujących ani CNC.
+- **Szerokość:** formatki używają LW z formuł OEM jako wewnętrznej szerokości korpusu. Sformułowanie ograniczenia szerokości względem NL nie ma w użytym rysunku jednoznacznego datum; implementacja zgłasza to w ograniczeniach, zamiast wymyślać niezależny wymiar zestawu.
+- **3D i ruch:** boczne profile metalowe są lekką bryłą podglądową 14×wysokość boku×(NL−3) mm; ich grubość 14 mm jest reprezentacją wizualną, nie wymiarem OEM. Dno, tył, front, wkręty, profile i front przesuwają się wspólnym grafem; wysuw jest ilustracyjny i nie deklaruje skoku producenta.
+- **Ograniczenia odbioru:** rysunki pokazują pozycje wkrętów na stabilnych ID boków, ale nie generują pilotów/CNC. Dostępność kolorów i wariantów poza standardowym szarym SKU nie jest rozszerzana. Brak pomiaru egzemplarza oraz pełnej mapy montażowej OEM; `productionReady=false`.
