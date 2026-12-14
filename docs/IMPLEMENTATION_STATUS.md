@@ -1195,3 +1195,16 @@ Testy `selected-tip-on`:5/5 PASS; razem z przygotowaniem Drawer:23/23 PASS;
 TypeScript i ESLint zmienionych plików PASS. Źródła: oficjalna karta produktu
 GTV i aktualna instrukcja SC. Następny krok: kolejna karta z pozostałych pozycji,
 bez awansowania niezweryfikowanych danych.
+## 2026-12-14 — GTV push-to-open drzwi (PARTIAL)
+
+Commit `4cce1ec3d72f965c6b3a9355ef4203d34f257c94`. Dodano wybór dokładnych
+odbojników `AM-PL-DL-MAG`, `AM-PLA-DLU-0`, `AM-OWM-KR-GM-30` oraz
+`AM-OWM-DL-GM-30A`. Walidowane są typ montażu, końcówka, rodzaj działania
+zawiasu i minimalna szczelina2,5/3,5/4,5 mm. Potwierdzone średnica tłoka Ø10
+oraz dwa wkręty do korpusu tylko dla wariantu z kartą podającą ich liczbę;
+pozostałe ilości i SKU pozostają unknown. Bilans: **4 PASS / 37 PARTIAL /
+5 MISSING**. Brak kotew i punktu styku uniemożliwia technologię produkcyjną.
+
+Testy `selected-tip-on`:6/6 PASS; TypeScript build i ESLint zmienionych plików
+PASS. Źródła: bieżące strony produktów GTV. Następny krok: kolejny SKU z listy;
+nie przenosić tej selekcji do publicznego edytora ani projektu.
