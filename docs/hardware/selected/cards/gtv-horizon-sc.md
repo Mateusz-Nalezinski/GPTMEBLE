@@ -11,7 +11,7 @@
 - [Ogranicznik](https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/PD-H_podnosnik_Horizon_SC_instrukcja_7.pdf#page=5) — previous-audit; confirm exact revision
 
 ## Dane do modelu
-Min D200, H300, W≤1200 wg rysunku; 6×4×38 korpus, 8×3,5×16 front; 44+NF/12+NF, raster32.
+Instrukcja GTV 7, s.1–4 potwierdza dobór F = H × (masa frontu + 2 × masa uchwytu): LIGHT 500–1350, 300–450 mm, masa2–5 kg; MEDIUM1100–2250, 300–650 mm, 2,8–7 kg; STRONG2000–4050, 350–650 mm, 4,5–10 kg; STRONG-PLUS3500–5200, 400–650 mm, 8–12 kg. Dla GF16/19/22/26 mm tabela podaje X70/58/49/35 mm i Y=H×0,29−6 mm; szerokość do1200 mm, kąt orientacyjnie90–105°. Zestaw obejmuje dwa mechanizmy i mocowania frontu, 6 wkrętów korpusu oraz 8 frontu. Karty produktów potwierdzają suffix10 biały i80 antracytowy.
 
 ## Montaż – skrót własny GPTMEBLE
 Wybierz siłę wg masy i H; zamontuj obudowy według pozycjonowania producenta; mocuj płytki frontowe, połącz ramiona i wyreguluj siłę przy zabezpieczonym froncie. To jest orientacyjna kolejność, nie zastępuje instrukcji producenta. Nie generuj niepotwierdzonych wierceń. W aplikacji otwórz właściwy dokument OEM dla rzeczywiście dobranego SKU; nie prezentuj powyższego skrótu jako oryginalnej instrukcji.
@@ -20,7 +20,7 @@ Wybierz siłę wg masy i H; zamontuj obudowy według pozycjonowania producenta; 
 0° / 107°, ogranicznik ok.80°.
 
 ## Braki do kwalifikacji
-Kierunki i kotwy wkrętów obudowy, pełna pozycja otwarta FD18. Oba stany skrajne i operacje wymagają niezależnej kontroli. Nie deklaruj production-ready.
+Lokale punkty odniesienia X/Y nie są przypisane jednoznacznie do płyty/układu Cabinet; brak pozycji wszystkich kotew i pełnego rysunku wkrętów dla płyty. Ruch pozostaje poglądowy. Nie generuj operacji technologicznych i nie deklaruj production-ready.
 
 ## Dokumentacja liczbowa / audyt
 - [Karta źródłowa z tabelami i historią audytu](../lifts.md)

@@ -138,9 +138,7 @@ const horizonP2oModels = [
   { strength: "strong-plus", sku: "STRONG-PLUS", minimumHeight: 400, maximumHeight: 650, minimumFactor: 3500, maximumFactor: 5200, minimumMass: 8, maximumMass: 12 },
 ] as const;
 
-/** Internal selector for the source-backed GTV HORIZON P2O lift set. */
-export function resolveGtvHorizonP2o(input: unknown) {
-  const params = horizonP2oSchema.parse(input);
+function resolveHorizonSizing(params: { frontHeight: number; frontMass: number; handleMass: number }) {
   const effectiveMass = params.frontMass + params.handleMass * 2;
   const powerFactor = params.frontHeight * effectiveMass;
   const selected = horizonP2oModels.find((model) =>
@@ -148,7 +146,14 @@ export function resolveGtvHorizonP2o(input: unknown) {
     && effectiveMass >= model.minimumMass && effectiveMass <= model.maximumMass
     && powerFactor >= model.minimumFactor && powerFactor <= model.maximumFactor,
   );
-  if (!selected) throw new Error("Nie znaleziono zestawu HORIZON P2O zgodnego z wysokością, masą i współczynnikiem F frontu.");
+  if (!selected) throw new Error("Nie znaleziono zestawu HORIZON zgodnego z wysokością, masą i współczynnikiem F frontu.");
+  return { effectiveMass, powerFactor, selected };
+}
+
+/** Internal selector for the source-backed GTV HORIZON P2O lift set. */
+export function resolveGtvHorizonP2o(input: unknown) {
+  const params = horizonP2oSchema.parse(input);
+  const { effectiveMass, powerFactor, selected } = resolveHorizonSizing(params);
   const finishSuffix = params.finish === "white" ? "10" : "80";
   const setSku = `PD-H-P2O-${selected.sku}-${finishSuffix}`;
   return freezeDeep({
@@ -180,6 +185,52 @@ export function resolveGtvHorizonP2o(input: unknown) {
       "The technical drawing gives X/Y mounting relations and kit screw counts, but the assembly frame/anchor coordinates are not resolved against a Cabinet side or top panel.",
       "Maximum 1200 mm span and 90–105 degree angle come from the technical instruction; movement remains illustrative.",
       "The set is a lift mechanism and does not require separate hinges; no production drilling is generated.",
+    ],
+    productionReady: false as const,
+  });
+}
+
+const horizonScSchema = z.strictObject({
+  frontHeight: z.number().finite().min(300).max(650),
+  frontMass: z.number().finite().positive(),
+  handleMass: z.number().finite().min(0).default(0),
+  frontThickness: z.union([z.literal(16), z.literal(19), z.literal(22), z.literal(26)]),
+  finish: z.enum(["white", "anthracite"]),
+});
+
+/** Internal source-backed selector for the GTV HORIZON soft-close (SC) lift set. */
+export function resolveGtvHorizonSc(input: unknown) {
+  const params = horizonScSchema.parse(input);
+  const { effectiveMass, powerFactor, selected } = resolveHorizonSizing(params);
+  const finishSuffix = params.finish === "white" ? "10" : "80";
+  const setSku = `PD-H-${selected.sku}-${finishSuffix}`;
+  return freezeDeep({
+    family: "GTV HORIZON SC" as const,
+    setSku,
+    strength: selected.strength,
+    frontHeight: params.frontHeight,
+    frontThickness: params.frontThickness,
+    effectiveMass,
+    powerFactor,
+    geometry: {
+      mechanismCount: 2,
+      frontConnectorCount: 2,
+      openingAngle: { minimum: 90, maximum: 105 },
+      frontOffsetX: ({ 16: 70, 19: 58, 22: 49, 26: 35 } as const)[params.frontThickness],
+      frontOffsetY: params.frontHeight * 0.29 - 6,
+      maximumWidth: 1200,
+    },
+    bom: [{ sku: setSku, quantity: 1, unit: "set" as const, role: "paired soft-close lift mechanisms, front connectors and included screws" }],
+    includedFasteners: { cabinet: 6, front: 8, exactSkuAndCoordinates: "unknown" as const },
+    sources: [
+      "https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/PD-H_podnosnik_Horizon_SC_instrukcja_7.pdf#page=1",
+      "https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/PD-H_podnosnik_Horizon_SC_instrukcja_7.pdf#page=2",
+      "https://gtv.com.pl/produkt/PD-H-MEDIUM-10/",
+    ],
+    limitations: [
+      "X/Y mounting relations and kit screw counts are source-backed, but mounting coordinates are not resolved against Cabinet side/top panels.",
+      "The catalog describes an approximate opening range of 90–105 degrees and stay-at-any-position; motion remains illustrative.",
+      "No production drilling is generated; the set does not require separate hinges.",
     ],
     productionReady: false as const,
   });

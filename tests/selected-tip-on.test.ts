@@ -4,6 +4,7 @@ import {
   resolveAventosHkXsTipOn,
   resolveBlumDoorTipOn,
   resolveGtvHorizonP2o,
+  resolveGtvHorizonSc,
 } from "../src/engine/cabinet/modules/system-tip-on";
 
 describe("selected Blum TIP-ON internal selectors", () => {
@@ -56,5 +57,14 @@ describe("selected Blum TIP-ON internal selectors", () => {
     expect(stronger.setSku).toBe("PD-H-P2O-STRONG-PLUS-80");
     expect(stronger.geometry.openingAngle.maximum).toBe(105);
     expect(() => resolveGtvHorizonP2o({ frontHeight: 300, frontMass: 1, frontThickness: 16, finish: "white" })).toThrow("Nie znaleziono zestawu");
+  });
+
+  it("uses the same source-backed sizing for GTV HORIZON soft-close without inventing motion or drilling", () => {
+    const selection = resolveGtvHorizonSc({ frontHeight: 500, frontMass: 4, handleMass: 0.1, frontThickness: 22, finish: "anthracite" });
+    expect(selection.setSku).toBe("PD-H-MEDIUM-80");
+    expect(selection.powerFactor).toBe(2100);
+    expect(selection.geometry).toMatchObject({ frontOffsetX: 49, openingAngle: { minimum: 90, maximum: 105 } });
+    expect(selection.includedFasteners).toMatchObject({ cabinet: 6, front: 8, exactSkuAndCoordinates: "unknown" });
+    expect(selection.productionReady).toBe(false);
   });
 });
