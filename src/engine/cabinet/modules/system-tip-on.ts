@@ -235,3 +235,52 @@ export function resolveGtvHorizonSc(input: unknown) {
     productionReady: false as const,
   });
 }
+
+const gtvPushDoorSchema = z.strictObject({
+  mounting: z.enum(["surface", "recessed"]),
+  plunger: z.enum(["short-rubber", "long-rubber", "long-magnetic"]),
+  hingeAction: z.enum(["push-to-open", "unsprung", "spring-closing", "reverse-spring"]),
+  availableGap: z.number().finite().min(0),
+});
+
+const gtvPushDoorProducts = {
+  "surface:long-magnetic": { sku: "AM-PL-DL-MAG", minimumGap: 2.5, includedScrews: 2, suitableActions: ["push-to-open", "reverse-spring"] },
+  "surface:long-rubber": { sku: "AM-PLA-DLU-0", minimumGap: 4.5, includedScrews: "unknown", suitableActions: ["push-to-open", "unsprung", "spring-closing"] },
+  "recessed:short-rubber": { sku: "AM-OWM-KR-GM-30", minimumGap: 3.5, includedScrews: 0, suitableActions: ["push-to-open", "unsprung", "spring-closing"] },
+  "recessed:long-magnetic": { sku: "AM-OWM-DL-GM-30A", minimumGap: 3.5, includedScrews: 0, suitableActions: ["push-to-open", "reverse-spring"] },
+} as const;
+
+/** Internal GTV push-door selector; gaps and hinge action are checked without inventing mounting points. */
+export function resolveGtvPushDoor(input: unknown) {
+  const params = gtvPushDoorSchema.parse(input);
+  const product = gtvPushDoorProducts[`${params.mounting}:${params.plunger}` as keyof typeof gtvPushDoorProducts];
+  if (!product) throw new Error("Nie ma zweryfikowanego wariantu odbojnika GTV dla tego sposobu montażu i końcówki.");
+  if (!product.suitableActions.includes(params.hingeAction as never))
+    throw new Error("Wybrany odbojnik GTV nie jest potwierdzony dla tego sposobu pracy zawiasu.");
+  if (params.availableGap < product.minimumGap)
+    throw new Error(`Odbojnik GTV ${product.sku} wymaga szczeliny co najmniej ${product.minimumGap} mm.`);
+  return freezeDeep({
+    family: "GTV push-to-open door bumper" as const,
+    sku: product.sku,
+    mounting: params.mounting,
+    plunger: params.plunger,
+    hingeAction: params.hingeAction,
+    minimumGap: product.minimumGap,
+    availableGap: params.availableGap,
+    plungerDiameter: 10,
+    includedScrews: product.includedScrews,
+    bom: [{ sku: product.sku, quantity: 1, unit: "piece" as const, role: "door push-to-open bumper" }],
+    sources: [
+      "https://gtv.com.pl/produkt/AM-PL-DL-MAG/",
+      "https://gtv.com.pl/produkt/AM-PLA-DLU-0/",
+      "https://gtv.com.pl/produkt/AM-OWM-KR-GM-30/",
+      "https://gtv.com.pl/produkt/AM-OWM-DL-GM-30A/",
+    ],
+    limitations: [
+      "Product selection and minimum gap are source-backed; bumper mounting coordinates and the matching cabinet-side contact point remain unknown.",
+      "Recessed-product bore diameter/depth and exact fastener SKU are not emitted.",
+      "This component does not define the hinge itself and is not a complete hardware assembly.",
+    ],
+    productionReady: false as const,
+  });
+}

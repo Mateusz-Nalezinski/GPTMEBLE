@@ -5,6 +5,7 @@ import {
   resolveBlumDoorTipOn,
   resolveGtvHorizonP2o,
   resolveGtvHorizonSc,
+  resolveGtvPushDoor,
 } from "../src/engine/cabinet/modules/system-tip-on";
 
 describe("selected Blum TIP-ON internal selectors", () => {
@@ -66,5 +67,18 @@ describe("selected Blum TIP-ON internal selectors", () => {
     expect(selection.geometry).toMatchObject({ frontOffsetX: 49, openingAngle: { minimum: 90, maximum: 105 } });
     expect(selection.includedFasteners).toMatchObject({ cabinet: 6, front: 8, exactSkuAndCoordinates: "unknown" });
     expect(selection.productionReady).toBe(false);
+  });
+
+  it("selects a documented GTV door bumper and enforces its gap and hinge-action compatibility", () => {
+    expect(resolveGtvPushDoor({ mounting: "surface", plunger: "long-magnetic", hingeAction: "reverse-spring", availableGap: 3 }).sku)
+      .toBe("AM-PL-DL-MAG");
+    expect(resolveGtvPushDoor({ mounting: "surface", plunger: "long-rubber", hingeAction: "unsprung", availableGap: 5 }).includedScrews)
+      .toBe("unknown");
+    expect(resolveGtvPushDoor({ mounting: "recessed", plunger: "short-rubber", hingeAction: "push-to-open", availableGap: 3.5 }).sku)
+      .toBe("AM-OWM-KR-GM-30");
+    expect(() => resolveGtvPushDoor({ mounting: "surface", plunger: "long-magnetic", hingeAction: "reverse-spring", availableGap: 2 }))
+      .toThrow("co najmniej 2.5 mm");
+    expect(() => resolveGtvPushDoor({ mounting: "recessed", plunger: "long-magnetic", hingeAction: "unsprung", availableGap: 4 }))
+      .toThrow("nie jest potwierdzony");
   });
 });
