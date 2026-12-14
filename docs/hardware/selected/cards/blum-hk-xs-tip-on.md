@@ -8,7 +8,7 @@
 - [Blum 2027/28, s. 186](https://publications.blum.com/2026/catalogue/pl/186/) — page reference; image may be unavailable
 
 ## Dane do modelu
-LF180–800/500–1200/800–1600; osobne zgodne zawiasy bez sprężyny.
+Jednostronne zakresy LF: 20K1101T 180–800, 20K1301T 500–1200, 20K1501T 800–1600; przy montażu po obu stronach LF jest podwajany. Kąt katalogowy105°. Do drewna zestaw wsporników obejmuje mocowanie korpusu20K5101 i frontu20K4101 na stronę. TIP-ON stosuje się z kompatybilnymi zawiasami bez sprężyny. Źródło: katalog Blum 2027/28, s.54–56.
 
 ## Montaż – skrót własny GPTMEBLE
 Dobierz mocowania, zawiasy i jednostkę TIP-ON, ustaw aktywację. To jest orientacyjna kolejność, nie zastępuje instrukcji producenta. Nie generuj niepotwierdzonych wierceń. W aplikacji otwórz właściwy dokument OEM dla rzeczywiście dobranego SKU; nie prezentuj powyższego skrótu jako oryginalnej instrukcji.
@@ -17,7 +17,7 @@ Dobierz mocowania, zawiasy i jednostkę TIP-ON, ustaw aktywację. To jest orient
 Zamknięcie, odskok, do 105°.
 
 ## Braki do kwalifikacji
-Pełna mapa wierceń i skrajne położenia. Oba stany skrajne i operacje wymagają niezależnej kontroli. Nie deklaruj production-ready.
+Dokładna kompatybilność zawiasów, pozycje mocowań, mapa wierceń i skrajne położenia. Selektor nie emituje operacji; nie deklaruj production-ready.
 
 ## Dokumentacja liczbowa / audyt
 - [Karta źródłowa z tabelami i historią audytu](../push.md)
