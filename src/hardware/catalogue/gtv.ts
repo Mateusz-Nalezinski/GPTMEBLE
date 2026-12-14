@@ -859,6 +859,30 @@ for(const length of [250,270,300,350,400,450,500,550,600]) {
   p.fastenings=[requirements("cabinet", "blum-560f-fixing"),requirements("drawer-locks","blum-560f-order")];
   p.notes.push("SKU katalogowe pełnego wysuwu z BLUMOTION; wspólna para lewa/prawa. Wkręty do boku korpusu Ø4×15 albo systemowe Ø6×14.5 nr 661.1450.HG; dokładne współrzędne otworów, wariant mocowania i otwory skrzynki pozostają osobnym wyborem/unknown.");
 }
+// TIP-ON variant uses the same cabinet runner family and drawer fit equations.
+for (const [id,title,url,printedPage] of [
+  ["blum-560f-tipon-order","Blum 2027/28 catalogue — TANDEM 560F TIP-ON order data","https://publications.blum.com/2026/catalogue/pl/536/",536],
+  ["blum-560f-tipon-planning","Blum 2027/28 catalogue — TANDEM 560F TIP-ON planning","https://publications.blum.com/2026/catalogue/pl/537/",537],
+] as const) sources.set(id,{id,title,url,kind:"catalog",pdfPage:printedPage+4,printedPage,checkedAt:"2026-12-14"});
+for(const length of [250,270,300,350,400,450,500,550,600]) {
+  const base=products.find(product=>product.manufacturer==="Blum"&&product.sku==="560F"+length+"0B");
+  if(!base) throw new Error("Brak bazowej konfiguracji TANDEM 560F BLUMOTION.");
+  const p=structuredClone(base) as Extract<CatalogueProduct,{family:"slide.undermount"}>;
+  p.sku="560F"+length+"0T";
+  p.label="TANDEM 560F TIP-ON L"+length+" — para";
+  p.profile.nominalLength=k(length,"blum-560f-tipon-planning");
+  p.profile.insideWidthReduction=k(49,"blum-560f-tipon-planning","SKW=LW−49; podana tolerancja +0/−1,5 pozostaje bez stałego uproszczenia.");
+  p.profile.drawerLengthReduction=k(10,"blum-560f-tipon-planning");
+  p.profile.rearClearance=k(3,"blum-560f-tipon-planning","Minimalna rezerwa D≥NL+3.");
+  p.profile.wallThickness=k({min:17,max:19},"blum-560f-tipon-planning");
+  p.profile.lockRequirements=k("Para prowadnic z TIP-ON i sprzęgłami T51.1700.04; synchronizacja T57.1140S zalecana i ograniczona do LW≤1179 mm.","blum-560f-tipon-order");
+  p.dimensions.nominal=dims("blum-560f-tipon-planning",length);
+  p.dimensions.drawing=dims("blum-560f-tipon-planning",length);
+  p.features=k(["full-extension","paired","push-to-open"],"blum-560f-tipon-order");
+  p.fastenings=[requirements("cabinet","blum-560f-fixing"),requirements("drawer-locks","blum-560f-tipon-order")];
+  p.notes.push("Wersja TIP-ON pełnego wysuwu; nie BLUMOTION. Synchronizacja T57.1140S jest zalecana, docinana do LW−39 i wymaga LW≤1179 mm. Mocowanie, BOM sprzęgła i synchronizatora wymagają jawnego wariantu projektu.");
+  products.push(p);
+}
 export const gtvCatalogueInput = () =>
   structuredClone({
     catalogueSchemaVersion: 2,

@@ -36,6 +36,9 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
     expect(d.productionReady).toBe(false);
     expect(d.limitations.join(" ")).toContain("wiercenia");
     expect(()=>resolveDrawer(c,{key:"too-thick",floorY:40,wall:20},product)).toThrow("grubość");
+    const tip=catalogue.get({manufacturer:"Blum",sku:"560F3000T",version:1}).product;
+    expect(tip.features.state==="known"?tip.features.value:[]).toContain("push-to-open");
+    expect(resolveDrawer(c,{key:"tip-on",floorY:40,wall:18},tip).fit.railLength).toBe(290);
   });
 
   it("generates five actual plates and shares slide fit with the hardware resolver", () => {
