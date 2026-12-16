@@ -124,7 +124,7 @@ test("configures GTV MODERN BOX A in the main editor with panels, mounting marks
   await region.getByLabel("Długość prowadnicy").selectOption("450");
   await expect(page.getByText(/1 × GTV PB-D-KPL450A/)).toBeVisible();
   await expect(page.locator('[data-mounting-mark-count="4"]')).toBeVisible();
-  await expect(page.getByText(/4 × MATRIX GP3516SBO Ø3,5 × 16 mm/)).toBeVisible();
+  await expect(region.getByText(/4 × MATRIX GP3516SBO · wkręt do płyty Ø3[.,]5 × 16 mm/)).toHaveCount(1);
   await expect(page.locator(".studio-live-host canvas")).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("gtv-modern-box-a.png"), fullPage: true });
 
