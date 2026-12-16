@@ -13,6 +13,10 @@ test("adds a real drawer in Studio, selects its boards, moves it in 3D and persi
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(page.locator('[data-action="interior"]')).toBeVisible();
+  await page.evaluate(() => {
+    const result = window.gptmeble.execute({ op: "update_params", payload: { id: "corpus-1", params: { width: 500 } } });
+    if (!result.ok) throw new Error(JSON.stringify(result.errors));
+  });
   await page.locator('[data-cabinet-id="corpus-1"]').click();
   await expect(page.locator('[data-space-id="root"]')).toBeVisible();
   const addDrawer = page.locator('[data-action="drawer"]');
@@ -24,8 +28,8 @@ test("adds a real drawer in Studio, selects its boards, moves it in 3D and persi
   await expect(page.getByRole("region", { name: "Szuflada", exact: true })).toBeVisible();
   await expect(page.getByText(/2 strony L\/P · GTV PB-/)).toBeVisible();
   await expect(page.getByText(/Liczba jednostek handlowych SKU nie jest potwierdzona/)).toBeVisible();
-  await expect(page.locator('[data-mounting-mark-count="6"]')).toBeVisible();
-  await expect(page.getByText(/6 × MATRIX GP3516SBO/)).toBeVisible();
+  await expect(page.locator('[data-mounting-mark-count="8"]')).toBeVisible();
+  await expect(page.getByText(/8 × MATRIX GP3516SBO/)).toBeVisible();
   await expect(page.getByText(/2 × GTV sprzęgła prowadnicy L\/P/)).toBeVisible();
   await expect(page.getByText(/w zestawie prowadnic/)).toBeVisible();
   const gtvRange = page.getByRole("slider", { name: "Poglądowy wysuw" });
@@ -110,9 +114,15 @@ test("configures GTV MODERN BOX A in the main editor with panels, mounting marks
   await page.locator('.product-tile[data-action="dimensions"]').click();
   const region = page.getByRole("region", { name: "Szuflada", exact: true });
   await region.getByLabel("Rodzaj skrzynki").selectOption("gtv-modern-box@1");
+  await expect(region.getByRole("alert")).toContainText("764 mm przekracza NL450");
+  await expect(region.locator(".studio-drawer-drawings")).toHaveCount(0);
+  await page.evaluate(() => {
+    const result = window.gptmeble.execute({ op: "update_params", payload: { id: "corpus-1", params: { width: 450 } } });
+    if (!result.ok) throw new Error(JSON.stringify(result.errors));
+  });
   await region.getByLabel("Wariant GTV MODERN BOX").selectOption("A");
   await region.getByLabel("Długość prowadnicy").selectOption("450");
-  await expect(page.getByText("1 × GTV PB-D-KPL450A · kompletny zestaw L/P")).toBeVisible();
+  await expect(page.getByText(/1 × GTV PB-D-KPL450A/)).toBeVisible();
   await expect(page.locator('[data-mounting-mark-count="4"]')).toBeVisible();
   await expect(page.getByText(/4 × MATRIX GP3516SBO Ø3,5 × 16 mm/)).toBeVisible();
   await expect(page.locator(".studio-live-host canvas")).toBeVisible();
@@ -147,10 +157,10 @@ test("configures GTV MODERN BOX A in the main editor with panels, mounting marks
 
   await travel.press("Home");
   await region.getByLabel("Wariant GTV MODERN BOX").selectOption("B");
-  await expect(page.getByText("1 × GTV PB-D-KPL450B · kompletny zestaw L/P")).toBeVisible();
+  await expect(page.getByText(/1 × GTV PB-D-KPL450B/)).toBeVisible();
   await expect(page.getByText(/Brak wymaganej wysokości/)).toHaveCount(0);
   await region.getByLabel("Wariant GTV MODERN BOX").selectOption("C");
-  await expect(page.getByText("1 × GTV PB-D-KPL450C · kompletny zestaw L/P")).toBeVisible();
+  await expect(page.getByText(/1 × GTV PB-D-KPL450C/)).toBeVisible();
 
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Pobierz projekt", exact: true }).click();

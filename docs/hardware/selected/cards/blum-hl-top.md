@@ -1,6 +1,6 @@
 # AVENTOS HL top
 
-**Producent:** Blum · **SKU / rodzina:** `22L2200/2500 + 22L3200/3500/3800/3900` · **Stan:** PARTIAL · **Data audytu:** 2026-12-13
+**Producent:** Blum · **SKU w doborze Studio:** zestawy par PL `22L2200/2500` oraz `22L3200/3500/3800/3900` · **Stan:** PASS w zakresie praktycznym
 
 ## Źródła i strony do analizy
 - [Blum 2027/28, s. 32](https://publications.blum.com/2026/catalogue/pl/32/) — page reference; image may be unavailable

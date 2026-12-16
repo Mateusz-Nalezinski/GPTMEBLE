@@ -1,6 +1,6 @@
 # TANDEM 560F BLUMOTION
 
-**Producent:** Blum · **SKU / rodzina:** `560F{NL}0B` · **Stan:** PASS — praktyczny zakres NL250–600; nie produkcyjny · **Data audytu:** 2026-12-13
+**Producent:** Blum · **SKU / rodzina:** `560F{NL}0B` · **Stan:** PARTIAL — praktyczny zakres NL250–600; nie produkcyjny · **Data audytu:** 2026-12-13
 
 ## Źródła i strony do analizy
 - [Zamawianie](https://publications.blum.com/2026/catalogue/pl/454/) — page reference; image may be unavailable
@@ -29,3 +29,5 @@ Pozycje obowiązkowych śrub i pełny skok. Oba stany skrajne i operacje wymagaj
 
 ## Publikacja w aplikacji
 Dokument OEM otwieraj jako link zewnętrzny. Nie kopiuj pełnych stron, grafik, PDF ani modeli bez potwierdzonego prawa. Własne schematy można tworzyć z udokumentowanych faktów; oznaczaj je jako schemat GPTMEBLE. Status praw do reprodukcji: unverified / link-only.
+
+Bieżący model ma dno cofnięte o 12 mm. Przed montażem skrzynka wymaga obróbki tyłu pod zaczepy Ø6 i mocowania sprzęgieł zgodnie z szablonem T65.1000.02.

@@ -78,11 +78,11 @@ montażowe pozostają unknown.
 | 14 | Blum AVENTOS HF top | PASS | Bez zmian |
 | 15 | Blum AVENTOS HS top | PASS* | Standard 600×600×350, płyta18; jawne założenie w HARDWARE_ASSUMPTIONS.md |
 | 16 | Blum AVENTOS HL top | PASS | Bez zmian |
-| 17 | GTV MODERN SLIDE PRO | PASS* | NL300–550, bok18–19; Studio, 3 stacje/stronę, MATRIX BOM, sprzęgła w zestawie, SVG, 3D i poglądowy ruch |
-| 18 | Blum TANDEM 560F | PASS* | Praktyczny zakres NL250–600; marka montażu, BOM, 3D, test Studio; datum pionowe warsztatowe |
-| 19 | GTV MODERN BOX A | PASS* | Wspólny Drawer v5: formatki, zestaw, znaczniki, SVG, schematyczne 3D/ruch, test Studio; ograniczenia w HARDWARE_ASSUMPTIONS.md |
-| 20 | GTV MODERN BOX B | PASS* | Wspólny Drawer v5; NL300–550, minH160, test resolvera i wybór w Studio; jawne założenia montażowe |
-| 21 | GTV MODERN BOX C | PASS* | Wspólny Drawer v5; NL250–550, minH224, test resolvera i wybór w Studio; jawne założenia montażowe |
+| 17 | GTV MODERN SLIDE PRO | PARTIAL | Mocowania sprzęgieł i obróbka skrzynki wg GTV. Wdrożono ograniczenie szerokości skrzynki do NL i poprawione stacje. |
+| 18 | Blum TANDEM 560F | PARTIAL | Obróbka tyłu pod zaczepy Ø6 i montaż sprzęgieł wg szablonu T65.1000.02. Dno cofnięte o 12 mm. |
+| 19 | GTV MODERN BOX A | PARTIAL | Poprawiono tył, stacje i ograniczenie szerokości. Uzupełnić obróbkę frontu, tyłu i dna wg karty. |
+| 20 | GTV MODERN BOX B | PARTIAL | Jak A, NL300–550 i min. wysokość otworu 160 mm. |
+| 21 | GTV MODERN BOX C | PARTIAL | Jak A, NL250–550 i min. wysokość otworu 224 mm. |
 | 22 | GTV AXIS PRO A | PARTIAL | Wspólny generator rodziny: montaż, BOM i Studio |
 | 23 | GTV AXIS PRO B | PARTIAL | Wspólny generator rodziny: montaż, BOM i Studio |
 | 24 | GTV AXIS PRO C | PARTIAL | Wspólny generator rodziny: montaż, BOM i Studio |
@@ -105,17 +105,16 @@ montażowe pozostają unknown.
 | 41 | Blum TIP-ON do drzwi | PARTIAL | Integracja kotew i styku w Cabinet |
 | 42 | Blum TIP-ON TANDEMBOX | PARTIAL | Integracja z drewnianą/systemową szufladą |
 | 43 | Blum TIP-ON LEGRABOX | PARTIAL | Integracja z wariantami LEGRABOX |
-| 44 | Blum TANDEM TIP-ON | PASS* | Ręczny SKU 560F{NL}0T; Drawer, stacje 560F, T51 BOM, przycisk podglądu nacisku i zapis |
+| 44 | Blum TANDEM TIP-ON | PARTIAL | Luz TIP-ON 3,5 mm. Uzupełnić obróbkę tyłu i montaż sprzęgieł oraz potwierdzić strefę aktywacji. |
 | 45 | Blum HK TIP-ON | PARTIAL | Integracja z AVENTOS HK top |
 | 46 | Blum HK-XS TIP-ON | PARTIAL | Integracja z AVENTOS HK-XS |
 
-**Stan checkpointu: 15 PASS / 27 PARTIAL / 4 MISSING.** Osiem PASS* ma ograniczone zakresy i założenia opisane w kartach; żaden nie oznacza `productionReady`.
+**Bieżący stan: 9 PASS (w tym 2 PASS*) / 33 PARTIAL / 4 MISSING.** Zakres i kryteria odbioru są opisane w kartach. Gotowość produkcyjna ma osobną bramkę.
 
 ## Następny krok
 
 AVENTOS HK top, HF, HS, HL i HK-XS są zamknięte w opisanych zakresach.
 TANDEM560F NL250–600, GTV MODERN SLIDE PRO NL300–550, Blum 560F TIP-ON oraz
 GTV MODERN BOX A/B/C są zintegrowane z głównym Studio przez wspólny Drawer.
-Następny krok: GTV AXIS PRO A–D, następnie pozostałe systemy szuflad; każdy
-wariant przechodzi przez formatki, BOM, mocowania/rysunek, schematyczny model,
-ruch, zapis/odczyt i test edytora przed zmianą statusu.
+Najpierw uzupełnić obróbkę i mocowania sześciu konfiguracji szuflad z audytu.
+Kolejny system to GTV AXIS PRO A–D w tym samym Drawer.

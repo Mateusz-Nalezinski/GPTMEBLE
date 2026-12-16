@@ -164,7 +164,7 @@ export function createModel(
             approximate: true,
           };
         mesh.scale.set(railWidth, 10, railLength);
-          mesh.position.set(x, y, z);
+          mesh.position.set(x, y, member === "fixed" ? z - drawer.frontClearance : z);
           parent.add(mesh);
           if (member === "moving")
             articulatedDrawerRunners.push({ mesh, objectId: layout.cabinetId, base: [x, y, z], graph, motionId });

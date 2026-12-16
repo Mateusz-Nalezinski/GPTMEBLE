@@ -2,6 +2,14 @@
 
 Rejestr dotyczy niejasności wpływających na montaż, fit lub dobór. Unknown pozostaje unknown; wpis nie upoważnia do produkcyjnego wiercenia. Niepewność blokuje wyłącznie konfigurację, której dotyczy.
 
+## Korekta po audycie 15 konfiguracji
+
+- HF top wykorzystuje artykuły pojedyncze z TD-142/3 dla montażu na wkręty do płyty. W BOM są po dwa siłowniki i ramiona. Ø4×35 to wymiar z planowania PL. Zawartość opakowania artykułu pojedynczego wymaga potwierdzenia.
+- HS/HL top wykorzystują zestawy par z katalogu PL 2027/28, odpowiednio s. 26 i 32. Poniższe wpisy o przenoszeniu rozmiaru wkrętu HS z 22S2500 na 22S2501 opisują historyczny dobór.
+- W HK-XS puszka 71B3550 ma katalogową głębokość 13 mm. SILENTO `ZM-HCSLKT155-3DBEO` jest jednym kompletem zakupowym z prowadnikiem H0.
+- GTV MODERN SLIDE PRO stosuje łańcuch stacji 37 + 32 + 128 + 96 mm. W MODERN BOX rozstaw tylnej stacji zależy od NL. Limit szerokości skrzynki jest sprawdzany przed pokazaniem BOM i rysunków montażowych. Istniejące niezgodne zapisy mają widoczne ostrzeżenie w Studio.
+- TANDEM 560F ma dno podniesione o 12 mm względem dołu boków. TIP-ON ma 3,5 mm luzu za frontem. Źródła dotyczące obróbki Ø6 i montażu sprzęgieł pozostają w kartach. Rysunki nadal wymagają uzupełnienia tego przekroju.
+
 ## GTV PRESTIGE ECHC H04 — ZM-ECHC09H04-BE / 08H04-BE / 07H04-BE
 
 - **Źródła producenta:** [karta rodziny ZM-ECHC_H04.pdf](https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-ECHC_H04.pdf), 5 stron; [dokładna karta SKU 09](https://gtv.com.pl/en/produkt/ZM-ECHC09H04-BE/); analogiczne dokładne karty 08 i 07 są podlinkowane na oficjalnym GTV shop.

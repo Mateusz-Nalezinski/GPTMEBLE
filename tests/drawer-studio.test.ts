@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createApi } from "../src/api";
-import { generateParts, resolveProjectDrawers } from "../src/engine";
+import { generateCutlist, generateParts, resolveProjectDrawers } from "../src/engine";
 import { drawerSlideOptions } from "../src/engine/cabinet/modules/drawers";
 import { studioProject } from "../src/interaction/carcass";
 import { addDrawer, updateDrawer } from "../src/interaction/drawers";
@@ -131,8 +131,9 @@ describe("shared Cabinet drawer in Studio", () => {
   });
 
   it("mounts GTV MODERN SLIDE PRO marks, included couplings, BOM and moving model in Studio", () => {
-    const api = createApi(studioProject()),
-      added = addDrawer(api.getSnapshot().project, "corpus-1");
+    const api = createApi(studioProject());
+    expect(api.execute({ op: "update_params", payload: { id: "corpus-1", params: { width: 450 } } }).ok).toBe(true);
+    const added = addDrawer(api.getSnapshot().project, "corpus-1");
     expect(api.execute(added.command).ok).toBe(true);
     let project = api.getSnapshot().project;
     const option = drawerSlideOptions().find((item) => item.manufacturer === "GTV" && item.sku === "PB-3D0SHX18-450-PRO");
@@ -147,9 +148,9 @@ describe("shared Cabinet drawer in Studio", () => {
     const resolved = resolveProjectDrawers(project, "corpus-1")[0];
     expect(resolved.product.sku).toBe(option.sku);
     expect(resolved.mounting?.sourceId).toBe("gtv-modern-slide-pro-tech-sheet-p2");
-    expect(resolved.mounting?.marks).toHaveLength(6);
-    expect(resolved.mounting?.marks.filter((mark) => mark.side === "left").map((mark) => mark.distanceFromFrontMm)).toEqual([37, 165, 261]);
-    expect(resolved.mounting?.marks.filter((mark) => mark.side === "right").map((mark) => mark.distanceFromFrontMm)).toEqual([37, 165, 261]);
+    expect(resolved.mounting?.marks).toHaveLength(8);
+    expect(resolved.mounting?.marks.filter((mark) => mark.side === "left").map((mark) => mark.distanceFromFrontMm)).toEqual([37, 69, 197, 293]);
+    expect(resolved.mounting?.marks.filter((mark) => mark.side === "right").map((mark) => mark.distanceFromFrontMm)).toEqual([37, 69, 197, 293]);
     expect(resolved.mounting?.fastener).toMatchObject({
       manufacturer: "MATRIX",
       sku: "GP3516SBO",
@@ -177,7 +178,7 @@ describe("shared Cabinet drawer in Studio", () => {
       }));
     const svg = renderSheetSvg(buildSheetDrawing(side, [], identityFrame, marks));
     expect(svg).toContain("Oznaczenia montażowe");
-    expect(svg.match(/class="mount"/g)).toHaveLength(9);
+    expect(svg.match(/class="mount"/g)).toHaveLength(12);
 
     const motionKey = `corpus-1/drawers/${added.drawerId}`;
     const model = createModel(project),
@@ -198,6 +199,13 @@ describe("shared Cabinet drawer in Studio", () => {
     expect(restored.importText(saved).ok).toBe(true);
     expect(resolveProjectDrawers(restored.getSnapshot().project, "corpus-1")[0].mounting?.marks.map((mark) => mark.id))
       .toEqual(resolved.mounting?.marks.map((mark) => mark.id));
+    expect(api.execute({ op: "update_params", payload: { id: "corpus-1", params: { width: 800 } } }).ok).toBe(true);
+    const wideProject = api.getSnapshot().project;
+    const preview = resolveProjectDrawers(wideProject, "corpus-1")[0];
+    expect(preview.product.sku).toBe(option.sku);
+    expect(preview.fitIssue).toContain("751 mm przekracza NL450");
+    expect(preview.mounting).toBeNull();
+    expect(generateCutlist(wideProject).some((part) => part.role.startsWith("drawer-"))).toBe(false);
   });
 
   it("exposes Blum TANDEM 560F TIP-ON as an exact manual drawer option without changing auto selection", () => {
@@ -227,6 +235,14 @@ describe("shared Cabinet drawer in Studio", () => {
       sourceId: "blum-2027-28-catalogue-p536",
     });
     expect(resolved.mounting?.limitations.some((limitation) => limitation.includes("pilot nie jest generowany"))).toBe(true);
+    const panels = generateParts(project);
+    const bottom = panels.find((part) => part.role === "drawer-bottom")!;
+    const boxSide = panels.find((part) => part.role === "drawer-side-left")!;
+    const front = panels.find((part) => part.role === "drawer-front")!;
+    const cabinetSide = panels.find((part) => part.role === "side-left")!;
+    expect(bottom.position[1] - boxSide.position[1]).toBe(12);
+    expect(front.position[2] - (cabinetSide.position[2] + cabinetSide.width)).toBe(3.5);
+    expect(resolved.limitations.some((limitation) => limitation.includes("Ø6"))).toBe(true);
     const model = createModel(project),
       coupling = model.root.getObjectByName(`corpus-1/hardware/drawer/${added.drawerId}/lock-left`);
     expect(coupling?.userData).toMatchObject({ manufacturer: "Blum", sku: "T51.1700.04", included: false, approximate: true });
@@ -246,22 +262,33 @@ describe("shared Cabinet drawer in Studio", () => {
     });
     expect(api.execute(selected).ok).toBe(true);
     let project = api.getSnapshot().project;
+    expect(resolveProjectDrawers(project, "corpus-1")[0].fitIssue).toContain("764 mm przekracza NL450");
+    expect(generateCutlist(project).some((part) => part.role.startsWith("drawer-"))).toBe(false);
+    const restoredPreview = createApi();
+    expect(restoredPreview.importText(api.serializeProject()).ok).toBe(true);
+    expect(resolveProjectDrawers(restoredPreview.getSnapshot().project, "corpus-1")[0].mounting).toBeNull();
+    expect(api.execute({ op: "update_params", payload: { id: "corpus-1", params: { width: 450 } } }).ok).toBe(true);
+    project = api.getSnapshot().project;
     const layout = project.schemaVersion === 3 ? project.layouts.find((item) => item.cabinetId === "corpus-1") : undefined;
     expect(layout?.layoutVersion).toBe(5);
     const resolvedA = resolveProjectDrawers(project, "corpus-1")[0];
     if (!resolvedA.system) throw new Error("Expected a resolved GTV MODERN BOX assembly");
     expect(resolvedA.product).toMatchObject({ manufacturer: "GTV", sku: "PB-D-KPL450A" });
-    expect(resolvedA.system).toMatchObject({ sideHeight: 83, sideLength: 447, bottomWidth: 678, bottomLength: 426, backWidth: 667, backHeight: 84 });
+    expect(resolvedA.system).toMatchObject({ sideHeight: 83, sideLength: 447, bottomWidth: 328, bottomLength: 426, backWidth: 317, backHeight: 84 });
     expect(resolvedA.fit.minimumDepth).toBe(455);
     expect(resolvedA.mounting?.marks).toHaveLength(4);
-    expect(resolvedA.mounting?.marks.map((mark) => mark.distanceFromFrontMm)).toEqual([37, 413, 37, 413]);
+    expect(resolvedA.mounting?.marks.map((mark) => mark.distanceFromFrontMm)).toEqual([37, 261, 37, 261]);
     expect(resolvedA.mounting?.fastener).toMatchObject({ manufacturer: "MATRIX", sku: "GP3516SBO", diameterMm: 3.5, lengthMm: 16, sourceOption: "workshop" });
     expect(resolvedA.productionReady).toBe(false);
 
     const panelsA = generateParts(project).filter((part) => part.id.includes(`/drawer/${added.drawerId}/`));
     expect(panelsA.map((part) => part.role)).toEqual(["drawer-bottom", "drawer-back", "drawer-front"]);
-    expect(panelsA.find((part) => part.role === "drawer-bottom")?.size).toEqual([678, 16, 426]);
-    expect(panelsA.find((part) => part.role === "drawer-back")?.size).toEqual([667, 84, 16]);
+    const bottomA = panelsA.find((part) => part.role === "drawer-bottom")!;
+    const backA = panelsA.find((part) => part.role === "drawer-back")!;
+    expect(bottomA.size).toEqual([328, 16, 426]);
+    expect(backA.size).toEqual([317, 84, 16]);
+    expect(backA.position[2]).toBe(resolvedA.z);
+    expect(backA.position[2] + backA.thickness).toBe(bottomA.position[2]);
     const leftSide = generateParts(project).find((part) => part.role === "side-left")!;
     const marks = resolvedA.mounting!.marks
       .filter((mark) => mark.partId === leftSide.id)

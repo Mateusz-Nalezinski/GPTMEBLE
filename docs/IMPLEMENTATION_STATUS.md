@@ -7,6 +7,13 @@ zawiera bieżące statusy i następne czynności. [Audyt wdrożenia](hardware/se
 podaje zakres i ograniczenia poszczególnych wariantów. `PASS` dotyczy praktycznego
 odbioru opisanego zakresu. `productionReady` pozostaje `false`.
 
+Po audycie poprawiono dobór i jednostki zamawiania AVENTOS, głębokość puszki
+HK-XS, BOM kompletu SILENTO oraz geometrię i walidację szuflad GTV/Blum.
+Podgląd starszej zbyt szerokiej szuflady GTV pozostaje dostępny z komunikatem,
+a zestawienie zakupowe, rysunki i eksport formatek pomijają niezgodną szufladę.
+Sześć pozycji szuflad pozostaje `PARTIAL` do czasu uzupełnienia obróbki i
+montażu skrzynek. Bieżący bilans to **9 PASS / 33 PARTIAL / 4 MISSING**.
+
 `main` jest jedyną stałą bazą rozwoju. Prace nad listą 46 okuć mają jeden
 otwarty PR. Historyczne warianty i materiały pomocnicze są dostępne w
 [archiwum gałęzi](history/BRANCH_ARCHIVE.md).

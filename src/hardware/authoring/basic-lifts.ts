@@ -138,7 +138,7 @@ export function basicLiftReferences(): D[] {
         note:"Standard overlay planning row; nonzero K rows are not selected by this configuration."};
       d.parameters.hkxsHingeK={status:"documented",value:4,unit:"mm",source:"hkxs-hinge-cup",note:"The 71B3550 cup centre uses the standard K=4 row; the top-flap station distribution is a separate workshop rule."};
       d.parameters.cupDiameter={status:"documented",value:35,unit:"mm",source:"hkxs-hinge-cup"};
-      d.parameters.cupDepthMin={status:"documented",value:11.7,unit:"mm",source:"hkxs-hinge-cup"};
+      d.parameters.cupDepthMin={status:"documented",value:13,unit:"mm",source:"hkxs-hinge-cup"};
       d.parameters.cupPitch={status:"documented",value:45,unit:"mm",source:"hkxs-hinge-cup"};
       d.parameters.cupOffset={status:"documented",value:9.5,unit:"mm",source:"hkxs-hinge-cup"};
       d.parameters.plateSetback={status:"documented",value:20,unit:"mm",source:"hkxs-hinge-plate"};
@@ -147,12 +147,10 @@ export function basicLiftReferences(): D[] {
       d.parameters.cupScrewLength={status:"workshop",value:16,unit:"mm",source:"matrix-project-fasteners",note:"Project MATRIX GP3516SBO choice for the 71B3550 cup on an 18 mm wooden flap."};
     }
     if(key==="HS") {
-      d.sources.push({id:"hs-screw-size-assumption",kind:"workshop",
-        title:"Project assumption: apply the documented 22S2500 screw size to current screw-on 22S2501 positions",checkedAt:"2026-12-14"});
-      d.parameters.systemScrewDiameter={status:"workshop",value:4,unit:"mm",source:"hs-screw-size-assumption",
-        note:"Ø4 is documented for the 22S2500 screw-on positioning set; its transfer to 22S2501 is a project assumption."};
-      d.parameters.systemScrewLength={status:"workshop",value:35,unit:"mm",source:"hs-screw-size-assumption",
-        note:"35 mm is documented for the 22S2500 screw-on positioning set; its transfer to 22S2501 is a project assumption."};
+      d.sources.push({id:"hs-pl-order-set",kind:"catalog",url:"https://publications.blum.com/2026/catalogue/pl/26/",
+        title:"Blum PL 2027/28, page 26: HS top screw-on pair and supplied screws",checkedAt:"2026-12-16"});
+      d.parameters.systemScrewDiameter={status:"documented",value:4,unit:"mm",source:"hs-pl-order-set"};
+      d.parameters.systemScrewLength={status:"documented",value:35,unit:"mm",source:"hs-pl-order-set"};
     }
     d.parameters.basicLiftPreview={status:"visual",value:3,unit:"scalar",source:"visual"};
     const source=key==="HF"?"hf-side":key==="HL"?"hl-side":key==="HK"?"hk-drill":key==="HS"?"hs-side":undefined;
@@ -205,8 +203,8 @@ export function basicLiftReferences(): D[] {
       d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
       d.parameters.hingeCount={status:"unknown",unit:"count",reason:"Blum recommends hinge count by width and front mass; resolver computes it from the documented planning rule."};
       d.components=[
-        {id:"mechanism",product:{manufacturer:"Blum",sku:"22F2211",version:1},label:"AVENTOS HF top mechanism (SKU selected from power factor)",quantity:"one",required:true,role:"mechanism"},
-        {id:"arm",product:{manufacturer:"Blum",sku:"22F3201",version:1},label:"HF top telescopic arm set (SKU selected from cabinet height)",quantity:"one",required:true,role:"arm"},
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"22F2201",version:1},label:"AVENTOS HF top screw-on mechanism, individual piece",quantity:"two",required:true,role:"mechanism"},
+        {id:"arm",product:{manufacturer:"Blum",sku:"22F3201",version:1},label:"HF top telescopic arm, individual piece",quantity:"two",required:true,role:"arm"},
         {id:"upper-hinge",product:{manufacturer:"Blum",sku:"70T5550.TL",version:1},label:"HF top upper hinge",quantity:"hingeCount",required:true,role:"hinge"},
         {id:"middle-hinge",product:{manufacturer:"Blum",sku:"78Z5500T",version:1},label:"HF top middle hinge",quantity:"hingeCount",required:true,role:"middle-hinge"},
         {id:"upper-plate",product:{manufacturer:"Blum",sku:"175H3100",version:1},label:"HF top upper-hinge mounting plate",quantity:"hingeCount",required:true,role:"plate"},
@@ -218,8 +216,8 @@ export function basicLiftReferences(): D[] {
       d.parameters.one={status:"documented",value:1,unit:"count",source:"catalog"};
       d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
       d.components=[
-        {id:"mechanism",product:{manufacturer:"Blum",sku:"22S2510",version:1},label:"AVENTOS HS top mechanism (SKU selected from front/height range)",quantity:"one",required:true,role:"mechanism"},
-        {id:"arm",product:{manufacturer:"Blum",sku:"22S3501",version:1},label:"AVENTOS HS top arm set",quantity:"one",required:true,role:"arm"},
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"22S2500",version:1},label:"AVENTOS HS top screw-on mechanism set (two mechanisms)",quantity:"one",required:true,role:"mechanism"},
+        {id:"arm",product:{manufacturer:"Blum",sku:"22S3500",version:1},label:"AVENTOS HS top arm set (two arms)",quantity:"one",required:true,role:"arm"},
         {id:"front-fixing",product:{manufacturer:"Blum",sku:"20S4200",version:1},label:"HS top wooden-front fixing",quantity:"one",required:true,role:"plate"},
         {id:"cover",product:{manufacturer:"Blum",sku:"22.8000",version:1},label:"AVENTOS HS top cover set",quantity:"one",required:true,role:"cover"},
       ];
@@ -228,7 +226,7 @@ export function basicLiftReferences(): D[] {
       d.parameters.one={status:"documented",value:1,unit:"count",source:"catalog"};
       d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
       d.components=[
-        {id:"mechanism",product:{manufacturer:"Blum",sku:"22L2510",version:1},label:"AVENTOS HL top mechanism (SKU selected from cabinet height)",quantity:"one",required:true,role:"mechanism"},
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"22L2500",version:1},label:"AVENTOS HL top screw-on mechanism set (two mechanisms)",quantity:"one",required:true,role:"mechanism"},
         {id:"arm",product:{manufacturer:"Blum",sku:"22L3800",version:1},label:"AVENTOS HL top arm set (SKU selected from cabinet height/front mass)",quantity:"one",required:true,role:"arm"},
         {id:"front-fixing",product:{manufacturer:"Blum",sku:"20S4200",version:1},label:"HL top wooden-front fixing",quantity:"one",required:true,role:"plate"},
         {id:"cover",product:{manufacturer:"Blum",sku:"22.8000",version:1},label:"AVENTOS HL top cover set",quantity:"one",required:true,role:"cover"},

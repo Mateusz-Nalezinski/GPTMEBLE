@@ -130,7 +130,7 @@ export function FrontHardwareControls({
             <ul>
               {selection.selected.components.map((c) => (
                 <li key={c.id}>
-                  {c.quantity ?? "?"} × {c.label}
+                  {c.quantity ?? "?"} × {c.product && !c.label.includes(c.product.sku) ? `${c.product.sku} · ` : ""}{c.label}
                 </li>
               ))}
             </ul>

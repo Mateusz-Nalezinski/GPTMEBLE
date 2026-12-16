@@ -350,9 +350,9 @@ test("AVENTOS HS top resolves its screw-on set and documented front fixings in S
   await page.getByRole("combobox",{name:"Dobór zestawu",exact:true}).selectOption("GPTMEBLE/AVENTOS-BASIC-HS@4");
   const resolved=await page.evaluate(async()=>{const r=await window.gptmeble.resolveSectionDoors("corpus-1");if(!r.ok)throw Error(JSON.stringify(r.errors));return r.data});
   const h=resolved.frontHardware[0],selected=h.selection.selected;
-  expect(selected?.planning?.blockers).toEqual([]);expect(selected?.planning?.liftSku).toBe("22S2501");expect(selected?.planning?.armSku).toBe("22S3501");
+  expect(selected?.planning?.blockers).toEqual([]);expect(selected?.planning?.liftSku).toBe("22S2500");expect(selected?.planning?.armSku).toBe("22S3500");
   expect(selected?.components.find(c=>c.id==="mechanism-screws")).toMatchObject({quantity:8,role:"fastener"});
-  expect(selected?.components.find(c=>c.id==="mechanism-screws")?.label).toContain("do potwierdzenia");
+  expect(selected?.components.find(c=>c.id==="mechanism-screws")?.label).toContain("w zestawie PL");
   expect(selected?.components.find(c=>c.id==="fastener-GP3517SBO")).toMatchObject({quantity:8,role:"fastener"});
   expect(h.fastenings).toHaveLength(16);expect(h.mountingMarks).toHaveLength(16);
   expect(resolved.technology.scene.visual.filter(v=>v.id.includes("/fastener-head/")).length).toBe(16);
@@ -460,7 +460,7 @@ test("GTV SILENTO PRO 155 resolves the exact H0/NF15/K5 set in Studio",async ({p
   });
   const hardware=resolved.frontHardware[0];
   expect(hardware.selection.selected?.definition.product).toMatchObject({sku:"ZM-HCSLKT155-3DBEO",version:1});
-  expect(hardware.selection.selected?.components.find(c=>c.role==="plate")?.product?.sku).toBe("PZ-HCSL3D-H0-BE0");
+  expect(hardware.selection.selected?.components.some(c=>c.role==="plate")).toBe(false);
   expect(hardware.selection.selected?.components.filter(c=>c.role==="fastener").map(c=>c.product?.sku)).toEqual(["GP3516SBO","GP3517SBO"]);
   expect(hardware.operations.filter(o=>o.kind==="cup").every(o=>o.diameter.state==="known"&&o.diameter.value===35&&o.depth.state==="known"&&o.depth.value===12)).toBe(true);
   expect(hardware.operations.filter(o=>o.templateKey.startsWith("plate-pilot"))).toHaveLength(4);

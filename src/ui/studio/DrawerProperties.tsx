@@ -1,6 +1,6 @@
 import type { DrawerAssembly } from "../../domain/layout";
 import type { ResolvedDrawer } from "../../engine/cabinet/modules/drawers";
-import { drawerSlideOptions } from "../../engine/cabinet/modules/drawers";
+import { drawerSlideOptions, isBlumTandemTipOn } from "../../engine/cabinet/modules/drawers";
 import type { Part } from "../../engine/parts";
 import { identityFrame } from "../../hardware/math";
 import { buildSheetDrawing, renderSheetSvg, type SheetMountingMark } from "../../hardware/technology/drawing";
@@ -61,7 +61,7 @@ export function DrawerProperties({
     });
   };
   const product = options.find((item: SlideOption) => item.sku === resolved.product.sku);
-  const isBlumTipOn = resolved.product.manufacturer === "Blum" && resolved.product.sku.startsWith("560F") && resolved.product.sku.endsWith("T");
+  const isBlumTipOn = isBlumTandemTipOn(resolved.product);
   const downloadDrawing = (part: Part) => {
     const marks: SheetMountingMark[] = resolved.mounting?.marks
       .filter((mark) => mark.partId === part.id)
@@ -198,11 +198,8 @@ export function DrawerProperties({
       </fieldset>
       <section className="studio-drawer-bom" aria-label={t("drawer.bom")} data-mounting-mark-count={resolved.mounting?.marks.length ?? 0}>
         <h2>{t("drawer.bom")}</h2>
-        {resolved.system ? (
-          <>
-            <p><strong>1 × GTV {resolved.system.kitSku} · kompletny zestaw L/P</strong></p>
-            <p>{resolved.mounting?.marks.length ?? 0} × MATRIX GP3516SBO Ø3,5 × 16 mm · {t("drawer.workshopChoice")}</p>
-          </>
+        {resolved.fitIssue ? <p role="alert" className="studio-compatibility">{resolved.fitIssue}</p> : resolved.system ? (
+          <p><strong>1 × GTV {resolved.system.kitSku} · {t("drawer.pair")}</strong></p>
         ) : (
           <>
             <p><strong>{product?.packageQuantity === 1 ? `1 × ${resolved.product.manufacturer} ${resolved.product.sku} (para L/P)` : `2 strony L/P · ${resolved.product.manufacturer} ${resolved.product.sku}`}</strong></p>
@@ -219,9 +216,9 @@ export function DrawerProperties({
             <p>{resolved.mounting.marks.length / 2} {t("drawer.mountingMarksPerSide")}</p>
             <p className="studio-compatibility">{t(resolved.mounting.fastener.sku ? "drawer.mountingMarksWorkshop" : "drawer.mountingMarkLimit")}</p>
           </>
-        ) : <p className="studio-compatibility">{t("drawer.mountingUnknown")}</p>}
+        ) : !resolved.fitIssue && <p className="studio-compatibility">{t("drawer.mountingUnknown")}</p>}
       </section>
-      <details className="studio-drawer-drawings">
+      {!resolved.fitIssue && <details className="studio-drawer-drawings">
         <summary>{t("drawer.drawings")} · {parts.length}</summary>
         <p>{resolved.mounting ? t("drawer.drawingWithMountingMarks") : t("drawer.drawingNoMounting")}</p>
         {parts.map((part) => (
@@ -229,7 +226,7 @@ export function DrawerProperties({
             {t(resolved.mounting?.marks.some((mark) => mark.partId === part.id) ? "drawer.downloadMountingDrawing" : "drawer.downloadDrawing")}: {part.name}
           </button>
         ))}
-      </details>
+      </details>}
       <details className="studio-more">
         <summary>{t("drawer.limitations")}</summary>
         <p>{t("drawer.visualApproximation")}</p>

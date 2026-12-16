@@ -1,6 +1,6 @@
 # TANDEM 560F TIP-ON
 
-**Producent:** Blum · **SKU / rodzina:** `560F{NL}0T` · **Stan:** PASS — praktyczny, zakres NL250–600 / bok17–19 · **Data implementacji:** 2026-12-14
+**Producent:** Blum · **SKU / rodzina:** `560F{NL}0T` · **Stan:** PARTIAL — praktyczny, zakres NL250–600 / bok17–19 · **Data implementacji:** 2026-12-14
 
 ## Źródła i strony do analizy
 - [Blum 2027/28, s. 536](https://publications.blum.com/2026/catalogue/pl/536/) — page reference; image may be unavailable
@@ -26,3 +26,5 @@ Pionowe datum prowadnicy jest warsztatowe. Znaczniki wkrętów nie tworzą pilot
 
 ## Publikacja w aplikacji
 Dokument OEM otwieraj jako link zewnętrzny. Nie kopiuj pełnych stron, grafik, PDF ani modeli bez potwierdzonego prawa. Własne schematy można tworzyć z udokumentowanych faktów; oznaczaj je jako schemat GPTMEBLE. Status praw do reprodukcji: unverified / link-only.
+
+Bieżący model ma dno cofnięte o 12 mm. TIP-ON ma 3,5 mm luzu za frontem. Przed montażem skrzynka wymaga obróbki tyłu pod zaczepy Ø6 i mocowania sprzęgieł zgodnie z szablonem T65.1000.02.

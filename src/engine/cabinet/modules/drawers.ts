@@ -32,6 +32,14 @@ const blumTandem560fStationsByNominalLength: Readonly<Record<number, readonly nu
   550: [19, 37, 69, 243, 261, 284],
   600: [19, 37, 69, 243, 261, 325],
 };
+const modernSlideProStations = [37, 69, 197, 293] as const;
+const modernBoxRearPitch: Readonly<Record<number, number>> = {
+  250: 96, 300: 128, 350: 128, 400: 192, 450: 224, 500: 224, 550: 224,
+};
+
+export function isBlumTandemTipOn(product: { manufacturer: string; sku: string }) {
+  return product.manufacturer === "Blum" && /^560F\d{3}0T$/.test(product.sku);
+}
 
 export type DrawerMountingMark = {
   id: string;
@@ -79,8 +87,8 @@ function resolveDrawerMountingPlan(
   railLength: number,
   slide: Product | CatalogueProduct,
 ): DrawerMountingPlan | null {
-  const isBlum560f = slide.manufacturer === "Blum" && slide.sku.startsWith("560F") && /[BT]$/.test(slide.sku),
-    isBlum560fTipOn = isBlum560f && slide.sku.endsWith("T"),
+  const isBlum560f = slide.manufacturer === "Blum" && /^560F\d{3}0[BT]$/.test(slide.sku),
+    isBlum560fTipOn = isBlumTandemTipOn(slide),
     skuSegments = slide.sku.split("-"),
     gtvNominalLength = slide.manufacturer === "GTV" && skuSegments[0] === "PB" && skuSegments[1] === "3D0SHX18" && skuSegments[3] === "PRO"
       ? Number(skuSegments[2])
@@ -92,7 +100,7 @@ function resolveDrawerMountingPlan(
     stations = isBlum560f
       ? blumTandem560fStationsByNominalLength[nominalLength]
       : nominalLength >= 300 && nominalLength <= 550 && nominalLength % 50 === 0
-        ? [37, 165, 261]
+        ? modernSlideProStations
         : undefined;
   if (!stations)
     throw new Error("Brak mapy mocowania " + (isBlum560f ? "Blum TANDEM 560F" : "GTV MODERN SLIDE PRO") + " dla NL" + nominalLength + ".");
@@ -100,8 +108,6 @@ function resolveDrawerMountingPlan(
     throw new Error("Mocowanie Blum TANDEM 560F wkrętem 4×15 wymaga boku korpusu o grubości co najmniej 16 mm.");
   if (isGtvModernSlidePro && (cabinet.effective.thickness < 18 || cabinet.effective.thickness > 19))
     throw new Error("GTV MODERN SLIDE PRO 3D 18 wymaga boku korpusu o grubości 18–19 mm.");
-  if (isGtvModernSlidePro && stations.some((station) => station > railLength))
-    throw new Error("Punkty mocowania GTV MODERN SLIDE PRO wykraczają poza prowadnicę NL" + nominalLength + ".");
 
   const sourceId = isBlum560f ? "blum-2027-28-catalogue-p477" : "gtv-modern-slide-pro-tech-sheet-p2",
     hardwareKey = isBlum560f ? "560f" : "gtv-modern-slide-pro",
@@ -186,8 +192,7 @@ function resolveDrawerMountingPlan(
           "Dwie blokady T51.1700.04 są zamawiane osobno L/P; ich otwory w skrzynce nie są generowane bez pewnego datum z szablonu T65.1000.02.",
         ]
       : [
-          "Pozycje wzdłużne znaczenia wywodzą się z rysunku GTV: 37 mm od krawędzi oraz kolejne rozstawy 128 i 96 mm; zaznaczono po jednym punkcie w wybranym otworze/szczelinie na każdą stację.",
-          "Rysunek GTV pokazuje 12 otworów Ø6 i rozstaw 32 mm; wybór trzech punktów na prowadnicę jest założeniem montażowym, nie obowiązkowym wzorem wiercenia.",
+          "Stacje wzdłużne wynikają z łańcucha wymiarów GTV 37 + 32 + 128 + 96 mm. Wybór pojedynczego otworu w każdej grupie jest warsztatowy.",
           "Wysokość znacznika jest warsztatowym środkiem uproszczonej prowadnicy; karta nie wiąże go z poziomem dna skrzynki. Znaczniki nie tworzą otworów CNC.",
           "MATRIX GP3516SBO Ø3,5×16 mm to kompatybilny wybór warsztatowy dla boku 18–19 mm; karta GTV nie podaje mocowania do boku ani wymiaru tych wkrętów.",
           "Para sprzęgieł L/P i ich wkręty jest wymieniona w zestawie GTV; nie dodano osobnego SKU ani niezweryfikowanych otworów sprzęgieł.",
@@ -222,7 +227,15 @@ export function resolveDrawer(
     throw new Error("Nieobsługiwana rodzina prowadnicy do drewnianej szuflady.");
   })();
   if (fit.railLength <= 2 * params.wall) throw new Error("Za krótka skrzynka.");
-  const mounting = resolveDrawerMountingPlan(cabinet, params, fit.railLength, slide);
+  const isGtvModernSlide = slide.manufacturer === "GTV" && /^PB-3D0SHX18-\d{3}-PRO$/.test(slide.sku),
+    nominalLength = "nominalLength" in fit && typeof fit.nominalLength === "number" ? fit.nominalLength : fit.railLength,
+    fitIssue = isGtvModernSlide && fit.outerWidth > nominalLength
+      ? `GTV MODERN SLIDE PRO: szerokość skrzynki ${fit.outerWidth} mm przekracza NL${nominalLength}.`
+      : null,
+    isTandem560f = slide.manufacturer === "Blum" && /^560F\d{3}0[BT]$/.test(slide.sku),
+    bottomRecess = isTandem560f || isGtvModernSlide ? 12 : 0,
+    frontClearance = isBlumTandemTipOn(slide) ? 3.5 : 0,
+    mounting = fitIssue ? null : resolveDrawerMountingPlan(cabinet, params, fit.railLength, slide);
   return freezeDeep({
     cabinetId: cabinet.id,
     cabinetSignature: JSON.stringify(cabinet.effective),
@@ -235,18 +248,23 @@ export function resolveDrawer(
     },
     fit,
     mounting,
+    fitIssue,
+    bottomRecess,
+    frontClearance,
     system: null,
     x: cabinet.effective.thickness + fit.clearance,
     z:
       cabinet.effective.backThickness +
       cabinet.metrics.bodyDepth -
       params.frontSetback -
-      fit.railLength,
+      fit.railLength + frontClearance,
     construction: "box-between-sides@1" as const,
     limitations: [
       "Własna nominalna konstrukcja skrzynki, bez rowka dna i bez kwalifikacji złączy.",
       "Niepotwierdzone pionowe bazowanie i piloty prowadnicy; brak produkcyjnych wierceń.",
       ...(slide.family === "slide.undermount" ? ["Dane wymiarowe prowadnicy ukrytej są dopasowaniem skrzynki wg producenta; wiercenia okuć pozostają niekwalifikowane."] : []),
+      ...(isTandem560f ? ["Skrzynka TANDEM 560F wymaga montażu sprzęgieł i obróbki tylnej ścianki pod zaczepy Ø6 wg stron 455/537 katalogu Blum i szablonu T65.1000.02. Bieżące formatki wymagają tej obróbki przed montażem."] : []),
+      ...(frontClearance ? ["TANDEM TIP-ON: ustawiono 3,5 mm luzu za frontem. Dobierz synchronizację i sprawdź strefę aktywacji wg strony 537 katalogu Blum."] : []),
       ...(!mounting ? ["Rozstaw i wkręty mocujące prowadnicę nie są generowane, dopóki nie wynikają z mapy montażu."] : []),
       ...(mounting?.limitations ?? []),
     ],
@@ -283,6 +301,11 @@ export function resolveModernBoxDrawer(cabinet: ResolvedCabinet, definition: Dra
     throw new Error("Szerokość korpusu jest za mała dla formuł formatek GTV MODERN BOX.");
   const kitSku = `PB-D-KPL${nominalLength}${type}`,
     drawerZ = frontZ - sideLength,
+    fitIssue = innerWidth > nominalLength
+      ? `GTV MODERN BOX: światło korpusu ${innerWidth} mm przekracza NL${nominalLength}.`
+      : cabinet.effective.thickness < 18
+        ? "GTV MODERN BOX: warsztatowe mocowanie MATRIX 3,5 × 16 wymaga boku korpusu o grubości co najmniej 18 mm."
+        : null,
     params = drawerInputSchema.parse({
       key: definition.id,
       floorY: definition.floorY,
@@ -303,7 +326,7 @@ export function resolveModernBoxDrawer(cabinet: ResolvedCabinet, definition: Dra
     const sideRole = side === "left" ? "side-left" : "side-right",
       partId = cabinet.bindings.find((binding) => binding.role === sideRole && binding.index === 0)?.id
         ?? `${cabinet.id}/${sideRole}/0`;
-    for (const station of [...new Set([37, nominalLength - 37])]) {
+    for (const station of [37, 37 + modernBoxRearPitch[nominalLength]]) {
       marks.push({
         id: `${cabinet.id}/hardware/drawer/${definition.id}/modern-box/${side}/${station}`,
         hardwareId: `${cabinet.id}/hardware/drawer/${definition.id}/modern-box`,
@@ -315,7 +338,7 @@ export function resolveModernBoxDrawer(cabinet: ResolvedCabinet, definition: Dra
         axis,
         distanceFromFrontMm: station,
         fastenerLabel,
-        sourceId: station === 37 ? sourceId : "gptmeble-workshop-rear-station",
+        sourceId,
       });
     }
   }
@@ -328,9 +351,10 @@ export function resolveModernBoxDrawer(cabinet: ResolvedCabinet, definition: Dra
     marks,
     limitations: [
       "Zestaw GTV MODERN BOX obejmuje boki i prowadnice L/P; pozycje wkrętów do korpusu nie są kompletnie zwymiarowane dla każdego NL.",
-      "Pierwszy datum 37 mm pochodzi z rysunku GTV. Tylna stacja NL−37 mm i pionowy środek boku są założeniem warsztatowym; znaczniki nie tworzą otworów CNC.",
+      "Obie stacje wzdłużne są oznaczone na rysunku GTV dla danego NL. Pionowy środek jest regułą podglądu; znaczniki nie tworzą otworów CNC.",
       "MATRIX GP3516SBO Ø3,5×16 mm jest wyborem warsztatowym dla boku 18 mm; dokument GTV nie przypisuje SKU ani wymiaru tych wkrętów.",
-      "Warunek OEM szerokości skrzynki względem NL ma niejednoznaczne datum; szerokość formatek wynika z opublikowanych formuł LW−86 i LW−97, wymaga kontroli próbnej przed produkcją.",
+      "Dla warunku szerokości względem NL przyjmujemy konserwatywnie pełne światło LW. Szerokości formatek wynikają z formuł LW−86 i LW−97.",
+      "Formatki wymagają mocowań frontu i ścianki tylnej oraz mocowania dna wg karty GTV, s. 6–7. Rysunki i znaczniki nie obejmują tej obróbki.",
     ],
   };
   return freezeDeep({
@@ -350,7 +374,10 @@ export function resolveModernBoxDrawer(cabinet: ResolvedCabinet, definition: Dra
       minimumDepth,
       minimumOpening: spec.minimumOpening,
     },
-    mounting,
+    mounting: fitIssue ? null : mounting,
+    fitIssue,
+    bottomRecess: 0,
+    frontClearance: 0,
     system: {
       family: "GTV MODERN BOX" as const,
       type,
@@ -420,14 +447,14 @@ export function generateDrawerParts(
         height: drawer.system.bottomLength,
         thickness: 16,
         plane: "xz",
-        position: [x + (outerWidth - drawer.system.bottomWidth) / 2, floorY, z],
+        position: [x + (outerWidth - drawer.system.bottomWidth) / 2, floorY, z + 16],
       }),
       part("back", {
         width: drawer.system.backWidth,
         height: drawer.system.backHeight,
         thickness: 16,
         plane: "xy",
-        position: [x + (outerWidth - drawer.system.backWidth) / 2, floorY, z + railLength - 16],
+        position: [x + (outerWidth - drawer.system.backWidth) / 2, floorY, z],
       }),
       createPart({
         id: `${cabinet.id}/root/drawer/${drawer.key}/front`,
@@ -452,6 +479,7 @@ export function generateDrawerParts(
   const faceWidth = cabinet.metrics.innerWidth - 2 * params.frontGap;
   if (faceWidth <= 0) throw new Error("Front szuflady nie mieści się w korpusie.");
   const faceId = `${cabinet.id}/root/drawer/${drawer.key}/front`;
+  const bottomY = floorY + drawer.bottomRecess;
   const generated = [
     part("side-left", {
       width: railLength,
@@ -469,24 +497,24 @@ export function generateDrawerParts(
     }),
     part("back", {
       width: innerWidth,
-      height: height - bottom,
+      height: height - bottom - drawer.bottomRecess,
       thickness: wall,
       plane: "xy",
-      position: [x + wall, floorY + bottom, z],
+      position: [x + wall, bottomY + bottom, z],
     }),
     part("box-front", {
       width: innerWidth,
-      height: height - bottom,
+      height: height - bottom - drawer.bottomRecess,
       thickness: wall,
       plane: "xy",
-      position: [x + wall, floorY + bottom, z + railLength - wall],
+      position: [x + wall, bottomY + bottom, z + railLength - wall],
     }),
     part("bottom", {
       width: innerWidth,
       height: railLength,
       thickness: bottom,
       plane: "xz",
-      position: [x + wall, floorY, z],
+      position: [x + wall, bottomY, z],
     }),
     createPart({
       id: faceId,
@@ -497,7 +525,7 @@ export function generateDrawerParts(
       height: params.frontHeight,
       thickness: cabinet.effective.thickness,
       plane: "xy",
-      position: [cabinet.effective.thickness + params.frontGap, floorY, cabinet.effective.backThickness + cabinet.metrics.bodyDepth],
+      position: [cabinet.effective.thickness + params.frontGap, floorY, cabinet.effective.backThickness + cabinet.metrics.bodyDepth + drawer.frontClearance],
       materialId: cabinet.effective.frontMaterialId,
       grainAxis: "height",
       edges: { top: "ABS 1 mm", bottom: "ABS 1 mm", left: "ABS 1 mm", right: "ABS 1 mm" },
@@ -585,12 +613,13 @@ export function resolveDrawerAssemblies(
     if (manualRef && candidates.length === 0)
       throw new Error(`Nie znaleziono prowadnicy ${manualRef.manufacturer}/${manualRef.sku}@${manualRef.version}.`);
     let lastError: unknown;
+    let previewFallback: ResolvedDrawer | undefined;
     for (const product of candidates) {
       const entry = catalogue.get(product),
         slide = product.family === "slide.ball" ? entry.legacy : product;
       if (!slide) continue;
       try {
-        return resolveDrawer(cabinet, {
+        const drawer = resolveDrawer(cabinet, {
           key: definition.id,
           floorY: definition.floorY,
           height: definition.height,
@@ -600,11 +629,14 @@ export function resolveDrawerAssemblies(
           frontHeight: definition.frontHeight,
           frontGap: cabinet.effective.gap,
         }, slide);
+        if (manualRef || !drawer.fitIssue) return drawer;
+        previewFallback ??= drawer;
       } catch (error) {
         lastError = error;
         if (manualRef) throw error;
       }
     }
+    if (previewFallback) return previewFallback;
     throw new Error(lastError instanceof Error ? lastError.message : "Brak kompatybilnej prowadnicy w wybranym katalogu.");
   });
 }

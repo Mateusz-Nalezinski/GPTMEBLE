@@ -1,6 +1,6 @@
 # AVENTOS HF top
 
-**Producent:** Blum · **SKU / rodzina:** `22F2500/2800 + 22F3200/3500/3900` · **Stan:** PARTIAL · **Data audytu:** 2026-12-13
+**Producent:** Blum · **SKU w doborze Studio:** `22F2201/2501/2801` oraz `22F3201/3501/3901`, po dwie sztuki siłownika i ramienia z TD-142/3 · **Stan:** PASS w zakresie praktycznym
 
 ## Źródła i strony do analizy
 - [Blum 2027/28, s. 14](https://publications.blum.com/2026/catalogue/pl/14/) — page reference; image may be unavailable
