@@ -1,5 +1,5 @@
 # Wybrana biblioteka GTV / Blum — dossiers v1
-2026-12-13 | decyzja właściciela: PRESTIGE H04 zamiast SILEX; dwa poziomy cenowe, automatyczny dobór. Baza main 5100762e84f63a591a5ac562876ed5c45ea4a4c7 (merge #25). Początkowo tylko dokumentacja; bieżący przekrój PR #26 dodaje ograniczone poprawki runtime opisane w [audycie wdrożenia 46 kart](implementation-audit.md). FRONT COMPLETE nadal PARTIAL; przygotowanie dokumentacji szuflad nie upoważnia do implementacji E2.
+Decyzja właściciela z 2026-12-13 obejmuje PRESTIGE H04, dwa poziomy cenowe i automatyczny dobór. PR #26 obejmuje dokumentację i wdrożenia dla wybranych okuć i szuflad na bazie `main` (`5100762`, PR #25). [Checklista](IMPLEMENTATION_CHECKLIST.md#lista-46-pozycji) podaje aktualny stan, a [audyt wdrożenia](implementation-audit.md) opisuje zakres obsługi w Studio. FRONT COMPLETE pozostaje PARTIAL.
 ## Karty
 - [GTV PRESTIGE, SILENTO, HCKT](gtv-hinges.md)
 - [Blum CLIP top, szerokokątne i narożne](blum-hinges.md)
@@ -23,14 +23,14 @@
 | bez uchwytu | odrębny zgodny P2O | odrębny zgodny TIP-ON |
 Brak cichej zamiany GTV na Blum. Jeśli brak kompatybilnego SKU, pokaż powód i jawnie zaproponuj zmianę. Bez SILEX, PRESTIGE+, MERIVOBOX, MODERN BOX PRO, rolek i kulek w nowym domyślnym profilu. Zachowaj starsze biblioteki i projekty.
 ## Jak czytać
-D = fakt odczytany dla wskazanego SKU/źródła; R = reguła własna projektu; U = brak dowodu, blokuje odpowiednią bramkę; C = konflikt do wyjaśnienia. Wszystkie karty PARTIAL; żadna nie jest zwolnieniem produkcyjnym. Źródła to linki i własne notatki; bez redystrybucji PDF/STEP. Dane katalogowe trzeba przypiąć do edycji/strony/rewizji; obecny katalog Blum pod adresem /2026/ oznacza wydanie 2027/2028.
+D oznacza fakt ze źródła dla wskazanego SKU, R regułę projektu, U brak dowodu, a C konflikt do wyjaśnienia. `PASS` dotyczy odbioru praktycznego w opisanym zakresie. Gotowość produkcyjna ma osobne wymagania. Źródła udostępniamy jako linki i własne notatki, bez redystrybucji plików PDF/STEP. Dane katalogowe przypisujemy do edycji, strony i rewizji. Katalog Blum pod adresem `/2026/` oznacza wydanie 2027/2028.
 Nie mylić wymiarów referencyjnych przekroju, otworów w metalu, pilotów w płycie i wkrętów. Przed tworzeniem kodu czytaj AGENTS.md i docs/hardware/authoring oraz FRONT_COMPLETE_IMPLEMENTATION. Istniejące AVENTOS BASIC i 4-bar wykorzystać, nie budować nowego silnika.
 
 ## Bieżący rejestr domknięcia
-[Rejestr braków i źródła OEM CAD/CAM/BXF](closure-register.md) — aktualny punkt wznowienia audytu. Najnowsze polskie zestawienia 2027/28 w kartach lifts i blum-drawers mają pierwszeństwo dla nowego profilu PL nad wcześniejszymi zapisami innych edycji. Nie deklarować kompletności bez dowodów. Oryginały modeli GTV podlegają ograniczeniom regulaminu, nie publikować ani modyfikować ich geometrii.
+[Checklista wdrożenia](IMPLEMENTATION_CHECKLIST.md) wskazuje punkt wznowienia. [Rejestr braków](closure-register.md) dokumentuje źródła OEM CAD/CAM/BXF. Dla profilu PL stosujemy polskie zestawienia 2027/28 wskazane w kartach podnośników i szuflad Blum. Oryginały modeli GTV podlegają ograniczeniom regulaminu. Używamy własnej geometrii i zachowujemy oryginały bez zmian poza publicznym repozytorium.
 
 ## Osobne karty montażowe
-[Indeks kart GTV / Blum](cards/README.md) · [Dokumenty źródłowe dla UI](cards/source-index.json) · [Wymaganie pomocy montażowej](installation-help.md). Karty linkują strony OEM i własne skróty. Nie są kopią stron katalogu; status PARTIAL.
+[Indeks kart GTV / Blum](cards/README.md) · [Dokumenty źródłowe dla UI](cards/source-index.json) · [Wymaganie pomocy montażowej](installation-help.md). Karty zawierają własne skróty, linki do źródeł OEM i status konkretnego wariantu.
 
 ## Lokalne źródła PDF
 [Instrukcja wycinania stron](local-catalogue-extraction.md) · [Skrypt](extract-catalogue-pages.py). Oryginały nie zostały pobrane ani dodane do repozytorium. Skrypt tworzy lokalne wyciągi według kart, z manifestem do weryfikacji.

@@ -1,3 +1,16 @@
+## Aktualny stan PR #26
+
+[PR #26](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/26) obejmuje
+dokumentację, dobór i wybrane wdrożenia okuć GTV/Blum w Studio, w tym wspólny
+Drawer z GTV MODERN BOX A/B/C. [Checklista 46 okuć](hardware/selected/IMPLEMENTATION_CHECKLIST.md#lista-46-pozycji)
+zawiera bieżące statusy i następne czynności. [Audyt wdrożenia](hardware/selected/implementation-audit.md)
+podaje zakres i ograniczenia poszczególnych wariantów. `PASS` dotyczy praktycznego
+odbioru opisanego zakresu. `productionReady` pozostaje `false`.
+
+`main` jest jedyną stałą bazą rozwoju. Prace nad listą 46 okuć mają jeden
+otwarty PR. Historyczne warianty i materiały pomocnicze są dostępne w
+[archiwum gałęzi](history/BRANCH_ARCHIVE.md).
+
 ## 2026-12-14 — GTV MODERN SLIDE PRO i Blum TANDEM 560F TIP-ON w głównym Drawer (PR #26)
 
 Kontynuacja na `docs/selected-hardware-dossiers`, bazowy remote SHA `2b1365fdbebc208aa77b6e828c7f017a010cf2af`; fetch potwierdził, że gałąź PR nie przesunęła się. Nie zmieniono architektury Cabinet ani publicznego formatu projektu; używany jest wspólny `layoutVersion:4` i selekcja dokładnego SKU.

@@ -5,7 +5,7 @@ pozycji lub funkcjonalnym przekroju. Nie powtarzaj audytu repozytorium ani kart,
 które mają już PASS. Praktyczne kryteria są w `qualification.md`; niepewne dane
 montażowe pozostają unknown.
 
-## Punkt kontrolny
+## Historia przed integracją GTV MODERN BOX
 
 - PR: #26; gałąź `docs/selected-hardware-dossiers`; baza `origin/main`.
 - Punkt bazowy zmian w tej sesji: `2b1365fdbebc208aa77b6e828c7f017a010cf2af` (remote SHA potwierdzony fetch przez Schannel).
