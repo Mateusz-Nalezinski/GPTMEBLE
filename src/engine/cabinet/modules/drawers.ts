@@ -41,6 +41,10 @@ export function isBlumTandemTipOn(product: { manufacturer: string; sku: string }
   return product.manufacturer === "Blum" && /^560F\d{3}0T$/.test(product.sku);
 }
 
+export function isBlumTandem560f(product: { manufacturer: string; sku: string }) {
+  return product.manufacturer === "Blum" && /^560F\d{3}0[BT]$/.test(product.sku);
+}
+
 export type DrawerMountingMark = {
   id: string;
   hardwareId: string;
@@ -232,7 +236,7 @@ export function resolveDrawer(
     fitIssue = isGtvModernSlide && fit.outerWidth > nominalLength
       ? `GTV MODERN SLIDE PRO: szerokość skrzynki ${fit.outerWidth} mm przekracza NL${nominalLength}.`
       : null,
-    isTandem560f = slide.manufacturer === "Blum" && /^560F\d{3}0[BT]$/.test(slide.sku),
+    isTandem560f = isBlumTandem560f(slide),
     bottomRecess = isTandem560f || isGtvModernSlide ? 12 : 0,
     frontClearance = isBlumTandemTipOn(slide) ? 3.5 : 0,
     mounting = fitIssue ? null : resolveDrawerMountingPlan(cabinet, params, fit.railLength, slide);
@@ -263,7 +267,7 @@ export function resolveDrawer(
       "Własna nominalna konstrukcja skrzynki, bez rowka dna i bez kwalifikacji złączy.",
       "Niepotwierdzone pionowe bazowanie i piloty prowadnicy; brak produkcyjnych wierceń.",
       ...(slide.family === "slide.undermount" ? ["Dane wymiarowe prowadnicy ukrytej są dopasowaniem skrzynki wg producenta; wiercenia okuć pozostają niekwalifikowane."] : []),
-      ...(isTandem560f ? ["Skrzynka TANDEM 560F wymaga montażu sprzęgieł i obróbki tylnej ścianki pod zaczepy Ø6 wg stron 455/537 katalogu Blum i szablonu T65.1000.02. Bieżące formatki wymagają tej obróbki przed montażem."] : []),
+      ...(isTandem560f ? ["TANDEM 560F wymaga dwóch tylnych otworów Ø6 × 10 mm, podcięć i montażu sprzęgieł wg wzornika T65.1000.02."] : []),
       ...(frontClearance ? ["TANDEM TIP-ON: ustawiono 3,5 mm luzu za frontem. Dobierz synchronizację i sprawdź strefę aktywacji wg strony 537 katalogu Blum."] : []),
       ...(!mounting ? ["Rozstaw i wkręty mocujące prowadnicę nie są generowane, dopóki nie wynikają z mapy montażu."] : []),
       ...(mounting?.limitations ?? []),

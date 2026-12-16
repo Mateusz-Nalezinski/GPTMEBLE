@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createApi } from "../src/api";
 import { generateCutlist, generateParts, resolveProjectDrawers } from "../src/engine";
+import { buildDrawerSheetDrawing } from "../src/engine/cabinet/modules/drawer-drawings";
 import { drawerSlideOptions } from "../src/engine/cabinet/modules/drawers";
 import { studioProject } from "../src/interaction/carcass";
 import { addDrawer, updateDrawer } from "../src/interaction/drawers";
@@ -106,12 +107,7 @@ describe("shared Cabinet drawer in Studio", () => {
     expect(resolved.mounting?.limitations.join(" ")).toContain("nie podaje jej względem dna");
     expect(carcassSides).toHaveLength(2);
     expect(resolved.mounting?.marks.every((mark) => mark.uv[0] >= 0 && mark.uv[0] <= carcassSides[0].width && mark.uv[1] > 0 && mark.uv[1] < carcassSides[0].height)).toBe(true);
-    const drawingMarks = resolved.mounting!.marks
-      .filter((mark) => mark.partId === leftSide.id)
-      .map(({ id, hardwareId, face, uv, distanceFromFrontMm, fastenerLabel, sourceId }) => ({
-        id, hardwareId, face, uv: [...uv] as [number, number], distanceFromFrontMm, fastenerLabel, sourceId,
-      }));
-    const drawing = buildSheetDrawing(leftSide, [], identityFrame, drawingMarks),
+    const drawing = buildDrawerSheetDrawing(resolved, leftSide),
       svg = renderSheetSvg(drawing);
     expect(drawing.operations).toHaveLength(0);
     expect(drawing.mountingMarks).toHaveLength(6);
@@ -128,6 +124,33 @@ describe("shared Cabinet drawer in Studio", () => {
     });
     expect(api.preview(unavailable).ok).toBe(false);
     expect(resolveProjectDrawers(project, "corpus-1")[0].product.sku).toBe(option.sku);
+  });
+
+  it.each([["560F5000B", 455], ["560F5000T", 537]])("lists the %s rear hook bores without CNC coordinates", (sku, page) => {
+    const api = createApi(studioProject());
+    const added = addDrawer(api.getSnapshot().project, "corpus-1");
+    expect(api.execute(added.command).ok).toBe(true);
+    const change = updateDrawer(api.getSnapshot().project, "corpus-1", added.drawerId, {
+      wall: 18,
+      slide: { mode: "manual", manufacturer: "Blum", sku, version: 1 },
+    });
+    expect(api.execute(change).ok).toBe(true);
+    const project = api.getSnapshot().project;
+    const drawer = resolveProjectDrawers(project, "corpus-1")[0];
+    const parts = generateParts(project).filter((part) => part.id.includes(`/drawer/${added.drawerId}/`));
+    const back = parts.find((part) => part.role === "drawer-back")!;
+    const drawing = buildDrawerSheetDrawing(drawer, back);
+    expect(drawing.operations.map((operation) => operation.templateKey)).toEqual(["rear-hook-L", "rear-hook-P"]);
+    for (const operation of drawing.operations) {
+      expect(operation).toMatchObject({
+        face: "B", kind: "blind", through: false,
+        diameter: { state: "known", value: 6 }, depth: { state: "known", value: 10 },
+        uv: { state: "unknown" }, entry: { state: "unknown" }, sources: [`blum-2026-pl-${page}`],
+      });
+    }
+    expect(drawing.dimensions).toEqual([]);
+    expect(drawing.machiningReady).toBe(false);
+    expect(parts.filter((part) => part !== back).flatMap((part) => buildDrawerSheetDrawing(drawer, part).operations)).toEqual([]);
   });
 
   it("mounts GTV MODERN SLIDE PRO marks, included couplings, BOM and moving model in Studio", () => {

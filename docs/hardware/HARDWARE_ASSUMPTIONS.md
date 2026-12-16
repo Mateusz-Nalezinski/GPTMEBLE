@@ -8,7 +8,7 @@ Rejestr dotyczy niejasności wpływających na montaż, fit lub dobór. Unknown 
 - HS/HL top wykorzystują zestawy par z katalogu PL 2027/28, odpowiednio s. 26 i 32. Poniższe wpisy o przenoszeniu rozmiaru wkrętu HS z 22S2500 na 22S2501 opisują historyczny dobór.
 - W HK-XS puszka 71B3550 ma katalogową głębokość 13 mm. SILENTO `ZM-HCSLKT155-3DBEO` jest jednym kompletem zakupowym z prowadnikiem H0.
 - GTV MODERN SLIDE PRO stosuje łańcuch stacji 37 + 32 + 128 + 96 mm. W MODERN BOX rozstaw tylnej stacji zależy od NL. Limit szerokości skrzynki jest sprawdzany przed pokazaniem BOM i rysunków montażowych. Istniejące niezgodne zapisy mają widoczne ostrzeżenie w Studio.
-- TANDEM 560F ma dno podniesione o 12 mm względem dołu boków. TIP-ON ma 3,5 mm luzu za frontem. Źródła dotyczące obróbki Ø6 i montażu sprzęgieł pozostają w kartach. Rysunki nadal wymagają uzupełnienia tego przekroju.
+- TANDEM 560F ma dno podniesione o 12 mm względem dołu boków. TIP-ON ma 3,5 mm luzu za frontem. SVG tyłu pokazuje dwa otwory Ø6 × 10 mm w tabeli. Baza pionowa otworu jest na krawędzi podcięcia, którego obecny obrys tyłu nie ma. Współrzędne otworów i osie sprzęgieł pozostają `unknown`. [Detal i źródła Blum](selected/blum-drawers.md#tandem-560f--tylne-zaczepy-i-podcięcia)
 
 ## GTV PRESTIGE ECHC H04 — ZM-ECHC09H04-BE / 08H04-BE / 07H04-BE
 

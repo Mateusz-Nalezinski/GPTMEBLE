@@ -39,13 +39,11 @@ montażowe pozostają unknown.
 - Zmiana Drawing DTO pozostaje wstecznie zgodna: `mountingMarks` jest opcjonalne,
   a renderer normalizuje stare dane; generator schematu i test importu są PASS.
   Publiczny kontrakt projektu v1/v2 nie został zmieniony w tym przekroju.
-- Ograniczony praktyczny PASS: AVENTOS HK/HF/HL/HS/HK-XS, TANDEM 560F,
-  GTV MODERN SLIDE PRO i Blum TANDEM TIP-ON. Pięć ostatnich konfiguracji ma
-  jawne ograniczone zakresy, założenia i `productionReady=false`. HS używa
-  warsztatowego transferu wymiaru Ø4×35 (22S2500→22S2501); HK-XS ma warsztatowy
-  inset zawiasów100 mm; prowadnice mają poglądowy pionowy datum, a GTV także
-  warsztatowy dobór stacji i MATRIX GP3516SBO. GTV nośność ogranicza do30kg
-  przy rozbieżności katalogowej30/35; nie generujemy fikcyjnych pilotów.
+- AVENTOS HK/HF/HL/HS/HK-XS mają praktyczny PASS w zakresach z tabeli i
+  `productionReady=false`. HS używa zestawu PL 22S2500. HK-XS ma warsztatowy
+  inset zawiasów 100 mm. TANDEM 560F BLUMOTION/TIP-ON i GTV MODERN SLIDE PRO
+  mają status PARTIAL i poglądową pionową bazę stacji. GTV używa wkrętów MATRIX
+  GP3516SBO jako doboru warsztatowego i nośności 30 kg przy rozbieżności katalogowej 30/35 kg.
 - Nie zmieniaj statusu na PASS na podstawie samego selektora lub planszy 3D.
   PASS wymaga działającego Studio, montażu, rysunków, BOM, ruchu i testu zapisu/
   odczytu w deklarowanym zakresie.
@@ -79,7 +77,7 @@ montażowe pozostają unknown.
 | 15 | Blum AVENTOS HS top | PASS* | Standard 600×600×350, płyta18; jawne założenie w HARDWARE_ASSUMPTIONS.md |
 | 16 | Blum AVENTOS HL top | PASS | Bez zmian |
 | 17 | GTV MODERN SLIDE PRO | PARTIAL | Mocowania sprzęgieł i obróbka skrzynki wg GTV. Wdrożono ograniczenie szerokości skrzynki do NL i poprawione stacje. |
-| 18 | Blum TANDEM 560F | PARTIAL | Obróbka tyłu pod zaczepy Ø6 i montaż sprzęgieł wg szablonu T65.1000.02. Dno cofnięte o 12 mm. |
+| 18 | Blum TANDEM 560F | PARTIAL | Dno cofnięte o 12 mm. Rysunek tyłu podaje 2× Ø6 × 10 mm. Uzupełnić podcięcia, współrzędne i montaż sprzęgieł wg T65.1000.02. |
 | 19 | GTV MODERN BOX A | PARTIAL | Poprawiono tył, stacje i ograniczenie szerokości. Uzupełnić obróbkę frontu, tyłu i dna wg karty. |
 | 20 | GTV MODERN BOX B | PARTIAL | Jak A, NL300–550 i min. wysokość otworu 160 mm. |
 | 21 | GTV MODERN BOX C | PARTIAL | Jak A, NL250–550 i min. wysokość otworu 224 mm. |
@@ -105,7 +103,7 @@ montażowe pozostają unknown.
 | 41 | Blum TIP-ON do drzwi | PARTIAL | Integracja kotew i styku w Cabinet |
 | 42 | Blum TIP-ON TANDEMBOX | PARTIAL | Integracja z drewnianą/systemową szufladą |
 | 43 | Blum TIP-ON LEGRABOX | PARTIAL | Integracja z wariantami LEGRABOX |
-| 44 | Blum TANDEM TIP-ON | PARTIAL | Luz TIP-ON 3,5 mm. Uzupełnić obróbkę tyłu i montaż sprzęgieł oraz potwierdzić strefę aktywacji. |
+| 44 | Blum TANDEM TIP-ON | PARTIAL | Luz TIP-ON 3,5 mm. Rysunek tyłu podaje 2× Ø6 × 10 mm. Jak w poz. 18, dodatkowo potwierdzić strefę aktywacji. |
 | 45 | Blum HK TIP-ON | PARTIAL | Integracja z AVENTOS HK top |
 | 46 | Blum HK-XS TIP-ON | PARTIAL | Integracja z AVENTOS HK-XS |
 

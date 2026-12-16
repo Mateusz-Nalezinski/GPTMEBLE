@@ -1,9 +1,9 @@
 import type { DrawerAssembly } from "../../domain/layout";
+import { buildDrawerSheetDrawing, tandem560fDrawingSource } from "../../engine/cabinet/modules/drawer-drawings";
 import type { ResolvedDrawer } from "../../engine/cabinet/modules/drawers";
 import { drawerSlideOptions, isBlumTandemTipOn } from "../../engine/cabinet/modules/drawers";
 import type { Part } from "../../engine/parts";
-import { identityFrame } from "../../hardware/math";
-import { buildSheetDrawing, renderSheetSvg, type SheetMountingMark } from "../../hardware/technology/drawing";
+import { renderSheetSvg } from "../../hardware/technology/drawing";
 import { useI18n } from "../i18n";
 import { NumberField } from "./NumberField";
 import { formatMm } from "./labels";
@@ -62,19 +62,9 @@ export function DrawerProperties({
   };
   const product = options.find((item: SlideOption) => item.sku === resolved.product.sku);
   const isBlumTipOn = isBlumTandemTipOn(resolved.product);
+  const tandemDrawing = tandem560fDrawingSource(resolved.product);
   const downloadDrawing = (part: Part) => {
-    const marks: SheetMountingMark[] = resolved.mounting?.marks
-      .filter((mark) => mark.partId === part.id)
-      .map(({ id, hardwareId, face, uv, distanceFromFrontMm, fastenerLabel, sourceId }) => ({
-        id,
-        hardwareId,
-        face,
-        uv: [...uv] as [number, number],
-        distanceFromFrontMm,
-        fastenerLabel,
-        sourceId,
-      })) ?? [];
-    const svg = renderSheetSvg(buildSheetDrawing(part, [], identityFrame, marks));
+    const svg = renderSheetSvg(buildDrawerSheetDrawing(resolved, part));
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     const link = document.createElement("a");
     link.href = url;
@@ -221,6 +211,10 @@ export function DrawerProperties({
       {!resolved.fitIssue && <details className="studio-drawer-drawings">
         <summary>{t("drawer.drawings")} · {parts.length}</summary>
         <p>{resolved.mounting ? t("drawer.drawingWithMountingMarks") : t("drawer.drawingNoMounting")}</p>
+        {tandemDrawing && <p className="studio-compatibility">
+          {t("drawer.tandemMachining")} {" "}
+          <a href={tandemDrawing.url} target="_blank" rel="noreferrer">{t("drawer.blumCatalogue")} ({tandemDrawing.page})</a>
+        </p>}
         {parts.map((part) => (
           <button key={part.id} type="button" className="studio-drawer-drawing" data-drawing-part={part.id} onClick={() => downloadDrawing(part)}>
             {t(resolved.mounting?.marks.some((mark) => mark.partId === part.id) ? "drawer.downloadMountingDrawing" : "drawer.downloadDrawing")}: {part.name}

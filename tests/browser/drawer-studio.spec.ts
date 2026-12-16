@@ -77,6 +77,7 @@ test("adds a real drawer in Studio, selects its boards, moves it in 3D and persi
   await page.screenshot({ path: test.info().outputPath("drawer-studio-open.png"), fullPage: true });
 
   await page.locator(".studio-drawer-drawings summary").click();
+  await expect(page.getByRole("link", { name: "Rysunek montażowy Blum (455)" })).toHaveAttribute("href", "https://publications.blum.com/2026/catalogue/pl/455/");
   const drawingDownload = page.waitForEvent("download");
   await page.getByRole("button", { name: /Pobierz rysunek mocowania: Bok lewy/ }).click();
   const drawingPath = await (await drawingDownload).path();
@@ -87,6 +88,13 @@ test("adds a real drawer in Studio, selects its boards, moves it in 3D and persi
   expect(drawingSvg).toContain("Oznaczenia montażowe");
   expect(drawingSvg.match(/class="mount"/g)).toHaveLength(18);
   expect(drawingSvg).toContain("bez otworów pilotujących");
+
+  const backDownload = page.waitForEvent("download");
+  await page.locator('button[data-drawing-part$="/back"]').click();
+  const backSvg = await readFile((await (await backDownload).path())!, "utf8");
+  expect(backSvg.match(/B \| \?, \? \| Ø6 \/ 10 \| NIEKOMPLETNE/g)).toHaveLength(2);
+  expect(backSvg).toContain("T65.1000.02");
+  expect(backSvg).not.toContain('class="hole"');
 
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Pobierz projekt", exact: true }).click();

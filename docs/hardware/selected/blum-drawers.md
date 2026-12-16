@@ -26,6 +26,12 @@ S.37: rysunek prowadnic 560F, wkręt A Ø4×15 (otwór biały lub półczarny), 
 |600|19,37,69,243,261,325|
 Nie oznacza to kompletnej listy środków otworów ani obowiązku przykręcania każdego z nich. Do CNC nadal trzeba ustalić przypisanie pozostałych punktów, wysokość od dna i obowiązkową liczbę mocowań. Weryfikacja rzeczywistego skoku pełnego wysuwu osobno; nazwa full extension nie dowodzi dokładnej równości skoku z NL.
 
+## TANDEM 560F — tylne zaczepy i podcięcia
+
+Rysunki obu wariantów potwierdzają dwa nieprzelotowe otwory od zewnętrznej strony tyłu, Ø6 i głębokość 10 mm. Instrukcja MD-075/4 pokazuje bazę 7 mm od krawędzi ścianki przy boku i 11 mm powyżej krawędzi podcięcia. Wymiar 33 mm dotyczy szerokości każdego podcięcia. Film wzornika T65.1000.02 pokazuje wiercenie w już podciętej skrzynce. [TANDEM 19 mm, s. 21 i 23](https://d2.blum.com/services/BEC003/me17513937_ep_dok_bau_%24sen-id_%24aof_%24v4.pdf) · [Instrukcja TIP-ON MD-075/4, s. 3](https://www.blum.com/file/me13186891_md_dok_bau?country=pl&language=pl#page=3) · [Film Blum](https://www.blum.com/file/vab0006-65100002_mo_an_fi_bau?country=pl&language=pl)
+
+W Studio SVG tyłu pokazuje oba otwory w tabeli. Zastosowanie tych wymiarów do aktualnej skrzynki opisano w [rejestrze założeń](../HARDWARE_ASSUMPTIONS.md#korekta-po-audycie-15-konfiguracji).
+
 ## LEGRABOX C — dodatkowa weryfikacja wymiarów formatek
 [Katalog 2027/28 s.209, pure inner C](https://publications.blum.com/2026/catalogue/en/209/): tył drewniany 16 mm LW−38 ×148; dno LW−35 × (NL−10) dla tyłu drewnianego, × (NL−21) dla stalowego. Odczyt tekstu; frezowanie, wiercenia i wariant F wymagają kolejnej weryfikacji obrazu. Nie utożsamiać wewnętrznego C z każdą konfiguracją C.
 
