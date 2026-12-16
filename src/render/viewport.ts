@@ -30,6 +30,7 @@ export class ViewportController {
   private selectedPartId: string | null = null;
   private selectedObject: THREE.Object3D | null = null;
   private sceneIdentity = "";
+  private motionBounds: THREE.Box3 | null = null;
   private targetAngles: Record<string, number> = {};
   private currentAngles: Record<string, number> = {};
   private frame = 0;
@@ -134,6 +135,7 @@ export class ViewportController {
     }
   };
   setProject(project: Project) {
+    this.motionBounds = null;
     this.project = project;
     this.equipment?.dispose();
     this.equipment = null;
@@ -253,6 +255,22 @@ export class ViewportController {
       .filter((r) => r.technology.scene.motions.length > 0)
       .map((r) => r.cabinetId);
   }
+  fitModelMotion(ids: readonly string[]) {
+    if (!this.model || ids.length === 0) return;
+    const bounds = new THREE.Box3();
+    for (const angle of [0, 30, 60, 90]) {
+      this.model.setAngles(Object.fromEntries(ids.map(id => [id, angle])));
+      bounds.expandByObject(this.model.root);
+    }
+    this.model.setAngles(this.currentAngles);
+    this.motionBounds = bounds;
+    this.view("iso");
+  }
+  setBoardsVisible(visible: boolean) {
+    for (const mesh of this.model?.meshes ?? []) mesh.visible = visible;
+    this.host.dataset.boardsVisible = String(visible);
+    this.draw();
+  }
   setMountXray(value: boolean) {
     if (this.mountXray === value) return;
     this.mountXray = value;
@@ -295,9 +313,9 @@ export class ViewportController {
     this.draw();
   }
   view(view?: CameraView) {
-    const bounds = this.model
+    const bounds = this.motionBounds ?? (this.model
       ? new THREE.Box3().setFromObject(this.model.root)
-      : new THREE.Box3();
+      : new THREE.Box3());
     const center = bounds.isEmpty()
       ? new THREE.Vector3(0, 0.6, 0)
       : bounds.getCenter(new THREE.Vector3());

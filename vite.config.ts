@@ -1,5 +1,6 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+import { resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import pkg from "./package.json" with { type: "json" };
 const commit =
@@ -8,7 +9,7 @@ const commit =
 const dirty =
   execFileSync("git", ["status", "--porcelain"], { encoding: "utf8" }).trim()
     .length > 0;
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: "./",
   plugins: [react()],
   define: {
@@ -19,5 +20,13 @@ export default defineConfig({
     }),
   },
   test: { include: ["tests/**/*.test.ts"] },
-  build: { chunkSizeWarningLimit: 700, manifest: true },
-});
+  build: {
+    chunkSizeWarningLimit: 700,
+    manifest: true,
+    rolldownOptions: {
+      input: mode === "hardware-offline"
+        ? resolve("okucia/index.html")
+        : { studio: resolve("index.html"), hardwarePreview: resolve("okucia/index.html") },
+    },
+  },
+}));

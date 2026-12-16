@@ -41,6 +41,12 @@ jobs:
       - run: npm run test:ai:extended
       - run: npm run test:report -- --responses test-results/ai-extended.history.json --out test-results/ai-extended-report
       - run: npm run build
+      - run: node scripts/build-hardware-preview.mjs
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: GPTMEBLE-okucia-HTML
+          path: dist/okucia/gptmeble-okucia.html
+          if-no-files-found: error
       - run: npm run measure
       - run: npm run measure:hardware
       - run: npx tsx scripts/authoring-measure.ts
