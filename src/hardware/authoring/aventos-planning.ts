@@ -9,7 +9,7 @@ type Family = "HF"|"HS"|"HL"|"HK"|"HKS"|"HKXS"|"HKI";
 type Hole = D["operations"][number];
 type PowerRow = readonly [number,number,string];
 const powerRows: Partial<Record<Family,readonly PowerRow[]>> = {
-  HF:[[1350,6750,"22F2211"],[2700,13500,"22F2511"],[10000,19300,"22F2811"]],
+  HF:[[1350,6750,"22F2201"],[2700,13500,"22F2501"],[10000,19300,"22F2801"]],
   HK:[[420,1610,"22K2300"],[930,2800,"22K2500"],[1730,5200,"22K2700"],[3200,9000,"22K2900"]],
   HKS:[[220,500,"20K2B00.06"],[400,1000,"20K2C00.06"],[960,2215,"20K2E00.06"]],
   HKXS:[[400,2000,"20K1101"],[1000,3000,"20K1301"],[1600,3600,"20K1501"]],
@@ -115,12 +115,18 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
   if(lf!==null&&powerRows[family]) {
     const row=powerRows[family]!.filter(([lo,hi])=>lf>=lo&&lf<=hi).at(-1);
     liftSku=row?.[2]??null;
+    if(family==="HF"&&d.product.version===3&&liftSku)
+      liftSku=liftSku.replace(/01$/,"11");
   }
   if(family==="HS"&&fg!==null) {
-    // TD-144/4: individual system screw mechanisms, two pieces required.
-    const options=[[350,450,2,11.5,"22S2201"],[450,540,2.5,12.5,"22S2201"],[480,660,2.75,15.25,"22S2501"],[650,800,3.5,18.5,"22S2801"]] as const;
-    armSku="22S3501";
+    // PL 2027/28, p. 26: the screw-on ordering codes are pairs.
+    const options=[[350,450,2,11.5,"22S2200"],[450,540,2.5,12.5,"22S2200"],[480,660,2.75,15.25,"22S2500"],[650,800,3.5,18.5,"22S2800"]] as const;
+    armSku="22S3500";
     liftSku=options.filter(([lo,hi,mn,mx])=>kh>=lo&&kh<=hi&&fg>=mn&&fg<=mx).at(-1)?.[4]??null;
+    if(d.product.version===3){
+      liftSku=liftSku?.replace(/00$/,"01")??null;
+      armSku="22S3501";
+    }
   }
   if(family==="HF"){
     const rows=[[480,610,443,"22F3201"],[600,910,512,"22F3501"],[840,1200,632,"22F3901"]] as const;
@@ -129,15 +135,22 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
     if(mass!==null)hingeCount=kb>=1800||mass>=20?4:kb>=1200||mass>=12?3:2;
   }
   if(family==="HL"){
-    liftSku=kh>=300&&kh<=389?"22L2211":kh>=390&&kh<=580?"22L2511":null;
-    const rows=[[300,339,1.5,9,255,113,"22L3201"],[340,389,1.75,10,295,153,"22L3501"],[390,540,2,12.25,345,203,"22L3801"],[480,580,2.5,14,399,256,"22L3901"]] as const;
+    // PL 2027/28, pp. 32–34: pairs with chipboard screws and positioning.
+    liftSku=kh>=300&&kh<=389?"22L2200":kh>=390&&kh<=580?"22L2500":null;
+    const rows=[[300,339,1.5,9,255,113,"22L3200"],[340,389,1.75,10,295,153,"22L3500"],[390,540,2,12.25,345,203,"22L3800"],[480,580,2.5,14,399,256,"22L3900"]] as const;
     const row=rows.find(([lo,hi,mn,mx,h])=>fg!==null&&kh>=lo&&kh<=hi&&fg>=mn&&fg<=mx&&lh>=h);
     armSku=row?.[6]??null;armOffset=row?.[5]??null;armHeight=row?.[4]??null;
     if(!armSku)warnings.push("AVENTOS_HL_ARM_UNRESOLVED");
     if(front.space.width>=1190||kb>=1228)warnings.push("AVENTOS_HL_SPLIT_STABILISER");
+    if(d.product.version===3){
+      liftSku=liftSku?.replace(/00$/,"11")??null;
+      armSku=armSku?.replace(/00$/,"01")??null;
+    }
   }
   if(family==="HKXS"&&lf!==null)hingeCount=kb>=1200||lf>=2700?4:kb>=900||lf>=1800?3:2;
   if(family==="HKXS"&&(hkxsMd===null||hkxsK===null))blockers.push("AVENTOS_HKXS_DATUM_UNKNOWN");
+  if(family==="HKXS"&&hingeCount!==null&&a.width-200<(hingeCount-1)*80)
+    blockers.push("AVENTOS_HKXS_HINGE_STATION_CLEARANCE");
   if(fg!==null&&!liftSku)blockers.push("AVENTOS_LOAD_OUT_OF_RANGE");
   if(family==="HKI")warnings.push("AVENTOS_HKI_MILLING_UNQUALIFIED");
   if(family==="HS")warnings.push("AVENTOS_HS_WALL_GAP_CHECK");
@@ -203,25 +216,22 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
       if(z!==null)for(let i=0;i<(family==="HF"?2:4);i++)
         push(hand+"-front-"+i,panelRole,"B",x,panel.height-z-32*i,family==="HF"?"hf-front":family==="HL"?"hl-front":family==="HS"?"hs-front":family==="HK"?"hk-front":"hk-drill","pilot","pilotDiameter","pilotDepth",frontFastener);
     }
-    if(family==="HKXS"&&hingeCount!==null&&a.width>=240){
-      const edgeInset=100, minimumStationSpan=80, stationSpan=a.width-2*edgeInset;
-      if(stationSpan<(hingeCount-1)*minimumStationSpan) blockers.push("AVENTOS_HKXS_HINGE_STATION_CLEARANCE");
+    if(family==="HKXS"&&hingeCount!==null){
+      const edgeInset=100, stationSpan=a.width-2*edgeInset;
+      const cupK=numericParameter("hkxsHingeK"), cupDiameter=numericParameter("cupDiameter"),
+        cupPitch=numericParameter("cupPitch"), cupOffset=numericParameter("cupOffset"),
+        plateSetback=numericParameter("plateSetback"), platePitch=numericParameter("platePitch");
+      if([cupK,cupDiameter,cupPitch,cupOffset,plateSetback,platePitch].some(v=>v===null))
+        blockers.push("AVENTOS_HKXS_HINGE_LAYOUT_UNKNOWN");
       else {
-        const cupK=numericParameter("hkxsHingeK"), cupDiameter=numericParameter("cupDiameter"),
-          cupPitch=numericParameter("cupPitch"), cupOffset=numericParameter("cupOffset"),
-          plateSetback=numericParameter("plateSetback"), platePitch=numericParameter("platePitch");
-        if([cupK,cupDiameter,cupPitch,cupOffset,plateSetback,platePitch].some(v=>v===null))
-          blockers.push("AVENTOS_HKXS_HINGE_LAYOUT_UNKNOWN");
-        else {
-          for(let i=0;i<hingeCount;i++){
-            const x=edgeInset+stationSpan*i/(hingeCount-1), y=a.height-(cupDiameter!/2+cupK!);
-            push("hkxs-hinge-cup-"+i,"panel.a","B",x,y,"hkxs-hinge-stations","cup","cupDiameter","cupDepthMin");
-            for(const [j,dx] of [-cupPitch!/2,cupPitch!/2].entries())
-              push("hkxs-hinge-cup-screw-"+i+"-"+j,"panel.a","B",x+dx,y-cupOffset!,"hkxs-hinge-stations","pilot","pilotDiameter","pilotDepth",cupFastener);
-            const worldX=a.x+x;
-            for(const [j,dist] of [plateSetback!,plateSetback!+platePitch!].entries())
-              push("hkxs-hinge-plate-"+i+"-"+j,"support.top","A",worldX-top!.position[0],top!.height-dist,"hkxs-hinge-stations","pilot","pilotDiameter","pilotDepth",frontFastener);
-          }
+        for(let i=0;i<hingeCount;i++){
+          const x=edgeInset+stationSpan*i/(hingeCount-1), y=a.height-(cupDiameter!/2+cupK!);
+          push("hkxs-hinge-cup-"+i,"panel.a","B",x,y,"hkxs-hinge-stations","cup","cupDiameter","cupDepthMin");
+          for(const [j,dx] of [-cupPitch!/2,cupPitch!/2].entries())
+            push("hkxs-hinge-cup-screw-"+i+"-"+j,"panel.a","B",x+dx,y-cupOffset!,"hkxs-hinge-stations","pilot","pilotDiameter","pilotDepth",cupFastener);
+          const worldX=a.x+x;
+          for(const [j,dist] of [plateSetback!,plateSetback!+platePitch!].entries())
+            push("hkxs-hinge-plate-"+i+"-"+j,"support.top","A",worldX-top!.position[0],top!.height-dist,"hkxs-hinge-stations","pilot","pilotDiameter","pilotDepth",frontFastener);
         }
       }
     }
@@ -259,7 +269,7 @@ export function planAventos(d:D,front:ResolvedSectionFront,object:Cabinet,parts:
     }
   }
   // Withhold the entire calculated pattern on any invalid point, not just the offending hole.
-  if(warnings.includes("AVENTOS_DRILL_OUTSIDE_BOARD"))operations.length=0;
+  if(blockers.length||warnings.includes("AVENTOS_DRILL_OUTSIDE_BOARD"))operations.length=0;
   return {family,kh,kb,lt,lh,tkh,fg,lf,liftSku:blockers.length?null:liftSku,
     armSku:blockers.length?null:armSku,hingeCount,armHeight,operations,
     warnings:[...new Set(warnings)],blockers:[...new Set(blockers)],productionReady:false as const};

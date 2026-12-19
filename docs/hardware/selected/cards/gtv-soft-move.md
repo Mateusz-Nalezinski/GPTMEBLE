@@ -16,8 +16,14 @@ Montuj wyłącznie zgodny komplet 2w1, sprzęgła i synchronizację, ustaw szcze
 ## Pozycje skrajne
 Zamknięcie, odskok, pełny wysuw.
 
-## Braki do kwalifikacji
-Skok i dokładna szczelina aktywacji; rozbieżność regulacji. Oba stany skrajne i operacje wymagają niezależnej kontroli. Nie deklaruj production-ready.
+## Przed wykonaniem
+Do potwierdzenia pozycje mocowań poprzeczki i aktywatora. Wysuw poglądowy. Sprawdź zestaw na próbce.
+
+## Zakres Studio v5 — 2026-12-19
+
+2-in-1, NL450/500, stacje 37/165/293. Tył 2 × Ø6 × 10. Dobór mechanizmu i poprzeczki 520–1000. Do potwierdzenia pozycje mocowań poprzeczki i aktywatora.
+
+Formatki, rysunki SVG, BOM i poglądowy wysuw w głównym edytorze. [Bazy wymiarowe i granice montażu](../../HARDWARE_ASSUMPTIONS.md#szuflady-w-studio-v5--stan-2026-12-19-pr-26).
 
 ## Dokumentacja liczbowa / audyt
 - [Karta źródłowa z tabelami i historią audytu](../push.md)

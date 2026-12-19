@@ -2,6 +2,8 @@
 
 **Producent:** Blum · **SKU / rodzina:** `20K1101/1301/1501` · **Stan:** PASS — praktyczny, ograniczony zakres · **Data audytu:** 2026-12-13
 
+Rysunek dla zawiasu 71B3550 używa puszki Ø35 × 13 mm. Studio wstrzymuje dobór, gdy szerokość frontu uniemożliwia rozmieszczenie wszystkich zawiasów z przyjętym odsunięciem od końców.
+
 ## Źródła i strony do analizy
 - [Blum 2027/28, s. 54](https://publications.blum.com/2026/catalogue/pl/54/) — page reference; image may be unavailable
 - [Blum 2027/28, s. 56](https://publications.blum.com/2026/catalogue/pl/56/) — page reference; image may be unavailable

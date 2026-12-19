@@ -159,7 +159,12 @@ export function selectFrontHardware(
           return lift === undefined && basicHingeKind(d) !== "wide";
         });
   const candidates = source
-    .map((d) => {
+    .map((definition) => {
+      const oldCupDepth = definition.parameters.cupDepthMin;
+      const d = catalogLiftFamily(definition) === "HKXS" &&
+        oldCupDepth?.status === "documented" && oldCupDepth.source === "hkxs-hinge-cup" && oldCupDepth.value === 11.7
+        ? { ...definition, parameters: { ...definition.parameters, cupDepthMin: { ...oldCupDepth, value: 13 } } }
+        : definition;
       const adjusted = { ...ctx };
       if (d.compatibility.powerFactor === "height-times-mass-plus-handle")
         adjusted.powerFactor =
@@ -297,12 +302,16 @@ export function selectFrontHardware(
             reasons.push("NF_K_OR_THICKNESS_UNCONFIRMED");
           }
         }
-      const components = d.components.map((k) => {
+      const silentoKit = d.product.manufacturer === "GTV" && d.product.sku === "ZM-HCSLKT155-3DBEO";
+      const components = d.components.filter((component) =>
+        !silentoKit || component.id !== "plate" || component.product?.sku !== "PZ-HCSL3D-H0-BE0",
+      ).map((k) => {
         const plannedFamily = d.product.version === 4 && planning !== undefined;
         const plannedSku = plannedFamily &&
           ((k.id === "mechanism" && planning.family !== undefined) ||
             (k.id === "arm" && planning.family !== undefined));
         const sku = k.id === "mechanism" ? planning?.liftSku : k.id === "arm" ? planning?.armSku : null;
+        const individualHf = plannedSku && planning?.family === "HF";
         const plannedHingeCount = plannedFamily && planning?.family === "HF" &&
           ["upper-hinge","middle-hinge","upper-plate","middle-plate"].includes(k.id)
           ? planning.hingeCount
@@ -317,12 +326,16 @@ export function selectFrontHardware(
               ? {manufacturer:"Blum",sku,version:1}
               : null
             : k.product ?? null,
-          label: k.label,
+          label: silentoKit && k.id === "hinge"
+            ? "GTV SILENTO PRO 155° · zestaw zawiasu i prowadnika H0"
+            : individualHf
+              ? `${sku ?? "AVENTOS HF top"} · ${k.id === "mechanism" ? "siłownik na wkręty" : "ramię teleskopowe"} (szt.)`
+              : k.label,
           quantity:
             (plannedSku && !sku) ||
             (plannedHingeCount === null && (!c.facts.resolve(k.quantity).trusted || c.facts.n(k.quantity) === undefined))
               ? null
-              : plannedHingeCount ?? c.facts.n(k.quantity)! *
+              : individualHf ? 2 : plannedHingeCount ?? c.facts.n(k.quantity)! *
                 (d.hinge ? front.definition.hingeCount * front.panels.length : 1),
           required: k.required,
           role: k.role,
@@ -345,9 +358,9 @@ export function selectFrontHardware(
         const included = planning.operations.filter((op) => /^(left|right)-screw-/.test(op.id) && op.fastener && !op.fastener.product).length;
         if (included) components.push({
           id:"mechanism-screws", product:null,
-          label:planning.family === "HS"
-            ? `Wkręty korpusowe AVENTOS HS ${c.facts.n("systemScrewDiameter") ?? "?"} × ${c.facts.n("systemScrewLength") ?? "?"} mm — wymiar przyjęty z zestawu 22S2500; zgodność z 22S2501 do potwierdzenia`
-            : "Wkręty do mechanizmu Ø4 × 35 mm — dołączone do zestawu; pokazano miejsca wkręcania",
+          label:planning.family === "HF"
+            ? "Wkręty Ø4 × 35 mm wg katalogu PL · sprawdź zawartość opakowania siłownika"
+            : "Wkręty do mechanizmu Ø4 × 35 mm w zestawie PL · pokazano miejsca wkręcania",
           quantity:included, required:false, role:"fastener",
         });
       }

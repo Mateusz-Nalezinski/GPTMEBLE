@@ -19,7 +19,13 @@ test("context tiles follow actual spaces, modules, fronts and panels; drafts can
   page,
 }) => {
   await enter(page);
-  expect(await page.locator(".product-tile").count()).toBe(4);
+  const tiles = context(page).locator(".product-tile");
+  await expect(tiles).toHaveCount(5);
+  expect(
+    await tiles.evaluateAll((buttons) =>
+      buttons.map((button) => button.getAttribute("data-action")),
+    ),
+  ).toEqual(["shelf", "partition", "doors", "drawer", "more"]);
   await page.locator('[data-action="shelf"]').click();
   await expect(context(page)).toHaveAttribute("data-context", "shelf");
   await details(page, "move");

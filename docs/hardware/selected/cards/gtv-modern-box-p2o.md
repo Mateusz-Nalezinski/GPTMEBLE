@@ -16,8 +16,14 @@ Mocuj zgodny zestaw i stabilizator, sprawdź szczelinę aktywacji. To jest orien
 ## Pozycje skrajne
 Zamknięcie, odskok, pełny wysuw.
 
-## Braki do kwalifikacji
-Aktualne SKU, dokładny montaż P2O i wysuw. Oba stany skrajne i operacje wymagają niezależnej kontroli. Nie deklaruj production-ready.
+## Przed wykonaniem
+Potwierdzić luz aktywacji i głębokość relingu w C. Wysuw poglądowy. Sprawdź zestaw na próbce.
+
+## Zakres Studio v5 — 2026-12-19
+
+Komplet na nacisk A/C. Formatki i zaczepy, brak fikcyjnego B. Potwierdzić luz aktywacji i głębokość relingu w C.
+
+Formatki, rysunki SVG, BOM i poglądowy wysuw w głównym edytorze. [Bazy wymiarowe i granice montażu](../../HARDWARE_ASSUMPTIONS.md#szuflady-w-studio-v5--stan-2026-12-19-pr-26).
 
 ## Dokumentacja liczbowa / audyt
 - [Karta źródłowa z tabelami i historią audytu](../push.md)

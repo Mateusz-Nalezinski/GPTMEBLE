@@ -607,6 +607,7 @@ describe("front hardware authoring v2 in the shared assembly", () => {
       leftSide="corpus-1/side-left/0",rightSide="corpus-1/side-right/0";
     expect(hardware.selection.selected?.planning?.blockers).toEqual([]);
     expect(hardware.operations.filter(op=>op.kind==="cup")).toHaveLength(2);
+    expect(hardware.operations.filter(op=>op.kind==="cup").map(op=>valueOf(op.depth))).toEqual([13,13]);
     expect(hardware.operations).toHaveLength(2);
     expect(hardware.mountingMarks).toHaveLength(16);
     expect(hardware.mountingMarks.filter(mark=>mark.partId===leftSide)).toHaveLength(2);
@@ -639,6 +640,16 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(s.resolve().frontHardware[0].selection.selected!.missing).not.toContain("FASTENING_QUALIFICATION_REQUIRED");
     expect(s.resolve().frontHardware[0].selection.selected!.missing).not.toContain("INCOMPLETE_SET");
     expect(s.resolve().productionReady).toBe(false);
+    const savedDefinition = structuredClone(d);
+    savedDefinition.parameters.cupDepthMin = { status:"documented", value:11.7, unit:"mm", source:"hkxs-hinge-cup" };
+    expect(s.set({hardwareSystem:{mode:"manual",definition:savedDefinition}}).ok).toBe(true);
+    expect(s.resolve().frontHardware[0].operations.filter(op=>op.kind==="cup").map(op=>valueOf(op.depth))).toEqual([13,13]);
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:239}}}).ok).toBe(true);
+    const narrow = s.resolve().frontHardware[0];
+    expect(narrow.selection.selected?.planning?.blockers).toContain("AVENTOS_HKXS_HINGE_STATION_CLEARANCE");
+    expect(narrow.operations).toEqual([]);
+    expect(narrow.mountingMarks).toEqual([]);
+    expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600}}}).ok).toBe(true);
     expect(s.set({massKg:3.5,handleMassKg:0.2}).ok).toBe(true);
     const higher=s.resolve().frontHardware[0].selection.selected!;
     expect(higher.planning?.liftSku).toBe("20K1301");
@@ -655,10 +666,10 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     }
   });
   it.each([
-    ["fold-up","HF",600,700,5,"22F2511","22F3501"],
-     ["up-over","HS",600,600,5,"22S2501","22S3501"],
-    ["parallel-up","HL",600,400,4,"22L2511","22L3801"],
-  ] as const)("shows resolved %s lift and arm SKUs in the BOM", (mechanism,family,width,height,mass,liftSku,armSku) => {
+    ["fold-up","HF",600,700,5,"22F2501","22F3501",2],
+    ["up-over","HS",600,600,5,"22S2500","22S3500",1],
+    ["parallel-up","HL",600,400,4,"22L2500","22L3800",1],
+  ] as const)("shows resolved %s lift and arm SKUs in the BOM", (mechanism,family,width,height,mass,liftSku,armSku,quantity) => {
     const s=setup(mechanism), d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-"+family)!;
     expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width,height,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
     expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",massKg:mass,division:0.5}).ok).toBe(true);
@@ -666,8 +677,8 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(selected.planning?.blockers).toEqual([]);
     expect(selected.planning?.liftSku).toBe(liftSku);
     expect(selected.planning?.armSku).toBe(armSku);
-    expect(selected.components.find(c=>c.id==="mechanism")).toMatchObject({product:{manufacturer:"Blum",sku:liftSku,version:1},quantity:1});
-      expect(selected.components.find(c=>c.id==="arm")).toMatchObject({product:{manufacturer:"Blum",sku:armSku,version:1},quantity:1});
+    expect(selected.components.find(c=>c.id==="mechanism")).toMatchObject({product:{manufacturer:"Blum",sku:liftSku,version:1},quantity});
+      expect(selected.components.find(c=>c.id==="arm")).toMatchObject({product:{manufacturer:"Blum",sku:armSku,version:1},quantity});
       expect(selected.missing).not.toContain("INCOMPLETE_SET");
       if(family==="HF"||family==="HL"){
         expect(selected.components.find(c=>c.id==="mechanism-screws")).toMatchObject({quantity:8,role:"fastener"});
@@ -706,15 +717,15 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(plan.operations.filter(o=>o.id.startsWith("left-front-")).map(o=>o.anchor.uvn)).toEqual([[27.5,219,0],[27.5,187,0]]);
     expect(plan.warnings).toContain("AVENTOS_HKS_SIDE_SCREW_AXES_PENDING");
   });
-  it("uses HS top TD-144/4 individual mechanisms and single handle mass",()=>{
+  it("orders the HS top pair from the PL catalog and uses single handle mass",()=>{
     const s=setup("up-over"),d=basicLiftReferences().find(q=>q.product.sku==="AVENTOS-BASIC-HS")!;
     expect(s.api.execute({op:"update_params",payload:{id:"corpus-1",params:{width:600,height:600,depth:350,thickness:18,backThickness:3}}}).ok).toBe(true);
     expect(s.set({hardwareSystem:{mode:"manual",definition:d},gap:3,fit:"overlay",massKg:5,handleMassKg:0.5}).ok).toBe(true);
     const h=s.resolve().frontHardware[0],plan=h.selection.selected!.planning!;
     expect(plan.blockers).toEqual([]);
     expect(plan.fg).toBe(5);
-    expect(plan.liftSku).toBe("22S2501");
-    expect(plan.armSku).toBe("22S3501");
+    expect(plan.liftSku).toBe("22S2500");
+    expect(plan.armSku).toBe("22S3500");
     expect(h.operations).toHaveLength(0);
     expect(h.mountingMarks).toHaveLength(16);
     expect(h.mountingMarks.filter(mark=>mark.partId==="corpus-1/side-left/0")).toHaveLength(4);
@@ -778,8 +789,8 @@ describe("front hardware authoring v2 in the shared assembly", () => {
     expect(assigned.ok, JSON.stringify(assigned)).toBe(true);
     const resolved = s.resolve(), hardware = resolved.frontHardware[0];
     expect(hardware.selection.selected?.definition.product).toMatchObject({ sku: "ZM-HCSLKT155-3DBEO", version: 1 });
-    expect(hardware.selection.selected?.components.find((item) => item.role === "plate")?.product?.sku)
-      .toBe("PZ-HCSL3D-H0-BE0");
+    expect(hardware.selection.selected?.components.some((item) => item.role === "plate")).toBe(false);
+    expect(hardware.selection.selected?.components.find((item) => item.role === "hinge")?.label).toContain("prowadnika H0");
     expect(hardware.selection.selected?.components.filter((item) => item.role === "fastener").map((item) => item.product?.sku))
       .toEqual(["GP3516SBO", "GP3517SBO"]);
     const cups = hardware.operations.filter((operation) => operation.kind === "cup");

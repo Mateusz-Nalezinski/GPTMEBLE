@@ -41,6 +41,26 @@ export function resolveUndermountSlideFit(
     wall = valueOf(profile.wallThickness);
   if (nominalLength === undefined || reduction === undefined || shortening === undefined || rear === undefined || !wall)
     throw new Error("Brak potwierdzonych wymiarów dopasowania prowadnicy ukrytej.");
+  return fitUndermountBox(cabinet,intent,{nominalLength,reduction,shortening,rear,wall});
+}
+
+export function fitUndermountBox(
+  cabinet: ResolvedCabinet,
+  intent: { drawerWall: number; drawerHeight: number; frontSetback: number; height: number },
+  {
+    nominalLength,
+    reduction,
+    shortening,
+    rear,
+    wall,
+  }: {
+    nominalLength: number;
+    reduction: number;
+    shortening: number;
+    rear: number;
+    wall: { min: number; max: number };
+  },
+) {
   if (intent.drawerWall < wall.min || intent.drawerWall > wall.max)
     throw new Error("Nieobsługiwana grubość boku szuflady dla prowadnicy.");
   const innerWidth = cabinet.metrics.innerWidth - reduction,
@@ -52,7 +72,10 @@ export function resolveUndermountSlideFit(
     throw new Error("Szuflada nie mieści się w korpusie.");
   if (minCabinetDepth > cabinet.metrics.bodyDepth)
     throw new Error("Za mała głębokość na prowadnicę i wymagany luz z tyłu.");
-  if (intent.height < 0 || intent.height + intent.drawerHeight > cabinet.effective.height - cabinet.effective.thickness)
+  if (
+    intent.height < 0 ||
+    intent.height + intent.drawerHeight > cabinet.effective.height - cabinet.effective.thickness
+  )
     throw new Error("Szuflada nie mieści się na zadanej wysokości.");
   return { clearance, railLength, railHeight: 0, outerWidth, innerWidth, rear, nominalLength, minCabinetDepth };
 }

@@ -23,17 +23,14 @@ examples/cabinet.json oraz lokalne AGENTS.md, jeśli istnieją.
 
 ## Aktualne zadanie i bramka
 
-Integracja #23/#24 i porządki R4 DONE operacyjnie, stan i źródła w IMPLEMENTATION_STATUS.md. R5 rozpoczęto na polecenie właściciela w zakresie FRONT HARDWARE CORE: geometria z kart katalogowych, poprawny ruch i kotwy/wkręty, bez pełnego CAD. Pages workflow jest ręczny; potwierdź wersję i działanie przed odbiorem. FRONT COMPLETE pozostaje PARTIAL; nie rozpoczynać szuflad.
+Integracja #23/#24 i porządki R4 są zakończone. Bieżące prace nad listą 46 okuć są prowadzone w PR #26 na bazie `main`. Stan wdrożenia opisuje [IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md). Workflow Pages jest ręczny.
 
 Codex, Copilot, Antigravity i inni agenci stosują te same zasady. Jeden aktywny wykonawca na zadanie; nie zmieniaj architektury lub zakresu bez decyzji właściciela. Przy przekazaniu pracy zapisz branch, PR, SHA, pliki, testy, braki i jeden następny krok. Nie twórz drugiego PR dla tego samego zadania. Nie zakładaj dostępu do poprzedniego czatu. Jeżeli narzędzie nie odczytuje AGENTS.md automatycznie, właściciel poleca odczyt ręcznie przed startem.
 
-FRONT COMPLETE pozostaje **PARTIAL**. Aktualne zlecenie właściciela jawnie
-autoryzuje publiczny etap okuć/szuflad z listy 46 bez zmiany statusu FRONT
-COMPLETE; zachowaj zależności i nie deklaruj innych etapów jako DONE. Historyczne
-bramki nie ograniczają aktualnego zakresu. Zgodnie z docs/FRONT_COMPLETE_PLAN.md oraz
-[macierzą funkcji, danych i bramek](docs/FRONT_COMPLETE_IMPLEMENTATION.md).
+FRONT COMPLETE pozostaje **PARTIAL**. Zakres PR #26 obejmuje okucia i szuflady
+z listy 46 pozycji. Szerszą kwalifikację frontów opisuje
+[macierz funkcji, danych i bramek](docs/FRONT_COMPLETE_IMPLEMENTATION.md).
 Nie nazywaj ruchu koncepcyjnego kinematyką OEM. NOT_RUN nie jest PASS.
-Szuflady wymienione w aktualnej liście 46 okuć są autoryzowane; nie rozpoczynaj funkcji poza tą listą.
 
 ## Stałe reguły produktu i silnika
 
@@ -103,4 +100,4 @@ Raportuj blokadę push zamiast deklarować zapis. Nigdy automatycznie nie scalaj
 nie publikuj, nie kasuj gałęzi/tagów, nie używaj force push/reset --hard/clean -fd.
 
 ### Wybrana biblioteka GTV / Blum
-Przed doborem lub modelowaniem nowych wybranych okuć przeczytaj [karty i bramki kwalifikacji](docs/hardware/selected/README.md) oraz [audyt wdrożenia 46 kart](docs/hardware/selected/implementation-audit.md). PRESTIGE H04 zamiast SILEX; karty dokumentacyjne PARTIAL, a ograniczone poprawki runtime nie zezwalają na rozpoczęcie E2 ani na zgadywanie osi/wierceń. W razie konfliktu danych rozwiąż go na podstawie dokładnego SKU i źródła, nie ukrywaj unknown.
+Przed doborem lub modelowaniem nowych wybranych okuć przeczytaj [karty i bramki kwalifikacji](docs/hardware/selected/README.md) oraz [audyt wdrożenia 46 kart](docs/hardware/selected/implementation-audit.md). Nowy profil używa PRESTIGE H04. Rozstrzygaj konflikty według dokładnego SKU i źródła, a brak potwierdzenia oznacz jako unknown.

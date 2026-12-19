@@ -4002,14 +4002,29 @@
         "slide": {
           "$ref": "#/$defs/__schema105"
         },
-        "construction": {
+        "woodenProfile": {
           "$ref": "#/$defs/__schema107"
         },
-        "modernBox": {
+        "construction": {
           "$ref": "#/$defs/__schema108"
         },
-        "axisPro": {
+        "modernBox": {
           "$ref": "#/$defs/__schema109"
+        },
+        "axisPro": {
+          "$ref": "#/$defs/__schema110"
+        },
+        "pushToOpen": {
+          "$ref": "#/$defs/__schema111"
+        },
+        "loadedWeight": {
+          "$ref": "#/$defs/__schema112"
+        },
+        "tandembox": {
+          "$ref": "#/$defs/__schema113"
+        },
+        "legrabox": {
+          "$ref": "#/$defs/__schema114"
         }
       },
       "required": [
@@ -4019,15 +4034,21 @@
       "additionalProperties": false
     },
     "__schema107": {
+      "type": "string",
+      "const": "open-rear@1"
+    },
+    "__schema108": {
       "default": "wooden-box@1",
       "type": "string",
       "enum": [
         "wooden-box@1",
         "gtv-modern-box@1",
-        "gtv-axis-pro@1"
+        "gtv-axis-pro@1",
+        "blum-legrabox@1",
+        "blum-tandembox@1"
       ]
     },
-    "__schema108": {
+    "__schema109": {
       "type": "object",
       "properties": {
         "type": {
@@ -4077,7 +4098,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema109": {
+    "__schema110": {
       "type": "object",
       "properties": {
         "type": {
@@ -4094,6 +4115,126 @@
             {
               "type": "number",
               "const": 250
+            },
+            {
+              "type": "number",
+              "const": 300
+            },
+            {
+              "type": "number",
+              "const": 350
+            },
+            {
+              "type": "number",
+              "const": 400
+            },
+            {
+              "type": "number",
+              "const": 450
+            },
+            {
+              "type": "number",
+              "const": 500
+            },
+            {
+              "type": "number",
+              "const": 550
+            },
+            {
+              "type": "number",
+              "const": 600
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "nominalLength"
+      ],
+      "additionalProperties": false
+    },
+    "__schema111": {
+      "type": "boolean"
+    },
+    "__schema112": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 40
+    },
+    "__schema113": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "N",
+            "M",
+            "K",
+            "C",
+            "D"
+          ]
+        },
+        "nominalLength": {
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 270
+            },
+            {
+              "type": "number",
+              "const": 300
+            },
+            {
+              "type": "number",
+              "const": 350
+            },
+            {
+              "type": "number",
+              "const": 400
+            },
+            {
+              "type": "number",
+              "const": 450
+            },
+            {
+              "type": "number",
+              "const": 500
+            },
+            {
+              "type": "number",
+              "const": 550
+            },
+            {
+              "type": "number",
+              "const": 600
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "nominalLength"
+      ],
+      "additionalProperties": false
+    },
+    "__schema114": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "N",
+            "M",
+            "K",
+            "C",
+            "F"
+          ]
+        },
+        "nominalLength": {
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 270
             },
             {
               "type": "number",

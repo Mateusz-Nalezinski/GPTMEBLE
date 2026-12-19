@@ -136,25 +136,40 @@ export function createModel(
         const motionId = graph?.find((motion) => motion.kind === "slide")?.id;
         if (!graph || !motionId) continue;
         const railLength = drawer.fit.railLength,
-          isGtvUndermount = drawer.product.manufacturer === "GTV" && drawer.product.sku.startsWith("PB-3D0SHX18-"),
+          isGtvUndermount =
+            drawer.openBase ||
+            (drawer.product.manufacturer === "GTV" && drawer.product.sku.startsWith("PB-3D0SHX18-")),
           railWidth = isGtvUndermount ? 8 : 6,
-          railY = isGtvUndermount
-            ? drawer.params.floorY - 5
-            : drawer.params.floorY + Math.min(drawer.params.height * 0.35, 40),
-          movingRailY = isGtvUndermount ? railY + 3 : railY;
+          railY = drawer.openBase
+            ? drawer.params.floorY + 5
+            : drawer.system
+              ? drawer.params.floorY + drawer.system.railY
+              : isGtvUndermount
+                ? drawer.params.floorY - 5
+                : drawer.params.floorY + Math.min(drawer.params.height * 0.35, 40),
+          movingRailY = drawer.openBase ? railY + 7 : isGtvUndermount ? railY + 3 : railY;
         const z = drawer.z + railLength / 2;
-        const leftFixedX = isGtvUndermount ? drawer.x + drawer.params.wall / 2 : drawer.x - drawer.fit.clearance / 2;
-        const rightFixedX = isGtvUndermount
-          ? drawer.x + drawer.fit.outerWidth - drawer.params.wall / 2
-          : drawer.x + drawer.fit.outerWidth + drawer.fit.clearance / 2;
-        const leftMovingX = isGtvUndermount ? leftFixedX + 3 : drawer.x - railWidth / 2 - 2;
-        const rightMovingX = isGtvUndermount ? rightFixedX - 3 : drawer.x + drawer.fit.outerWidth + railWidth / 2 + 2;
-        const addRunner = (
-          side: "left" | "right",
-          member: "fixed" | "moving",
-          x: number,
-          y: number,
-        ) => {
+        const leftFixedX = drawer.system
+          ? drawer.x - drawer.fit.clearance + railWidth / 2
+          : isGtvUndermount
+            ? drawer.x + drawer.params.wall / 2
+            : drawer.x - drawer.fit.clearance / 2;
+        const rightFixedX = drawer.system
+          ? drawer.x + drawer.fit.outerWidth + drawer.fit.clearance - railWidth / 2
+          : isGtvUndermount
+            ? drawer.x + drawer.fit.outerWidth - drawer.params.wall / 2
+            : drawer.x + drawer.fit.outerWidth + drawer.fit.clearance / 2;
+        const leftMovingX = drawer.system
+          ? drawer.x + railWidth / 2
+          : isGtvUndermount
+            ? leftFixedX + 3
+            : drawer.x - railWidth / 2 - 2;
+        const rightMovingX = drawer.system
+          ? drawer.x + drawer.fit.outerWidth - railWidth / 2
+          : isGtvUndermount
+            ? rightFixedX - 3
+            : drawer.x + drawer.fit.outerWidth + railWidth / 2 + 2;
+        const addRunner = (side: "left" | "right", member: "fixed" | "moving", x: number, y: number) => {
           const mesh = new THREE.Mesh(geometry, runnerMaterials[member === "fixed" ? 0 : 1]);
           mesh.name = `${layout.cabinetId}/hardware/drawer/${drawer.key}/runner-${side}-${member}`;
           mesh.userData = {
@@ -163,11 +178,17 @@ export function createModel(
             hardwareKind: "drawer-runner-schematic",
             approximate: true,
           };
-        mesh.scale.set(railWidth, 10, railLength);
-          mesh.position.set(x, y, z);
+          mesh.scale.set(railWidth, drawer.openBase ? 6 : 10, railLength);
+          mesh.position.set(x, y, member === "fixed" ? z - drawer.frontClearance : z);
           parent.add(mesh);
           if (member === "moving")
-            articulatedDrawerRunners.push({ mesh, objectId: layout.cabinetId, base: [x, y, z], graph, motionId });
+            articulatedDrawerRunners.push({
+              mesh,
+              objectId: layout.cabinetId,
+              base: [x, y, z],
+              graph,
+              motionId,
+            });
         };
         // The visible tracks are schematic stand-ins, not OEM runner profiles.
         // Mounting stations, section geometry and drilling remain source-gated.
@@ -175,67 +196,106 @@ export function createModel(
         addRunner("right", "fixed", rightFixedX, railY);
         addRunner("left", "moving", leftMovingX, movingRailY);
         addRunner("right", "moving", rightMovingX, movingRailY);
-        if (drawer.system?.family === "GTV MODERN BOX") {
-          for (const side of ["left", "right"] as const) {
-            const x = side === "left"
-              ? drawer.x + 7
-              : drawer.x + drawer.fit.outerWidth - 7,
-              y = drawer.params.floorY + drawer.system.sideHeight / 2,
-              sideBody = new THREE.Mesh(geometry, runnerMaterials[0]);
-            sideBody.name = `${layout.cabinetId}/hardware/drawer/${drawer.key}/modern-box-side-${side}`;
-            sideBody.userData = { objectId: layout.cabinetId, hardwareKind: "gtv-modern-box-side-schematic", approximate: true };
-            sideBody.scale.set(14, drawer.system.sideHeight, drawer.system.sideLength);
-            sideBody.position.set(x, y, drawer.z + drawer.system.sideLength / 2);
-            parent.add(sideBody);
-            articulatedDrawerRunners.push({
-              mesh: sideBody,
-              objectId: layout.cabinetId,
-              base: [x, y, drawer.z + drawer.system.sideLength / 2],
-              graph,
-              motionId,
-            });
-          }
-        }
-        if (drawer.system?.family === "GTV AXIS PRO") {
-          for (const side of ["left", "right"] as const) {
-            const x = side === "left"
-              ? drawer.x + drawer.system.sideThickness / 2
-              : drawer.x + drawer.fit.outerWidth - drawer.system.sideThickness / 2,
-              y = drawer.params.floorY + drawer.system.sideHeight / 2,
-              sideBody = new THREE.Mesh(geometry, runnerMaterials[0]);
-            sideBody.name = `${layout.cabinetId}/hardware/drawer/${drawer.key}/axis-pro-side-${side}`;
-            sideBody.userData = { objectId: layout.cabinetId, hardwareKind: "gtv-axis-pro-side-schematic", approximate: true };
-            sideBody.scale.set(drawer.system.sideThickness, drawer.system.sideHeight, drawer.system.sideLength);
-            sideBody.position.set(x, y, drawer.z + drawer.system.sideLength / 2);
-            parent.add(sideBody);
-            articulatedDrawerRunners.push({
-              mesh: sideBody,
-              objectId: layout.cabinetId,
-              base: [x, y, drawer.z + drawer.system.sideLength / 2],
-              graph,
-              motionId,
-            });
-          }
+        const proxy = (
+          name: string,
+          kind: string,
+          size: [number, number, number],
+          base: [number, number, number],
+          accent = false,
+          fixed = false,
+        ) => {
+          const mesh = new THREE.Mesh(geometry, accent ? drawerLockMaterial : runnerMaterials[0]);
+          mesh.name = `${layout.cabinetId}/hardware/drawer/${drawer.key}/${name}`;
+          mesh.userData = { objectId: layout.cabinetId, hardwareKind: kind, approximate: true };
+          mesh.scale.set(...size);
+          mesh.position.set(...base);
+          parent.add(mesh);
+          if (!fixed)
+            articulatedDrawerRunners.push({ mesh, objectId: layout.cabinetId, base, graph, motionId });
+        };
+        const bar = drawer.linkage ?? drawer.system?.components.find((c) => c.cutLength);
+        if (bar?.cutLength)
+          proxy(
+            "sync",
+            "drawer-sync-bar",
+            [bar.cutLength, 6, 6],
+            [
+              drawer.x + drawer.fit.outerWidth / 2,
+              drawer.params.floorY + (drawer.system ? drawer.system.railY : 9),
+              drawer.z + railLength - 70,
+            ],
+            true,
+            true,
+          );
+        if (drawer.softMove) {
+          const mid = drawer.x + drawer.fit.outerWidth / 2,
+            level = drawer.params.floorY,
+            front = drawer.z + railLength;
+          proxy(
+            "crossbar",
+            "soft-move-crossbar",
+            [drawer.fit.innerWidth, 8, 14],
+            [mid, level + 6, front - 85],
+            false,
+            true,
+          );
+          proxy("motion", "soft-move-activator", [48, 12, 74], [mid, level + 16, front - 54], true, true);
         }
         if (drawer.system) {
+          const system = drawer.system,
+            { floorY } = drawer.params;
+          const frontZ = drawer.z + railLength;
           for (const side of ["left", "right"] as const) {
-            const x = side === "left"
-              ? drawer.x + 14
-              : drawer.x + drawer.fit.outerWidth - 14,
-              y = drawer.params.floorY + drawer.params.frontHeight / 2,
-              z = drawer.z + railLength - 6,
-              clip = new THREE.Mesh(geometry, drawerLockMaterial);
-            clip.name = `${layout.cabinetId}/hardware/drawer/${drawer.key}/front-clip-${side}`;
-            clip.userData = { objectId: layout.cabinetId, hardwareKind: "drawer-front-clip-schematic", approximate: true };
-            clip.scale.set(16, 24, 8);
-            clip.position.set(x, y, z);
-            parent.add(clip);
-            articulatedDrawerRunners.push({ mesh: clip, objectId: layout.cabinetId, base: [x, y, z], graph, motionId });
+            const left = side === "left",
+              sign = left ? 1 : -1;
+            const x = left ? drawer.x : drawer.x + drawer.fit.outerWidth;
+            const cx = x + (sign * system.sideThickness) / 2;
+            const y = floorY + system.sideHeight / 2;
+            const slug = system.slug;
+            proxy(
+              slug + "-side-" + side,
+              drawer.construction.split("@")[0] + "-side-schematic",
+              [system.sideThickness, system.sideHeight, railLength],
+              [cx, y, z],
+            );
+            const plateX = x + (sign * (drawer.fit.outerWidth - system.backWidth)) / 2;
+            proxy(
+              "rear-holder-" + side,
+              "drawer-rear-holder",
+              [Math.abs(plateX - x), system.backHeight, 16],
+              [(x + plateX) / 2, floorY + system.backHeight / 2 + (slug === "legrabox" ? 16 : 0), drawer.z + 8],
+              true,
+            );
+            if (system.gallery)
+              proxy(
+                "gallery-" + side,
+                "drawer-gallery",
+                [10, 10, railLength - 16],
+                [x + sign * (system.frontInset - drawer.fit.clearance), floorY + system.gallery, z + 8],
+              );
+            const axisX = x + sign * (system.frontInset - drawer.fit.clearance);
+            // The fixing line follows the inside face of the actual front, independently of its height.
+            const first = system.front[0],
+              last = system.front[system.front.length - 1];
+            proxy(
+              "front-clip-" + side,
+              "drawer-front-clip-schematic",
+              [Math.max(8, Math.abs(axisX - cx) + 6), last - first + 10, 6],
+              [(axisX + cx) / 2, floorY + (first + last) / 2, frontZ - 3],
+              true,
+            );
+            if (system.push)
+              proxy(
+                "push-" + side,
+                "drawer-activation",
+                [14, 10, 64],
+                [x + sign * 7, floorY + 6, frontZ - 42],
+                true,
+              );
           }
         }
         for (const mark of drawer.mounting?.marks ?? []) {
-          const fixedX = mark.side === "left" ? leftFixedX : rightFixedX,
-            headX = fixedX + (mark.side === "left" ? railWidth / 2 : -railWidth / 2),
+          const headX = mark.position[0],
             direction = mark.axis[0];
           const shaft = new THREE.Mesh(drawerScrewGeometry, drawerScrewMaterial),
             head = new THREE.Mesh(drawerScrewHeadGeometry, drawerScrewMaterial);
@@ -254,10 +314,9 @@ export function createModel(
           for (const accessory of drawer.mounting.accessories) {
           for (const side of ["left", "right"] as const) {
             const lock = new THREE.Mesh(geometry, drawerLockMaterial),
-              x = side === "left"
-                ? drawer.x + drawer.params.wall / 2
-                : drawer.x + drawer.fit.outerWidth - drawer.params.wall / 2,
-              y = isGtvUndermount
+              inset = drawer.openBase ? drawer.params.wall+12 : drawer.params.wall/2,
+              x = side === "left" ? drawer.x+inset : drawer.x+drawer.fit.outerWidth-inset,
+              y = drawer.openBase ? drawer.params.floorY + drawer.boxRise + drawer.bottomRecess - 4 : isGtvUndermount
                 ? drawer.params.floorY - 3
                 : drawer.params.floorY + Math.min(drawer.params.height / 3, 32),
               lockZ = drawer.z + railLength - 55;

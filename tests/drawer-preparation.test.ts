@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { resolveCabinet } from "../src/engine/cabinet";
 import { generateResolvedCabinet } from "../src/engine/cabinet/generate";
-import { resolveDrawer } from "../src/engine/cabinet/modules/drawers";
+import { boxLengths } from "../src/engine/cabinet/modules/system-drawers";
+import { generateDrawerParts,resolveDrawerAssemblies,resolveDrawer } from "../src/engine/cabinet/modules/drawers";
 import { resolveAxisProPanels, resolveAxisProP2o, resolveBlumSystemDrawerPanels, resolveLegraboxTipOn, resolveModernBoxPanels, resolveModernBoxP2o, resolveModernSlideProP2o, resolveModernSlideSoftMove, resolveTandemboxTipOnBlumotion, resolveTandem560fTipOn } from "../src/engine/cabinet/modules/system-drawers";
 import { gtvLibrary } from "../src/hardware/gtv";
 import { selectedHardwareCatalogueInput } from "../src/hardware/catalogue/gtv";
@@ -85,7 +86,7 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
         key: `legrabox-${type}`, family: "LEGRABOX", type, nominalLength: 450, floorY: 0,
       });
       expect(plan.panels).toEqual([
-        { role: "drawer-bottom", width: 376, height: 440, thickness: 16 },
+        { role: "drawer-bottom", width: 379, height: 440, thickness: 16 },
         { role: "drawer-back", width: 376, height: backHeight, thickness: 16 },
       ]);
       expect(plan.fit.minimumDepth).toBe(453);
@@ -224,6 +225,7 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
       type: "D", nominalLength: 600, finish: "anthracite", innerCabinetWidth: 464, synchronize: true,
     });
     expect(synchronized.kitSku).toBe("PB-AXISPRO-P2O-KPL600D");
+    expect(synchronized.includedFasteners).toEqual({ A: 8, B: 18 });
     expect(synchronized.fit.synchronizationCutLength).toBe(337);
     expect(synchronized.bom[1]).toEqual({
       sku: "PB-AXISPRO-SYNCHRO-P2O", quantity: 1, unit: "set",
@@ -424,4 +426,72 @@ describe("E2 preparation: actual box module inside one cabinet", () => {
     expect(shelf.scale.x).toBe(562);
     model.dispose();
   });
+});
+
+describe("Studio panel and mounting envelopes for every supported system height", () => {
+  for (const [kind, field, baseLoss, backLoss, types] of [
+    ["gtv-axis-pro@1", "axisPro", 75, 87, "ABCD"],
+    ["gtv-modern-box@1", "modernBox", 86, 97, "ABC"],
+    ["blum-legrabox@1", "legrabox", 35, 38, "NMKCF"],
+    ["blum-tandembox@1", "tandembox", 75, 87, "NMKCD"],
+  ] as const) {
+    for (const type of types)
+      it(kind + " / " + type + " keeps all marks on their panels at every selectable length", () => {
+        for (const n of boxLengths(kind, type)) {
+          const c = cabinet(Math.min(460, n + 30), 660);
+          const definition = {
+            id: "d-1",
+            floorY: 21,
+            frontHeight: 280,
+            wall: 16,
+            height: 120,
+            bottom: 6,
+            frontSetback: 0,
+            slide: { mode: "auto" as const },
+            construction: kind,
+            [field]: { type, nominalLength: n },
+          };
+          const [drawer] = resolveDrawerAssemblies(c, [definition]);
+          expect(drawer.fitIssue).toBeNull();
+          if (!drawer.system) throw Error(kind);
+          const panels = generateDrawerParts(c, drawer);
+          const [base, back, front] = panels;
+          expect(base.width).toBe(c.metrics.innerWidth - baseLoss);
+          expect(back.width).toBe(c.metrics.innerWidth - backLoss);
+          expect(base.height).toBe(n - (field === "legrabox" ? 10 : 24));
+          expect(base.position[2] + base.height).toBeLessThanOrEqual(front.position[2]);
+          expect(
+            back.position[2] + back.thickness <= base.position[2] ||
+              back.position[1] >= base.position[1] + base.thickness,
+          ).toBe(true);
+          expect(
+            Math.max(
+              ...panels.slice(0, 2).map((p) => p.position[1] + (p.plane === "xz" ? p.thickness : p.height)),
+            ),
+          ).toBeLessThanOrEqual(21 + drawer.system.minimumOpening);
+          const ids = new Set<string>();
+          for (const m of [
+            ...drawer.system.frontMarks,
+            ...drawer.system.galleryMarks,
+            ...drawer.system.backMarks,
+          ]) {
+            const panel = panels.find((p) => p.id === m.partId)!;
+            const radius = (m.diameterMm ?? 0) / 2;
+            expect(ids.has(m.id)).toBe(false);
+            ids.add(m.id);
+            expect(m.uv[0] - radius).toBeGreaterThan(0);
+            expect(m.uv[1] - radius).toBeGreaterThan(0);
+            expect(m.uv[0] + radius).toBeLessThan(panel.width);
+            expect(m.uv[1] + radius).toBeLessThan(panel.height);
+            expect(m.depthMm ?? 0).toBeLessThan(panel.thickness);
+          }
+          expect(drawer.mounting!.marks.length).toBeGreaterThanOrEqual(4);
+          for (const mark of drawer.mounting!.marks) {
+            expect(mark.uv[0]).toBeGreaterThan(0);
+            expect(mark.uv[0]).toBeLessThan(c.metrics.bodyDepth);
+            expect(mark.uv[1]).toBeLessThan(21 + drawer.system.minimumOpening);
+          }
+        }
+      });
+  }
 });

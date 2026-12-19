@@ -1,3 +1,4 @@
+import type { DrawerAssemblyV5 } from "../../../domain/layout";
 import { z } from "zod";
 import type { ResolvedCabinet } from "../model";
 import { freezeDeep } from "../model";
@@ -15,6 +16,7 @@ export const systemDrawerInputSchema = z.strictObject({
   boardThickness: z.literal(16).default(16),
 });
 
+const axisFasteners = (type: string) => ({ A: type === "C" || type === "D" ? 8 : 4, B: 18 });
 const TYPE_DATA = {
   A: { sideHeight: 86, minOpening: 115, backBehind: 84, backOn: 68 },
   B: { sideHeight: 120, minOpening: 147, backBehind: 116, backOn: 100 },
@@ -68,8 +70,8 @@ export function resolveAxisProPanels(cabinet: ResolvedCabinet, input: unknown) {
     includedSet: {
       skuPattern: `PB-AXISPRO-KPL{NL}${params.type}{finishSuffix}`,
       railsAndSidesIncluded: true,
-      fastenersA: params.type === "C" || params.type === "D" ? 8 : 4,
-      fastenersB: 18,
+      fastenersA: axisFasteners(params.type).A,
+      fastenersB: axisFasteners(params.type).B,
       sourceBacked: true,
     },
     sources: [
@@ -78,7 +80,7 @@ export function resolveAxisProPanels(cabinet: ResolvedCabinet, input: unknown) {
     ],
     limitations: [
       "Wymiary formatek są danymi producenta dla standardowego AXIS PRO i płyty 16 mm.",
-      "Pozycje otworów, BOM wkrętów do korpusu, frontu zewnętrznego oraz ruch nie są jeszcze podłączone do publicznego edytora.",
+      "Rysunki, mocowania i ruch rozwiązuje wspólny Drawer na podstawie tych formatek.",
     ],
     productionReady: false as const,
   });
@@ -118,7 +120,7 @@ export function resolveAxisProP2o(input: unknown) {
         ? [{ sku: "PB-AXISPRO-SYNCHRO-P2O", quantity: 1, unit: "set" as const, role: "1200 mm synchronization bar with two mounts", cutLength: synchronizationCutLength }]
         : []),
     ],
-    includedFasteners: { A: 4, B: 18 },
+    includedFasteners: axisFasteners(params.type),
     sources: [
       "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=3",
       "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/Axis_Pro_karta%20techniczna_7.pdf#page=11",
@@ -127,7 +129,7 @@ export function resolveAxisProP2o(input: unknown) {
     notes: [
       "SKU zestawu obejmuje wybraną wysokość A–D, długość 250–600 mm w krokach 50 mm oraz wersję antracytową lub białą.",
       "Karta podaje SPP=LW−127 i pręt nominalny 1200 mm; pozycje punktów mocowania i pełna kwalifikacja minimalnej szerokości korpusu nie są jeszcze wyznaczane.",
-      "Nie generuje operacji technologicznych, ruchu ani publicznych pól/UI/zapisu. Wkręty A×4 i B×18 są ilościami elementów zestawu, nie osobną kwalifikacją ich pozycji.",
+      "Liczby elementów zestawu nie wyznaczają pozycji wkręcania. Użyj szablonu do poprzeczki.",
     ],
     productionReady: false as const,
   });
@@ -171,7 +173,7 @@ export function resolveModernSlideSoftMove(input: unknown) {
     ],
     limitations: [
       "Producent podaje system jako przeznaczony dla korpusów 350–1000 mm, ale dedykowane SKU poprzeczek w dostępnej tabeli zaczynają się od 520 mm; zakres 350–519 mm nie jest automatycznie rozwiązywany.",
-      "Brak obliczeń formatek i pozycji mocowania poprzeczki/mechanizmu w Cabinet; istniejący moduł Drawer oraz osobna kwalifikacja technologii pozostają wymagane.",
+      "Położenie poprzeczki i aktywatora jest poglądowe. Montaż obu elementów zgodnie z instrukcją zestawu.",
       "Dane dotyczą wariantu 2w1 push-to-open + soft-close, nie samego PRO P2O PB-3D0FPO18.",
     ],
     productionReady: false as const,
@@ -238,9 +240,9 @@ export function resolveModernSlideProP2o(input: unknown) {
 export type ResolvedAxisProPanels = ReturnType<typeof resolveAxisProPanels>;
 
 const MODERN_BOX_DATA = {
-  A: { sideHeight: 83, backHeight: 84, minLength: 250 },
-  B: { sideHeight: 146, backHeight: 135, minLength: 300 },
-  C: { sideHeight: 210, backHeight: 199, minLength: 250 },
+  A: { sideHeight: 83, minOpening: 96.5, backHeight: 84, minLength: 250 },
+  B: { sideHeight: 146, minOpening: 160, backHeight: 135, minLength: 300 },
+  C: { sideHeight: 210, minOpening: 224, backHeight: 199, minLength: 250 },
 } as const;
 
 const modernBoxInputSchema = z.strictObject({
@@ -256,7 +258,7 @@ const modernBoxInputSchema = z.strictObject({
  * Formulas are intentionally separate from AXIS PRO because the board widths
  * and minimum depth are different.
  */
-export function resolveModernBoxPanels(cabinet: ResolvedCabinet, input: unknown) {
+export function resolveModernBoxPanels(cabinet: ResolvedCabinet, input: unknown, preview = false) {
   const params = modernBoxInputSchema.parse(input);
   const type = MODERN_BOX_DATA[params.type];
   const innerWidth = cabinet.metrics.innerWidth;
@@ -265,7 +267,7 @@ export function resolveModernBoxPanels(cabinet: ResolvedCabinet, input: unknown)
     throw new Error(`MODERN BOX ${params.type} zaczyna się od długości NL ${type.minLength} mm.`);
   if (cabinet.metrics.bodyDepth < minimumDepth)
     throw new Error("Głębokość korpusu mniejsza niż NL+5 mm dla MODERN BOX.");
-  if (innerWidth > params.nominalLength)
+  if (!preview && innerWidth > params.nominalLength)
     throw new Error("Szerokość szuflady przekracza nominalną długość MODERN BOX.");
   return freezeDeep({
     cabinetId: cabinet.id,
@@ -352,7 +354,7 @@ export function resolveModernBoxP2o(cabinet: ResolvedCabinet, input: unknown) {
       "Producent wymienia warianty P2O A i C, kolor szary, NL250–550 co 50 mm; brak wariantu B P2O w tabeli SKU.",
       "Wymiary dna i drewnianego tyłu są liczone tym samym źródłowym profilem klasycznego MODERN BOX: płyta16, dno LW−86 × NL−24, tył LW−97 × H, minimalna głębokość NL+5.",
       "Stabilizator PB-D-MBSTAB-00 jest opcjonalny i zalecany szczególnie dla szerokich szuflad; katalog nie podaje w tym źródle progu szerokości ani jego współrzędnych montażowych.",
-      "Nie generuje otworów, pozycji mocowań ani ruchu. To przygotowanie E2 bez publicznego UI/zapisu.",
+      "Mocowanie i ruch dotyczą wariantów A i C w Studio. Sprawdź aktywację zestawu.",
     ],
     productionReady: false as const,
   });
@@ -362,11 +364,11 @@ export type ResolvedModernBoxPanels = ReturnType<typeof resolveModernBoxPanels>;
 
 const BLUM_BOX_DATA = {
   "LEGRABOX": {
-    N: { backHeight: 39, backWidthReduction: 38, baseWidthReduction: 38, lengthReduction: 10 },
-    M: { backHeight: 63, backWidthReduction: 38, baseWidthReduction: 38, lengthReduction: 10 },
-    K: { backHeight: 101, backWidthReduction: 38, baseWidthReduction: 38, lengthReduction: 10 },
-    C: { backHeight: 148, backWidthReduction: 38, baseWidthReduction: 38, lengthReduction: 10 },
-    F: { backHeight: 212, backWidthReduction: 38, baseWidthReduction: 38, lengthReduction: 10 },
+    N: { backHeight: 39, backWidthReduction: 38, baseWidthReduction: 35, lengthReduction: 10 },
+    M: { backHeight: 63, backWidthReduction: 38, baseWidthReduction: 35, lengthReduction: 10 },
+    K: { backHeight: 101, backWidthReduction: 38, baseWidthReduction: 35, lengthReduction: 10 },
+    C: { backHeight: 148, backWidthReduction: 38, baseWidthReduction: 35, lengthReduction: 10 },
+    F: { backHeight: 212, backWidthReduction: 38, baseWidthReduction: 35, lengthReduction: 10 },
   },
   "TANDEMBOX": {
     N: { backHeight: 69, backWidthReduction: 87, baseWidthReduction: 75, lengthReduction: 24 },
@@ -381,12 +383,12 @@ const blumSystemInputSchema = z.strictObject({
   key: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$/),
   family: z.enum(["LEGRABOX", "TANDEMBOX"]),
   type: z.string().regex(/^[NMKCFD]$/),
-  nominalLength: z.number().int().min(270).max(650).multipleOf(50),
+  nominalLength: z.union([270, 300, 350, 400, 450, 500, 550, 600, 650].map((n) => z.literal(n))),
   floorY: z.number().finite().min(0),
   boardThickness: z.literal(16).default(16),
 });
 
-/** Internal E2 cut-list calculations for the selected standard Blum box families. */
+/** Shared source-based panel calculations used by the integrated Blum drawer families. */
 export function resolveBlumSystemDrawerPanels(cabinet: ResolvedCabinet, input: unknown) {
   const params = blumSystemInputSchema.parse(input);
   const family = BLUM_BOX_DATA[params.family] as Record<string, {
@@ -430,8 +432,8 @@ export function resolveBlumSystemDrawerPanels(cabinet: ResolvedCabinet, input: u
       : ["https://publications.blum.com/2026/catalogue/pl/298/", "https://publications.blum.com/2026/catalogue/pl/300/", "https://publications.blum.com/2026/catalogue/pl/304/", "https://publications.blum.com/2026/catalogue/pl/308/", "https://publications.blum.com/2026/catalogue/pl/312/"],
     limitations: [
       "Formatki drewniane są wyliczane dla płyty 16 mm według katalogu producenta.",
-      "Nie wybrano dokładnego zestawu prowadnic/SKU ani wariantu nośności; pozycje mocowań, pełny BOM i ruch nie są gotowe.",
-      "To wewnętrzne przygotowanie E2 bez publicznego zapisu, UI i operacji technologicznych.",
+      "Dobór SKU, otwory i ruch zależą od wariantu wybranego w Studio.",
+      "Studio obsługuje LEGRABOX 750.1S i TANDEMBOX 578.1M, skrzynki zewnętrzne.",
     ],
     productionReady: false as const,
   });
@@ -587,7 +589,7 @@ export function resolveTandemboxTipOnBlumotion(input: unknown) {
     notes: [
       "Zestaw dobierany według zalecanych zakresów masy producenta; L1/L3 zalecane z prowadnicą 30 kg, L5 z prowadnicą 65 kg.",
       "Korpusy o szerokości wewnętrznej 238–286 mm używają synchronizatora T60.300D; od 287 mm okrągłego drążka z 2 adapterami.",
-      "Mocowania, otwory, technologia, geometria aktywacji i ruch nie są generowane; to wewnętrzne przygotowanie E2 bez publicznego UI/zapisu.",
+      "Pozycja aktywatora i ruch w Studio są poglądowe.",
     ],
     productionReady: false as const,
   });
@@ -639,8 +641,249 @@ export function resolveTandem560fTipOn(input: unknown) {
     notes: [
       "Prowadnica 560F TIP-ON 30 kg do drewnianych boków 17–19 mm; katalog podaje skok pełny oraz minimalną głębokość NL+3 mm.",
       "Zestaw T51.1700.04 zamawia się lewy/prawy. Synchronizacja T57.1140S jest zalecana, nie obowiązkowa; długość cięcia LW−39 mm, maksymalna LW1179 mm.",
-      "Nie są generowane pozycje mocowań, wiercenia prowadnicy/sprzęgła, pełna skrzynka ani ruch. To przygotowanie E2 bez publicznego UI/zapisu.",
+      "Skrzynkę i tył oblicza Drawer. Do montażu sprzęgieł użyj T65.1000.02.",
     ],
     productionReady: false as const,
   });
+}
+
+// Mounting coordinates in the selected standard wooden-front configuration.
+// Each row belongs to its own fixing bracket. All dimensions in mm.
+const legra = {
+  N: [66.5, 80, 197, [45.5, 61.5], [19]],
+  M: [90.5, 106, 199, [51, 83], [19, 51]],
+  K: [128.5, 144, 203, [51, 83], [19, 51, 83]],
+  C: [177, 193, 207, [51, 83, 179], [19, 51, 115, 131]],
+  F: [241, 257, 213, [51, 83, 179, 211, 243], [19, 51, 147, 179]],
+} as const;
+
+// antaro C and D use the M steel side with an additional gallery rail.
+// The back pattern is measured from the TOP edge, unlike LEGRABOX.
+const tandem = {
+  N: [68.5, 82.5, 299, [32.5, 64.5], [22, 38], "Z30N000S.04"],
+  M: [83.6, 98.5, 301, [47.5, 79.5], [20, 52], "Z30M000S.04"],
+  K: [115.6, 130.5, 305, [47.5, 79.5, 111.5], [22, 54, 86], "Z30K000S"],
+  C: [83.6, 192, 309, [47.5, 79.5], [39, 71, 103, 135], "Z30C000S"],
+  D: [83.6, 224, 313, [47.5, 79.5], [8, 40, 104, 136, 168], "Z30D000SL"],
+} as const;
+export type BoxConstruction = Exclude<DrawerAssemblyV5["construction"], "wooden-box@1">;
+export const boxVariants = {
+  "gtv-modern-box@1": ["A", "B", "C"],
+  "gtv-axis-pro@1": ["A", "B", "C", "D"],
+  "blum-legrabox@1": ["N", "M", "K", "C", "F"],
+  "blum-tandembox@1": ["N", "M", "K", "C", "D"],
+} as const;
+export function boxLengths(family: BoxConstruction, type: string) {
+  const lengths = [250, 270, 300, 350, 400, 450, 500, 550, 600];
+  if (family.startsWith("gtv-"))
+    return lengths.filter(
+      (n) => n !== 270 && (family === "gtv-axis-pro@1" || (n <= 550 && (type !== "B" || n >= 300))),
+    );
+  return lengths.filter(
+    (n) =>
+      n >= 270 &&
+      (type !== "N" || (n >= 400 && n <= 550)) &&
+      (family !== "blum-legrabox@1" || ((type !== "F" || n >= 400) && (type !== "K" || n >= 300))),
+  );
+}
+export function boxOpening(family: BoxConstruction, type: string, push = false) {
+  switch (family) {
+    case "blum-legrabox@1":
+      return legra[type as keyof typeof legra][1];
+    case "blum-tandembox@1":
+      return tandem[type as keyof typeof tandem][1] + (push ? 3 : 0);
+    case "gtv-axis-pro@1":
+      return TYPE_DATA[type as keyof typeof TYPE_DATA].minOpening;
+    case "gtv-modern-box@1":
+      return MODERN_BOX_DATA[type as keyof typeof MODERN_BOX_DATA].minOpening;
+  }
+}
+export const boxDepthAllowance = {
+  "gtv-modern-box@1": 5,
+  "gtv-axis-pro@1": 10,
+  "blum-legrabox@1": 3,
+  "blum-tandembox@1": 3,
+} as const;
+
+// Catalogue 2027/28 pp. 248, 345: upper row A or A/B. No EURO-only or extra stability positions.
+function blumStations(leg: boolean, n: number) {
+  if (leg) {
+    if (n === 270) return [19, 37, 69, 197];
+    if (n <= 350) return [19, 37, 69, 229, 261];
+    return [19, 37, 69, 243, 261, 293, ...(n >= 550 ? [357] : [])];
+  }
+  if (n === 270) return [37, 115, 133];
+  if (n <= 350) return [37, 133, 165];
+  if (n <= 450) return [37, 165, n === 400 ? 229 : 261];
+  return [37, 261, 293];
+}
+
+type Component = { sku: string; quantity: number; cutLength?: number };
+
+function legraActivation(n: number, weight: number, width: number): Component[] {
+  if (width < 245 || width > 1372 || weight > (n <= 300 ? 20 : 40))
+    throw Error("Poza zakresem masy lub szerokości LEGRABOX TIP-ON BLUMOTION.");
+  // TIP-ON BLUMOTION (750...1S), distinct from the 750...1T TIP-ON profile.
+  const unit = n <= 300 ? (weight <= 10 ? "T60L7040" : "T60L7140") : weight <= 20 ? "T60L7340" : "T60L7540";
+  return [
+    { sku: unit, quantity: 1 },
+    ...(width < 294
+      ? [{ sku: "T60.300D", quantity: 1, cutLength: width - 221 }]
+      : [
+          { sku: "T60.1125W", quantity: 1, cutLength: width - 247 },
+          { sku: "T60.000D", quantity: 2 },
+        ]),
+  ];
+}
+
+const gtvRearPitch: Record<number, number> = {
+  250: 96,
+  300: 128,
+  350: 128,
+  400: 192,
+  450: 224,
+  500: 224,
+  550: 224,
+  600: 224,
+};
+
+export function systemProfile(cabinet: ResolvedCabinet, def: DrawerAssemblyV5) {
+  const construction = def.construction,
+    width = cabinet.metrics.innerWidth,
+    push = def.pushToOpen === true,
+    weight = def.loadedWeight ?? 15;
+  if (construction === "wooden-box@1") throw Error("Wybierz system boków metalowych.");
+  const params =
+    construction === "blum-legrabox@1"
+      ? def.legrabox
+      : construction === "blum-tandembox@1"
+        ? def.tandembox
+        : construction === "gtv-axis-pro@1"
+          ? def.axisPro
+          : def.modernBox;
+  if (!params) throw Error("Wybierz wysokość i długość szuflady.");
+  const { type, nominalLength: n } = params;
+  if (!boxLengths(construction, type).includes(n)) throw Error("Wariant nie występuje w wybranej długości.");
+  const input = { ...params, key: def.id, floorY: def.floorY };
+  const minimumOpening = boxOpening(construction, type, push);
+  if (def.floorY + minimumOpening > cabinet.effective.height - cabinet.effective.thickness)
+    throw Error(`Brak miejsca na szufladę. Potrzeba ${minimumOpening} mm wolnej wysokości.`);
+  if (def.frontSetback) throw Error("Dla szuflady systemowej z frontem zewnętrznym ustaw cofnięcie na 0 mm.");
+  if (construction === "gtv-axis-pro@1" || construction === "gtv-modern-box@1") {
+    const axis = construction === "gtv-axis-pro@1";
+    if (push && !axis && type === "B") throw Error("MODERN BOX na nacisk jest dostępny w wariantach A i C.");
+    const calc = axis ? resolveAxisProPanels(cabinet, input) : resolveModernBoxPanels(cabinet, input, true);
+    const activation =
+      push && axis
+        ? resolveAxisProP2o({
+            type,
+            nominalLength: n,
+            finish: "anthracite",
+            innerCabinetWidth: width,
+            synchronize: true,
+          })
+        : null;
+    const mb = push && !axis ? resolveModernBoxP2o(cabinet, input) : null;
+    const kitSku =
+      activation?.kitSku ?? mb?.bom[0].sku ?? (axis ? `PB-AXISPRO-KPL${n}${type}` : `PB-D-KPL${n}${type}`);
+    const stations = [37, 37 + gtvRearPitch[n], ...(n === 600 ? [389] : [])];
+    const backHeight = calc.panels[1].height;
+    const back = axis
+      ? (type === "A" ? [19, 51] : type === "B" ? [19, 51, 83] : [19, 83, 147]).map((d) => backHeight - d)
+      : type === "A"
+        ? [32, 64]
+        : type === "C"
+          ? [32, 64, 96, 160, 192]
+          : [];
+    const components: Component[] = activation ? activation.bom.slice(1) : [];
+    return {
+      family: axis ? ("GTV AXIS PRO" as const) : ("GTV MODERN BOX" as const),
+      type,
+      nominalLength: n,
+      minimumOpening,
+      calc,
+      stations,
+      kitSku,
+      productSku: kitSku,
+      page: axis ? "gtv-axis-pro-p6-8" : "gtv-modern-box-p193-194",
+      railPage: axis ? "gtv-axis-pro-p6" : "gtv-modern-box-p193",
+      sideHeight: calc.fit.sideHeight,
+      sideLength: n - (axis ? 7 : 3),
+      sideThickness: 14,
+      back,
+      rearInset: axis ? 9.5 : 9,
+      frontInset: 15.5,
+      front: axis && (type === "C" || type === "D") ? [47.5, 79.5, 143.5, 175.5] : [47.5, 79.5],
+      railY: axis ? 44 : 33,
+      components,
+      capacityKg: 40,
+      gallery: axis || type === "A" ? null : type === "B" ? 143.5 : 207.5,
+      includedFastenersA: calc.includedSet.fastenersA,
+      includedFastenersB: calc.includedSet.fastenersB,
+      frontClearance: activation?.recommendedFrontGap ?? (push ? 3.5 : 0),
+      push,
+      weight: null,
+      frontFastener: null,
+    };
+  }
+  const leg = construction === "blum-legrabox@1";
+  const family = leg ? "LEGRABOX" : "TANDEMBOX";
+  const calc = resolveBlumSystemDrawerPanels(cabinet, { ...input, family });
+  const [sideHeight, , page, front, rear, holder] = leg
+    ? legra[type as keyof typeof legra]
+    : tandem[type as keyof typeof tandem];
+  const gallery = leg ? null : type === "C" ? 175.5 : type === "D" ? 207.5 : null;
+  const productSku = leg ? `770${type}${n}2S` : `378${gallery ? "M" : type}${n}2SA`;
+  const railSku = leg ? `750.${n}1S` : `578.${n}1M`;
+  const clips = !leg ? ["ZSF.35A2"] : type === "F" ? ["ZF7M7002", "ZF7C7002"] : [`ZF7${type}7002`];
+  const components: Component[] = [
+    productSku,
+    railSku,
+    holder ?? `ZB7${type}000S`,
+    ...clips,
+    ...(gallery ? [`ZRG.${n - 63}RSIC`] : []),
+  ].map((sku) => ({ sku, quantity: 2 }));
+  if (push) {
+    if (leg) components.push(...legraActivation(n, weight, width));
+    else {
+      if (weight > 30) throw Error("Wybierz obciążenie do 30 kg dla prowadnicy 578.");
+      const tip = resolveTandemboxTipOnBlumotion({
+        nominalLength: n,
+        loadedWeight: weight,
+        innerCabinetWidth: width,
+        synchronize: true,
+        overBottomOrCrossmember: def.floorY <= cabinet.effective.thickness + cabinet.effective.gap,
+      });
+      components.push(...tip.bom.slice(1));
+    }
+  }
+  return {
+    family: calc.family,
+    type,
+    nominalLength: n,
+    minimumOpening,
+    calc,
+    stations: blumStations(leg, n),
+    kitSku: productSku + " + " + railSku,
+    productSku,
+    page: "blum-2027-p" + page,
+    railPage: leg ? "blum-2027-p248" : "blum-2027-p345",
+    sideHeight,
+    sideLength: n,
+    sideThickness: leg ? 12.8 : 14,
+    railY: (leg ? 38 : 33) + (push && !leg ? 3 : 0),
+    front,
+    back: leg ? rear : rear.map((d) => calc.panels[1].height - d),
+    gallery,
+    rearInset: 9,
+    frontInset: leg ? 14 : 15.5,
+    components,
+    capacityKg: leg ? 40 : 30,
+    includedFastenersA: null,
+    includedFastenersB: null,
+    frontClearance: push ? 2.5 : 0,
+    push,
+    weight: push ? weight : null,
+    frontFastener: leg ? "Blum 609.1500 Ø3,5×15 mm" : null,
+  };
 }

@@ -1,3 +1,19 @@
+## Aktualny stan PR #26
+
+[PR #26](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/26) · docs/selected-hardware-dossiers · 2026-12-19. Połączono lokalne bd2ebf9, pracę nad LEGRABOX i nowsze 4a988a8 na tej samej gałęzi. Zachowano galerię oraz wcześniejsze poprawki AVENTOS, HK-XS i SILENTO.
+
+**26 PASS (w tym 19 PASS\*) / 16 PARTIAL / 4 MISSING.** [Checklista 46 okuć](hardware/selected/IMPLEMENTATION_CHECKLIST.md#lista-46-pozycji) jest punktem wznowienia. [Zakresy odbioru](hardware/selected/implementation-audit.md) i [reguły montażu](hardware/HARDWARE_ASSUMPTIONS.md) oddzielają dane źródłowe od założeń. Odbiór dotyczy praktycznego zakresu konkretnego wariantu. Brak kwalifikacji CNC. productionReady=false.
+
+- Studio → wnętrze pustego korpusu → szuflada → wymiary → rodzaj skrzynki. Jeden Drawer obejmuje MODERN BOX A–C, AXIS PRO A–D, LEGRABOX N/M/K/C/F i TANDEMBOX N/M/K/C/D. Wybór długości, soft-close lub nacisku zależy od zestawu. Warianty drewniane obejmują MODERN SLIDE PRO, Soft Move i TANDEM 560F B/T.
+- Formatki, znane otwory, znaczniki, wybrania, SVG z powiększeniem, zestaw, wysuw i kontrola wolnego miejsca korzystają ze wspólnego rozwiązania. Nowe skrzynki drewniane mają jawny profil open-rear@1. Layouty v4/v5 bez niego zachowują dawną konstrukcję. Wymiarów do szablonu nie zamieniamy na fikcyjne wiercenia.
+- Galeria /okucia/ ma 34 konfiguracje, w tym 25 szuflad. Każdą można otworzyć w Studio lub pobrać jako JSON. Lokalny wariant bez serwera generuje polecenie `node scripts/build-hardware-preview.mjs` do `dist/okucia/gptmeble-okucia.html`. W wersji plikowej można pobrać JSON i SVG, edytor otwiera się w wersji serwowanej.
+- Node 24.24.0. Generowanie schematów, TypeScript, ESLint zmienionych plików i Vite build przeszły. Vitest 95/95 w drawer-studio, drawer-preparation, selected-tip-on, technology i technology-integration. Chromium 6/6 scenariuszy szuflad i 1/1 galeria → Studio. Próba lokalnego HTML bez sieci potwierdziła 34 pozycje, wysuw i SVG dna LEGRABOX F. Pełną regresję uruchamia GitHub Actions.
+- Najpierw potwierdzić mocowania tyłu MODERN BOX B i głębokość relingów B/C. Pozostają również sprzęgła, mocowania aktywatora i synchronizacji wybranych systemów. Ruch liniowy i profile są poglądowe. Test nie zastępuje próby fizycznej.
+
+`main` jest jedyną stałą bazą rozwoju. Prace nad listą 46 okuć mają jeden
+otwarty PR. Historyczne warianty i materiały pomocnicze są dostępne w
+[archiwum gałęzi](history/BRANCH_ARCHIVE.md).
+
 ## 2026-12-14 — GTV MODERN SLIDE PRO i Blum TANDEM 560F TIP-ON w głównym Drawer (PR #26)
 
 Kontynuacja na `docs/selected-hardware-dossiers`, bazowy remote SHA `2b1365fdbebc208aa77b6e828c7f017a010cf2af`; fetch potwierdził, że gałąź PR nie przesunęła się. Nie zmieniono architektury Cabinet ani publicznego formatu projektu; używany jest wspólny `layoutVersion:4` i selekcja dokładnego SKU.
@@ -1312,7 +1328,7 @@ Node `v24.22.3`: generator schematów PASS; TypeScript PASS; ESLint zmienionych 
 Następny krok: GTV AXIS PRO A–D w tym samym Drawer; korzystać z istniejącego `resolveAxisProPanels`, podłączyć wymiarowane formatki, oznaczenia, BOM i uproszczone człony. Nie rozpoczynać osobnego generatora.
 
 
-## 2026-12-14 — GTV AXIS PRO A–D we wspólnym Drawer
+## 2026-12-14 — GTV AXIS PRO A–D we wspólnym Drawer (historyczny zapis bd2ebf9, zastąpiony aktualizacją z 19 grudnia)
 
 W worktree PR #26 ukończono praktyczną integrację GTV AXIS PRO A–D z layout v5 oraz istniejącym generatorem Drawer. Resolver używa `resolveAxisProPanels`, tworzy płytę dna i tyłu według danych GTV oraz wspólne formatki frontu; Studio udostępnia wybór wariantu/długości, BOM zestawu i warsztatowych wkrętów MATRIX, rysunki z punktami na stabilnych bokach i frontach, uproszczone profile/bryły i poglądowy wysuw. Zachowana jest wsteczna obsługa layout v4; zapis v5 jest jawny.
 

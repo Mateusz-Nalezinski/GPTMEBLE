@@ -35,6 +35,9 @@ export function generateObject(object: FurnitureObject): Part[] {
   ];
 }
 export function generateParts(project: Project): Part[] {
+  return projectParts(project, true);
+}
+function projectParts(project: Project, showPreviewOnlyDrawers: boolean): Part[] {
   return project.objects.flatMap((object) => {
     const layout =
       project.schemaVersion === 3
@@ -49,10 +52,11 @@ export function generateParts(project: Project): Part[] {
       const definitions = layout.layoutVersion === 4 || layout.layoutVersion === 5 ? layout.drawers : [];
       if (definitions.length && (workspace.modules.length || workspace.fronts.length))
         throw new Error("Na tym etapie szuflada wymaga wolnego, pełnego światła korpusu bez półek, przegród i frontów.");
+      const drawers = resolveDrawerAssemblies(cabinet, definitions);
       return generateResolvedCabinet(
         cabinet,
         0,
-        resolveDrawerAssemblies(cabinet, definitions),
+        showPreviewOnlyDrawers ? drawers : drawers.filter((drawer) => !drawer.fitIssue),
         workspace,
       );
     }
@@ -88,7 +92,7 @@ export function resolveProjectDrawers(project: Project, cabinetId: string) {
   return resolveDrawerAssemblies(cabinet, layout.drawers);
 }
 export function generateCutlist(project: Project): CutRow[] {
-  return generateParts(project).map((part) => ({
+  return projectParts(project, false).map((part) => ({
     ...part,
     quantity: 1,
     materialName: project.materials.find((m) => m.id === part.materialId)!.name,

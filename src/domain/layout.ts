@@ -88,7 +88,8 @@ const layoutV4Schema = layoutV3Schema.extend({
   drawers: z.array(drawerAssemblySchema).max(25).default([]),
 });
 const drawerAssemblyV5Schema = drawerAssemblySchema.extend({
-  construction: z.enum(["wooden-box@1", "gtv-modern-box@1", "gtv-axis-pro@1"]).default("wooden-box@1"),
+  woodenProfile: z.literal("open-rear@1").optional(),
+  construction: z.enum(["wooden-box@1", "gtv-modern-box@1", "gtv-axis-pro@1", "blum-legrabox@1", "blum-tandembox@1"]).default("wooden-box@1"),
   modernBox: z.strictObject({
     type: z.enum(["A", "B", "C"]),
     nominalLength: z.union([250, 300, 350, 400, 450, 500, 550].map((n) => z.literal(n))),
@@ -97,11 +98,27 @@ const drawerAssemblyV5Schema = drawerAssemblySchema.extend({
     type: z.enum(["A", "B", "C", "D"]),
     nominalLength: z.union([250, 300, 350, 400, 450, 500, 550, 600].map((n) => z.literal(n))),
   }).optional(),
+  pushToOpen: z.boolean().optional(),
+  loadedWeight: z.number().finite().min(0).max(40).optional(),
+  tandembox: z.strictObject({
+    type: z.enum(["N", "M", "K", "C", "D"]),
+    nominalLength: z.union([270, 300, 350, 400, 450, 500, 550, 600].map((n) => z.literal(n))),
+  }).optional(),
+  legrabox: z.strictObject({
+    type: z.enum(["N", "M", "K", "C", "F"]),
+    nominalLength: z.union([270, 300, 350, 400, 450, 500, 550, 600].map((n) => z.literal(n))),
+  }).optional(),
 }).superRefine((drawer, context) => {
+  if (drawer.construction === "blum-tandembox@1" && !drawer.tandembox)
+    context.addIssue({ code: "custom", path: ["tandembox"], message: "Wybierz wariant i długość Blum TANDEMBOX." });
+  if (drawer.construction === "wooden-box@1" && drawer.pushToOpen)
+    context.addIssue({ code: "custom", path: ["pushToOpen"], message: "Dla skrzynki z płyty wybierz prowadnicę push-to-open." });
   if (drawer.construction === "gtv-modern-box@1" && !drawer.modernBox)
     context.addIssue({ code: "custom", path: ["modernBox"], message: "Wybierz wariant i długość GTV MODERN BOX." });
   if (drawer.construction === "gtv-axis-pro@1" && !drawer.axisPro)
     context.addIssue({ code: "custom", path: ["axisPro"], message: "Wybierz wariant i długość GTV AXIS PRO." });
+  if (drawer.construction === "blum-legrabox@1" && !drawer.legrabox)
+    context.addIssue({ code: "custom", path: ["legrabox"], message: "Wybierz wariant i długość Blum LEGRABOX." });
 });
 const layoutV5Schema = layoutV3Schema.extend({
   layoutVersion: z.literal(5),
@@ -381,7 +398,7 @@ export function resolveCabinetLayout(
     ? drawerLayout.drawers.map((definition) => {
         if (
           definition.floorY < t + p.gap ||
-          definition.floorY + definition.height > p.height - t - p.gap ||
+          ((!("construction" in definition) || definition.construction === "wooden-box@1") && definition.floorY + definition.height > p.height - t - p.gap) ||
           definition.floorY + definition.frontHeight > p.height - t - p.gap
         )
           throw Error("Szuflada lub jej front nie mieszczą się w wysokości korpusu.");

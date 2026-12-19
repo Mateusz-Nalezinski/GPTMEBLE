@@ -16,8 +16,14 @@ Dobierz P2O i zgodny drążek, zamontuj i ustaw aktywację. To jest orientacyjna
 ## Pozycje skrajne
 Zamknięcie, odskok, pełny wysuw.
 
-## Braki do kwalifikacji
-Komplet mocowań, skok i dobór synchronizacji. Oba stany skrajne i operacje wymagają niezależnej kontroli. Nie deklaruj production-ready.
+## Przed wykonaniem
+Brak potwierdzonych osi uchwytów drążka. Wysuw poglądowy. Sprawdź zestaw na próbce.
+
+## Zakres Studio v5 — 2026-12-19
+
+Wariant A–D na nacisk. Komplet P2O i cięcie drążka synchronizacji LW−127. Brak potwierdzonych osi uchwytów drążka.
+
+Formatki, rysunki SVG, BOM i poglądowy wysuw w głównym edytorze. [Bazy wymiarowe i granice montażu](../../HARDWARE_ASSUMPTIONS.md#szuflady-w-studio-v5--stan-2026-12-19-pr-26).
 
 ## Dokumentacja liczbowa / audyt
 - [Karta źródłowa z tabelami i historią audytu](../push.md)

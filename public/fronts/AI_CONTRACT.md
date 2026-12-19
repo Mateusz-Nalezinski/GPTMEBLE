@@ -13303,13 +13303,19 @@ Zmiana istniejącego projektu: zachowaj ID korpusów, modułów i frontów, wers
                         }
                       ]
                     },
+                    "woodenProfile": {
+                      "type": "string",
+                      "const": "open-rear@1"
+                    },
                     "construction": {
                       "default": "wooden-box@1",
                       "type": "string",
                       "enum": [
                         "wooden-box@1",
                         "gtv-modern-box@1",
-                        "gtv-axis-pro@1"
+                        "gtv-axis-pro@1",
+                        "blum-legrabox@1",
+                        "blum-tandembox@1"
                       ]
                     },
                     "modernBox": {
@@ -13379,6 +13385,126 @@ Zmiana istniejącego projektu: zachowaj ID korpusów, modułów i frontów, wers
                             {
                               "type": "number",
                               "const": 250
+                            },
+                            {
+                              "type": "number",
+                              "const": 300
+                            },
+                            {
+                              "type": "number",
+                              "const": 350
+                            },
+                            {
+                              "type": "number",
+                              "const": 400
+                            },
+                            {
+                              "type": "number",
+                              "const": 450
+                            },
+                            {
+                              "type": "number",
+                              "const": 500
+                            },
+                            {
+                              "type": "number",
+                              "const": 550
+                            },
+                            {
+                              "type": "number",
+                              "const": 600
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "nominalLength"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "pushToOpen": {
+                      "type": "boolean"
+                    },
+                    "loadedWeight": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 40
+                    },
+                    "tandembox": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "N",
+                            "M",
+                            "K",
+                            "C",
+                            "D"
+                          ]
+                        },
+                        "nominalLength": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "const": 270
+                            },
+                            {
+                              "type": "number",
+                              "const": 300
+                            },
+                            {
+                              "type": "number",
+                              "const": 350
+                            },
+                            {
+                              "type": "number",
+                              "const": 400
+                            },
+                            {
+                              "type": "number",
+                              "const": 450
+                            },
+                            {
+                              "type": "number",
+                              "const": 500
+                            },
+                            {
+                              "type": "number",
+                              "const": 550
+                            },
+                            {
+                              "type": "number",
+                              "const": 600
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "nominalLength"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "legrabox": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "N",
+                            "M",
+                            "K",
+                            "C",
+                            "F"
+                          ]
+                        },
+                        "nominalLength": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "const": 270
                             },
                             {
                               "type": "number",

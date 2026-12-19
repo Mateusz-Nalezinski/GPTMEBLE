@@ -1,6 +1,6 @@
 # MODERN BOX C
 
-**Producent:** GTV · **SKU / rodzina:** `PB-D-KPL{NL}C` · **Stan:** PASS* · **Data audytu:** 2026-12-14
+**Producent:** GTV · **SKU / rodzina:** `PB-D-KPL{NL}C` · **Stan:** PARTIAL · **Data audytu:** 2026-12-14
 
 ## Źródła i strony do analizy
 - [GTV 2023, strony drukowane 200](https://ebook.gtv.com.pl/flip-book/226949/608154) — index verified; deep page not retrieved
@@ -12,17 +12,20 @@
 ## Dane do modelu
 Bok 210; tył H199; minH 224 (z przekroju); dno LW−86 × NL−24, tył LW−97; płyta16; D≥NL+5.
 
-## Praktyczny zakres Studio v5
-Wspólny Cabinet Drawer generuje formatki dna/tyłu/frontu, komplet `PB-D-KPL{NL}C`, cztery znaczniki MATRIX GP3516SBO Ø3,5×16 na bokach korpusu, rysunki SVG, uproszczone profile 3D i poglądowy wysuw. Zakres C: NL250–550 co50, płyta16, głębokość co najmniej NL+5 i wymagane otwarcie224 mm. Wkręty oraz drugi punkt tylni i pionowe bazowanie mają jawny status warsztatowy; brak pilotów/CNC; szerokość-LW/NL i skok wymagają fizycznej kontroli. Nie jest to gotowość produkcyjna.
-
 ## Montaż – skrót własny GPTMEBLE
 Zamocuj prowadnice zgodnie z NL, przykręć uchwyty tyłu, połącz boki z tyłem, wsuń dno i zamocuj, przykręć zaczepy frontu, połącz front i dodaj osłony/reling wg wariantu. To jest orientacyjna kolejność, nie zastępuje instrukcji producenta. Nie generuj niepotwierdzonych wierceń. W aplikacji otwórz właściwy dokument OEM dla rzeczywiście dobranego SKU; nie prezentuj powyższego skrótu jako oryginalnej instrukcji.
 
 ## Pozycje skrajne
 0% / pełny wysuw (skok liczbowy niepotwierdzony).
 
-## Braki do kwalifikacji
-Wkręty, wybór obowiązkowych punktów profilu i rzeczywisty wysuw. Oba stany skrajne i operacje wymagają niezależnej kontroli. Nie deklaruj production-ready.
+## Przed wykonaniem
+Potwierdzić głębokość relingu Ø10. Wysuw poglądowy. Sprawdź zestaw na próbce.
+
+## Zakres Studio v5 — 2026-12-19
+
+NL250–550. Tył H199, pięć punktów na stronę, oś relingu na 207,5. Potwierdzić głębokość relingu Ø10.
+
+Formatki, rysunki SVG, BOM i poglądowy wysuw w głównym edytorze. [Bazy wymiarowe i granice montażu](../../HARDWARE_ASSUMPTIONS.md#szuflady-w-studio-v5--stan-2026-12-19-pr-26).
 
 ## Dokumentacja liczbowa / audyt
 - [Karta źródłowa z tabelami i historią audytu](../gtv-drawers.md)

@@ -13,6 +13,8 @@ export function Viewport({
   onEquipmentReady,
   compact = false,
   mountXray = false,
+  boardsVisible = true,
+  motionIds,
 }: {
   project: Project;
   selected: string | null;
@@ -22,6 +24,8 @@ export function Viewport({
   onEquipmentReady?: (project: Project, cabinetIds: string[]) => void;
   compact?: boolean;
   mountXray?: boolean;
+  boardsVisible?: boolean;
+  motionIds?: readonly string[];
 }) {
   const host = useRef<HTMLDivElement>(null),
     controller = useRef<ViewportController | null>(null);
@@ -42,7 +46,7 @@ export function Viewport({
       controller.current = new ViewportController(
         host.current!,
         (id, part) => pick.current(id, part),
-        compact,
+        compact || Boolean(motionIds),
       );
     } catch {
       // WebGL availability is known only after attempting external renderer initialization.
@@ -53,7 +57,7 @@ export function Viewport({
       controller.current?.dispose();
       controller.current = null;
     };
-  }, [compact]);
+  }, [compact, motionIds]);
   useEffect(() => {
     let active = true;
     controller.current?.setProject(project);
@@ -75,6 +79,12 @@ export function Viewport({
       active = false;
     };
   }, [project]);
+  useEffect(() => {
+    if (motionIds) controller.current?.fitModelMotion(motionIds);
+  }, [project, motionIds]);
+  useEffect(() => {
+    controller.current?.setBoardsVisible(boardsVisible);
+  }, [boardsVisible, project]);
   useEffect(() => {
     controller.current?.setMountXray(mountXray);
   }, [mountXray]);

@@ -1,6 +1,6 @@
 # TANDEMBOX TIP-ON BLUMOTION
 
-**Producent:** Blum · **SKU / rodzina:** `T60B3030/3130/3330/3530/3560` · **Stan:** PARTIAL · **Data audytu:** 2026-12-13
+**Producent:** Blum · **SKU / rodzina:** `T60B3030/3130/3330/3530/3560` · **Stan:** PASS* · **Data audytu:** 2026-12-13
 
 ## Źródła i strony do analizy
 - [Blum 2027/28, s. 408](https://publications.blum.com/2026/catalogue/pl/408/) — page reference; image may be unavailable
@@ -17,8 +17,14 @@ Dodaj kompatybilny zestaw do właściwych prowadnic, przytnij synchronizację i 
 ## Pozycje skrajne
 Zamknięcie, odskok, pełny wysuw.
 
-## Braki do kwalifikacji
-Współrzędne mocowań i skok. Oba stany skrajne i operacje wymagają niezależnej kontroli. Nie deklaruj production-ready.
+## Przed wykonaniem
+Warianty Studio do 30 kg. Wysuw poglądowy. Wysuw poglądowy. Sprawdź zestaw na próbce.
+
+## Zakres Studio v5 — 2026-12-19
+
+TIP-ON BLUMOTION 578.1M. Jednostki i długość synchronizacji według NL, masy oraz LW. Warianty Studio do 30 kg. Wysuw poglądowy.
+
+Formatki, rysunki SVG, BOM i poglądowy wysuw w głównym edytorze. [Bazy wymiarowe i granice montażu](../../HARDWARE_ASSUMPTIONS.md#szuflady-w-studio-v5--stan-2026-12-19-pr-26).
 
 ## Dokumentacja liczbowa / audyt
 - [Karta źródłowa z tabelami i historią audytu](../push.md)

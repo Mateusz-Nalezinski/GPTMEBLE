@@ -112,20 +112,24 @@ function ProjectName({
     />
   );
 }
+type StudioPreviewSelection = { kind: "front" | "drawer"; id: string };
+
 function StudioContent({
   api,
   initialNotice,
+  initialSelection,
 }: {
   api: ProjectApi;
   initialNotice: string;
+  initialSelection?: StudioPreviewSelection;
 }) {
   const { t: tr, locale, setLocale } = useI18n();
   const snapshot = useSyncExternalStore(api.subscribe, api.getSnapshot),
     { project, revision } = snapshot;
   const [preview, setPreview] = useState<Project | null>(null);
-  const [openedCabinet, setOpenedCabinet] = useState<string | null>(null);
+  const [openedCabinet, setOpenedCabinet] = useState<string | null>(initialSelection ? "corpus-1" : null);
   const [interiorSelection, setInteriorSelection] =
-    useState<InteriorSelection>(null);
+    useState<InteriorSelection>(initialSelection ?? null);
   const [selection, setSelection] = useState<string | null>(
     project.objects[0]?.id ?? null,
   );
@@ -135,10 +139,6 @@ function StudioContent({
     [saveError, setSaveError] = useState("");
   const [modal, setModal] = useState<"new" | "open" | "remove" | null>(null),
     [imported, setImported] = useState<Project | null>(null);
-  const [pageState, setPageState] = useState<{
-    key: string;
-    page: string | null;
-  }>({ key: "", page: null });
   const [panelCollapsed, setPanelCollapsed] = useState(false);
   const [previewCollapsed, setPreviewCollapsed] = useState(false);
   const [panelWidth, setPanelWidth] = useState(320);
@@ -149,7 +149,7 @@ function StudioContent({
     removedParts: number;
   }>();
   const [mountXray, setMountXray] = useState(false);
-  const [frontLayer, setFrontLayer] = useState(false);
+  const [frontLayer, setFrontLayer] = useState(initialSelection?.kind === "front");
   const [expanded, setExpanded] = useState(false),
     [mobileView, setMobileView] = useState("2d"),
     [fitVersion, setFitVersion] = useState(0);
@@ -199,13 +199,13 @@ function StudioContent({
   const selectedDrawerParts = useMemo(
     () => selectedDrawerId
       ? generateParts(active).filter((part) =>
-          part.id.includes(`/drawer/${selectedDrawerId}/`) ||
+          part.objectId === opened && (part.id.includes(`/drawer/${selectedDrawerId}/`) ||
           (selectedResolvedDrawer?.mounting !== null &&
             selectedResolvedDrawer?.mounting !== undefined &&
-            (part.role === "side-left" || part.role === "side-right")),
+            (part.role === "side-left" || part.role === "side-right"))),
         )
       : [],
-    [active, selectedDrawerId, selectedResolvedDrawer],
+    [active, opened, selectedDrawerId, selectedResolvedDrawer],
   );
   const selectedPart =
     interiorSelection?.kind === "part"
@@ -232,6 +232,9 @@ function StudioContent({
               : "cabinet"
             : "project";
   const contextKey = `${opened ?? "project"}/${selection}/${interiorSelection?.kind}/${interiorSelection?.id}/${contextKind}`;
+  const [pageState, setPageState] = useState<{key: string; page: string | null}>(
+    { key: contextKey, page: initialSelection ? "dimensions" : null },
+  );
   const [lastPanelContext, setLastPanelContext] = useState(contextKey);
   if (lastPanelContext !== contextKey) {
     setLastPanelContext(contextKey);
@@ -1079,6 +1082,9 @@ function StudioContent({
                             key={`${opened}/${selectedDrawer.definition.id}`}
                             definition={selectedDrawer.definition}
                             resolved={selectedResolvedDrawer}
+                            siblings={resolvedDrawers}
+                            bodyDepth={selectedResolvedDrawer.bodyDepth}
+                            openingWidth={selectedResolvedDrawer.fit.outerWidth + 2 * selectedResolvedDrawer.fit.clearance}
                             parts={selectedDrawerParts}
                             opening={(snapshot.doorAngles[`${opened}/drawers/${selectedDrawer.definition.id}`] ?? 0) / 90}
                             onUpdate={(patch) => runInterior(() => updateDrawer(
@@ -1725,7 +1731,7 @@ function StudioContent({
     </div>
   );
 }
-export function Studio(props: { api: ProjectApi; initialNotice: string }) {
+export function Studio(props: { api: ProjectApi; initialNotice: string; initialSelection?: StudioPreviewSelection }) {
   return (
     <I18nProvider>
       <StudioContent {...props} />

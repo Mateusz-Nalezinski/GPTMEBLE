@@ -236,14 +236,14 @@ export function renderSheetSvg(
   const totalHeight =
     top +
     viewHeight +
-    220 +
+    (d.mountingMarks.length ? 265 : 220) +
     Math.max(1, d.operations.length) * 20 +
     Math.min(d.diagnostics.length, 20) * 17 +
     d.legend.length * 17 +
     d.mountingMarks.length * 19 +
     45;
   out.push(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 ${totalHeight}" role="img" aria-labelledby="title description"><title id="title">${escape(d.name)} — technologia</title><desc id="description">Lokalne współrzędne UVN w mm. Widok B jest lustrzanym widokiem fizycznej tylnej powierzchni. Dane produkcyjne nie są zatwierdzone.</desc><style>text{font-family:Arial,sans-serif;font-size:12px;fill:#173c35} .heading{font-size:20px;font-weight:bold}.small{font-size:10px}.dimension{stroke:#71857c;stroke-width:.7}.hole{stroke:#164e85;fill:none;stroke-width:1}.mount{stroke:#a8491b;fill:#fff4e8;stroke-width:1.6}.unknown{stroke:#b36d00;fill:none;stroke-dasharray:3 2}.board{stroke:#173c35;fill:#f4f3e8;stroke-width:1}.warn{fill:#934400}.grain{stroke:#557750;stroke-width:1}</style><rect width="100%" height="100%" fill="white"/>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 ${totalHeight}" role="img" aria-labelledby="title description"><title id="title">${escape(d.name)} — technologia</title><desc id="description">Lokalne współrzędne UVN w mm. Widok B jest lustrzanym widokiem fizycznej tylnej powierzchni. Dane produkcyjne nie są zatwierdzone.</desc><style>text{font-family:Arial,sans-serif;font-size:12px;fill:#173c35} .heading{font-size:20px;font-weight:bold}.small{font-size:10px}.dimension{stroke:#71857c;stroke-width:.7}.hole{stroke:#164e85;fill:none;stroke-width:1}.mount{stroke:#a8491b;fill:${d.operations.length && d.mountingMarks.length ? "none" : "#fff4e8"};stroke-width:1.6}.unknown{stroke:#b36d00;fill:none;stroke-dasharray:3 2}.board{stroke:#173c35;fill:#f4f3e8;stroke-width:1}.warn{fill:#934400}.grain{stroke:#557750;stroke-width:1}</style><rect width="100%" height="100%" fill="white"/>`,
   );
   text(28, 30, `${d.name} — ${d.partId}`, "heading");
   text(
@@ -379,7 +379,7 @@ export function renderSheetSvg(
         text(
           labelX,
           labelY + 11,
-          `${c.operation.kind} Ø${factLabel(c.operation.diameter)} /${c.operation.through ? "przelot" : factLabel(c.operation.depth)}`,
+          c.operation.kind === "pocket" ? `Wybranie ${factLabel(c.operation.width)} × ${factLabel(c.operation.length)}, gł. ${factLabel(c.operation.depth)}` : `${c.operation.kind} Ø${factLabel(c.operation.diameter)} /${c.operation.through ? "przelot" : factLabel(c.operation.depth)}`,
           "small",
         );
       });
@@ -417,19 +417,20 @@ export function renderSheetSvg(
   );
   for (const [i, o] of d.operations.entries()) {
     const uv = valueOf(o.uv),
+      tool = o.kind === "pocket" ? "Wybranie " + factLabel(o.width) + " × " + factLabel(o.length) : "Ø"+factLabel(o.diameter),
       status = d.diagnostics.some((x) => x.id === o.id)
         ? "NIEKOMPLETNE / BŁĄD"
         : "zweryfikowana geometria";
     text(
       28,
       tableY + 42 + i * 20,
-      `${i + 1} | ${o.id} | ${o.face} | ${uv ? uv.map(fmt).join(", ") : "?, ?"} | Ø${factLabel(o.diameter)} / ${o.through ? "przelot" : factLabel(o.depth)} | ${status}`,
+      `${i + 1} | ${o.id} | ${o.face} | ${uv ? uv.map(fmt).join(", ") : "?, ?"} | ${tool} / ${o.through ? "przelot" : factLabel(o.depth)} | ${status}`,
       "small",
     );
   }
   const marksY = tableY + 65 + Math.max(1, d.operations.length) * 20;
   if (d.mountingMarks.length) {
-    text(28, marksY, "Oznaczenia montażowe — miejsca wkręcania, bez otworów pilotujących:");
+    text(28, marksY, d.operations.length ? "Oznaczenia montażowe • otwory podano w tabeli operacji" : "Oznaczenia montażowe — miejsca wkręcania, bez otworów pilotujących:");
     d.mountingMarks.forEach((mark, i) =>
       text(28, marksY + 20 + i * 19, `M${i + 1} | ${mark.hardwareId} | ${mark.face} | U=${fmt(mark.uv[0])}, V=${fmt(mark.uv[1])} mm | ${mark.distanceFromFrontMm === undefined ? "" : `${fmt(mark.distanceFromFrontMm)} mm od czoła | `}${mark.fastenerLabel} | źródło: ${mark.sourceId}`, "small"),
     );

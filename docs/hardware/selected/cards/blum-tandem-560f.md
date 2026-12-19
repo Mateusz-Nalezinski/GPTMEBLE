@@ -1,6 +1,6 @@
 # TANDEM 560F BLUMOTION
 
-**Producent:** Blum · **SKU / rodzina:** `560F{NL}0B` · **Stan:** PASS — praktyczny zakres NL250–600; nie produkcyjny · **Data audytu:** 2026-12-13
+**Producent:** Blum · **SKU / rodzina:** `560F{NL}0B` · **Stan:** PARTIAL — praktyczny zakres NL250–600; nie produkcyjny · **Data audytu:** 2026-12-13
 
 ## Źródła i strony do analizy
 - [Zamawianie](https://publications.blum.com/2026/catalogue/pl/454/) — page reference; image may be unavailable
@@ -19,8 +19,14 @@ Wykonaj skrzynkę i obróbkę pod hak, zamontuj sprzęgła i prowadnice, połąc
 ## Pozycje skrajne
 0% / pełny wysuw; nie utożsamiać z NL bez dowodu.
 
-## Braki do kwalifikacji
-Pozycje obowiązkowych śrub i pełny skok. Oba stany skrajne i operacje wymagają niezależnej kontroli. Nie deklaruj production-ready.
+## Przed wykonaniem
+Sprzęgła T51.1700.04 wg T65.1000.02. Brak osi mocowania sprzęgieł. Wysuw poglądowy. Sprawdź zestaw na próbce.
+
+## Zakres Studio v5 — 2026-12-19
+
+560F B, NL250–600. Zaczepy tyłu na B, U=7 i szerokość−7, V=11. Rząd prowadnicy na 37. Sprzęgła T51.1700.04 wg T65.1000.02. Brak osi mocowania sprzęgieł.
+
+Formatki, rysunki SVG, BOM i poglądowy wysuw w głównym edytorze. [Bazy wymiarowe i granice montażu](../../HARDWARE_ASSUMPTIONS.md#szuflady-w-studio-v5--stan-2026-12-19-pr-26).
 
 ## Dokumentacja liczbowa / audyt
 - [Karta źródłowa z tabelami i historią audytu](../blum-drawers.md)
@@ -29,3 +35,5 @@ Pozycje obowiązkowych śrub i pełny skok. Oba stany skrajne i operacje wymagaj
 
 ## Publikacja w aplikacji
 Dokument OEM otwieraj jako link zewnętrzny. Nie kopiuj pełnych stron, grafik, PDF ani modeli bez potwierdzonego prawa. Własne schematy można tworzyć z udokumentowanych faktów; oznaczaj je jako schemat GPTMEBLE. Status praw do reprodukcji: unverified / link-only.
+
+Bieżący model ma dno cofnięte o 12 mm. Przed montażem skrzynka wymaga obróbki tyłu pod zaczepy Ø6 i mocowania sprzęgieł zgodnie z szablonem T65.1000.02.

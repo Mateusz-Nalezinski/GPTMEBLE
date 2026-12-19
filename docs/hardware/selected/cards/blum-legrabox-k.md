@@ -1,6 +1,6 @@
 # LEGRABOX pure K
 
-**Producent:** Blum · **SKU / rodzina:** `770K{NL}2S + 750/753` · **Stan:** PARTIAL · **Data audytu:** 2026-12-13
+**Producent:** Blum · **SKU / rodzina:** `770K{NL}2S + 750/753` · **Stan:** PASS* · **Data audytu:** 2026-12-13
 
 ## Źródła i strony do analizy
 - [Zamawianie](https://publications.blum.com/2026/catalogue/pl/202/) — page reference; image may be unavailable
@@ -19,8 +19,14 @@ Dobierz prowadnice i właściwe zaczepy wysokości K, przygotuj dno/tył, zamont
 ## Pozycje skrajne
 0% / pełny wysuw, skok do weryfikacji.
 
-## Braki do kwalifikacji
-Pełne współrzędne punktów dla wybranego NL i zaczepu, rzeczywisty skok. Oba stany skrajne i operacje wymagają niezależnej kontroli. Nie deklaruj production-ready.
+## Przed wykonaniem
+pure, 40 kg. Sprawdzić zakończenia wybrań wg MD-013/5. Wysuw poglądowy. Sprawdź zestaw na próbce.
+
+## Zakres Studio v5 — 2026-12-19
+
+750.1S i 770K. Dno LW−35, dwa wybrania od spodu, tył LW−38 × 101 na dnie. Zaczepy, uchwyty i rzędy wg wysokości. pure, 40 kg. Sprawdzić zakończenia wybrań wg MD-013/5.
+
+Formatki, rysunki SVG, BOM i poglądowy wysuw w głównym edytorze. [Bazy wymiarowe i granice montażu](../../HARDWARE_ASSUMPTIONS.md#szuflady-w-studio-v5--stan-2026-12-19-pr-26).
 
 ## Dokumentacja liczbowa / audyt
 - [Karta źródłowa z tabelami i historią audytu](../blum-drawers.md)
