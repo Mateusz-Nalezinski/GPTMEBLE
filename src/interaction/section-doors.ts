@@ -3,7 +3,11 @@ import {
   type SectionFront,
 } from "../domain/section-fronts";
 import type { Project } from "../domain/schema";
-import type { CabinetLayout } from "../domain/layout";
+import {
+  isSectionDoorLayout,
+  type CabinetLayout,
+  type SectionDoorLayout,
+} from "../domain/layout";
 import {
   layoutForCabinet,
   layoutCommand,
@@ -12,9 +16,9 @@ import {
 
 export function withSectionDoors(
   layout: CabinetLayout,
-): Extract<CabinetLayout, { layoutVersion: 3 }> {
+): SectionDoorLayout {
   const mounted = withAutomaticMounting(layout);
-  return mounted.layoutVersion === 3
+  return isSectionDoorLayout(mounted)
     ? mounted
     : {
         ...mounted,

@@ -37,7 +37,7 @@ Dokumentacja SKU podaje H0/NF15/K4, front16–18, puszka35×12,45/9.5,37/32 i96d
   "product": {
     "manufacturer": "GTV",
     "sku": "ZM-FCHC090BEO",
-    "version": 2,
+    "version": 4,
     "label": "FCHC090 H0 — authoring reference (NF15/K4)"
   },
   "template": {
@@ -123,12 +123,6 @@ Dokumentacja SKU podaje H0/NF15/K4, front16–18, puszka35×12,45/9.5,37/32 i96d
       "status": "documented",
       "source": "authoring-fchc090-p2"
     },
-    "cupPilotDiameter": {
-      "value": 2,
-      "unit": "mm",
-      "status": "documented",
-      "source": "authoring-fchc090-p2"
-    },
     "platePilotDiameter": {
       "value": 2,
       "unit": "mm",
@@ -140,6 +134,11 @@ Dokumentacja SKU podaje H0/NF15/K4, front16–18, puszka35×12,45/9.5,37/32 i96d
       "unit": "deg",
       "status": "documented",
       "source": "authoring-fchc090-p2"
+    },
+    "cupPilotDiameter": {
+      "status": "unknown",
+      "unit": "mm",
+      "reason": "The Ø2 mark belongs to mounting-plate installation; the cup screw pilot is not dimensioned in this sheet."
     }
   },
   "motion": {
@@ -160,8 +159,8 @@ Dokumentacja SKU podaje H0/NF15/K4, front16–18, puszka35×12,45/9.5,37/32 i96d
   ],
   "geometry": [],
   "notes": [
-    "Definition revision2 is separate from historical catalogue@1; not a new OEM variant.",
-    "Screw length, diameter, pilots depth, load, linkage axes and tolerances unknown. No production qualification."
+    "This reference corrects the unverified cup pilot; archived definitions and catalogue@1 remain unchanged. This is not a new OEM variant.",
+    "Cup pilot diameter, screw length, screw diameter, pilot depths, load, linkage axes and tolerances unknown. No production qualification."
   ]
 }
 ```

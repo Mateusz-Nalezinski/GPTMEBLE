@@ -1,9 +1,9 @@
 {
   "measurement": "UTF-8 bytes; not token estimate",
-  "contractBytes": 39132,
+  "contractBytes": 39274,
   "schemaBytes": 24137,
   "exampleBytes": {
-    "gtv-fchc090": 3272,
+    "gtv-fchc090": 3414,
     "synthetic-extended": 2114,
     "synthetic-slide": 1497,
     "synthetic-handle": 1358

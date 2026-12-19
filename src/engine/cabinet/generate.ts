@@ -9,7 +9,10 @@ import { generateBack } from "./modules/back";
 import { generateFronts } from "./modules/fronts";
 import { generateDrawerParts, type ResolvedDrawer } from "./modules/drawers";
 import { generateInterior } from "./modules/interior";
-import type { ResolvedCabinetLayout } from "../../domain/layout";
+import {
+  isSectionDoorLayout,
+  type ResolvedCabinetLayout,
+} from "../../domain/layout";
 
 /** One pipeline for every cabinet profile and the v1 adapter; no rendering dependencies. */
 export function generateResolvedCabinet(
@@ -67,7 +70,7 @@ export function generateResolvedCabinet(
   ])
     if (
       (module !== generateShelves || !layout) &&
-      (module !== generateFronts || layout?.layout.layoutVersion !== 3)
+      (module !== generateFronts || !layout || !isSectionDoorLayout(layout.layout))
     )
       module(context);
   if (layout)
@@ -78,7 +81,7 @@ export function generateResolvedCabinet(
           "ABS 1 mm",
       ),
     );
-  if (layout?.layout.layoutVersion === 3)
+  if (layout && isSectionDoorLayout(layout.layout))
     for (const front of layout.fronts)
       for (const panel of front.panels) {
         const graph = buildFrontMotions(front),

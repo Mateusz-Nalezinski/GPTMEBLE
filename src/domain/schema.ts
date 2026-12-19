@@ -8,7 +8,11 @@ import { cabinetConstraints, deriveCabinet } from "./cabinet";
 import { cabinetEquipmentSchema } from "./equipment";
 import { CABINET_V1_DEFAULTS } from "./cabinet-defaults";
 import { DEFAULT_MATERIALS } from "./material-defaults";
-import { cabinetLayoutSchema, resolveCabinetLayout } from "./layout";
+import {
+  cabinetLayoutSchema,
+  isSectionDoorLayout,
+  resolveCabinetLayout,
+} from "./layout";
 
 export const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
 export const MAX_PARTS = 5000;
@@ -268,7 +272,7 @@ function validateWithSchema(
       for (const module of layout.modules)
         if (module.materialId && !materialIds.has(module.materialId))
           add(path, "Materiał modułu nie istnieje w projekcie.");
-      if (layout.layoutVersion === 3) {
+      if (isSectionDoorLayout(layout)) {
         if (object.params.doorCount !== 0)
           add(
             path,
@@ -310,6 +314,11 @@ function validateWithSchema(
           0,
         );
       }
+      if (layout.layoutVersion === 4 || layout.layoutVersion === 5)
+        partCount += layout.drawers.reduce(
+          (sum, drawer) => sum + ("construction" in drawer && drawer.construction !== "wooden-box@1" ? 3 : 6),
+          0,
+        );
       try {
         resolveCabinetLayout(object.params, layout);
       } catch (e) {

@@ -1,5 +1,6 @@
 import type { Project } from "../domain/schema";
 import { createModel } from "../render/model";
+import { isSectionDoorLayout } from "../domain/layout";
 export async function exportModel(
   project: Project,
   format: "glb" | "obj",
@@ -21,7 +22,7 @@ export async function exportModel(
       (project.equipment.length ||
         (project.schemaVersion === 3 &&
           project.layouts.some(
-            (l) => l.layoutVersion === 3 && l.fronts.length,
+            (l) => isSectionDoorLayout(l) && l.fronts.length,
           )))
     ) {
       const [{ resolveProjectEquipment }, { createEquipmentLayer }] =

@@ -36,6 +36,7 @@ import {
   type TypeId,
 } from "../library";
 import { workspaceForCabinet } from "../engine/cabinet/layout";
+import { isSectionDoorLayout } from "../domain/layout";
 
 export const API_VERSION = "1.0.0";
 export type ApiResult<T> =
@@ -128,10 +129,26 @@ export class ProjectApi {
     const hardware = replaces
       ? this.incomingHardware
       : getHardwareBundle(this.project);
-    if (!hardware) return validateSupportedProject(draft);
+    const checkedDraft = validateSupportedProject(draft);
+    if (!checkedDraft.ok) return checkedDraft;
+    if (
+      checkedDraft.data.schemaVersion === 3 &&
+      checkedDraft.data.layouts.some(
+        (layout) => (layout.layoutVersion === 4 || layout.layoutVersion === 5) && layout.drawers.length > 0,
+      )
+    ) {
+      try {
+        generateParts(checkedDraft.data);
+      } catch (error) {
+        return this.fail(
+          error instanceof Error ? error.message : "Nieprawidłowy układ szuflad.",
+          "layouts",
+        );
+      }
+    }
+    if (!hardware) return checkedDraft;
     if (replaces) return withHardware(draft, hardware);
-    const checked = validateSupportedProject(draft);
-    if (!checked.ok) return checked;
+    const checked = checkedDraft;
     const next = structuredClone(hardware);
     for (const cmd of mutations)
       if (cmd.op === "duplicate_object") {
@@ -221,15 +238,19 @@ export class ProjectApi {
     this.future = [];
     this.project = freeze(result.data);
     this.revision++;
+    const currentParts = generateParts(this.project);
     this.doorAngles = Object.fromEntries(
       Object.entries(this.doorAngles).filter(([id]) =>
         this.project.objects.some(
           (o) =>
             o.id === id ||
-            (id.startsWith(o.id + "/fronts/") &&
-              generateParts(this.project).some(
-                (p) => p.id === id || p.id.startsWith(id + "/"),
-              )),
+            currentParts.some(
+              (p) =>
+                p.id === id ||
+                p.id.startsWith(id + "/") ||
+                p.frontMotion?.assemblyId === id ||
+                p.frontMotion?.graph.some((motion) => motion.id === id),
+            ),
         ),
       ),
     );
@@ -560,13 +581,27 @@ export class ProjectApi {
   setFrontOpening(id: string, progress: number): ApiResult<null> {
     if (!Number.isFinite(progress) || progress < 0 || progress > 1)
       return this.fail("Postęp otwarcia musi należeć do0..1.");
+    if (this.project.schemaVersion === 3) {
+      const movingPart = generateParts(this.project).find(
+        (part) =>
+          part.frontMotion &&
+          (part.frontMotion.assemblyId === id ||
+            part.frontMotion.motionId === id ||
+            part.frontMotion.graph.some((motion) => motion.id === id)),
+      );
+      if (movingPart?.frontMotion) {
+        this.doorAngles[movingPart.frontMotion.assemblyId] = progress * 90;
+        this.notify();
+        return this.success(null);
+      }
+    }
     for (const object of this.project.objects) {
       if (object.type !== "cabinet.basic" || this.project.schemaVersion !== 3)
         continue;
       const layout = this.project.layouts.find(
         (l) => l.cabinetId === object.id,
       );
-      if (!layout || layout.layoutVersion !== 3) continue;
+      if (!layout || !isSectionDoorLayout(layout)) continue;
       const fronts = workspaceForCabinet(this.project, object.id).fronts;
       const f = fronts.find(
         (f) =>

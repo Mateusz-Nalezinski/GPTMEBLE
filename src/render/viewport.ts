@@ -6,6 +6,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { Project } from "../domain/schema";
 import { createModel } from "./model";
 import { fitViewDistance } from "./fit";
+import { isSectionDoorLayout } from "../domain/layout";
 export type CameraView = "iso" | "front" | "side" | "top";
 export class ViewportController {
   private renderer: THREE.WebGLRenderer;
@@ -29,6 +30,7 @@ export class ViewportController {
   private selectedPartId: string | null = null;
   private selectedObject: THREE.Object3D | null = null;
   private sceneIdentity = "";
+  private motionBounds: THREE.Box3 | null = null;
   private targetAngles: Record<string, number> = {};
   private currentAngles: Record<string, number> = {};
   private frame = 0;
@@ -133,6 +135,7 @@ export class ViewportController {
     }
   };
   setProject(project: Project) {
+    this.motionBounds = null;
     this.project = project;
     this.equipment?.dispose();
     this.equipment = null;
@@ -147,7 +150,10 @@ export class ViewportController {
       return;
     }
     const first = !this.model;
-    const identity = `${project.id}:${project.objects.map((o) => o.id).join("|")}`;
+    const drawerIds = this.studio && project.schemaVersion === 3 ? project.layouts.flatMap(layout =>
+      layout.layoutVersion === 4 || layout.layoutVersion === 5 ?
+        layout.drawers.map(d => layout.cabinetId + "/drawers/" + d.id) : []) : [];
+    const identity = `${project.id}:${project.objects.map((o) => o.id).join("|")}:${drawerIds.join("|")}`;
     const refit = !this.model || identity !== this.sceneIdentity;
     this.sceneIdentity = identity;
     if (this.model) {
@@ -159,6 +165,8 @@ export class ViewportController {
     this.model.setAngles(this.currentAngles);
     this.select(this.selectedId, this.selectedPartId);
     this.publishBounds();
+    // Linear runners need just the two endpoints. Keep the user's view while editing dimensions.
+    if (drawerIds.length) this.motionBounds = this.measureMotion(drawerIds, [0,90]);
     if (refit) this.view(first ? "iso" : undefined);
     else this.draw();
   }
@@ -169,7 +177,7 @@ export class ViewportController {
       : undefined;
     const hasDoors =
       project.schemaVersion === 3 &&
-      project.layouts.some((l) => l.layoutVersion === 3 && l.fronts.length);
+      project.layouts.some((l) => isSectionDoorLayout(l) && l.fronts.length);
     const hasEquipment =
       (project.schemaVersion !== 1 && project.equipment.length > 0) ||
       hasDoors ||
@@ -252,6 +260,26 @@ export class ViewportController {
       .filter((r) => r.technology.scene.motions.length > 0)
       .map((r) => r.cabinetId);
   }
+  private measureMotion(ids: readonly string[], poses: readonly number[]) {
+    const bounds = new THREE.Box3();
+    if (!this.model) return bounds;
+    for (const angle of poses) {
+      this.model.setAngles(Object.fromEntries(ids.map(id => [id, angle])));
+      bounds.expandByObject(this.model.root);
+    }
+    this.model.setAngles(this.currentAngles);
+    return bounds;
+  }
+  fitModelMotion(ids: readonly string[]) {
+    if (!this.model || ids.length === 0) return;
+    this.motionBounds = this.measureMotion(ids, [0,30,60,90]);
+    this.view("iso");
+  }
+  setBoardsVisible(visible: boolean) {
+    for (const mesh of this.model?.meshes ?? []) mesh.visible = visible;
+    this.host.dataset.boardsVisible = String(visible);
+    this.draw();
+  }
   setMountXray(value: boolean) {
     if (this.mountXray === value) return;
     this.mountXray = value;
@@ -294,9 +322,9 @@ export class ViewportController {
     this.draw();
   }
   view(view?: CameraView) {
-    const bounds = this.model
+    const bounds = this.motionBounds ?? (this.model
       ? new THREE.Box3().setFromObject(this.model.root)
-      : new THREE.Box3();
+      : new THREE.Box3());
     const center = bounds.isEmpty()
       ? new THREE.Vector3(0, 0.6, 0)
       : bounds.getCenter(new THREE.Vector3());

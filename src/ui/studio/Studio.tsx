@@ -32,9 +32,11 @@ import {
   updateInteriorModule,
   workspaceForCabinet,
 } from "../../interaction/interior";
+import { removeDrawer, updateDrawer } from "../../interaction/drawers";
 import { ModuleProperties } from "./CabinetModules";
+import { DrawerProperties } from "./DrawerProperties";
 import type { InteriorSelection } from "./InteriorOverlay";
-import { generateParts } from "../../engine";
+import { generateParts, resolveProjectDrawers } from "../../engine";
 import { makeObject } from "../../library";
 import { ContextPanel } from "./ContextPanel";
 import { makeContextAddition, type ContextKind } from "./context-registry";
@@ -110,20 +112,24 @@ function ProjectName({
     />
   );
 }
+type StudioPreviewSelection = { kind: "front" | "drawer"; id: string };
+
 function StudioContent({
   api,
   initialNotice,
+  initialSelection,
 }: {
   api: ProjectApi;
   initialNotice: string;
+  initialSelection?: StudioPreviewSelection;
 }) {
   const { t: tr, locale, setLocale } = useI18n();
   const snapshot = useSyncExternalStore(api.subscribe, api.getSnapshot),
     { project, revision } = snapshot;
   const [preview, setPreview] = useState<Project | null>(null);
-  const [openedCabinet, setOpenedCabinet] = useState<string | null>(null);
+  const [openedCabinet, setOpenedCabinet] = useState<string | null>(initialSelection ? "corpus-1" : null);
   const [interiorSelection, setInteriorSelection] =
-    useState<InteriorSelection>(null);
+    useState<InteriorSelection>(initialSelection ?? null);
   const [selection, setSelection] = useState<string | null>(
     project.objects[0]?.id ?? null,
   );
@@ -133,21 +139,17 @@ function StudioContent({
     [saveError, setSaveError] = useState("");
   const [modal, setModal] = useState<"new" | "open" | "remove" | null>(null),
     [imported, setImported] = useState<Project | null>(null);
-  const [pageState, setPageState] = useState<{
-    key: string;
-    page: string | null;
-  }>({ key: "", page: null });
   const [panelCollapsed, setPanelCollapsed] = useState(false);
   const [previewCollapsed, setPreviewCollapsed] = useState(false);
   const [panelWidth, setPanelWidth] = useState(320);
   const [pendingRemoval, setPendingRemoval] = useState<{
     command: Command;
     revision: number;
-    kind: "cabinet" | "module" | "front" | "panel";
+    kind: "cabinet" | "module" | "front" | "drawer" | "panel";
     removedParts: number;
   }>();
   const [mountXray, setMountXray] = useState(false);
-  const [frontLayer, setFrontLayer] = useState(false);
+  const [frontLayer, setFrontLayer] = useState(initialSelection?.kind === "front");
   const [expanded, setExpanded] = useState(false),
     [mobileView, setMobileView] = useState("2d"),
     [fitVersion, setFitVersion] = useState(0);
@@ -182,6 +184,29 @@ function StudioContent({
     interiorSelection?.kind === "module"
       ? workspace?.modules.find((m) => m.definition.id === interiorSelection.id)
       : undefined;
+  const resolvedDrawers = useMemo(
+    () => (opened ? resolveProjectDrawers(active, opened) : []),
+    [active, opened],
+  );
+  const selectedDrawer =
+    interiorSelection?.kind === "drawer"
+      ? workspace?.drawers.find((drawer) => drawer.definition.id === interiorSelection.id)
+      : undefined;
+  const selectedDrawerId = selectedDrawer?.definition.id;
+  const selectedResolvedDrawer = selectedDrawer
+    ? resolvedDrawers.find((drawer) => drawer.key === selectedDrawer.definition.id)
+    : undefined;
+  const selectedDrawerParts = useMemo(
+    () => selectedDrawerId
+      ? generateParts(active).filter((part) =>
+          part.objectId === opened && (part.id.includes(`/drawer/${selectedDrawerId}/`) ||
+          (selectedResolvedDrawer?.mounting !== null &&
+            selectedResolvedDrawer?.mounting !== undefined &&
+            (part.role === "side-left" || part.role === "side-right"))),
+        )
+      : [],
+    [active, opened, selectedDrawerId, selectedResolvedDrawer],
+  );
   const selectedPart =
     interiorSelection?.kind === "part"
       ? generateParts(active).find((p) => p.id === interiorSelection.id)
@@ -194,7 +219,9 @@ function StudioContent({
     ? "part"
     : selectedFront
       ? "front"
-      : selectedModule
+      : selectedDrawer
+        ? "drawer"
+        : selectedModule
         ? selectedModule.definition.kind
         : interiorSelection?.kind === "space" &&
             workspace?.spaces.some((s) => s.id === interiorSelection.id)
@@ -205,6 +232,9 @@ function StudioContent({
               : "cabinet"
             : "project";
   const contextKey = `${opened ?? "project"}/${selection}/${interiorSelection?.kind}/${interiorSelection?.id}/${contextKind}`;
+  const [pageState, setPageState] = useState<{key: string; page: string | null}>(
+    { key: contextKey, page: initialSelection ? "dimensions" : null },
+  );
   const [lastPanelContext, setLastPanelContext] = useState(contextKey);
   if (lastPanelContext !== contextKey) {
     setLastPanelContext(contextKey);
@@ -218,7 +248,7 @@ function StudioContent({
     setInteriorSelection(next);
     if (opened) setSelection(opened);
     if (next?.kind === "front") setFrontLayer(true);
-    if (next?.kind === "module") setFrontLayer(false);
+    if (next?.kind === "module" || next?.kind === "drawer") setFrontLayer(false);
     setMessage("");
   };
   const openCabinet = (id: string) => {
@@ -265,7 +295,7 @@ function StudioContent({
   };
   const askRemoval = (
     command: Command,
-    kind: "cabinet" | "module" | "front" | "panel",
+    kind: "cabinet" | "module" | "front" | "drawer" | "panel",
   ) => {
     const result = api.preview(command);
     if (!result.ok) {
@@ -295,6 +325,17 @@ function StudioContent({
           selectedModule.definition.id,
         ),
         "module",
+      );
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : t.invalid);
+    }
+  };
+  const removeSelectedDrawer = () => {
+    if (!opened || !selectedDrawer) return;
+    try {
+      askRemoval(
+        removeDrawer(api.getSnapshot().project, opened, selectedDrawer.definition.id),
+        "drawer",
       );
     } catch (error) {
       setMessage(error instanceof Error ? error.message : t.invalid);
@@ -520,8 +561,18 @@ function StudioContent({
         );
       }
     }
+    if (opened && selectedDrawer) {
+      try {
+        const check = api.preview(
+          removeDrawer(project, opened, selectedDrawer.definition.id),
+        );
+        if (!check.ok) blockedActions.remove = technicalText(errorText(check), locale);
+      } catch (error) {
+        blockedActions.remove = technicalText(error instanceof Error ? error.message : t.invalid, locale);
+      }
+    }
     if (opened && selectedSpaceId && !unavailable) {
-      for (const kind of ["shelf", "partition", "door"] as const) {
+      for (const kind of ["shelf", "partition", "door", "drawer"] as const) {
         try {
           const check = api.preview(
             makeContextAddition(project, opened, selectedSpaceId, kind).command,
@@ -546,6 +597,7 @@ function StudioContent({
     project,
     opened,
     selectedModuleId,
+    selectedDrawer,
     selectedSpaceId,
     selectedFront?.mechanism,
     tr,
@@ -577,7 +629,7 @@ function StudioContent({
       return;
     }
     if (
-      (id === "shelf" || id === "partition") &&
+      (id === "shelf" || id === "partition" || id === "drawer") &&
       opened &&
       interiorSelection?.kind === "space"
     ) {
@@ -594,6 +646,12 @@ function StudioContent({
       }
       return;
     }
+    if (id === "toggle" && opened && selectedDrawer && selectedResolvedDrawer) {
+      const key = `${opened}/drawers/${selectedDrawer.definition.id}`;
+      const result = api.setFrontOpening(key, (snapshot.doorAngles[key] ?? 0) > 0 ? 0 : 1);
+      if (!result.ok) setMessage(result.errors.map((e) => e.message).join(" "));
+      return;
+    }
     if (id === "center" && opened && selectedModule) {
       runInterior(() =>
         updateInteriorModule(
@@ -606,7 +664,8 @@ function StudioContent({
       return;
     }
     if (id === "remove") {
-      removeModule();
+      if (selectedDrawer) removeSelectedDrawer();
+      else removeModule();
       return;
     }
     if (
@@ -1018,6 +1077,31 @@ function StudioContent({
                               }
                             />
                           </Suspense>
+                        ) : selectedDrawer && selectedResolvedDrawer && opened ? (
+                          <DrawerProperties
+                            key={`${opened}/${selectedDrawer.definition.id}`}
+                            definition={selectedDrawer.definition}
+                            resolved={selectedResolvedDrawer}
+                            siblings={resolvedDrawers}
+                            bodyDepth={selectedResolvedDrawer.bodyDepth}
+                            openingWidth={selectedResolvedDrawer.fit.outerWidth + 2 * selectedResolvedDrawer.fit.clearance}
+                            parts={selectedDrawerParts}
+                            opening={(snapshot.doorAngles[`${opened}/drawers/${selectedDrawer.definition.id}`] ?? 0) / 90}
+                            onUpdate={(patch) => runInterior(() => updateDrawer(
+                              api.getSnapshot().project,
+                              opened,
+                              selectedDrawer.definition.id,
+                              patch,
+                            ), snapshot.revision)}
+                            onOpening={(progress) => {
+                              const result = api.setFrontOpening(
+                                `${opened}/drawers/${selectedDrawer.definition.id}`,
+                                progress,
+                              );
+                              if (!result.ok) setMessage(result.errors.map((e) => e.message).join(" "));
+                            }}
+                            onRemove={removeSelectedDrawer}
+                          />
                         ) : selectedModule && workspace ? (
                           <ModuleProperties
                             module={selectedModule}
@@ -1485,7 +1569,8 @@ function StudioContent({
                   mountXray={Boolean(opened) && mountXray}
                   selected={selection}
                   selectedPart={
-                    selectedPart?.id ?? selectedModule?.partId ?? null
+                    selectedPart?.id ?? selectedModule?.partId ??
+                    (selectedDrawer ? `${opened}/root/drawer/${selectedDrawer.definition.id}/front` : null)
                   }
                   angles={snapshot.doorAngles}
                   onPick={(id, partId) => {
@@ -1496,14 +1581,20 @@ function StudioContent({
                       const module = workspace.modules.find(
                         (m) => m.partId === partId,
                       );
+                      const drawer = workspace.drawers.find((item) =>
+                        partId.startsWith(`${opened}/root/drawer/${item.definition.id}/`),
+                      );
                       setInteriorSelection(
                         front
                           ? { kind: "front", id: front.definition.id }
                           : module
                             ? { kind: "module", id: module.definition.id }
-                            : { kind: "part", id: partId },
+                            : drawer
+                              ? { kind: "drawer", id: drawer.definition.id }
+                              : { kind: "part", id: partId },
                       );
                       if (front) setFrontLayer(true);
+                      if (drawer) setFrontLayer(false);
                     } else openCabinet(id);
                     setSelection(id);
                   }}
@@ -1640,7 +1731,7 @@ function StudioContent({
     </div>
   );
 }
-export function Studio(props: { api: ProjectApi; initialNotice: string }) {
+export function Studio(props: { api: ProjectApi; initialNotice: string; initialSelection?: StudioPreviewSelection }) {
   return (
     <I18nProvider>
       <StudioContent {...props} />

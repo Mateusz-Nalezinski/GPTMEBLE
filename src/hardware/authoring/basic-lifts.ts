@@ -109,11 +109,52 @@ function make(family: Family, row: Row): D {
 export function basicLiftReferences(): D[] {
   return (Object.keys(rows) as Family[]).map(key=>{
     const d=make(key,rows[key]);
-    d.product.version=3;
+    const drawingPage: Partial<Record<Family,number>>={HF:16,HS:28,HL:34,HK:40};
+    const page=drawingPage[key];
+    d.product.version=page||key==="HKXS"?4:3;
+    if(page)d.sources.push({id:"blum-pl-2027-side-"+key.toLowerCase(),kind:"catalog",
+      title:`Blum catalogue PL 2027/28, printed page ${page}: screw-on side mounting`,
+      url:`https://publications.blum.com/2026/catalogue/pl/${page}/`,
+      checkedAt:"2026-12-13"});
     d.sources.push(...aventosPlanningSources(key));
+    const matrixFrontFasteners = ["HF","HS","HL","HK","HKXS"].includes(key);
+    if(matrixFrontFasteners) {
+      d.sources.push({id:"matrix-project-fasteners",kind:"workshop",title:"GPTMEBLE MATRIX screw choice for standard 18 mm wooden fronts and mounting plates",checkedAt:"2026-12-14"});
+      d.parameters.frontScrewDiameter={status:"workshop",value:3.5,unit:"mm",source:"matrix-project-fasteners",note:"Project choice GP3517SBO for standard 18 mm wooden-front fixings; not asserted as an OEM-supplied screw."};
+      d.parameters.frontScrewLength={status:"workshop",value:17,unit:"mm",source:"matrix-project-fasteners",note:"Project choice GP3517SBO for the 18 mm front only; stack and head seating are not production-qualified."};
+      d.parameters.unknownScrewHeadDiameter={status:"unknown",unit:"mm",reason:"Head geometry and seating are not required for this visual screw marker."};
+      d.parameters.unknownScrewHeadHeight={status:"unknown",unit:"mm",reason:"Head geometry and seating are not required for this visual screw marker."};
+      d.parameters.unknownSystemThickness={status:"unknown",unit:"mm",reason:"Fitting thickness is not qualified; no penetration is inferred."};
+      d.parameters.unknownFrontFixingThickness={status:"unknown",unit:"mm",reason:"Front-fixing thickness is not qualified; no penetration is inferred."};
+    }
+    if(key==="HKXS") {
+      d.parameters.cabinetPlateScrewDiameter={status:"workshop",value:3.5,unit:"mm",source:"matrix-project-fasteners",
+        note:"Project screw-on plate choice GP3517SBO for a standard 18 mm cabinet side; not an OEM-supplied size."};
+      d.parameters.cabinetPlateScrewLength={status:"workshop",value:17,unit:"mm",source:"matrix-project-fasteners",
+        note:"Project screw-on plate choice GP3517SBO for a standard 18 mm cabinet side; not an OEM-supplied size."};
+      d.parameters.hkxsMd={status:"documented",value:0,unit:"mm",source:"hkxs-order",
+        note:"Standard screw-on fixing with 175H3100 uses MD0 in the catalog planning diagram."};
+      d.parameters.hkxsK={status:"documented",value:0,unit:"mm",source:"hkxs-order",
+        note:"Standard overlay planning row; nonzero K rows are not selected by this configuration."};
+      d.parameters.hkxsHingeK={status:"documented",value:4,unit:"mm",source:"hkxs-hinge-cup",note:"The 71B3550 cup centre uses the standard K=4 row; the top-flap station distribution is a separate workshop rule."};
+      d.parameters.cupDiameter={status:"documented",value:35,unit:"mm",source:"hkxs-hinge-cup"};
+      d.parameters.cupDepthMin={status:"documented",value:13,unit:"mm",source:"hkxs-hinge-cup"};
+      d.parameters.cupPitch={status:"documented",value:45,unit:"mm",source:"hkxs-hinge-cup"};
+      d.parameters.cupOffset={status:"documented",value:9.5,unit:"mm",source:"hkxs-hinge-cup"};
+      d.parameters.plateSetback={status:"documented",value:20,unit:"mm",source:"hkxs-hinge-plate"};
+      d.parameters.platePitch={status:"documented",value:32,unit:"mm",source:"hkxs-hinge-plate"};
+      d.parameters.cupScrewDiameter={status:"workshop",value:3.5,unit:"mm",source:"matrix-project-fasteners",note:"Project MATRIX GP3516SBO choice for the 71B3550 cup on an 18 mm wooden flap."};
+      d.parameters.cupScrewLength={status:"workshop",value:16,unit:"mm",source:"matrix-project-fasteners",note:"Project MATRIX GP3516SBO choice for the 71B3550 cup on an 18 mm wooden flap."};
+    }
+    if(key==="HS") {
+      d.sources.push({id:"hs-pl-order-set",kind:"catalog",url:"https://publications.blum.com/2026/catalogue/pl/26/",
+        title:"Blum PL 2027/28, page 26: HS top screw-on pair and supplied screws",checkedAt:"2026-12-16"});
+      d.parameters.systemScrewDiameter={status:"documented",value:4,unit:"mm",source:"hs-pl-order-set"};
+      d.parameters.systemScrewLength={status:"documented",value:35,unit:"mm",source:"hs-pl-order-set"};
+    }
     d.parameters.basicLiftPreview={status:"visual",value:3,unit:"scalar",source:"visual"};
     const source=key==="HF"?"hf-side":key==="HL"?"hl-side":key==="HK"?"hk-drill":key==="HS"?"hs-side":undefined;
-    if(source){
+    if(source&&!page){
       d.parameters.systemDiameter={status:"documented",value:5,unit:"mm",source};
       d.parameters.systemDepth={status:"documented",value:11.5,unit:"mm",source,note:"HF/HL/HS minimum, HK specified; not CNC approval"};
     }
@@ -127,6 +168,10 @@ export function basicLiftReferences(): D[] {
       d.parameters.caseScrewCount={status:"documented",value:3,unit:"count",source:"hks-screws",note:"Per mechanism; exact screw axes pending"};
     }
     if(key==="HF"){
+      d.parameters.systemScrewDiameter={status:"documented",value:4,unit:"mm",source:"hf-side",note:"Nominal supplied screw diameter for the screw-on mechanism set; screw direction and stack remain unqualified."};
+      d.parameters.systemScrewLength={status:"documented",value:35,unit:"mm",source:"hf-side",note:"4 × 4×35 mm per side, 8 total for the pair; no pilot geometry is inferred."};
+      d.parameters.cupScrewDiameter={status:"workshop",value:3.5,unit:"mm",source:"matrix-project-fasteners",note:"MATRIX GP3516SBO selected for the standard 18 mm cup-hinge mount."};
+      d.parameters.cupScrewLength={status:"workshop",value:16,unit:"mm",source:"matrix-project-fasteners",note:"MATRIX GP3516SBO selected for the standard 18 mm cup-hinge mount."};
       d.parameters.cupDiameter={status:"documented",value:35,unit:"mm",source:"hf-front"};
       d.parameters.cupDepthMin={status:"documented",value:12.6,unit:"mm",source:"hf-front"};
       d.parameters.cupPitch={status:"documented",value:45,unit:"mm",source:"hf-upper-hinge"};
@@ -138,11 +183,80 @@ export function basicLiftReferences(): D[] {
     }
     d.operations=[]; // Runtime pattern is derived from actual boards, never the old sample.
     d.components=d.components.map(k=>({...k,product:undefined}));
-    d.notes=["Version 3: documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.","Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."];
+    if(key==="HKXS"){
+      d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
+      d.parameters.hingeCount={status:"unknown",unit:"count",reason:"Blum hinge quantity depends on cabinet width and power factor; resolved from the planning table."};
+      d.components=[
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"20K1101",version:1},label:"AVENTOS HK-XS lift mechanism (SKU selected from power factor)",quantity:"two",required:true,role:"mechanism"},
+        {id:"cabinet-fixing",product:{manufacturer:"Blum",sku:"20K5101",version:1},label:"HK-XS screw-on cabinet fixing",quantity:"two",required:true,role:"plate"},
+        {id:"front-fixing",product:{manufacturer:"Blum",sku:"20K4101",version:1},label:"HK-XS screw-on wooden-front fixing",quantity:"two",required:true,role:"plate"},
+        {id:"hinge",product:{manufacturer:"Blum",sku:"71B3550",version:3},label:"Recommended screw-on CLIP top BLUMOTION hinge; count by Blum width/load rule",quantity:"hingeCount",required:true,role:"hinge"},
+        {id:"hinge-plate",product:{manufacturer:"Blum",sku:"175H3100",version:1},label:"Recommended screw-on hinge mounting plate",quantity:"hingeCount",required:true,role:"plate"},
+      ];
+    }
+    if(key==="HS"){
+      d.parameters.unknownSideScrewDiameter={status:"unknown",unit:"mm",reason:"The selected screw-on set is confirmed, but the reviewed manufacturer sheet does not expose the nominal cabinet-side screw size."};
+      d.parameters.unknownSideScrewLength={status:"unknown",unit:"mm",reason:"The selected screw-on set is confirmed, but the reviewed manufacturer sheet does not expose the nominal cabinet-side screw length."};
+    }
+    if(key==="HF"){
+      d.parameters.one={status:"documented",value:1,unit:"count",source:"catalog"};
+      d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
+      d.parameters.hingeCount={status:"unknown",unit:"count",reason:"Blum recommends hinge count by width and front mass; resolver computes it from the documented planning rule."};
+      d.components=[
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"22F2201",version:1},label:"AVENTOS HF top screw-on mechanism, individual piece",quantity:"two",required:true,role:"mechanism"},
+        {id:"arm",product:{manufacturer:"Blum",sku:"22F3201",version:1},label:"HF top telescopic arm, individual piece",quantity:"two",required:true,role:"arm"},
+        {id:"upper-hinge",product:{manufacturer:"Blum",sku:"70T5550.TL",version:1},label:"HF top upper hinge",quantity:"hingeCount",required:true,role:"hinge"},
+        {id:"middle-hinge",product:{manufacturer:"Blum",sku:"78Z5500T",version:1},label:"HF top middle hinge",quantity:"hingeCount",required:true,role:"middle-hinge"},
+        {id:"upper-plate",product:{manufacturer:"Blum",sku:"175H3100",version:1},label:"HF top upper-hinge mounting plate",quantity:"hingeCount",required:true,role:"plate"},
+        {id:"middle-plate",product:{manufacturer:"Blum",sku:"175H3100",version:1},label:"HF top middle-hinge mounting plate",quantity:"hingeCount",required:true,role:"plate"},
+        {id:"cover",product:{manufacturer:"Blum",sku:"22.8001",version:1},label:"AVENTOS HF top cover set",quantity:"two",required:true,role:"cover"},
+      ];
+    }
+    if(key==="HS"){
+      d.parameters.one={status:"documented",value:1,unit:"count",source:"catalog"};
+      d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
+      d.components=[
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"22S2500",version:1},label:"AVENTOS HS top screw-on mechanism set (two mechanisms)",quantity:"one",required:true,role:"mechanism"},
+        {id:"arm",product:{manufacturer:"Blum",sku:"22S3500",version:1},label:"AVENTOS HS top arm set (two arms)",quantity:"one",required:true,role:"arm"},
+        {id:"front-fixing",product:{manufacturer:"Blum",sku:"20S4200",version:1},label:"HS top wooden-front fixing",quantity:"one",required:true,role:"plate"},
+        {id:"cover",product:{manufacturer:"Blum",sku:"22.8000",version:1},label:"AVENTOS HS top cover set",quantity:"one",required:true,role:"cover"},
+      ];
+    }
+    if(key==="HL"){
+      d.parameters.one={status:"documented",value:1,unit:"count",source:"catalog"};
+      d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
+      d.components=[
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"22L2500",version:1},label:"AVENTOS HL top screw-on mechanism set (two mechanisms)",quantity:"one",required:true,role:"mechanism"},
+        {id:"arm",product:{manufacturer:"Blum",sku:"22L3800",version:1},label:"AVENTOS HL top arm set (SKU selected from cabinet height/front mass)",quantity:"one",required:true,role:"arm"},
+        {id:"front-fixing",product:{manufacturer:"Blum",sku:"20S4200",version:1},label:"HL top wooden-front fixing",quantity:"one",required:true,role:"plate"},
+        {id:"cover",product:{manufacturer:"Blum",sku:"22.8000",version:1},label:"AVENTOS HL top cover set",quantity:"one",required:true,role:"cover"},
+      ];
+    }
+    if(key==="HK"){
+      // The shared resolver selects the documented screw-on order set; one
+      // SKU represents the left/right pair in the practical cabinet preview.
+      d.parameters.systemScrewDiameter={status:"documented",value:4,unit:"mm",source:"hk-drill",note:"Nominal supplied wood-screw diameter; no pilot geometry is inferred."};
+      d.parameters.systemScrewLength={status:"documented",value:35,unit:"mm",source:"hk-drill",note:"Four supplied screws per mechanism."};
+      for(const key of ["unknownSystemThickness","unknownFrontFixingThickness"])
+        d.parameters[key]={status:"unknown",unit:"mm",reason:"Head geometry or fitting thickness is not qualified; the model shows only a visual screw-head marker."};
+      d.parameters.one={status:"documented",value:1,unit:"count",source:"catalog"};
+      d.parameters.two={status:"documented",value:2,unit:"count",source:"catalog"};
+      d.components=[
+        {id:"mechanism",product:{manufacturer:"Blum",sku:"22K2510",version:1},label:"AVENTOS HK top lift mechanism (SKU selected from power factor)",quantity:"one",required:true,role:"mechanism"},
+        {id:"front-fixing",product:{manufacturer:"Blum",sku:"20S4200",version:1},label:"AVENTOS HK top front fixing",quantity:"one",required:true,role:"plate"},
+        {id:"cover",product:{manufacturer:"Blum",sku:"22K8000",version:1},label:"AVENTOS HK top cover",quantity:"one",required:true,role:"cover"},
+      ];
+    }
+    if(key==="HL"){
+      d.parameters.systemScrewDiameter={status:"documented",value:4,unit:"mm",source:"hl-side",note:"Nominal supplied screw diameter for the screw-on mechanism pair; direction and board stack remain unqualified."};
+      d.parameters.systemScrewLength={status:"documented",value:35,unit:"mm",source:"hl-side",note:"8 × 4×35 mm supplied for the pair; no pilot geometry is inferred."};
+      d.parameters.unknownSystemThickness={status:"unknown",unit:"mm",reason:"Fitting thickness is not qualified; no penetration is inferred."};
+    }
+    d.notes=[`${page?"Version 4: catalogue side stations; ":"Version 3: "}documented planning and parametric partial drilling, standard manual board fronts only. No fixed sample drilling.`,"Actual product selection remains advisory; no CNC, load or OEM kinematic qualification."];
     return frontSystemSchema.parse(d);
   });
 }
 export function isBasicLift(d: D | undefined) {
   return d?.product.manufacturer==="GPTMEBLE" && d.product.sku.startsWith("AVENTOS-BASIC-") &&
-    (d.product.version===2||d.product.version===3);
+    (d.product.version===2||d.product.version===3||d.product.version===4);
 }

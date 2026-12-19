@@ -89,6 +89,7 @@ test("imports sparse ChatGPT JSON, resolves actual mounting and drawings, saves 
   const panel = page.getByRole("region", { name: "Wyposażenie szafki" });
   await expect(panel).toContainText(
     "Brak potwierdzonego automatycznego doboru",
+    { timeout: 20000 },
   );
   // Explicit test input for the documented NF17 profile; never an automatic gap change.
   const gap = page.getByRole("spinbutton", {

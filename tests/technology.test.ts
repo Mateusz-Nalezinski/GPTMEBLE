@@ -27,6 +27,7 @@ import {
   buildSheetDrawing,
   renderSheetSvg,
   drawingViewPoint,
+  drawingSchema,
 } from "../src/hardware/technology/drawing";
 import {
   operationV2Schema,
@@ -217,5 +218,12 @@ describe("technology validation and drawing foundation", () => {
     expect(svg).toContain("&lt;script&gt;");
     expect(svg).not.toContain("<script>");
     expect(drawing.operations).toHaveLength(3);
+  });
+  it("loads and renders legacy drawing v1 data without the optional mountingMarks field", () => {
+    const legacy={...buildSheetDrawing(door(),[])} as Record<string,unknown>;
+    delete legacy.mountingMarks;
+    const parsed=drawingSchema.parse(legacy);
+    expect(parsed.mountingMarks).toBeUndefined();
+    expect(renderSheetSvg(parsed)).toContain("<svg");
   });
 });

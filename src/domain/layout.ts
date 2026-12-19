@@ -64,13 +64,85 @@ const layoutV3Schema = layoutV2Schema.extend({
     )
     .max(100),
 });
+const drawerAssemblySchema = z.strictObject({
+  id,
+  floorY: z.number().finite().min(0).max(20000),
+  height: z.number().finite().min(60).max(500).default(150),
+  frontHeight: z.number().finite().min(60).max(500).default(150),
+  wall: z.number().finite().min(10).max(25).default(16),
+  bottom: z.number().finite().min(3).max(18).default(6),
+  frontSetback: z.number().finite().min(0).max(100).default(0),
+  slide: z.discriminatedUnion("mode", [
+    z.strictObject({ mode: z.literal("auto") }),
+    z.strictObject({
+      mode: z.literal("manual"),
+      manufacturer: z.string().min(1).max(80),
+      sku: z.string().min(1).max(80),
+      version: z.number().int().positive(),
+    }),
+  ]).default({ mode: "auto" }),
+});
+const layoutV4Schema = layoutV3Schema.extend({
+  layoutVersion: z.literal(4),
+  drawerPolicy: z.literal("wooden-box@1").default("wooden-box@1"),
+  drawers: z.array(drawerAssemblySchema).max(25).default([]),
+});
+const drawerAssemblyV5Schema = drawerAssemblySchema.extend({
+  woodenProfile: z.literal("open-rear@1").optional(),
+  construction: z.enum(["wooden-box@1", "gtv-modern-box@1", "gtv-axis-pro@1", "blum-legrabox@1", "blum-tandembox@1"]).default("wooden-box@1"),
+  modernBox: z.strictObject({
+    type: z.enum(["A", "B", "C"]),
+    nominalLength: z.union([250, 300, 350, 400, 450, 500, 550].map((n) => z.literal(n))),
+  }).optional(),
+  axisPro: z.strictObject({
+    type: z.enum(["A", "B", "C", "D"]),
+    nominalLength: z.union([250, 300, 350, 400, 450, 500, 550, 600].map((n) => z.literal(n))),
+  }).optional(),
+  pushToOpen: z.boolean().optional(),
+  loadedWeight: z.number().finite().min(0).max(40).optional(),
+  tandembox: z.strictObject({
+    type: z.enum(["N", "M", "K", "C", "D"]),
+    nominalLength: z.union([270, 300, 350, 400, 450, 500, 550, 600].map((n) => z.literal(n))),
+  }).optional(),
+  legrabox: z.strictObject({
+    type: z.enum(["N", "M", "K", "C", "F"]),
+    nominalLength: z.union([270, 300, 350, 400, 450, 500, 550, 600].map((n) => z.literal(n))),
+  }).optional(),
+}).superRefine((drawer, context) => {
+  if (drawer.construction === "blum-tandembox@1" && !drawer.tandembox)
+    context.addIssue({ code: "custom", path: ["tandembox"], message: "Wybierz wariant i długość Blum TANDEMBOX." });
+  if (drawer.construction === "wooden-box@1" && drawer.pushToOpen)
+    context.addIssue({ code: "custom", path: ["pushToOpen"], message: "Dla skrzynki z płyty wybierz prowadnicę push-to-open." });
+  if (drawer.construction === "gtv-modern-box@1" && !drawer.modernBox)
+    context.addIssue({ code: "custom", path: ["modernBox"], message: "Wybierz wariant i długość GTV MODERN BOX." });
+  if (drawer.construction === "gtv-axis-pro@1" && !drawer.axisPro)
+    context.addIssue({ code: "custom", path: ["axisPro"], message: "Wybierz wariant i długość GTV AXIS PRO." });
+  if (drawer.construction === "blum-legrabox@1" && !drawer.legrabox)
+    context.addIssue({ code: "custom", path: ["legrabox"], message: "Wybierz wariant i długość Blum LEGRABOX." });
+});
+const layoutV5Schema = layoutV3Schema.extend({
+  layoutVersion: z.literal(5),
+  drawerPolicy: z.literal("drawer-assembly@2").default("drawer-assembly@2"),
+  drawers: z.array(drawerAssemblyV5Schema).max(25).default([]),
+});
 export const cabinetLayoutSchema = z.discriminatedUnion("layoutVersion", [
   layoutV1Schema,
   layoutV2Schema,
   layoutV3Schema,
+  layoutV4Schema,
+  layoutV5Schema,
 ]);
 export type InteriorModule = z.infer<typeof layoutV3Schema>["modules"][number];
 export type CabinetLayout = z.infer<typeof cabinetLayoutSchema>;
+export type DrawerAssembly = z.infer<typeof drawerAssemblySchema> | z.infer<typeof drawerAssemblyV5Schema>;
+export type DrawerAssemblyV5 = z.infer<typeof drawerAssemblyV5Schema>;
+export type SectionDoorLayout =
+  | z.infer<typeof layoutV3Schema>
+  | z.infer<typeof layoutV4Schema>
+  | z.infer<typeof layoutV5Schema>;
+export const isSectionDoorLayout = (
+  layout: CabinetLayout,
+): layout is SectionDoorLayout => layout.layoutVersion === 3 || layout.layoutVersion === 4 || layout.layoutVersion === 5;
 export interface InteriorSpace {
   id: string;
   parentModuleId?: string;
@@ -101,6 +173,14 @@ export interface ResolvedCabinetLayout {
   depth: number;
   z: number;
   thickness: number;
+  drawers: Array<{
+    definition: DrawerAssembly;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    materialId: string;
+  }>;
 }
 
 /** One constructive calculation used by validation, geometry, SVG, inspector and gestures. */
@@ -209,7 +289,7 @@ export function resolveCabinetLayout(
     );
   }
   const fronts =
-    layout.layoutVersion === 3
+    isSectionDoorLayout(layout)
       ? resolveSectionFronts(
           p,
           layout.cabinetId,
@@ -221,7 +301,7 @@ export function resolveCabinetLayout(
       : [];
   const depth =
     metrics.bodyDepth -
-    (layout.layoutVersion === 3 && layout.fronts.some((f) => f.fit === "inset")
+    (isSectionDoorLayout(layout) && layout.fronts.some((f) => f.fit === "inset")
       ? Math.max(
           ...fronts
             .filter((f) => f.definition.fit === "inset")
@@ -313,6 +393,35 @@ export function resolveCabinetLayout(
         throw Error("Cofnięcie płyty nie pozostawia dodatniej głębokości.");
     }
   }
+  const drawerLayout = layout.layoutVersion === 4 || layout.layoutVersion === 5 ? layout : undefined;
+  const drawers = drawerLayout
+    ? drawerLayout.drawers.map((definition) => {
+        if (
+          definition.floorY < t + p.gap ||
+          ((!("construction" in definition) || definition.construction === "wooden-box@1") && definition.floorY + definition.height > p.height - t - p.gap) ||
+          definition.floorY + definition.frontHeight > p.height - t - p.gap
+        )
+          throw Error("Szuflada lub jej front nie mieszczą się w wysokości korpusu.");
+        return {
+          definition,
+          x: t + p.gap,
+          y: definition.floorY,
+          width: metrics.innerWidth - 2 * p.gap,
+          height: definition.frontHeight,
+          materialId: p.frontMaterialId,
+        };
+      })
+    : [];
+  const drawerIds = new Set<string>();
+  for (const drawer of drawers) {
+    if (ids.has(drawer.definition.id) || drawerIds.has(drawer.definition.id))
+      throw new Error("Moduły, fronty i szuflady muszą mieć unikalne identyfikatory.");
+    drawerIds.add(drawer.definition.id);
+  }
+  const orderedDrawers = drawers.slice().sort((a, b) => a.y - b.y);
+  for (let i = 1; i < orderedDrawers.length; i++)
+    if (orderedDrawers[i - 1].y + orderedDrawers[i - 1].height + p.gap > orderedDrawers[i].y + 1e-6)
+      throw new Error("Fronty szuflad nachodzą na siebie. Zostaw szczelinę między frontami.");
   return {
     layout,
     modules,
@@ -322,6 +431,7 @@ export function resolveCabinetLayout(
     depth,
     z: p.backThickness,
     thickness: t,
+    drawers,
   };
 }
 
@@ -330,7 +440,7 @@ export function cabinetLayoutParams(
   p: CabinetParams,
   layout: CabinetLayout,
 ): CabinetParams {
-  return layout.layoutVersion === 3 &&
+  return isSectionDoorLayout(layout) &&
     layout.fronts.some((f) => f.fit !== "inset")
     ? {
         ...p,

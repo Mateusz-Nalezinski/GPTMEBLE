@@ -59,6 +59,15 @@ export const drawingSchema = z.strictObject({
       }),
     )
     .max(limits.operations),
+  mountingMarks: z.array(z.strictObject({
+    id: z.string().min(1).max(500),
+    hardwareId: z.string().min(1).max(500),
+    face: z.enum(faces),
+    uv: z.tuple([z.number().finite(), z.number().finite()]),
+    distanceFromFrontMm: z.number().finite().nonnegative().optional(),
+    fastenerLabel: z.string().min(1).max(200),
+    sourceId: z.string().min(1).max(500),
+  })).max(500).optional(),
   diagnostics: z.array(
     z.strictObject({
       id: z.string(),
@@ -71,10 +80,12 @@ export const drawingSchema = z.strictObject({
   productionReady: z.literal(false),
 });
 export type SheetDrawing = z.infer<typeof drawingSchema>;
+export type SheetMountingMark = NonNullable<SheetDrawing["mountingMarks"]>[number];
 export function buildSheetDrawing(
   part: Part,
   input: OperationV2[],
   world: Frame = identityFrame,
+  mountingMarks: SheetMountingMark[] = [],
 ): SheetDrawing {
   const check = inspectTechnology(
       [part],
@@ -164,6 +175,7 @@ export function buildSheetDrawing(
         ),
       ],
     })),
+    mountingMarks: mountingMarks.filter((mark) => mark.id && mark.hardwareId),
     diagnostics: check.diagnostics,
     machiningReady: check.machiningReady,
     productionReady: false,
@@ -194,7 +206,12 @@ export function renderSheetSvg(
   input: SheetDrawing,
   options: { callouts?: boolean } = {},
 ): string {
-  const d = drawingSchema.parse(input);
+  const parsed = drawingSchema.parse(input),
+    // Keep v1 drawing payloads written before mounting marks renderable.
+    d: SheetDrawing & { mountingMarks: NonNullable<SheetDrawing["mountingMarks"]> } = {
+      ...parsed,
+      mountingMarks: parsed.mountingMarks ?? [],
+    };
   if (d.operations.length > limits.svgOperations)
     throw new Error(
       "Zbyt wiele operacji na jednym podglądzie SVG; wybierz mniejszy zakres.",
@@ -219,13 +236,14 @@ export function renderSheetSvg(
   const totalHeight =
     top +
     viewHeight +
-    220 +
+    (d.mountingMarks.length ? 265 : 220) +
     Math.max(1, d.operations.length) * 20 +
     Math.min(d.diagnostics.length, 20) * 17 +
     d.legend.length * 17 +
+    d.mountingMarks.length * 19 +
     45;
   out.push(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 ${totalHeight}" role="img" aria-labelledby="title description"><title id="title">${escape(d.name)} — technologia</title><desc id="description">Lokalne współrzędne UVN w mm. Widok B jest lustrzanym widokiem fizycznej tylnej powierzchni. Dane produkcyjne nie są zatwierdzone.</desc><style>text{font-family:Arial,sans-serif;font-size:12px;fill:#173c35} .heading{font-size:20px;font-weight:bold}.small{font-size:10px}.dimension{stroke:#71857c;stroke-width:.7}.hole{stroke:#164e85;fill:none;stroke-width:1}.unknown{stroke:#b36d00;fill:none;stroke-dasharray:3 2}.board{stroke:#173c35;fill:#f4f3e8;stroke-width:1}.warn{fill:#934400}.grain{stroke:#557750;stroke-width:1}</style><rect width="100%" height="100%" fill="white"/>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 ${totalHeight}" role="img" aria-labelledby="title description"><title id="title">${escape(d.name)} — technologia</title><desc id="description">Lokalne współrzędne UVN w mm. Widok B jest lustrzanym widokiem fizycznej tylnej powierzchni. Dane produkcyjne nie są zatwierdzone.</desc><style>text{font-family:Arial,sans-serif;font-size:12px;fill:#173c35} .heading{font-size:20px;font-weight:bold}.small{font-size:10px}.dimension{stroke:#71857c;stroke-width:.7}.hole{stroke:#164e85;fill:none;stroke-width:1}.mount{stroke:#a8491b;fill:${d.operations.length && d.mountingMarks.length ? "none" : "#fff4e8"};stroke-width:1.6}.unknown{stroke:#b36d00;fill:none;stroke-dasharray:3 2}.board{stroke:#173c35;fill:#f4f3e8;stroke-width:1}.warn{fill:#934400}.grain{stroke:#557750;stroke-width:1}</style><rect width="100%" height="100%" fill="white"/>`,
   );
   text(28, 30, `${d.name} — ${d.partId}`, "heading");
   text(
@@ -340,6 +358,12 @@ export function renderSheetSvg(
         text(zero[0] + 3, (py + zero[1]) / 2, fmt(uv[1]), "small");
       }
     }
+    for (const [i, mark] of d.mountingMarks.entries()) {
+      if (mark.face !== view.face) continue;
+      const [px, py] = pos(mark.uv);
+      out.push(`<circle class="mount" cx="${fmt(px)}" cy="${fmt(py)}" r="5"/><line class="mount" x1="${fmt(px - 3)}" y1="${fmt(py)}" x2="${fmt(px + 3)}" y2="${fmt(py)}"/><line class="mount" x1="${fmt(px)}" y1="${fmt(py - 3)}" x2="${fmt(px)}" y2="${fmt(py + 3)}"/>`);
+      text(px + 7, py + 4, `M${i + 1}`, "small");
+    }
     if (callouts.length) {
       const sorted = callouts.sort((a, b) => a.y - b.y || a.number - b.number);
       sorted.slice(0, 12).forEach((c, i) => {
@@ -355,7 +379,7 @@ export function renderSheetSvg(
         text(
           labelX,
           labelY + 11,
-          `${c.operation.kind} Ø${factLabel(c.operation.diameter)} /${c.operation.through ? "przelot" : factLabel(c.operation.depth)}`,
+          c.operation.kind === "pocket" ? `Wybranie ${factLabel(c.operation.width)} × ${factLabel(c.operation.length)}, gł. ${factLabel(c.operation.depth)}` : `${c.operation.kind} Ø${factLabel(c.operation.diameter)} /${c.operation.through ? "przelot" : factLabel(c.operation.depth)}`,
           "small",
         );
       });
@@ -393,17 +417,25 @@ export function renderSheetSvg(
   );
   for (const [i, o] of d.operations.entries()) {
     const uv = valueOf(o.uv),
+      tool = o.kind === "pocket" ? "Wybranie " + factLabel(o.width) + " × " + factLabel(o.length) : "Ø"+factLabel(o.diameter),
       status = d.diagnostics.some((x) => x.id === o.id)
         ? "NIEKOMPLETNE / BŁĄD"
         : "zweryfikowana geometria";
     text(
       28,
       tableY + 42 + i * 20,
-      `${i + 1} | ${o.id} | ${o.face} | ${uv ? uv.map(fmt).join(", ") : "?, ?"} | Ø${factLabel(o.diameter)} / ${o.through ? "przelot" : factLabel(o.depth)} | ${status}`,
+      `${i + 1} | ${o.id} | ${o.face} | ${uv ? uv.map(fmt).join(", ") : "?, ?"} | ${tool} / ${o.through ? "przelot" : factLabel(o.depth)} | ${status}`,
       "small",
     );
   }
-  const legendY = tableY + 65 + Math.max(1, d.operations.length) * 20;
+  const marksY = tableY + 65 + Math.max(1, d.operations.length) * 20;
+  if (d.mountingMarks.length) {
+    text(28, marksY, d.operations.length ? "Oznaczenia montażowe • otwory podano w tabeli operacji" : "Oznaczenia montażowe — miejsca wkręcania, bez otworów pilotujących:");
+    d.mountingMarks.forEach((mark, i) =>
+      text(28, marksY + 20 + i * 19, `M${i + 1} | ${mark.hardwareId} | ${mark.face} | U=${fmt(mark.uv[0])}, V=${fmt(mark.uv[1])} mm | ${mark.distanceFromFrontMm === undefined ? "" : `${fmt(mark.distanceFromFrontMm)} mm od czoła | `}${mark.fastenerLabel} | źródło: ${mark.sourceId}`, "small"),
+    );
+  }
+  const legendY = marksY + d.mountingMarks.length * 19 + (d.mountingMarks.length ? 28 : 0);
   for (const [i, l] of d.legend.entries())
     text(
       28,

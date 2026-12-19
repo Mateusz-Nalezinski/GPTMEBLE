@@ -1,5 +1,13 @@
 # Wspólne instrukcje dla agentów AI
 
+## Decyzja właściciela 2026-12-13 — praktyczny odbiór okuć (nadrzędna)
+Dla zawiasów i kolejnych okuć obowiązuje [praktyczny standard MATRIX i odbioru](docs/hardware/selected/qualification.md#praktyczny-standard-właściciela--2026-12-13). W razie konfliktu ma pierwszeństwo przed wcześniejszymi wymaganiami dotyczącymi dokładności wizualnej, ruchu, osadzenia wkrętów i odbioru pojedynczego okucia. Nie zmienia ochrony main, wymaganych bramek CI przed merge ani zgodności historycznych projektów.
+- Wykorzystaj istniejące modele i kod; nie przerysowuj ani nie przebudowuj bez rzeczywistej potrzeby. Najpierw odbierz to, co już działa.
+- MATRIX@1: GP3516SBO 3,5×16 do puszek, GP3517SBO 3,5×17 do prowadników, jeśli kompatybilne; specjalne mocowania zgodnie z OEM. Dokładne punkty montażowe, nominalne wymiary wkrętu, konserwatywna kontrola przebicia i kolizji. Brak dokładnego łba, gwintu lub opcjonalnego pilota nie blokuje PASS.
+- Ruch poglądowy do katalogowego kąta maksymalnego wystarcza; nie wymagaj osi OEM ani pomiaru pozycji otwartej dla odbioru poglądowego. Nie gwarantuj rzeczywistych kolizji na podstawie animacji.
+- Aktualne zlecenie właściciela z 2026-12-13 obejmuje sukcesywne zamknięcie wybranych 46 okuć na PR #26: pozostałe zawiasy → podnośniki → drewniane prowadnice i szuflady → szuflady systemowe → PUSH/TIP-ON. Nie wymagać osobnej zgody przy przejściu między tymi rodzinami. Odbieraj tylko potwierdzone konfiguracje, ogranicz zakres jawnie, nie zgaduj krytycznych współrzędnych; zapisz bloker raz w docs/hardware/HARDWARE_ASSUMPTIONS.md i kontynuuj.
+- Testy celowane podczas pracy, pełna regresja na bramce integracyjnej CI. Bez powtórnego pełnego lokalnego E2E, audytów, benchmarków i kontroli Pages niezwiązanych z zadaniem. Bez osobnego commita tylko z wynikiem CI. Zmiany dokumentacyjne nie wymagają lokalnych testów produktu.
+
 ## Obowiązkowy start każdej sesji
 
 Przeczytaj w całości [docs/REPOSITORY_WORKFLOW.md](docs/REPOSITORY_WORKFLOW.md).
@@ -15,15 +23,14 @@ examples/cabinet.json oraz lokalne AGENTS.md, jeśli istnieją.
 
 ## Aktualne zadanie i bramka
 
-Integracja #23/#24 i porządki R4 DONE operacyjnie, stan i źródła w IMPLEMENTATION_STATUS.md. R5 rozpoczęto na polecenie właściciela w zakresie FRONT HARDWARE CORE: geometria z kart katalogowych, poprawny ruch i kotwy/wkręty, bez pełnego CAD. Pages workflow jest ręczny; potwierdź wersję i działanie przed odbiorem. FRONT COMPLETE pozostaje PARTIAL; nie rozpoczynać szuflad.
+Integracja #23/#24 i porządki R4 są zakończone. Bieżące prace nad listą 46 okuć są prowadzone w PR #26 na bazie `main`. Stan wdrożenia opisuje [IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md). Workflow Pages jest ręczny.
 
 Codex, Copilot, Antigravity i inni agenci stosują te same zasady. Jeden aktywny wykonawca na zadanie; nie zmieniaj architektury lub zakresu bez decyzji właściciela. Przy przekazaniu pracy zapisz branch, PR, SHA, pliki, testy, braki i jeden następny krok. Nie twórz drugiego PR dla tego samego zadania. Nie zakładaj dostępu do poprzedniego czatu. Jeżeli narzędzie nie odczytuje AGENTS.md automatycznie, właściciel poleca odczyt ręcznie przed startem.
 
-FRONT COMPLETE pozostaje **PARTIAL**. Wznowienie wyłącznie po osobnej akceptacji
-konsolidacji i nowym zleceniu, zgodnie z docs/FRONT_COMPLETE_PLAN.md oraz
-[macierzą funkcji, danych i bramek](docs/FRONT_COMPLETE_IMPLEMENTATION.md).
+FRONT COMPLETE pozostaje **PARTIAL**. Zakres PR #26 obejmuje okucia i szuflady
+z listy 46 pozycji. Szerszą kwalifikację frontów opisuje
+[macierz funkcji, danych i bramek](docs/FRONT_COMPLETE_IMPLEMENTATION.md).
 Nie nazywaj ruchu koncepcyjnego kinematyką OEM. NOT_RUN nie jest PASS.
-Nie rozpoczynaj szuflad bez akceptacji FRONT COMPLETE.
 
 ## Stałe reguły produktu i silnika
 
@@ -69,7 +76,8 @@ Nie rozpoczynaj szuflad bez akceptacji FRONT COMPLETE.
 | Authoring i ruch | wszystkie docs/hardware/authoring/*.md, docs/FRONT_COMPLETE_IMPLEMENTATION.md | Jeden evaluator/poseAssembly; unknown nie jest proxy technologicznym; osadzone zależności przetrwają historię/import; fronty ruchome mają motionId |
 | AI Testing Lab | docs/AI_TESTING.md, docs/TESTING_ARCHITECTURE.md, docs/BROWSER_SETUP.md | publicPrompt allowlista, bez orakli/archiwów; H03 bez pliku SKIPPED; synthetic/reference/replay nie są AI |
 
-Drawer E2 jest tylko wewnętrznym przygotowaniem, bez publicznego zapisu/UI/technologii.
+Drawer E2 było wcześniejszym ograniczeniem; aktualne zlecenie właściciela dopuszcza
+wdrożenie wymaganych szuflad z listy 46 w istniejącym Cabinet i Hardware Engine.
 Pełna wiedza o poprzednich etapach jest zachowana w
 [historycznym AGENTS](docs/history/AGENTS_BEFORE_RECOVERY.md); dawne polecenia
 nie zastępują aktualnego zlecenia. MASTER_PLAN opisuje zależności techniczne,
@@ -90,3 +98,6 @@ Podsumuj rzeczywiste wyniki w dokumentacji; surowe wyniki i media testowe w CI.
 Sprawdź diff, zrób commit/push istniejącego PR i zweryfikuj remote SHA oraz CI.
 Raportuj blokadę push zamiast deklarować zapis. Nigdy automatycznie nie scalaj,
 nie publikuj, nie kasuj gałęzi/tagów, nie używaj force push/reset --hard/clean -fd.
+
+### Wybrana biblioteka GTV / Blum
+Przed doborem lub modelowaniem nowych wybranych okuć przeczytaj [karty i bramki kwalifikacji](docs/hardware/selected/README.md) oraz [audyt wdrożenia 46 kart](docs/hardware/selected/implementation-audit.md). Nowy profil używa PRESTIGE H04. Rozstrzygaj konflikty według dokładnego SKU i źródła, a brak potwierdzenia oznacz jako unknown.

@@ -1,5 +1,5 @@
 import { BASIC_DOOR_POLICY } from "../../domain/equipment-policy";
-import { resolveCabinetLayout } from "../../domain/layout";
+import { resolveCabinetLayout, isSectionDoorLayout } from "../../domain/layout";
 import { generateParts, type Part } from "../../engine";
 import { resolveCabinetV1 } from "../../engine/cabinet";
 import type { Project } from "../../domain/schema";
@@ -473,9 +473,15 @@ export function authorAssembly(
         trustedDimensions &&
         [dia, len, hd, hh, metal, seat].every((v) => v !== undefined) &&
         fastening?.lengthConvention !== "unknown";
+      const nominalShaftKnown =
+        ["diameter", "length"].every((key) => {
+          const ref = fastening?.[key as "diameter" | "length"];
+          return ref && c.values.get(ref)?.trusted;
+        }) && dia !== undefined && len !== undefined;
       const h = hh ?? 2,
         hardware = metal ?? 2,
-        head = add(entry, scale(axis, -hardware + (seat ?? 0))),
+        // An unknown seating stack cannot move the manufacturing mark.
+        head = fullyKnown ? add(entry, scale(axis, -hardware + (seat ?? 0))) : entry,
         effective =
           (len ?? 8) -
           (fastening?.lengthConvention === "including-head" ? h : 0);
@@ -517,21 +523,26 @@ export function authorAssembly(
         { kind: "cone", proxy: !fullyKnown },
       );
       tipVisual.mountedPartId = part.id;
-      scene.colliders.push({
-        id: id + "/body",
-        ownerId: op.hardwareId,
-        kind: "screw",
-        frame: shaft.frame,
-        size: shaft.size,
-        confidence: "partial",
-        motionId,
-      });
-      scene.contacts.push({
-        a: id + "/body",
-        b: part.id,
-        region: boxBounds(shaft.frame, shaft.size),
-        reason: "Intentional mounting; dimensional qualification separate",
-      });
+      // The nominal shaft can be tested conservatively when its diameter and
+      // length are known. Unknown length convention/head seating means this is
+      // only a potential-collision envelope, never a production clearance claim.
+      if (nominalShaftKnown) {
+        scene.colliders.push({
+          id: id + "/body",
+          ownerId: op.hardwareId,
+          kind: "screw",
+          frame: shaft.frame,
+          size: shaft.size,
+          confidence: "partial",
+          motionId,
+        });
+        scene.contacts.push({
+          a: id + "/body",
+          b: part.id,
+          region: boxBounds(shaft.frame, shaft.size),
+          reason: "Screw-to-host-board contact is intentional; nominal envelope is conservative because head seating and length convention are unknown",
+        });
+      }
       const penetration = fullyKnown
         ? effective - hardware + (seat ?? 0)
         : null;
@@ -693,7 +704,7 @@ export function resolveAuthoredProject(
             project.schemaVersion === 3
               ? project.layouts.find((l) => l.cabinetId === object.id)
               : undefined;
-          if (layout?.layoutVersion === 3) {
+      if (layout && isSectionDoorLayout(layout)) {
             const front = resolveCabinetLayout(
               object.params,
               layout,

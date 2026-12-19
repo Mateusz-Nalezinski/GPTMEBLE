@@ -2,7 +2,7 @@ import { installFrontHardware } from "./front-hardware";
 import { describeFrontAssembly } from "./front-assembly";
 import { buildFrontMotions } from "./front-motion";
 import type { Project } from "../../domain/schema";
-import { resolveCabinetLayout } from "../../domain/layout";
+import { resolveCabinetLayout, isSectionDoorLayout } from "../../domain/layout";
 import {
   resolveDoorSettings,
   cabinetEquipmentSchema,
@@ -15,7 +15,7 @@ import {
 } from "./equipment";
 import { resolveInteriorMounts } from "./interior-mounts";
 import { freezeDeep } from "./model";
-import { buildSheetDrawing } from "../../hardware/technology/drawing";
+import { buildSheetDrawing, type SheetMountingMark } from "../../hardware/technology/drawing";
 import { inspectTechnologyCollisions } from "../../hardware/technology/validate";
 import {
   inspectMotionRange,
@@ -38,7 +38,7 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
   const object = project.objects.find((o) => o.id === cabinetId);
   if (
     !layout ||
-    layout.layoutVersion !== 3 ||
+    !isSectionDoorLayout(layout) ||
     !object ||
     object.type !== "cabinet.basic"
   )
@@ -428,7 +428,18 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
       },
     ],
     drawings: parts.map((p) => {
-      const d = buildSheetDrawing(p, operations, world);
+      const mountingMarks: SheetMountingMark[] = frontHardware
+        .flatMap((hardware) => hardware.mountingMarks)
+        .filter((mark) => mark.partId === p.id)
+        .map(({ id, hardwareId, face, uv, fastenerLabel, sourceId }) => ({
+          id,
+          hardwareId,
+          face,
+          uv,
+          fastenerLabel,
+          sourceId,
+        }));
+      const d = buildSheetDrawing(p, operations, world, mountingMarks);
       const unresolved = requirements.filter(
         (r) => r.status === "incompatible" || r.status === "unknown",
       );
@@ -462,7 +473,7 @@ export function resolveProjectSectionDoors(project: Project) {
   const result =
     project.schemaVersion === 3
       ? project.layouts
-          .filter((l) => l.layoutVersion === 3 && l.fronts.length)
+      .filter((l) => isSectionDoorLayout(l) && l.fronts.length)
           .map((l) => resolveSectionDoors(project, l.cabinetId))
       : [];
   if (deeplyFrozen(project)) {

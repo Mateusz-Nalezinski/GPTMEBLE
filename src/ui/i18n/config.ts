@@ -5,11 +5,12 @@ import { copyPl, copyEn } from "./copy";
 import { technologyCopy } from "./technology-copy";
 import { technologyPatterns } from "./technology-patterns";
 import { drawingEn } from "./drawing.en";
+import { drawersEn, drawersPl } from "./drawers";
 
 /** The one registration point for a language and all its presentation resources. */
 export const resources = {
-  pl: { ...pl, ...copyPl, ...authoringPl, ...frontsPl },
-  en: { ...en, ...copyEn, ...authoringEn, ...frontsEn },
+  pl: { ...pl, ...copyPl, ...authoringPl, ...frontsPl, ...drawersPl },
+  en: { ...en, ...copyEn, ...authoringEn, ...frontsEn, ...drawersEn },
 };
 export type Locale = keyof typeof resources;
 export type MessageKey = keyof typeof resources.pl;

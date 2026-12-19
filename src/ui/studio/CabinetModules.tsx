@@ -4,6 +4,7 @@ import type {
   ResolvedCabinetLayout,
   ResolvedInteriorModule,
 } from "../../domain/layout";
+import { isSectionDoorLayout } from "../../domain/layout";
 import type { Material } from "../../domain/schema";
 import { NumberField } from "./NumberField";
 import { formatMm } from "./labels";
@@ -96,7 +97,7 @@ export function ModuleProperties({
           <dd>{formatMm(workspace.thickness)} mm</dd>
         </div>
       </dl>
-      {workspace.layout.layoutVersion === 3 && (
+      {isSectionDoorLayout(workspace.layout) && (
         <NumberField
           label={ui("front.shelfSetback")}
           value={module.definition.frontSetback ?? 0}
