@@ -90,10 +90,10 @@ function Specimen({ example }: { example: Example }) {
       </details>
     </div>
     <div className="audit-actions">
-      {!offline && <a href={`?studio=1&okucie=${example.id}`}>Otwórz w Studio</a>}
+      <a href={`?studio=1&okucie=${example.id}`}>Otwórz w Studio</a>
       <button type="button" onClick={() => download(demo.api.serializeProject(), `gptmeble-${example.id}.json`, "application/json")}>Pobierz projekt JSON</button>
     </div>
-    <p className="audit-note">Model 3D i ruch są poglądowe. <a href={audit} target="_blank" rel="noreferrer">Audyt i źródła</a></p>
+    <p className="audit-note">W Studio zapisz zmiany przez „Pobierz projekt”. Odświeżenie otworzy przykład od początku. Model 3D i ruch są poglądowe. <a href={audit} target="_blank" rel="noreferrer">Audyt i źródła</a></p>
   </section>;
 }
 

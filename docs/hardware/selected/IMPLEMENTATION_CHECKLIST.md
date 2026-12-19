@@ -58,9 +58,9 @@ montażowe pozostają unknown.
 
 ## Stan po integracji szuflad — 2026-12-19
 
-PR #26, docs/selected-hardware-dossiers. Połączono wcześniejsze bd2ebf9 i 4a988a8 oraz zachowano prace LEGRABOX. Odbiór dotyczy podanych wariantów. PASS* oznacza zakres praktyczny przy założeniach opisanych w [rejestrze](../HARDWARE_ASSUMPTIONS.md). Bez potwierdzenia CNC ani kinematyki OEM.
+PR #26, docs/selected-hardware-dossiers. W cb21339 połączono wcześniejsze bd2ebf9 i 4a988a8 oraz zachowano prace LEGRABOX. Odbiór dotyczy podanych wariantów. PASS* oznacza zakres praktyczny przy założeniach opisanych w [rejestrze](../HARDWARE_ASSUMPTIONS.md). Bez potwierdzenia CNC ani kinematyki OEM.
 
-W Studio wybierz wnętrze pustego korpusu, dodaj szufladę, następnie w wymiarach wybierz rodzaj skrzynki. Przykłady z gotowymi ustawieniami są w galerii /okucia/. Dla starej skrzynki bez open-rear@1 zachowano poprzednią geometrię. Świadomy wybór nowej prowadnicy w Studio wprowadza bieżący profil.
+W Studio wybierz wnętrze pustego korpusu, dodaj szufladę, następnie w wymiarach wybierz rodzaj skrzynki. Przykłady z gotowymi ustawieniami są w galerii /okucia/. W pliku offline od 19 grudnia działa przejście do Studio oraz zapis zmienionego JSON. Dla starej skrzynki bez open-rear@1 zachowano poprzednią geometrię. Świadomy wybór nowej prowadnicy w Studio wprowadza bieżący profil.
 
 Node 24.24.0. Przeszło 95 testów w pięciu plikach Vitest, 6 scenariuszy Chromium szuflad i przejście galeria → Studio. Zbadano 17 wysokości we wszystkich oferowanych długościach. Sprawdzono ponowny import 25 projektów galerii szuflad. Pełna regresja jest w GitHub Actions.
 
