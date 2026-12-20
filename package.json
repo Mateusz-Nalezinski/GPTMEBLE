@@ -7,11 +7,15 @@
     "node": "^24.0.0"
   },
   "scripts": {
+    "check:runtime": "node scripts/require-node24.mjs",
     "dev": "vite --host 127.0.0.1",
+    "prebuild": "npm run check:runtime",
     "build": "npm run schema && tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
+    "pretypecheck": "npm run check:runtime",
     "typecheck": "tsc -b",
     "lint": "eslint .",
+    "pretest": "npm run check:runtime",
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
@@ -21,6 +25,7 @@
     "test:unit": "vitest run tests/api.test.ts tests/export-storage.test.ts tests/cabinet-resolver.test.ts tests/testing-unit.test.ts tests/testing-provider.test.ts",
     "test:geometry": "vitest run tests/engine.test.ts tests/cabinet-resolver.test.ts tests/testing-geometry.test.ts",
     "test:e2e": "playwright test",
+    "pretest:e2e": "npm run check:runtime",
     "test:ai": "tsx scripts/testing.ts",
     "test:ai:smoke": "tsx scripts/testing.ts --suite SMOKE --out test-results/ai-smoke",
     "test:ai:extended": "tsx scripts/testing.ts --suite EXTENDED --out test-results/ai-extended",

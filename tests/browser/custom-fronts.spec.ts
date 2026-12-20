@@ -181,7 +181,8 @@ test("clickable dimensions, custom reset, inset and project download survive rel
   const file = await pending,
     saved = JSON.parse(await readFile((await file.path())!, "utf8"));
   expect(saved.layouts[0].fronts[0]).toMatchObject({
-    frontVersion: 2,
+    frontVersion: 3,
+    hardwareSystem: {mode:"auto"},
     fit: "inset",
     size: { width: 700 },
   });

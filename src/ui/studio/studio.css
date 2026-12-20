@@ -817,6 +817,31 @@
   font-size: 11px;
   line-height: 1.6;
 }
+.studio-drawer-drawings {
+  border-top: 1px solid var(--studio-line);
+  border-bottom: 1px solid var(--studio-line);
+  padding: 10px 0;
+  margin-top: 16px;
+}
+.studio-drawer-drawings summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--studio-secondary);
+  padding: 5px 0;
+}
+.studio-drawer-drawings p {
+  color: var(--studio-secondary);
+  font-size: 11px;
+}
+.studio-shell .studio-drawer-drawing {
+  display: block;
+  width: 100%;
+  min-height: 34px;
+  height: auto;
+  margin: 4px 0;
+  text-align: left;
+  font-size: 11px;
+}
 .studio-footer {
   height: 30px;
   flex-shrink: 0;
@@ -1667,6 +1692,15 @@
   font-size: 14px;
   min-height: 44px;
 }
+.product-shell .studio-tipon-action {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--ui-primary);
+  border-radius: 8px;
+  background: var(--ui-primary);
+  color: #fff;
+  font-weight: 600;
+}
 .product-shell .studio-header {
   height: 72px;
   padding: 0 24px;
@@ -2383,4 +2417,57 @@
   stroke: var(--ui-primary);
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
+}
+
+.studio-quick-fit {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  border-top: 1px solid var(--ui-border);
+  padding-top: 16px;
+  font-size: 13px;
+}
+.studio-quick-fit .studio-module-policy {
+  margin: 0;
+  gap: 5px;
+  min-width: 0;
+}
+.studio-quick-fit select {
+  min-width: 0;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.studio-quick-fit small,
+.studio-quick-result span {
+  color: var(--ui-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.studio-quick-result {
+  display: grid;
+  gap: 4px;
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--ui-canvas);
+  overflow-wrap: anywhere;
+}
+.studio-quick-result strong {
+  color: var(--ui-primary);
+}
+
+.product-context:has(.studio-quick-fit) .product-tile-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.product-context:has(.studio-quick-fit) .product-tile {
+  min-height: 100px;
+  padding: 6px 3px;
+  font-size: 12px;
+}
+.product-context:has(.studio-quick-fit) .product-tile-graphic {
+  height: 54px;
+  width: 64px;
+}
+.studio-quick-fit .studio-number {
+  min-width: 0;
 }

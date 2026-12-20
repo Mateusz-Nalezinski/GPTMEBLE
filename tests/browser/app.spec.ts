@@ -189,9 +189,10 @@ test("copies a complete AI instruction without network calls", async ({
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   const remote: string[] = [];
+  const localOrigin = new URL(page.url()).origin;
   page.on("request", (request) => {
     if (
-      !request.url().startsWith("http://127.0.0.1:4173/") &&
+      !request.url().startsWith(`${localOrigin}/`) &&
       !request.url().startsWith("data:")
     )
       remote.push(request.url());

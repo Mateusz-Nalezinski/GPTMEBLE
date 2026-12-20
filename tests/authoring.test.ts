@@ -70,7 +70,7 @@ function projectBundle() {
         product: {
           manufacturer: "GTV",
           sku: definition.product.sku,
-          version: 2,
+          version: definition.product.version,
         },
         partId: door.id,
         sideId: side.id,
@@ -87,6 +87,21 @@ describe("authoring compiler", () => {
     expect(c.n("k")).toBe(4);
     expect(c.readiness.production).toBe(false);
     expect(c.product.fastenings[0].length.state).toBe("unknown");
+  });
+  it.each(["left", "right"] as const)("keeps unqualified cup screw marks on their documented entries (%s)", (hand) => {
+    const definition = hingeDefinition();
+    expect(definition.parameters.cupPilotDiameter.status).toBe("unknown");
+    const result = authoringExample(definition, hand);
+    const cupPilots = result.operations.filter((op) => op.templateKey.startsWith("cup-pilot"));
+    expect(cupPilots).toHaveLength(2);
+    expect(result.scene.colliders.some((item) => item.kind === "screw")).toBe(false);
+    for (const op of cupPilots) {
+      expect(op.diameter.state).toBe("unknown");
+      const screw = result.fastenings.find((item) => item.id === op.id + "/fastener")!;
+      expect(screw.status).toBe("partial");
+      expect(screw.head).toEqual(valueOf(op.entry));
+      expect(screw.partId).toBe(op.partId);
+    }
   });
   it("accepts a partial visual draft without promoting it to placement", () => {
     const d = hingeDefinition();
@@ -497,7 +512,7 @@ describe("versioned runtime project dependencies", () => {
     expect(
       getHardwareBundle(restored.getSnapshot().project)!.definitions[0].product
         .version,
-    ).toBe(2);
+    ).toBe(bundle.definitions[0].product.version);
   });
   it("preserves embedded definitions on resize, blocks stale revision and bad dependencies atomically", () => {
     const { api, bundle } = projectBundle();
@@ -615,7 +630,7 @@ describe("authoring application boundaries", () => {
     const c = compileDefinition(b);
     const lib = authoredLibrary([compileDefinition(a), c]);
     const refs = lib.products
-      .filter((p) => p.sku === a.product.sku && p.version === 2)
+      .filter((p) => p.sku === a.product.sku && p.version === a.product.version)
       .map((p) =>
         p.family === "hinge.cup" ? p.profile.cupDiameter.sources[0] : undefined,
       );

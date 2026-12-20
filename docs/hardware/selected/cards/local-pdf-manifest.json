@@ -1,0 +1,1054 @@
+{
+  "version": 1,
+  "status": "reference-only; no production qualification",
+  "sources": {
+    "gtv": {
+      "filename": "KATALOG_AKCESORIA_MEBLOWE__PL-EN-UA-HU_2025_calosc__www__duzy.pdf",
+      "pageCount": 788,
+      "printedToPhysicalOffset": 2,
+      "bytes": 470840726
+    },
+    "blum": {
+      "filename": "Blum Katalog i podręcznik_pl (1).pdf",
+      "pageCount": 758,
+      "printedToPhysicalOffset": 4,
+      "bytes": 532967682
+    }
+  },
+  "cards": [
+    {
+      "id": "gtv-prestige-09",
+      "brand": "gtv",
+      "printedPages": [
+        65,
+        85,
+        100
+      ],
+      "note": "",
+      "physicalPages": [
+        67,
+        87,
+        102
+      ],
+      "file": "GTV/gtv-prestige-09.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-prestige-08",
+      "brand": "gtv",
+      "printedPages": [
+        66,
+        85,
+        100
+      ],
+      "note": "",
+      "physicalPages": [
+        68,
+        87,
+        102
+      ],
+      "file": "GTV/gtv-prestige-08.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-prestige-07",
+      "brand": "gtv",
+      "printedPages": [
+        66,
+        85,
+        100
+      ],
+      "note": "",
+      "physicalPages": [
+        68,
+        87,
+        102
+      ],
+      "file": "GTV/gtv-prestige-07.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-silento-155",
+      "brand": "gtv",
+      "printedPages": [
+        61,
+        77,
+        100
+      ],
+      "note": "",
+      "physicalPages": [
+        63,
+        79,
+        102
+      ],
+      "file": "GTV/gtv-silento-155.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-hckt-45",
+      "brand": "gtv",
+      "printedPages": [
+        75,
+        100
+      ],
+      "note": "",
+      "physicalPages": [
+        77,
+        102
+      ],
+      "file": "GTV/gtv-hckt-45.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-71b3550",
+      "brand": "blum",
+      "printedPages": [
+        70,
+        71,
+        146,
+        147,
+        734,
+        735,
+        736
+      ],
+      "note": "",
+      "physicalPages": [
+        74,
+        75,
+        150,
+        151,
+        738,
+        739,
+        740
+      ],
+      "file": "BLUM/blum-71b3550.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-71b3650",
+      "brand": "blum",
+      "printedPages": [
+        70,
+        71,
+        146,
+        147,
+        734,
+        735,
+        736
+      ],
+      "note": "",
+      "physicalPages": [
+        74,
+        75,
+        150,
+        151,
+        738,
+        739,
+        740
+      ],
+      "file": "BLUM/blum-71b3650.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-71b3750",
+      "brand": "blum",
+      "printedPages": [
+        70,
+        71,
+        146,
+        147,
+        734,
+        735,
+        736
+      ],
+      "note": "",
+      "physicalPages": [
+        74,
+        75,
+        150,
+        151,
+        738,
+        739,
+        740
+      ],
+      "file": "BLUM/blum-71b3750.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-71b7550",
+      "brand": "blum",
+      "printedPages": [
+        78,
+        79,
+        146,
+        147,
+        734,
+        735,
+        736
+      ],
+      "note": "",
+      "physicalPages": [
+        82,
+        83,
+        150,
+        151,
+        738,
+        739,
+        740
+      ],
+      "file": "BLUM/blum-71b7550.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-79b3558",
+      "brand": "blum",
+      "printedPages": [
+        120,
+        121,
+        146,
+        147,
+        734,
+        735,
+        736
+      ],
+      "note": "",
+      "physicalPages": [
+        124,
+        125,
+        150,
+        151,
+        738,
+        739,
+        740
+      ],
+      "file": "BLUM/blum-79b3558.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-horizon-sc",
+      "brand": "gtv",
+      "printedPages": [
+        112
+      ],
+      "note": "",
+      "physicalPages": [
+        114
+      ],
+      "file": "GTV/gtv-horizon-sc.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-hk-top",
+      "brand": "blum",
+      "printedPages": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        60,
+        732
+      ],
+      "note": "",
+      "physicalPages": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        64,
+        736
+      ],
+      "file": "BLUM/blum-hk-top.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-hk-xs",
+      "brand": "blum",
+      "printedPages": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        60,
+        70,
+        71,
+        732
+      ],
+      "note": "",
+      "physicalPages": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        64,
+        74,
+        75,
+        736
+      ],
+      "file": "BLUM/blum-hk-xs.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-hf-top",
+      "brand": "blum",
+      "printedPages": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        22,
+        60,
+        732
+      ],
+      "note": "",
+      "physicalPages": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        26,
+        64,
+        736
+      ],
+      "file": "BLUM/blum-hf-top.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-hs-top",
+      "brand": "blum",
+      "printedPages": [
+        25,
+        26,
+        27,
+        28,
+        60,
+        732
+      ],
+      "note": "",
+      "physicalPages": [
+        29,
+        30,
+        31,
+        32,
+        64,
+        736
+      ],
+      "file": "BLUM/blum-hs-top.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-hl-top",
+      "brand": "blum",
+      "printedPages": [
+        31,
+        32,
+        33,
+        34,
+        60,
+        732
+      ],
+      "note": "",
+      "physicalPages": [
+        35,
+        36,
+        37,
+        38,
+        64,
+        736
+      ],
+      "file": "BLUM/blum-hl-top.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-modern-box-a",
+      "brand": "gtv",
+      "printedPages": [
+        226,
+        227,
+        228,
+        230,
+        231,
+        234
+      ],
+      "note": "",
+      "physicalPages": [
+        228,
+        229,
+        230,
+        232,
+        233,
+        236
+      ],
+      "file": "GTV/gtv-modern-box-a.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-modern-box-b",
+      "brand": "gtv",
+      "printedPages": [
+        226,
+        227,
+        228,
+        230,
+        231,
+        234
+      ],
+      "note": "",
+      "physicalPages": [
+        228,
+        229,
+        230,
+        232,
+        233,
+        236
+      ],
+      "file": "GTV/gtv-modern-box-b.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-modern-box-c",
+      "brand": "gtv",
+      "printedPages": [
+        226,
+        227,
+        229,
+        230,
+        231,
+        234
+      ],
+      "note": "",
+      "physicalPages": [
+        228,
+        229,
+        231,
+        232,
+        233,
+        236
+      ],
+      "file": "GTV/gtv-modern-box-c.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-axis-pro-a",
+      "brand": "gtv",
+      "printedPages": [
+        170,
+        171,
+        173,
+        196,
+        198,
+        199,
+        234
+      ],
+      "note": "",
+      "physicalPages": [
+        172,
+        173,
+        175,
+        198,
+        200,
+        201,
+        236
+      ],
+      "file": "GTV/gtv-axis-pro-a.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-axis-pro-b",
+      "brand": "gtv",
+      "printedPages": [
+        170,
+        171,
+        174,
+        196,
+        198,
+        199,
+        234
+      ],
+      "note": "",
+      "physicalPages": [
+        172,
+        173,
+        176,
+        198,
+        200,
+        201,
+        236
+      ],
+      "file": "GTV/gtv-axis-pro-b.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-axis-pro-c",
+      "brand": "gtv",
+      "printedPages": [
+        170,
+        171,
+        175,
+        196,
+        198,
+        199,
+        234
+      ],
+      "note": "",
+      "physicalPages": [
+        172,
+        173,
+        177,
+        198,
+        200,
+        201,
+        236
+      ],
+      "file": "GTV/gtv-axis-pro-c.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-axis-pro-d",
+      "brand": "gtv",
+      "printedPages": [
+        170,
+        171,
+        176,
+        196,
+        198,
+        199,
+        234
+      ],
+      "note": "",
+      "physicalPages": [
+        172,
+        173,
+        178,
+        198,
+        200,
+        201,
+        236
+      ],
+      "file": "GTV/gtv-axis-pro-d.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-modern-slide-pro",
+      "brand": "gtv",
+      "printedPages": [
+        130
+      ],
+      "note": "",
+      "physicalPages": [
+        132
+      ],
+      "file": "GTV/gtv-modern-slide-pro.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-legrabox-n",
+      "brand": "blum",
+      "printedPages": [
+        196,
+        197,
+        248,
+        740,
+        741
+      ],
+      "note": "",
+      "physicalPages": [
+        200,
+        201,
+        252,
+        744,
+        745
+      ],
+      "file": "BLUM/blum-legrabox-n.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-legrabox-m",
+      "brand": "blum",
+      "printedPages": [
+        198,
+        199,
+        200,
+        201,
+        248,
+        740,
+        741
+      ],
+      "note": "",
+      "physicalPages": [
+        202,
+        203,
+        204,
+        205,
+        252,
+        744,
+        745
+      ],
+      "file": "BLUM/blum-legrabox-m.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-legrabox-k",
+      "brand": "blum",
+      "printedPages": [
+        202,
+        203,
+        204,
+        205,
+        248,
+        740,
+        741
+      ],
+      "note": "",
+      "physicalPages": [
+        206,
+        207,
+        208,
+        209,
+        252,
+        744,
+        745
+      ],
+      "file": "BLUM/blum-legrabox-k.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-legrabox-c",
+      "brand": "blum",
+      "printedPages": [
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        248,
+        740,
+        741
+      ],
+      "note": "",
+      "physicalPages": [
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        252,
+        744,
+        745
+      ],
+      "file": "BLUM/blum-legrabox-c.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-legrabox-f",
+      "brand": "blum",
+      "printedPages": [
+        212,
+        213,
+        248,
+        740,
+        741
+      ],
+      "note": "",
+      "physicalPages": [
+        216,
+        217,
+        252,
+        744,
+        745
+      ],
+      "file": "BLUM/blum-legrabox-f.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-tandembox-n",
+      "brand": "blum",
+      "printedPages": [
+        298,
+        299,
+        345,
+        740,
+        741
+      ],
+      "note": "",
+      "physicalPages": [
+        302,
+        303,
+        349,
+        744,
+        745
+      ],
+      "file": "BLUM/blum-tandembox-n.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-tandembox-m",
+      "brand": "blum",
+      "printedPages": [
+        300,
+        301,
+        302,
+        303,
+        345,
+        740,
+        741
+      ],
+      "note": "",
+      "physicalPages": [
+        304,
+        305,
+        306,
+        307,
+        349,
+        744,
+        745
+      ],
+      "file": "BLUM/blum-tandembox-m.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-tandembox-k",
+      "brand": "blum",
+      "printedPages": [
+        304,
+        305,
+        306,
+        307,
+        345,
+        740,
+        741
+      ],
+      "note": "",
+      "physicalPages": [
+        308,
+        309,
+        310,
+        311,
+        349,
+        744,
+        745
+      ],
+      "file": "BLUM/blum-tandembox-k.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-tandembox-c",
+      "brand": "blum",
+      "printedPages": [
+        308,
+        309,
+        310,
+        311,
+        345,
+        740,
+        741
+      ],
+      "note": "",
+      "physicalPages": [
+        312,
+        313,
+        314,
+        315,
+        349,
+        744,
+        745
+      ],
+      "file": "BLUM/blum-tandembox-c.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-tandembox-d",
+      "brand": "blum",
+      "printedPages": [
+        312,
+        313,
+        314,
+        315,
+        345,
+        740,
+        741
+      ],
+      "note": "",
+      "physicalPages": [
+        316,
+        317,
+        318,
+        319,
+        349,
+        744,
+        745
+      ],
+      "file": "BLUM/blum-tandembox-d.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-tandem-560f",
+      "brand": "blum",
+      "printedPages": [
+        454,
+        455,
+        477,
+        740,
+        741
+      ],
+      "note": "",
+      "physicalPages": [
+        458,
+        459,
+        481,
+        744,
+        745
+      ],
+      "file": "BLUM/blum-tandem-560f.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-soft-move",
+      "brand": "gtv",
+      "printedPages": [
+        128
+      ],
+      "note": "",
+      "physicalPages": [
+        130
+      ],
+      "file": "GTV/gtv-soft-move.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-axis-p2o",
+      "brand": "gtv",
+      "printedPages": [
+        188,
+        189,
+        191,
+        192,
+        193,
+        194,
+        196,
+        198,
+        199,
+        234
+      ],
+      "note": "",
+      "physicalPages": [
+        190,
+        191,
+        193,
+        194,
+        195,
+        196,
+        198,
+        200,
+        201,
+        236
+      ],
+      "file": "GTV/gtv-axis-p2o.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-modern-box-p2o",
+      "brand": "gtv",
+      "printedPages": [
+        163,
+        227,
+        228,
+        229
+      ],
+      "note": "Tylko odniesienie do rodziny i stabilizatora; dokładnego zestawu P2O nie potwierdzono w katalogu.",
+      "physicalPages": [
+        165,
+        229,
+        230,
+        231
+      ],
+      "file": "GTV/gtv-modern-box-p2o.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-push-door",
+      "brand": "gtv",
+      "printedPages": [
+        91,
+        92,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "note": "Dobór dokładnej pary odbojnika i zawiasu wymaga potwierdzenia; str.109 wskazuje ZP-POH045ZEO.",
+      "physicalPages": [
+        93,
+        94,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111
+      ],
+      "file": "GTV/gtv-push-door.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "gtv-horizon-p2o",
+      "brand": "gtv",
+      "printedPages": [
+        113
+      ],
+      "note": "",
+      "physicalPages": [
+        115
+      ],
+      "file": "GTV/gtv-horizon-p2o.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-tip-on-door",
+      "brand": "blum",
+      "printedPages": [
+        70,
+        71,
+        186,
+        187,
+        188
+      ],
+      "note": "",
+      "physicalPages": [
+        74,
+        75,
+        190,
+        191,
+        192
+      ],
+      "file": "BLUM/blum-tip-on-door.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-tip-on-tandembox",
+      "brand": "blum",
+      "printedPages": [
+        345,
+        408,
+        409,
+        410,
+        411
+      ],
+      "note": "",
+      "physicalPages": [
+        349,
+        412,
+        413,
+        414,
+        415
+      ],
+      "file": "BLUM/blum-tip-on-tandembox.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-tip-on-legrabox",
+      "brand": "blum",
+      "printedPages": [
+        248,
+        404,
+        405,
+        410,
+        411
+      ],
+      "note": "",
+      "physicalPages": [
+        252,
+        408,
+        409,
+        414,
+        415
+      ],
+      "file": "BLUM/blum-tip-on-legrabox.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-tandem-tip-on",
+      "brand": "blum",
+      "printedPages": [
+        477,
+        536,
+        537
+      ],
+      "note": "",
+      "physicalPages": [
+        481,
+        540,
+        541
+      ],
+      "file": "BLUM/blum-tandem-tip-on.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-hk-tip-on",
+      "brand": "blum",
+      "printedPages": [
+        37,
+        42,
+        43,
+        44,
+        45,
+        60,
+        732
+      ],
+      "note": "",
+      "physicalPages": [
+        41,
+        46,
+        47,
+        48,
+        49,
+        64,
+        736
+      ],
+      "file": "BLUM/blum-hk-tip-on.pdf",
+      "status": "reference-only"
+    },
+    {
+      "id": "blum-hk-xs-tip-on",
+      "brand": "blum",
+      "printedPages": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        70,
+        71,
+        732
+      ],
+      "note": "",
+      "physicalPages": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        74,
+        75,
+        736
+      ],
+      "file": "BLUM/blum-hk-xs-tip-on.pdf",
+      "status": "reference-only"
+    }
+  ]
+}

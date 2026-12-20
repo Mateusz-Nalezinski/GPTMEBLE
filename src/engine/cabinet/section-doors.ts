@@ -2,7 +2,7 @@ import { installFrontHardware } from "./front-hardware";
 import { describeFrontAssembly } from "./front-assembly";
 import { buildFrontMotions } from "./front-motion";
 import type { Project } from "../../domain/schema";
-import { resolveCabinetLayout } from "../../domain/layout";
+import { resolveCabinetLayout, isSectionDoorLayout } from "../../domain/layout";
 import {
   resolveDoorSettings,
   cabinetEquipmentSchema,
@@ -15,7 +15,7 @@ import {
 } from "./equipment";
 import { resolveInteriorMounts } from "./interior-mounts";
 import { freezeDeep } from "./model";
-import { buildSheetDrawing } from "../../hardware/technology/drawing";
+import { buildSheetDrawing, type SheetMountingMark } from "../../hardware/technology/drawing";
 import { inspectTechnologyCollisions } from "../../hardware/technology/validate";
 import {
   inspectMotionRange,
@@ -38,7 +38,7 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
   const object = project.objects.find((o) => o.id === cabinetId);
   if (
     !layout ||
-    layout.layoutVersion !== 3 ||
+    !isSectionDoorLayout(layout) ||
     !object ||
     object.type !== "cabinet.basic"
   )
@@ -221,11 +221,11 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
       ...installFrontHardware(f, object, parts, hardwareScene),
     }));
   const mounting = resolveInteriorMounts(project, cabinetId, library);
-  const operations = [
+  const frontOperations = [
     ...base.technology.operations,
     ...frontHardware.flatMap((f) => f.operations),
-    ...mounting.operations,
   ];
+  const operations = [...frontOperations, ...mounting.operations];
   const scene = {
     ...base.technology.scene,
     colliders: [...base.technology.scene.colliders, ...mounting.controls],
@@ -298,9 +298,31 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
         confidence: "exact-box",
       };
     });
-  const requirements = base.requirements.filter((r) =>
-    ["hinges", "handle", "fastenings"].includes(r.role),
+  // The legacy resolver skips hinges handled by front systems. Present the
+  // active selection on each leaf instead of reporting that hinges are off.
+  const hingeSelections = new Map(
+    resolved.fronts.flatMap((f) => {
+      const selection = frontHardware.find((h) => h.frontId === f.definition.id)?.selection;
+      if (f.mechanism !== "swing" || !selection || selection.mode === "none") return [];
+      return f.panels.map((p) => [p.id + "/component", selection] as const);
+    }),
   );
+  const requirements = base.requirements
+    .filter((r) => ["hinges", "handle", "fastenings"].includes(r.role))
+    .map((r): typeof r => {
+      const selection = r.role === "hinges" && hingeSelections.get(r.componentId);
+      if (!selection) return r;
+      const product = selection.selected?.definition.product;
+      return {
+        ...r,
+        status: product ? "resolved" : selection.mode === "generic" ? "unknown" : "incompatible",
+        message: product
+          ? `${product.manufacturer} ${product.sku}@${product.version} · dobór geometryczny`
+          : selection.mode === "generic"
+            ? "Model poglądowy bez doboru zawiasu."
+            : "Brak zgodnego doboru zawiasu. Sprawdź osadzenie, szczelinę i stronę otwierania.",
+      };
+    });
   for (const h of frontHardware)
     if (h.selection.mode !== "none")
       requirements.push({
@@ -335,7 +357,7 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
       })),
   ];
   const jointIds = new Set(mounting.operations.map((o) => o.id));
-  const proximity = base.technology.operations.flatMap((doorOp) => {
+  const proximity = frontOperations.flatMap((doorOp) => {
     const a = valueOf(doorOp.entry);
     if (!a) return [];
     return mounting.operations
@@ -428,7 +450,18 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
       },
     ],
     drawings: parts.map((p) => {
-      const d = buildSheetDrawing(p, operations, world);
+      const mountingMarks: SheetMountingMark[] = frontHardware
+        .flatMap((hardware) => hardware.mountingMarks)
+        .filter((mark) => mark.partId === p.id)
+        .map(({ id, hardwareId, face, uv, fastenerLabel, sourceId }) => ({
+          id,
+          hardwareId,
+          face,
+          uv,
+          fastenerLabel,
+          sourceId,
+        }));
+      const d = buildSheetDrawing(p, operations, world, mountingMarks);
       const unresolved = requirements.filter(
         (r) => r.status === "incompatible" || r.status === "unknown",
       );
@@ -462,7 +495,7 @@ export function resolveProjectSectionDoors(project: Project) {
   const result =
     project.schemaVersion === 3
       ? project.layouts
-          .filter((l) => l.layoutVersion === 3 && l.fronts.length)
+      .filter((l) => isSectionDoorLayout(l) && l.fronts.length)
           .map((l) => resolveSectionDoors(project, l.cabinetId))
       : [];
   if (deeplyFrozen(project)) {

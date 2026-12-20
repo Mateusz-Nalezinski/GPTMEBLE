@@ -15,6 +15,7 @@ export function ContextPanel({
   onAction,
   onBack,
   onTileDown,
+  quick,
   blocked = {},
   children,
 }: {
@@ -28,6 +29,7 @@ export function ContextPanel({
     e: PointerEvent<HTMLButtonElement>,
     action: ContextAction,
   ) => void;
+  quick?: ReactNode;
   children: ReactNode;
   blocked?: Readonly<Record<string, string>>;
 }) {
@@ -103,9 +105,12 @@ export function ContextPanel({
               </button>
             ))}
           </div>
-          <p className="product-context-hint">
-            {t(kind === "space" ? "context.dragHint" : "context.hint")}
-          </p>
+          {quick}
+          {!quick && (
+            <p className="product-context-hint">
+              {t(kind === "space" ? "context.dragHint" : "context.hint")}
+            </p>
+          )}
         </>
       )}
       {unavailable && (

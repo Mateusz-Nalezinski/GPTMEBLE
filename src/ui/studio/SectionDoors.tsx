@@ -91,6 +91,7 @@ function Choice({
   );
 }
 export function SectionDoors({
+  quick = false,
   project,
   cabinetId,
   front,
@@ -101,6 +102,7 @@ export function SectionDoors({
   onUpdate,
   onRemove,
 }: {
+  quick?: boolean;
   project: Project;
   cabinetId: string;
   front?: ResolvedSectionFront;
@@ -160,6 +162,136 @@ export function SectionDoors({
     showDrawing && drawing && drawing.operations.length <= 500
       ? localizedDrawing(drawing)
       : "";
+  const fitControl = definition && (
+    <label className="studio-module-policy" data-ui-group="opening">
+      {ui("copy.c7f50a7b784d")}
+      <select
+        aria-label={ui("copy.c7f50a7b784d")}
+        value={definition.fit ?? "overlay"}
+        onChange={(e) =>
+          onUpdate({
+            fit: e.target.value as "overlay" | "inset",
+            size: undefined,
+          })
+        }
+      >
+        <option value="overlay">{ui("copy.1e977df24ad8")}</option>
+        <option value="inset">{ui("copy.40fc533aea60")}</option>
+      </select>
+    </label>
+  );
+  const handControl = definition && (
+    <label className="studio-module-policy" data-ui-group="opening">
+      {ui("copy.a2e3011e9566")}
+      <select
+        aria-label={ui("copy.a2e3011e9566")}
+        value={definition.hand}
+        onChange={(e) =>
+          onUpdate({ hand: e.target.value as SectionFront["hand"] })
+        }
+      >
+        <option value="auto">{ui("copy.41da6eea7c0c")}</option>
+        <option value="left">{ui("copy.181e70173010")}</option>
+        <option value="right">{ui("copy.22fd6577b031")}</option>
+        {!quick && (
+          <>
+            <option value="up">{ui("copy.369c98f92ae6")}</option>
+            <option value="down">{ui("copy.28e1b006ed3e")}</option>
+          </>
+        )}
+      </select>
+    </label>
+  );
+  const active = result?.frontHardware.find(
+    (h) => h.frontId === definition?.id,
+  );
+  const chosen = active?.selection.selected;
+  if (quick && front?.mechanism === "fixed") return null;
+  if (quick && definition && front) {
+    const mode = definition.hardwareSystem?.mode;
+    const swing = front.mechanism === "swing";
+    const plan = chosen?.planning;
+    const sku = plan ? (plan.blockers.length ? undefined : plan.liftSku ?? undefined) : chosen?.definition.product.sku;
+    const product = chosen?.definition.product;
+    return (
+      <section className="studio-quick-fit" aria-label={ui("front.quick")}>
+        {swing && definition.kind === "single" && handControl}
+        {swing && fitControl}
+        {((swing && chosen?.estimateByMass) ||
+          (!swing && !["drop-down", "fixed"].includes(front.mechanism))) && (
+          <NumberField
+            key={definition.id + "-mass-" + definition.massKg}
+            unit="kg"
+            label={ui("front.massHint")}
+            value={definition.massKg}
+            onCommit={(n) => onUpdate({ massKg: n || undefined })}
+          />
+        )}
+        {front.mechanism === "lift-up" && (
+          <NumberField
+            key={definition.id + "-handle-" + definition.handleMassKg}
+            unit="kg"
+            label={ui("front.handleMass")}
+            value={definition.handleMassKg}
+            onCommit={(n) => onUpdate({ handleMassKg: n })}
+          />
+        )}
+        {state?.project === project && (
+          <>
+            {chosen && product ? (
+              <div className="studio-quick-result" data-quick-hardware={sku}>
+                <strong>
+                  {plan ? "Blum AVENTOS " + plan.family : product.manufacturer} {sku}
+                </strong>
+                {chosen.definition.hinge && (
+                  <span>
+                    {ui("front.hingeTotal")} ·{" "}
+                    {(chosen.hingeEstimate ?? definition.hingeCount) *
+                      front.panels.length}
+                  </span>
+                )}
+                {chosen.planning &&
+                  (!chosen.planning.liftSku ||
+                    chosen.planning.blockers.length > 0) && (
+                    <span>{ui("front.liftPending")}</span>
+                  )}
+              </div>
+            ) : (
+              <p className="studio-compatibility" role="status">
+                {ui(
+                  mode === "auto" || mode === "manual"
+                    ? "front.checkFit"
+                    : "front.previous",
+                )}
+              </p>
+            )}
+            {mode !== "auto" && (
+              <button
+                type="button"
+                onClick={() =>
+                  onUpdate({
+                    frontVersion: 3,
+                    hardwareSystem: { mode: "auto" },
+                    hinges: { mode: "auto" },
+                    hingePolicy: "gtv-cup@1",
+                  })
+                }
+              >
+                {ui("drawer.auto")}
+              </button>
+            )}
+            {chosen?.definition.hinge && (
+              <small>
+                {ui(
+                  chosen.hingeEstimate ? "front.estimate" : "front.massCheck",
+                )}
+              </small>
+            )}
+          </>
+        )}
+      </section>
+    );
+  }
   return (
     <section
       className="studio-door-properties"
@@ -204,47 +336,16 @@ export function SectionDoors({
               <option value="double">{ui("copy.adb159a5edc2")}</option>
             </select>
           </label>
-          {definition.kind === "single" && (
-            <label className="studio-module-policy" data-ui-group="opening">
-              {ui("copy.a2e3011e9566")}
-              <select
-                aria-label={ui("copy.a2e3011e9566")}
-                value={definition.hand}
-                onChange={(e) =>
-                  onUpdate({ hand: e.target.value as SectionFront["hand"] })
-                }
-              >
-                <option value="auto">{ui("copy.41da6eea7c0c")}</option>
-                <option value="left">{ui("copy.181e70173010")}</option>
-                <option value="right">{ui("copy.22fd6577b031")}</option>
-                <option value="up">{ui("copy.369c98f92ae6")}</option>
-                <option value="down">{ui("copy.28e1b006ed3e")}</option>
-              </select>
-            </label>
-          )}
-          <label className="studio-module-policy" data-ui-group="opening">
-            {ui("copy.c7f50a7b784d")}
-            <select
-              aria-label={ui("copy.c7f50a7b784d")}
-              value={definition.fit ?? "overlay"}
-              onChange={(e) =>
-                onUpdate({
-                  fit: e.target.value as "overlay" | "inset",
-                  size: undefined,
-                })
-              }
-            >
-              <option value="overlay">{ui("copy.1e977df24ad8")}</option>
-              <option value="inset">{ui("copy.40fc533aea60")}</option>
-            </select>
-          </label>
+          {definition.kind === "single" && handControl}
+          {fitControl}
           <p className="studio-module-hint">{ui("copy.9024bcd2bb48")}</p>
-          {(definition.fit === "inset" ||
-            ["up", "down"].includes(definition.hand)) && (
-            <p className="studio-format-note" role="status">
-              {ui("copy.99bdd0f13b5b")}
-            </p>
-          )}
+          {!chosen &&
+            (definition.fit === "inset" ||
+              ["up", "down"].includes(definition.hand)) && (
+              <p className="studio-format-note" role="status">
+                {ui("copy.99bdd0f13b5b")}
+              </p>
+            )}
           <div className="studio-field-grid" data-ui-group="dimensions">
             {(["width", "height"] as const).map((field) => (
               <NumberField
@@ -379,11 +480,26 @@ export function SectionDoors({
               {ui("copy.311dd9cf2e8b")}
               <select
                 aria-label={ui("copy.311dd9cf2e8b")}
-                value={definition.hingeCount}
+                value={
+                  definition.hingePolicy &&
+                  definition.hardwareSystem?.mode === "auto"
+                    ? "auto"
+                    : definition.hingeCount
+                }
                 onChange={(e) =>
-                  onUpdate({ hingeCount: Number(e.target.value) })
+                  onUpdate(
+                    e.target.value === "auto"
+                      ? { hingePolicy: "gtv-cup@1" }
+                      : { hingeCount: Number(e.target.value) },
+                  )
                 }
               >
+                {definition.hardwareSystem?.mode === "auto" && (
+                  <option value="auto">
+                    {ui("copy.41da6eea7c0c")} ·{" "}
+                    {chosen?.hingeEstimate ?? definition.hingeCount}
+                  </option>
+                )}
                 {[2, 3, 4, 5, 6].map((n) => (
                   <option key={n} value={n}>
                     {n}
@@ -470,6 +586,17 @@ export function SectionDoors({
                   {r.product.sku}@{r.product.version} ×{r.instances}
                 </li>
               ))}
+              {result.billOfMaterials.frontSystems.flatMap((system) =>
+                system.components.map((item) => (
+                  <li key={system.frontId + "/" + item.id}>
+                    {item.product
+                      ? item.product.manufacturer + " " + item.product.sku
+                      : item.label}
+                    {" ×"}
+                    {item.quantity ?? "?"}
+                  </li>
+                )),
+              )}
               {result.mounting.billOfMaterials.map((r) => (
                 <li key={productKey(r.product)}>
                   {r.product.sku}@{r.product.version} ×{r.quantity}

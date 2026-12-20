@@ -6,3 +6,4 @@ export {compileDefinition,definitionSchema,templateParameters,fingerprint,canoni
 export {resolveAuthored,resolveAuthoredProject} from "./resolve";
 export {validateDocument,parseDocument,documentValue,getHardwareBundle,acceptDefinition,localDefinitions} from "./document";
 export {hardwareAiContract} from "./contract";
+export {matrixScrewLibrary,getMatrixScrew} from "../screws/matrix";

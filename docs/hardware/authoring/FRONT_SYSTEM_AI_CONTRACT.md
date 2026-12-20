@@ -1914,9 +1914,465 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
   "authoringVersion": 2,
   "product": {
     "manufacturer": "GTV",
+    "sku": "ZM-HCSLKT155-3DBEO",
+    "version": 1,
+    "label": "GTV SILENTO PRO 155° – nakładany H0, NF15/K5, MATRIX"
+  },
+  "template": {
+    "id": "front.system",
+    "version": 1
+  },
+  "units": "mm",
+  "sources": [
+    {
+      "id": "silento-product",
+      "kind": "product-page",
+      "title": "GTV SILENTO PRO 155° exact SKU ZM-HCSLKT155-3DBEO",
+      "url": "https://gtv.com.pl/en/produkt/ZM-HCSLKT155-3DBEO/",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "silento-mounting",
+      "kind": "technical-sheet",
+      "title": "GTV SILENTO PRO 155° installation sheet, mounting and NF/K tables",
+      "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-HCSLKT155_zawias_Silento_PRO_instrukcja_3.pdf",
+      "pdfPage": 3,
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "silento-plate",
+      "kind": "technical-sheet",
+      "title": "GTV adjustable cross plate PZ-HCSL3D-H0-BE0, listed for SILENTO PRO",
+      "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-HCSLKT155_zawias_Silento_PRO_instrukcja_3.pdf",
+      "pdfPage": 2,
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "matrix-cup-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3516SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "matrix-plate-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3517SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "parameters": {
+    "nf0": {
+      "status": "documented",
+      "value": 13,
+      "unit": "mm",
+      "source": "silento-mounting"
+    },
+    "edgeK0": {
+      "status": "documented",
+      "value": 3,
+      "unit": "mm",
+      "source": "silento-mounting"
+    },
+    "nf1": {
+      "status": "documented",
+      "value": 14,
+      "unit": "mm",
+      "source": "silento-mounting"
+    },
+    "edgeK1": {
+      "status": "documented",
+      "value": 4,
+      "unit": "mm",
+      "source": "silento-mounting"
+    },
+    "nf2": {
+      "status": "documented",
+      "value": 15,
+      "unit": "mm",
+      "source": "silento-mounting"
+    },
+    "edgeK2": {
+      "status": "documented",
+      "value": 5,
+      "unit": "mm",
+      "source": "silento-mounting"
+    },
+    "one": {
+      "status": "documented",
+      "value": 1,
+      "unit": "count",
+      "source": "silento-product"
+    },
+    "minFrontThickness": {
+      "status": "documented",
+      "value": 16,
+      "unit": "mm",
+      "source": "silento-mounting"
+    },
+    "maxFrontThickness": {
+      "status": "documented",
+      "value": 18,
+      "unit": "mm",
+      "source": "silento-mounting"
+    },
+    "two": {
+      "status": "documented",
+      "value": 2,
+      "unit": "count",
+      "source": "matrix-cup-screw"
+    }
+  },
+  "compatibility": {
+    "mechanisms": [
+      "swing"
+    ],
+    "openingModes": [
+      "handle",
+      "edge"
+    ],
+    "fits": [
+      "full"
+    ],
+    "ranges": [
+      {
+        "field": "frontThickness",
+        "min": "minFrontThickness",
+        "max": "maxFrontThickness"
+      }
+    ],
+    "powerFactor": "none",
+    "symmetry": "any"
+  },
+  "components": [
+    {
+      "id": "hinge",
+      "product": {
+        "manufacturer": "GTV",
+        "sku": "ZM-HCSLKT155-3DBEO",
+        "version": 1
+      },
+      "label": "SILENTO PRO 155° hinge, H0 overlay version",
+      "quantity": "one",
+      "required": true,
+      "role": "hinge"
+    },
+    {
+      "id": "plate",
+      "product": {
+        "manufacturer": "GTV",
+        "sku": "PZ-HCSL3D-H0-BE0",
+        "version": 1
+      },
+      "label": "Adjustable cross mounting plate H0, included with this set",
+      "quantity": "one",
+      "required": true,
+      "role": "plate"
+    },
+    {
+      "id": "cup-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3516SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3516SBO, hinge-cup screws Ø3.5 × 16 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
+    },
+    {
+      "id": "plate-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3517SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3517SBO, mounting-plate screws Ø3.5 × 17 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
+    }
+  ],
+  "mechanics": {
+    "mode": "conceptual",
+    "note": "OEM linkage axes and load selection are not documented. NF/K row is exact; it does not certify motion.",
+    "joints": []
+  },
+  "geometry": [],
+  "operations": [],
+  "hinge": {
+    "authoringVersion": 1,
+    "product": {
+      "manufacturer": "GTV",
+      "sku": "ZM-HCSLKT155-3DBEO",
+      "version": 1,
+      "label": "GTV SILENTO PRO 155° – nakładany H0, NF15/K5, MATRIX"
+    },
+    "template": {
+      "id": "hinge.cup",
+      "version": 1
+    },
+    "units": "mm",
+    "sources": [
+      {
+        "id": "silento-product",
+        "kind": "product-page",
+        "title": "GTV SILENTO PRO 155° exact SKU ZM-HCSLKT155-3DBEO",
+        "url": "https://gtv.com.pl/en/produkt/ZM-HCSLKT155-3DBEO/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "silento-mounting",
+        "kind": "technical-sheet",
+        "title": "GTV SILENTO PRO 155° installation sheet, mounting and NF/K tables",
+        "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-HCSLKT155_zawias_Silento_PRO_instrukcja_3.pdf",
+        "pdfPage": 3,
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "silento-plate",
+        "kind": "technical-sheet",
+        "title": "GTV adjustable cross plate PZ-HCSL3D-H0-BE0, listed for SILENTO PRO",
+        "url": "https://api2.gtv.com.pl/pimcore/assets/attachments/karta_techniczna/ZM-HCSLKT155_zawias_Silento_PRO_instrukcja_3.pdf",
+        "pdfPage": 2,
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "matrix-cup-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3516SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "matrix-plate-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3517SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "parameters": {
+      "cupDiameter": {
+        "status": "documented",
+        "value": 35,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "cupDepth": {
+        "status": "documented",
+        "value": 12,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "cupPitch": {
+        "status": "documented",
+        "value": 45,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "cupScrewOffset": {
+        "status": "documented",
+        "value": 9.5,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "plateHeight": {
+        "status": "documented",
+        "value": 0,
+        "unit": "mm",
+        "source": "silento-plate"
+      },
+      "plateSetback": {
+        "status": "documented",
+        "value": 37,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "platePitch": {
+        "status": "documented",
+        "value": 32,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "overlay": {
+        "status": "documented",
+        "value": 15,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "k": {
+        "status": "documented",
+        "value": 5,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "frontMin": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "frontMax": {
+        "status": "documented",
+        "value": 18,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "platePilotDiameter": {
+        "status": "unknown",
+        "reason": "The drawing does not identify a pilot for the MATRIX screw mounting used here; no pilot is generated.",
+        "unit": "mm"
+      },
+      "openingAngle": {
+        "status": "documented",
+        "value": 155,
+        "unit": "deg",
+        "source": "silento-product"
+      },
+      "cupPilotDiameter": {
+        "status": "unknown",
+        "reason": "The exact SKU installation sheet does not specify a required cup-screw pilot; no pilot is generated.",
+        "unit": "mm"
+      },
+      "plateDatum": {
+        "status": "documented",
+        "value": 37,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "minFrontThickness": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "maxFrontThickness": {
+        "status": "documented",
+        "value": 18,
+        "unit": "mm",
+        "source": "silento-mounting"
+      },
+      "cupScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "cupScrewLength": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "plateScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "plateScrewLength": {
+        "status": "documented",
+        "value": 17,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "cupScrewHeadDiameter": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      },
+      "cupScrewHeadHeight": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      },
+      "plateScrewHeadDiameter": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      },
+      "plateScrewHeadHeight": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      }
+    },
+    "motion": {
+      "mode": "conceptual",
+      "note": "OEM linkage axes are not documented. Connector glyphs telescope; not rigid OEM links. Cup and screws follow front; plate stays on side."
+    },
+    "fastenings": [
+      {
+        "mount": "cup",
+        "diameter": "cupScrewDiameter",
+        "length": "cupScrewLength",
+        "headDiameter": "cupScrewHeadDiameter",
+        "headHeight": "cupScrewHeadHeight",
+        "pilotDiameter": "cupPilotDiameter",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3516SBO",
+          "version": 1
+        },
+        "lengthConvention": "unknown"
+      },
+      {
+        "mount": "plate",
+        "diameter": "plateScrewDiameter",
+        "length": "plateScrewLength",
+        "headDiameter": "plateScrewHeadDiameter",
+        "headHeight": "plateScrewHeadHeight",
+        "pilotDiameter": "platePilotDiameter",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3517SBO",
+          "version": 1
+        },
+        "lengthConvention": "unknown"
+      }
+    ],
+    "geometry": [],
+    "notes": [
+      "Exact GTV installation row: H0 overlay NF15/K5; front thickness 16–18 mm; cup Ø35 × 12 mm; plate A=37 mm and vertical fixing pitch 32 mm.",
+      "MATRIX replaces the supplied screw set for this practical project scope. Pilot holes are not inferred. Screw-to-slot seating and physical fit are not qualified.",
+      "155° is the documented product maximum. The intermediate preview uses approximate existing Cabinet motion and is not OEM kinematics or a collision guarantee.",
+      "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
+    ]
+  },
+  "hingeRows": [
+    {
+      "overlay": "nf0",
+      "k": "edgeK0"
+    },
+    {
+      "overlay": "nf1",
+      "k": "edgeK1"
+    },
+    {
+      "overlay": "nf2",
+      "k": "edgeK2"
+    }
+  ],
+  "notes": [
+    "Exact GTV installation row: H0 overlay NF15/K5; front thickness 16–18 mm; cup Ø35 × 12 mm; plate A=37 mm and vertical fixing pitch 32 mm.",
+    "MATRIX replaces the supplied screw set for this practical project scope. Pilot holes are not inferred. Screw-to-slot seating and physical fit are not qualified.",
+    "155° is the documented product maximum. The intermediate preview uses approximate existing Cabinet motion and is not OEM kinematics or a collision guarantee.",
+    "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
+  ]
+}
+```
+
+```json
+{
+  "authoringVersion": 2,
+  "product": {
+    "manufacturer": "GTV",
     "sku": "ZM-FCHC090BEO",
-    "version": 3,
-    "label": "ZM-FCHC090BEO H0 / NF15 K4"
+    "version": 4,
+    "label": "GTV ZM-FCHC090BEO – hinge with shared MATRIX screw standard"
   },
   "template": {
     "id": "front.system",
@@ -1932,6 +2388,20 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
       "pdfPage": 2,
       "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
       "checkedAt": "2026-12-07"
+    },
+    {
+      "id": "matrix-cup-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3516SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "matrix-plate-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3517SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+      "checkedAt": "2026-12-13"
     }
   ],
   "parameters": {
@@ -1976,6 +2446,12 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
       "value": 1,
       "unit": "count",
       "source": "authoring-fchc090-p2"
+    },
+    "two": {
+      "status": "documented",
+      "value": 2,
+      "unit": "count",
+      "source": "matrix-cup-screw"
     }
   },
   "compatibility": {
@@ -2005,6 +2481,30 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
       "quantity": "one",
       "required": true,
       "role": "hinge"
+    },
+    {
+      "id": "cup-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3516SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3516SBO, hinge-cup screws Ø3.5 × 16 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
+    },
+    {
+      "id": "plate-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3517SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3517SBO, mounting-plate screws Ø3.5 × 17 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
     }
   ],
   "mechanics": {
@@ -2019,8 +2519,8 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
     "product": {
       "manufacturer": "GTV",
       "sku": "ZM-FCHC090BEO",
-      "version": 3,
-      "label": "ZM-FCHC090BEO H0 / NF15 K4"
+      "version": 4,
+      "label": "GTV ZM-FCHC090BEO – hinge with shared MATRIX screw standard"
     },
     "template": {
       "id": "hinge.cup",
@@ -2036,6 +2536,20 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "pdfPage": 2,
         "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
         "checkedAt": "2026-12-07"
+      },
+      {
+        "id": "matrix-cup-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3516SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "matrix-plate-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3517SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+        "checkedAt": "2026-12-13"
       }
     ],
     "parameters": {
@@ -2105,11 +2619,6 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "unit": "mm",
         "source": "authoring-fchc090-p2"
       },
-      "cupPilotDiameter": {
-        "status": "unknown",
-        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
-        "unit": "mm"
-      },
       "platePilotDiameter": {
         "status": "documented",
         "value": 2,
@@ -2121,6 +2630,55 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "value": 96,
         "unit": "deg",
         "source": "authoring-fchc090-p2"
+      },
+      "cupPilotDiameter": {
+        "status": "unknown",
+        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
+        "unit": "mm"
+      },
+      "cupScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "cupScrewLength": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "plateScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "plateScrewLength": {
+        "status": "documented",
+        "value": 17,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "cupScrewHeadDiameter": {
+        "status": "unknown",
+        "unit": "mm",
+        "reason": "MATRIX does not publish this dimension on the selected product page."
+      },
+      "cupScrewHeadHeight": {
+        "status": "unknown",
+        "unit": "mm",
+        "reason": "MATRIX does not publish this dimension on the selected product page."
+      },
+      "plateScrewHeadDiameter": {
+        "status": "unknown",
+        "unit": "mm",
+        "reason": "MATRIX does not publish this dimension on the selected product page."
+      },
+      "plateScrewHeadHeight": {
+        "status": "unknown",
+        "unit": "mm",
+        "reason": "MATRIX does not publish this dimension on the selected product page."
       }
     },
     "motion": {
@@ -2131,18 +2689,37 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
       {
         "mount": "cup",
         "pilotDiameter": "cupPilotDiameter",
-        "lengthConvention": "unknown"
+        "lengthConvention": "unknown",
+        "diameter": "cupScrewDiameter",
+        "length": "cupScrewLength",
+        "headDiameter": "cupScrewHeadDiameter",
+        "headHeight": "cupScrewHeadHeight",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3516SBO",
+          "version": 1
+        }
       },
       {
         "mount": "plate",
         "pilotDiameter": "platePilotDiameter",
-        "lengthConvention": "unknown"
+        "lengthConvention": "unknown",
+        "diameter": "plateScrewDiameter",
+        "length": "plateScrewLength",
+        "headDiameter": "plateScrewHeadDiameter",
+        "headHeight": "plateScrewHeadHeight",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3517SBO",
+          "version": 1
+        }
       }
     ],
     "geometry": [],
     "notes": [
-      "Definition revision2 is separate from historical catalogue@1; not a new OEM variant.",
-      "Screw length, diameter, pilots depth, load, linkage axes and tolerances unknown. No production qualification."
+      "This reference corrects the unverified cup pilot; archived definitions and catalogue@1 remain unchanged. This is not a new OEM variant.",
+      "Cup pilot diameter, screw length, screw diameter, pilot depths, load, linkage axes and tolerances unknown. No production qualification.",
+      "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
     ]
   },
   "hingeRows": [
@@ -2160,7 +2737,8 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
     }
   ],
   "notes": [
-    "PDF2: exact table row; no interpolation. Pilot depths, fasteners, load rule and tolerances unknown."
+    "PDF2: exact table row; no interpolation. Pilot depths, fasteners, load rule and tolerances unknown.",
+    "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
   ]
 }
 ```
@@ -2171,8 +2749,8 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
   "product": {
     "manufacturer": "GTV",
     "sku": "ZM-FCHC080BEO",
-    "version": 3,
-    "label": "ZM-FCHC080BEO H0 / NF7 K5"
+    "version": 4,
+    "label": "GTV ZM-FCHC080BEO – hinge with shared MATRIX screw standard"
   },
   "template": {
     "id": "front.system",
@@ -2188,6 +2766,20 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
       "pdfPage": 2,
       "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
       "checkedAt": "2026-12-07"
+    },
+    {
+      "id": "matrix-cup-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3516SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "matrix-plate-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3517SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+      "checkedAt": "2026-12-13"
     }
   ],
   "parameters": {
@@ -2232,6 +2824,12 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
       "value": 1,
       "unit": "count",
       "source": "authoring-fchc090-p2"
+    },
+    "two": {
+      "status": "documented",
+      "value": 2,
+      "unit": "count",
+      "source": "matrix-cup-screw"
     }
   },
   "compatibility": {
@@ -2261,6 +2859,30 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
       "quantity": "one",
       "required": true,
       "role": "hinge"
+    },
+    {
+      "id": "cup-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3516SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3516SBO, hinge-cup screws Ø3.5 × 16 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
+    },
+    {
+      "id": "plate-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3517SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3517SBO, mounting-plate screws Ø3.5 × 17 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
     }
   ],
   "mechanics": {
@@ -2275,8 +2897,8 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
     "product": {
       "manufacturer": "GTV",
       "sku": "ZM-FCHC080BEO",
-      "version": 3,
-      "label": "ZM-FCHC080BEO H0 / NF7 K5"
+      "version": 4,
+      "label": "GTV ZM-FCHC080BEO – hinge with shared MATRIX screw standard"
     },
     "template": {
       "id": "hinge.cup",
@@ -2292,6 +2914,20 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "pdfPage": 2,
         "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
         "checkedAt": "2026-12-07"
+      },
+      {
+        "id": "matrix-cup-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3516SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "matrix-plate-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3517SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+        "checkedAt": "2026-12-13"
       }
     ],
     "parameters": {
@@ -2361,11 +2997,6 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "unit": "mm",
         "source": "authoring-fchc090-p2"
       },
-      "cupPilotDiameter": {
-        "status": "unknown",
-        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
-        "unit": "mm"
-      },
       "platePilotDiameter": {
         "status": "documented",
         "value": 2,
@@ -2377,6 +3008,55 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "value": 97,
         "unit": "deg",
         "source": "authoring-fchc090-p2"
+      },
+      "cupPilotDiameter": {
+        "status": "unknown",
+        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
+        "unit": "mm"
+      },
+      "cupScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "cupScrewLength": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "plateScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "plateScrewLength": {
+        "status": "documented",
+        "value": 17,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "cupScrewHeadDiameter": {
+        "status": "unknown",
+        "unit": "mm",
+        "reason": "MATRIX does not publish this dimension on the selected product page."
+      },
+      "cupScrewHeadHeight": {
+        "status": "unknown",
+        "unit": "mm",
+        "reason": "MATRIX does not publish this dimension on the selected product page."
+      },
+      "plateScrewHeadDiameter": {
+        "status": "unknown",
+        "unit": "mm",
+        "reason": "MATRIX does not publish this dimension on the selected product page."
+      },
+      "plateScrewHeadHeight": {
+        "status": "unknown",
+        "unit": "mm",
+        "reason": "MATRIX does not publish this dimension on the selected product page."
       }
     },
     "motion": {
@@ -2387,18 +3067,37 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
       {
         "mount": "cup",
         "pilotDiameter": "cupPilotDiameter",
-        "lengthConvention": "unknown"
+        "lengthConvention": "unknown",
+        "diameter": "cupScrewDiameter",
+        "length": "cupScrewLength",
+        "headDiameter": "cupScrewHeadDiameter",
+        "headHeight": "cupScrewHeadHeight",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3516SBO",
+          "version": 1
+        }
       },
       {
         "mount": "plate",
         "pilotDiameter": "platePilotDiameter",
-        "lengthConvention": "unknown"
+        "lengthConvention": "unknown",
+        "diameter": "plateScrewDiameter",
+        "length": "plateScrewLength",
+        "headDiameter": "plateScrewHeadDiameter",
+        "headHeight": "plateScrewHeadHeight",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3517SBO",
+          "version": 1
+        }
       }
     ],
     "geometry": [],
     "notes": [
-      "Definition revision2 is separate from historical catalogue@1; not a new OEM variant.",
-      "Screw length, diameter, pilots depth, load, linkage axes and tolerances unknown. No production qualification."
+      "This reference corrects the unverified cup pilot; archived definitions and catalogue@1 remain unchanged. This is not a new OEM variant.",
+      "Cup pilot diameter, screw length, screw diameter, pilot depths, load, linkage axes and tolerances unknown. No production qualification.",
+      "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
     ]
   },
   "hingeRows": [
@@ -2416,7 +3115,8 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
     }
   ],
   "notes": [
-    "PDF2: exact table row; no interpolation. Pilot depths, fasteners, load rule and tolerances unknown."
+    "PDF2: exact table row; no interpolation. Pilot depths, fasteners, load rule and tolerances unknown.",
+    "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
   ]
 }
 ```
@@ -2427,8 +3127,8 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
   "product": {
     "manufacturer": "GTV",
     "sku": "ZM-FCHC070BEO",
-    "version": 3,
-    "label": "ZM-FCHC070BEO H0 / NF-2 K4"
+    "version": 4,
+    "label": "GTV ZM-FCHC070BEO – hinge with shared MATRIX screw standard"
   },
   "template": {
     "id": "front.system",
@@ -2444,6 +3144,20 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
       "pdfPage": 2,
       "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
       "checkedAt": "2026-12-07"
+    },
+    {
+      "id": "matrix-cup-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3516SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "matrix-plate-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3517SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+      "checkedAt": "2026-12-13"
     }
   ],
   "parameters": {
@@ -2488,6 +3202,12 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
       "value": 1,
       "unit": "count",
       "source": "authoring-fchc090-p2"
+    },
+    "two": {
+      "status": "documented",
+      "value": 2,
+      "unit": "count",
+      "source": "matrix-cup-screw"
     }
   },
   "compatibility": {
@@ -2517,6 +3237,30 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
       "quantity": "one",
       "required": true,
       "role": "hinge"
+    },
+    {
+      "id": "cup-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3516SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3516SBO, hinge-cup screws Ø3.5 × 16 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
+    },
+    {
+      "id": "plate-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3517SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3517SBO, mounting-plate screws Ø3.5 × 17 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
     }
   ],
   "mechanics": {
@@ -2531,8 +3275,8 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
     "product": {
       "manufacturer": "GTV",
       "sku": "ZM-FCHC070BEO",
-      "version": 3,
-      "label": "ZM-FCHC070BEO H0 / NF-2 K4"
+      "version": 4,
+      "label": "GTV ZM-FCHC070BEO – hinge with shared MATRIX screw standard"
     },
     "template": {
       "id": "hinge.cup",
@@ -2548,6 +3292,20 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "pdfPage": 2,
         "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
         "checkedAt": "2026-12-07"
+      },
+      {
+        "id": "matrix-cup-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3516SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "matrix-plate-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3517SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+        "checkedAt": "2026-12-13"
       }
     ],
     "parameters": {
@@ -2628,11 +3386,6 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "unit": "mm",
         "source": "authoring-fchc090-p2"
       },
-      "cupPilotDiameter": {
-        "status": "unknown",
-        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
-        "unit": "mm"
-      },
       "platePilotDiameter": {
         "status": "documented",
         "value": 2,
@@ -2645,6 +3398,11 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "unit": "deg",
         "source": "authoring-fchc090-p2"
       },
+      "cupPilotDiameter": {
+        "status": "unknown",
+        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
+        "unit": "mm"
+      },
       "plateDatum": {
         "status": "documented",
         "value": 37,
@@ -2656,6 +3414,50 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
         "value": 1.5,
         "unit": "mm",
         "source": "authoring-fchc090-p2"
+      },
+      "cupScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "cupScrewLength": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "plateScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "plateScrewLength": {
+        "status": "documented",
+        "value": 17,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "cupScrewHeadDiameter": {
+        "status": "unknown",
+        "unit": "mm",
+        "reason": "MATRIX does not publish this dimension on the selected product page."
+      },
+      "cupScrewHeadHeight": {
+        "status": "unknown",
+        "unit": "mm",
+        "reason": "MATRIX does not publish this dimension on the selected product page."
+      },
+      "plateScrewHeadDiameter": {
+        "status": "unknown",
+        "unit": "mm",
+        "reason": "MATRIX does not publish this dimension on the selected product page."
+      },
+      "plateScrewHeadHeight": {
+        "status": "unknown",
+        "unit": "mm",
+        "reason": "MATRIX does not publish this dimension on the selected product page."
       }
     },
     "motion": {
@@ -2666,18 +3468,37 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
       {
         "mount": "cup",
         "pilotDiameter": "cupPilotDiameter",
-        "lengthConvention": "unknown"
+        "lengthConvention": "unknown",
+        "diameter": "cupScrewDiameter",
+        "length": "cupScrewLength",
+        "headDiameter": "cupScrewHeadDiameter",
+        "headHeight": "cupScrewHeadHeight",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3516SBO",
+          "version": 1
+        }
       },
       {
         "mount": "plate",
         "pilotDiameter": "platePilotDiameter",
-        "lengthConvention": "unknown"
+        "lengthConvention": "unknown",
+        "diameter": "plateScrewDiameter",
+        "length": "plateScrewLength",
+        "headDiameter": "plateScrewHeadDiameter",
+        "headHeight": "plateScrewHeadHeight",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3517SBO",
+          "version": 1
+        }
       }
     ],
     "geometry": [],
     "notes": [
-      "Definition revision2 is separate from historical catalogue@1; not a new OEM variant.",
-      "Screw length, diameter, pilots depth, load, linkage axes and tolerances unknown. No production qualification."
+      "This reference corrects the unverified cup pilot; archived definitions and catalogue@1 remain unchanged. This is not a new OEM variant.",
+      "Cup pilot diameter, screw length, screw diameter, pilot depths, load, linkage axes and tolerances unknown. No production qualification.",
+      "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
     ]
   },
   "hingeRows": [
@@ -2695,7 +3516,1165 @@ linkage jest opcjonalne: A,D nieruchome, B,C przeguby puszki, wszystkie jako [X,
     }
   ],
   "notes": [
-    "PDF2: exact table row; no interpolation. Pilot depths, fasteners, load rule and tolerances unknown."
+    "PDF2: exact table row; no interpolation. Pilot depths, fasteners, load rule and tolerances unknown.",
+    "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
+  ]
+}
+```
+
+```json
+{
+  "authoringVersion": 2,
+  "product": {
+    "manufacturer": "GTV",
+    "sku": "ZM-FCHC090BEO",
+    "version": 4,
+    "label": "GTV ZM-FCHC090BEO – hinge with shared MATRIX screw standard"
+  },
+  "template": {
+    "id": "front.system",
+    "version": 1
+  },
+  "units": "mm",
+  "sources": [
+    {
+      "id": "authoring-fchc090-p2",
+      "kind": "technical-sheet",
+      "title": "GTV ZM-FCHC090/080/070BEO — planning and mounting, PDF2",
+      "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/ZM-FCHC_zawias_puszkowy_instrukcja_5.pdf",
+      "pdfPage": 2,
+      "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "id": "matrix-cup-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3516SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "matrix-plate-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3517SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "parameters": {
+    "nf0": {
+      "status": "documented",
+      "value": 14,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "edgeK0": {
+      "status": "documented",
+      "value": 3,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "nf1": {
+      "status": "documented",
+      "value": 15,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "edgeK1": {
+      "status": "documented",
+      "value": 4,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "nf2": {
+      "status": "documented",
+      "value": 16,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "edgeK2": {
+      "status": "documented",
+      "value": 5,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "one": {
+      "status": "documented",
+      "value": 1,
+      "unit": "count",
+      "source": "authoring-fchc090-p2"
+    },
+    "two": {
+      "status": "documented",
+      "value": 2,
+      "unit": "count",
+      "source": "matrix-cup-screw"
+    }
+  },
+  "compatibility": {
+    "mechanisms": [
+      "swing"
+    ],
+    "openingModes": [
+      "handle",
+      "edge"
+    ],
+    "fits": [
+      "full"
+    ],
+    "ranges": [],
+    "powerFactor": "none",
+    "symmetry": "any"
+  },
+  "components": [
+    {
+      "id": "set",
+      "product": {
+        "manufacturer": "GTV",
+        "sku": "ZM-FCHC090BEO",
+        "version": 3
+      },
+      "label": "Hinge with H0 mounting plate; screws not included",
+      "quantity": "one",
+      "required": true,
+      "role": "hinge"
+    },
+    {
+      "id": "cup-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3516SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3516SBO, hinge-cup screws Ø3.5 × 16 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
+    },
+    {
+      "id": "plate-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3517SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3517SBO, mounting-plate screws Ø3.5 × 17 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
+    }
+  ],
+  "mechanics": {
+    "mode": "conceptual",
+    "note": "OEM linkage axes and load selection are not documented. NF/K row is exact; it does not certify motion.",
+    "joints": []
+  },
+  "geometry": [],
+  "operations": [],
+  "hinge": {
+    "authoringVersion": 1,
+    "product": {
+      "manufacturer": "GTV",
+      "sku": "ZM-FCHC090BEO",
+      "version": 4,
+      "label": "GTV ZM-FCHC090BEO – hinge with shared MATRIX screw standard"
+    },
+    "template": {
+      "id": "hinge.cup",
+      "version": 1
+    },
+    "units": "mm",
+    "sources": [
+      {
+        "id": "authoring-fchc090-p2",
+        "kind": "technical-sheet",
+        "title": "GTV ZM-FCHC090/080/070BEO — planning and mounting, PDF2",
+        "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/ZM-FCHC_zawias_puszkowy_instrukcja_5.pdf",
+        "pdfPage": 2,
+        "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "id": "matrix-cup-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3516SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "matrix-plate-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3517SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "parameters": {
+      "cupDiameter": {
+        "status": "documented",
+        "value": 35,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupDepth": {
+        "status": "documented",
+        "value": 12,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupPitch": {
+        "status": "documented",
+        "value": 45,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupScrewOffset": {
+        "status": "documented",
+        "value": 9.5,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "plateHeight": {
+        "status": "documented",
+        "value": 0,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "plateSetback": {
+        "status": "documented",
+        "value": 37,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "platePitch": {
+        "status": "documented",
+        "value": 32,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "overlay": {
+        "status": "documented",
+        "value": 15,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "k": {
+        "status": "documented",
+        "value": 4,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "frontMin": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "frontMax": {
+        "status": "documented",
+        "value": 18,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "platePilotDiameter": {
+        "status": "documented",
+        "value": 2,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "openingAngle": {
+        "status": "documented",
+        "value": 96,
+        "unit": "deg",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupPilotDiameter": {
+        "status": "unknown",
+        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
+        "unit": "mm"
+      },
+      "cupScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "cupScrewLength": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "plateScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "plateScrewLength": {
+        "status": "documented",
+        "value": 17,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "cupScrewHeadDiameter": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      },
+      "cupScrewHeadHeight": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      },
+      "plateScrewHeadDiameter": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      },
+      "plateScrewHeadHeight": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      }
+    },
+    "motion": {
+      "mode": "conceptual",
+      "note": "OEM linkage axes are not documented. Connector glyphs telescope; not rigid OEM links. Cup and screws follow front; plate stays on side."
+    },
+    "fastenings": [
+      {
+        "mount": "cup",
+        "diameter": "cupScrewDiameter",
+        "length": "cupScrewLength",
+        "headDiameter": "cupScrewHeadDiameter",
+        "headHeight": "cupScrewHeadHeight",
+        "pilotDiameter": "cupPilotDiameter",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3516SBO",
+          "version": 1
+        },
+        "lengthConvention": "unknown"
+      },
+      {
+        "mount": "plate",
+        "diameter": "plateScrewDiameter",
+        "length": "plateScrewLength",
+        "headDiameter": "plateScrewHeadDiameter",
+        "headHeight": "plateScrewHeadHeight",
+        "pilotDiameter": "platePilotDiameter",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3517SBO",
+          "version": 1
+        },
+        "lengthConvention": "unknown"
+      }
+    ],
+    "geometry": [],
+    "notes": [
+      "This reference corrects the unverified cup pilot; archived definitions and catalogue@1 remain unchanged. This is not a new OEM variant.",
+      "Cup pilot diameter, screw length, screw diameter, pilot depths, load, linkage axes and tolerances unknown. No production qualification.",
+      "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
+    ]
+  },
+  "hingeRows": [
+    {
+      "overlay": "nf0",
+      "k": "edgeK0"
+    },
+    {
+      "overlay": "nf1",
+      "k": "edgeK1"
+    },
+    {
+      "overlay": "nf2",
+      "k": "edgeK2"
+    }
+  ],
+  "notes": [
+    "PDF2: exact table row; no interpolation. Pilot depths, fasteners, load rule and tolerances unknown.",
+    "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
+  ]
+}
+```
+
+```json
+{
+  "authoringVersion": 2,
+  "product": {
+    "manufacturer": "GTV",
+    "sku": "ZM-FCHC080BEO",
+    "version": 4,
+    "label": "GTV ZM-FCHC080BEO – hinge with shared MATRIX screw standard"
+  },
+  "template": {
+    "id": "front.system",
+    "version": 1
+  },
+  "units": "mm",
+  "sources": [
+    {
+      "id": "authoring-fchc090-p2",
+      "kind": "technical-sheet",
+      "title": "GTV ZM-FCHC090/080/070BEO — planning and mounting, PDF2",
+      "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/ZM-FCHC_zawias_puszkowy_instrukcja_5.pdf",
+      "pdfPage": 2,
+      "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "id": "matrix-cup-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3516SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "matrix-plate-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3517SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "parameters": {
+    "nf0": {
+      "status": "documented",
+      "value": 5,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "edgeK0": {
+      "status": "documented",
+      "value": 3,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "nf1": {
+      "status": "documented",
+      "value": 6,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "edgeK1": {
+      "status": "documented",
+      "value": 4,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "nf2": {
+      "status": "documented",
+      "value": 7,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "edgeK2": {
+      "status": "documented",
+      "value": 5,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "one": {
+      "status": "documented",
+      "value": 1,
+      "unit": "count",
+      "source": "authoring-fchc090-p2"
+    },
+    "two": {
+      "status": "documented",
+      "value": 2,
+      "unit": "count",
+      "source": "matrix-cup-screw"
+    }
+  },
+  "compatibility": {
+    "mechanisms": [
+      "swing"
+    ],
+    "openingModes": [
+      "handle",
+      "edge"
+    ],
+    "fits": [
+      "partial"
+    ],
+    "ranges": [],
+    "powerFactor": "none",
+    "symmetry": "any"
+  },
+  "components": [
+    {
+      "id": "set",
+      "product": {
+        "manufacturer": "GTV",
+        "sku": "ZM-FCHC080BEO",
+        "version": 3
+      },
+      "label": "Hinge with H0 mounting plate; screws not included",
+      "quantity": "one",
+      "required": true,
+      "role": "hinge"
+    },
+    {
+      "id": "cup-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3516SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3516SBO, hinge-cup screws Ø3.5 × 16 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
+    },
+    {
+      "id": "plate-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3517SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3517SBO, mounting-plate screws Ø3.5 × 17 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
+    }
+  ],
+  "mechanics": {
+    "mode": "conceptual",
+    "note": "OEM linkage axes and load selection are not documented. NF/K row is exact; it does not certify motion.",
+    "joints": []
+  },
+  "geometry": [],
+  "operations": [],
+  "hinge": {
+    "authoringVersion": 1,
+    "product": {
+      "manufacturer": "GTV",
+      "sku": "ZM-FCHC080BEO",
+      "version": 4,
+      "label": "GTV ZM-FCHC080BEO – hinge with shared MATRIX screw standard"
+    },
+    "template": {
+      "id": "hinge.cup",
+      "version": 1
+    },
+    "units": "mm",
+    "sources": [
+      {
+        "id": "authoring-fchc090-p2",
+        "kind": "technical-sheet",
+        "title": "GTV ZM-FCHC090/080/070BEO — planning and mounting, PDF2",
+        "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/ZM-FCHC_zawias_puszkowy_instrukcja_5.pdf",
+        "pdfPage": 2,
+        "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "id": "matrix-cup-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3516SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "matrix-plate-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3517SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "parameters": {
+      "cupDiameter": {
+        "status": "documented",
+        "value": 35,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupDepth": {
+        "status": "documented",
+        "value": 12,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupPitch": {
+        "status": "documented",
+        "value": 45,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupScrewOffset": {
+        "status": "documented",
+        "value": 9.5,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "plateHeight": {
+        "status": "documented",
+        "value": 0,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "plateSetback": {
+        "status": "documented",
+        "value": 37,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "platePitch": {
+        "status": "documented",
+        "value": 32,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "overlay": {
+        "status": "documented",
+        "value": 7,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "k": {
+        "status": "documented",
+        "value": 5,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "frontMin": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "frontMax": {
+        "status": "documented",
+        "value": 18,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "platePilotDiameter": {
+        "status": "documented",
+        "value": 2,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "openingAngle": {
+        "status": "documented",
+        "value": 97,
+        "unit": "deg",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupPilotDiameter": {
+        "status": "unknown",
+        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
+        "unit": "mm"
+      },
+      "cupScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "cupScrewLength": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "plateScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "plateScrewLength": {
+        "status": "documented",
+        "value": 17,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "cupScrewHeadDiameter": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      },
+      "cupScrewHeadHeight": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      },
+      "plateScrewHeadDiameter": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      },
+      "plateScrewHeadHeight": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      }
+    },
+    "motion": {
+      "mode": "conceptual",
+      "note": "OEM linkage axes are not documented. Connector glyphs telescope; not rigid OEM links. Cup and screws follow front; plate stays on side."
+    },
+    "fastenings": [
+      {
+        "mount": "cup",
+        "diameter": "cupScrewDiameter",
+        "length": "cupScrewLength",
+        "headDiameter": "cupScrewHeadDiameter",
+        "headHeight": "cupScrewHeadHeight",
+        "pilotDiameter": "cupPilotDiameter",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3516SBO",
+          "version": 1
+        },
+        "lengthConvention": "unknown"
+      },
+      {
+        "mount": "plate",
+        "diameter": "plateScrewDiameter",
+        "length": "plateScrewLength",
+        "headDiameter": "plateScrewHeadDiameter",
+        "headHeight": "plateScrewHeadHeight",
+        "pilotDiameter": "platePilotDiameter",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3517SBO",
+          "version": 1
+        },
+        "lengthConvention": "unknown"
+      }
+    ],
+    "geometry": [],
+    "notes": [
+      "This reference corrects the unverified cup pilot; archived definitions and catalogue@1 remain unchanged. This is not a new OEM variant.",
+      "Cup pilot diameter, screw length, screw diameter, pilot depths, load, linkage axes and tolerances unknown. No production qualification.",
+      "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
+    ]
+  },
+  "hingeRows": [
+    {
+      "overlay": "nf0",
+      "k": "edgeK0"
+    },
+    {
+      "overlay": "nf1",
+      "k": "edgeK1"
+    },
+    {
+      "overlay": "nf2",
+      "k": "edgeK2"
+    }
+  ],
+  "notes": [
+    "PDF2: exact table row; no interpolation. Pilot depths, fasteners, load rule and tolerances unknown.",
+    "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
+  ]
+}
+```
+
+```json
+{
+  "authoringVersion": 2,
+  "product": {
+    "manufacturer": "GTV",
+    "sku": "ZM-FCHC070BEO",
+    "version": 4,
+    "label": "GTV ZM-FCHC070BEO – hinge with shared MATRIX screw standard"
+  },
+  "template": {
+    "id": "front.system",
+    "version": 1
+  },
+  "units": "mm",
+  "sources": [
+    {
+      "id": "authoring-fchc090-p2",
+      "kind": "technical-sheet",
+      "title": "GTV ZM-FCHC090/080/070BEO — planning and mounting, PDF2",
+      "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/ZM-FCHC_zawias_puszkowy_instrukcja_5.pdf",
+      "pdfPage": 2,
+      "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "id": "matrix-cup-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3516SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "matrix-plate-screw",
+      "kind": "product-page",
+      "title": "MATRIX GP3517SBO product data",
+      "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "parameters": {
+    "nf0": {
+      "status": "documented",
+      "value": -2,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "edgeK0": {
+      "status": "documented",
+      "value": 4,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "nf1": {
+      "status": "documented",
+      "value": -1,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "edgeK1": {
+      "status": "documented",
+      "value": 5,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "nf2": {
+      "status": "documented",
+      "value": 0,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "edgeK2": {
+      "status": "documented",
+      "value": 6,
+      "unit": "mm",
+      "source": "authoring-fchc090-p2"
+    },
+    "one": {
+      "status": "documented",
+      "value": 1,
+      "unit": "count",
+      "source": "authoring-fchc090-p2"
+    },
+    "two": {
+      "status": "documented",
+      "value": 2,
+      "unit": "count",
+      "source": "matrix-cup-screw"
+    }
+  },
+  "compatibility": {
+    "mechanisms": [
+      "swing"
+    ],
+    "openingModes": [
+      "handle",
+      "edge"
+    ],
+    "fits": [
+      "inset"
+    ],
+    "ranges": [],
+    "powerFactor": "none",
+    "symmetry": "any"
+  },
+  "components": [
+    {
+      "id": "set",
+      "product": {
+        "manufacturer": "GTV",
+        "sku": "ZM-FCHC070BEO",
+        "version": 3
+      },
+      "label": "Hinge with H0 mounting plate; screws not included",
+      "quantity": "one",
+      "required": true,
+      "role": "hinge"
+    },
+    {
+      "id": "cup-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3516SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3516SBO, hinge-cup screws Ø3.5 × 16 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
+    },
+    {
+      "id": "plate-screws",
+      "product": {
+        "manufacturer": "MATRIX",
+        "sku": "GP3517SBO",
+        "version": 1
+      },
+      "label": "MATRIX GP3517SBO, mounting-plate screws Ø3.5 × 17 mm",
+      "quantity": "two",
+      "required": true,
+      "role": "fastener"
+    }
+  ],
+  "mechanics": {
+    "mode": "conceptual",
+    "note": "OEM linkage axes and load selection are not documented. NF/K row is exact; it does not certify motion.",
+    "joints": []
+  },
+  "geometry": [],
+  "operations": [],
+  "hinge": {
+    "authoringVersion": 1,
+    "product": {
+      "manufacturer": "GTV",
+      "sku": "ZM-FCHC070BEO",
+      "version": 4,
+      "label": "GTV ZM-FCHC070BEO – hinge with shared MATRIX screw standard"
+    },
+    "template": {
+      "id": "hinge.cup",
+      "version": 1
+    },
+    "units": "mm",
+    "sources": [
+      {
+        "id": "authoring-fchc090-p2",
+        "kind": "technical-sheet",
+        "title": "GTV ZM-FCHC090/080/070BEO — planning and mounting, PDF2",
+        "url": "https://assets.gtv.com.pl/assets/attachments/karta_techniczna/ZM-FCHC_zawias_puszkowy_instrukcja_5.pdf",
+        "pdfPage": 2,
+        "sha256": "b90fd2f5276cf8aebefdfbd8db443c374362cafad83c7866e1b801a4ff23485f",
+        "checkedAt": "2026-12-07"
+      },
+      {
+        "id": "matrix-cup-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3516SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/11-matrix-wkret-35-x-16-5902188456455.html",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "matrix-plate-screw",
+        "kind": "product-page",
+        "title": "MATRIX GP3517SBO product data",
+        "url": "https://matrixpolska.pl/wkrety-wng/5-matrix-wkret-35-x-17-5901478523693.html",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "parameters": {
+      "cupDiameter": {
+        "status": "documented",
+        "value": 35,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupDepth": {
+        "status": "documented",
+        "value": 12,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupPitch": {
+        "status": "documented",
+        "value": 45,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupScrewOffset": {
+        "status": "documented",
+        "value": 9.5,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "plateHeight": {
+        "status": "documented",
+        "value": 0,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "plateSetback": {
+        "status": "derived",
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "ref": "plateDatum"
+            },
+            {
+              "ref": "insetAllowance"
+            }
+          ]
+        },
+        "unit": "mm",
+        "source": "authoring-fchc090-p2",
+        "note": "GTV A=37+Gf+1.5 from side front; front back is Gf behind it, so the shared assembler datum uses A-Gf. Only this source-backed configuration uses that formula."
+      },
+      "platePitch": {
+        "status": "documented",
+        "value": 32,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "overlay": {
+        "status": "documented",
+        "value": -2,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "k": {
+        "status": "documented",
+        "value": 4,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "frontMin": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "frontMax": {
+        "status": "documented",
+        "value": 18,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "platePilotDiameter": {
+        "status": "documented",
+        "value": 2,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "openingAngle": {
+        "status": "documented",
+        "value": 97,
+        "unit": "deg",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupPilotDiameter": {
+        "status": "unknown",
+        "reason": "Cup screw pilot diameter is not dimensioned; the Ø2 marking belongs to mounting plate installation",
+        "unit": "mm"
+      },
+      "plateDatum": {
+        "status": "documented",
+        "value": 37,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "insetAllowance": {
+        "status": "documented",
+        "value": 1.5,
+        "unit": "mm",
+        "source": "authoring-fchc090-p2"
+      },
+      "cupScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "cupScrewLength": {
+        "status": "documented",
+        "value": 16,
+        "unit": "mm",
+        "source": "matrix-cup-screw"
+      },
+      "plateScrewDiameter": {
+        "status": "documented",
+        "value": 3.5,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "plateScrewLength": {
+        "status": "documented",
+        "value": 17,
+        "unit": "mm",
+        "source": "matrix-plate-screw"
+      },
+      "cupScrewHeadDiameter": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      },
+      "cupScrewHeadHeight": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      },
+      "plateScrewHeadDiameter": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      },
+      "plateScrewHeadHeight": {
+        "status": "unknown",
+        "reason": "MATRIX does not publish this dimension on the selected product page.",
+        "unit": "mm"
+      }
+    },
+    "motion": {
+      "mode": "conceptual",
+      "note": "OEM linkage axes are not documented. Connector glyphs telescope; not rigid OEM links. Cup and screws follow front; plate stays on side."
+    },
+    "fastenings": [
+      {
+        "mount": "cup",
+        "diameter": "cupScrewDiameter",
+        "length": "cupScrewLength",
+        "headDiameter": "cupScrewHeadDiameter",
+        "headHeight": "cupScrewHeadHeight",
+        "pilotDiameter": "cupPilotDiameter",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3516SBO",
+          "version": 1
+        },
+        "lengthConvention": "unknown"
+      },
+      {
+        "mount": "plate",
+        "diameter": "plateScrewDiameter",
+        "length": "plateScrewLength",
+        "headDiameter": "plateScrewHeadDiameter",
+        "headHeight": "plateScrewHeadHeight",
+        "pilotDiameter": "platePilotDiameter",
+        "product": {
+          "manufacturer": "MATRIX",
+          "sku": "GP3517SBO",
+          "version": 1
+        },
+        "lengthConvention": "unknown"
+      }
+    ],
+    "geometry": [],
+    "notes": [
+      "This reference corrects the unverified cup pilot; archived definitions and catalogue@1 remain unchanged. This is not a new OEM variant.",
+      "Cup pilot diameter, screw length, screw diameter, pilot depths, load, linkage axes and tolerances unknown. No production qualification.",
+      "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
+    ]
+  },
+  "hingeRows": [
+    {
+      "overlay": "nf0",
+      "k": "edgeK0"
+    },
+    {
+      "overlay": "nf1",
+      "k": "edgeK1"
+    },
+    {
+      "overlay": "nf2",
+      "k": "edgeK2"
+    }
+  ],
+  "notes": [
+    "PDF2: exact table row; no interpolation. Pilot depths, fasteners, load rule and tolerances unknown.",
+    "Version 3 applies the project MATRIX screw standard. Manufacturer nominal dimensions and product identity are documented; hinge-specific head seating, length convention, penetration and physical fit remain unverified. No pilot drilling is inferred."
   ]
 }
 ```

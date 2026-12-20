@@ -38,6 +38,7 @@ describe("Product UI presentation registry", () => {
       "partition",
       "front",
       "part",
+      "drawer",
     ] as const) {
       expect(actionsFor(kind).length).toBeLessThanOrEqual(6);
       for (const a of actionsFor(kind)) {
@@ -46,11 +47,12 @@ describe("Product UI presentation registry", () => {
         expect(a.graphic).toBeTruthy();
       }
     }
+    expect(contextActions.map((a) => a.id)).toContain("drawer");
     expect(contextActions.map((a) => a.id).join(" ")).not.toMatch(
-      /drawer|rail|ai|light/,
+      /rail|ai|light/,
     );
   });
-  it.each(["shelf", "partition", "door"] as const)(
+  it.each(["shelf", "partition", "door", "drawer"] as const)(
     "%s click/drop uses one existing command and preserves IDs after undo",
     (kind) => {
       const api = createApi(studioProject()),

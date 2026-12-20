@@ -1,6 +1,11 @@
 name: GPTMEBLE Pages preview
 on:
   workflow_dispatch:
+    inputs:
+      root_build_sha:
+        description: 'Optional deployed root commit. Publish only the new /okucia/ preview over that build.'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -25,6 +30,28 @@ jobs:
       - run: npm ci
       - run: GITHUB_SHA=$(git rev-parse HEAD) npm run build
       - run: test -f dist/index.html
+      - name: Validate root revision
+        if: inputs.root_build_sha != ''
+        env:
+          ROOT_BUILD_SHA: ${{ inputs.root_build_sha }}
+        run: |
+          [[ "$ROOT_BUILD_SHA" =~ ^[a-f0-9]{40}$ ]]
+          test -f dist/okucia/index.html
+      - uses: actions/checkout@v7.0.1
+        if: inputs.root_build_sha != ''
+        with:
+          ref: ${{ inputs.root_build_sha }}
+          path: published-root
+          persist-credentials: false
+      - name: Preserve published root and add hardware preview
+        if: inputs.root_build_sha != ''
+        run: |
+          npm --prefix published-root ci
+          (cd published-root && GITHUB_SHA=$(git rev-parse HEAD) npm run build)
+          cp -a dist/assets/. published-root/dist/assets/
+          cp -a dist/okucia published-root/dist/okucia
+          mv dist hardware-build
+          mv published-root/dist dist
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

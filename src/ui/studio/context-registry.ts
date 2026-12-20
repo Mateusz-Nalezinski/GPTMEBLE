@@ -1,16 +1,18 @@
 import type { MessageKey } from "../i18n";
 import type { Project } from "../../domain/schema";
 import { addInteriorModule } from "../../interaction/interior";
-import { addSectionDoors } from "../../interaction/section-doors";
+import { addFrontAssembly } from "../../interaction/section-doors";
+import { addDrawer } from "../../interaction/drawers";
 
 export type ContextKind =
-  "project" | "cabinet" | "space" | "shelf" | "partition" | "front" | "part";
+  "project" | "cabinet" | "space" | "shelf" | "partition" | "front" | "drawer" | "part";
 export type GraphicKind =
   | "cabinet"
   | "panel"
   | "shelf"
   | "partition"
   | "door"
+  | "drawer"
   | "dimensions"
   | "move"
   | "material"
@@ -65,6 +67,7 @@ export const contextActions: readonly ContextAction[] = [
     "partition",
     "front",
     "part",
+    "drawer",
   ]),
   define("interior", "action.interior", "cabinet", ["cabinet"], {
     order: 1,
@@ -106,6 +109,12 @@ export const contextActions: readonly ContextAction[] = [
     draggable: "door",
     requiresInterior: true,
   }),
+  define("drawer", "drawer.add", "drawer", ["space"], {
+    order: 3,
+    categoryId: "interior",
+    handler: "command",
+    requiresInterior: true,
+  }),
   define("move", "action.move", "move", ["shelf", "partition"], { order: 0 }),
   define("center", "action.center", "dimensions", ["shelf", "partition"], {
     order: 3,
@@ -115,11 +124,11 @@ export const contextActions: readonly ContextAction[] = [
     order: 4,
     categoryId: "interior",
   }),
-  define("remove", "action.remove", "remove", ["shelf", "partition"], {
+  define("remove", "action.remove", "remove", ["shelf", "partition", "drawer"], {
     order: 5,
     handler: "command",
   }),
-  define("toggle", "action.openClose", "open", ["front"], {
+  define("toggle", "action.openClose", "open", ["front", "drawer"], {
     order: -1,
     handler: "view",
   }),
@@ -141,10 +150,17 @@ export function makeContextAddition(
   project: Project,
   cabinetId: string,
   target: string,
-  kind: "shelf" | "partition" | "door",
+  kind: "shelf" | "partition" | "door" | "drawer",
 ) {
+  if (kind === "drawer") {
+    const added = addDrawer(project, cabinetId, target);
+    return {
+      command: added.command,
+      selection: { kind: "drawer" as const, id: added.drawerId },
+    };
+  }
   if (kind === "door") {
-    const added = addSectionDoors(project, cabinetId, target, "single");
+    const added = addFrontAssembly(project, cabinetId, target, "swing");
     return {
       command: added.command,
       selection: { kind: "front" as const, id: added.frontId },

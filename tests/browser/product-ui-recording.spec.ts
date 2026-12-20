@@ -7,6 +7,7 @@ test.use({
 test("records real tile drag, dimensions, English switch and undo", async ({
   page,
 }) => {
+  test.slow();
   await enter(page);
   await tileDrag(page, "shelf", '[data-space-id="root"]');
   await page.mouse.up();

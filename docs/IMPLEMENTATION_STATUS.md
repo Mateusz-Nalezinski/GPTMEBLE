@@ -1,3 +1,269 @@
+## Aktualny stan PR #26
+
+### 2026-12-20 · Dobór okuć w głównym edytorze
+
+Implementacja `3289f48` na bazie `8040572` w PR #26. Aktualny punkt pracy i wyniki testów są też w [checkliście](hardware/selected/IMPLEMENTATION_CHECKLIST.md).
+
+- Wejdź w pusty korpus i kliknij **Szuflada**. Panel przy kafelkach pozwala zmienić rodzaj, wariant i sposób otwierania. Przy zmianie głębokości program aktualizuje dobrane prowadnice oraz formatki. Dla zestawów Blum na nacisk sprawdź masę z zawartością. W **Wymiarach** pozostają rysunki, mocowania i ręczny wybór.
+- Wybierz **Drzwi** i sposób otwierania albo przeciągnij kafelek. System dobiera okucie na podstawie rzeczywistego nałożenia frontu. Sprawdź dobrany zestaw po zmianie strony i osadzenia. W zakresie wykresu GTV Ø35 wpisz masę, aby przeliczyć orientacyjną liczbę zawiasów, mocowania i wiercenia. Poza zakresem zweryfikuj liczbę z projektu. Dla HK wpisz też masę uchwytu.
+- Nowe zwykłe drzwi mają `frontVersion: 3`. Odczyt starych projektów nie włącza tych reguł. Naprawiono rozdzielenie ruchu na skrzydła, raportowanie doboru zamiast komunikatu o wyłączeniu zawiasów oraz sprawdzanie bliskości operacji frontu i połączeń wnętrza. [Założenia i ograniczenia](hardware/HARDWARE_ASSUMPTIONS.md#automatyczny-dobór-w-studio-pr-26).
+- Plik `dist/gptmeble.html` otwiera od razu główne Studio. Do wygenerowania obu plików offline użyj Node 24 i `node scripts/build-hardware-preview.mjs` po instalacji zależności. Przy przenoszeniu między komputerami zapisz projekt przyciskiem **Pobierz projekt**. Folder `dist` jest lokalnym wynikiem budowania, nie trafia do Git.
+
+Node 24.24.0. Vitest 220 różnych testów w dziewięciu plikach (219/219 oraz po dodaniu przypadku przejścia Soft Move → LEGRABOX ponownie 26/26 dla szuflad). W Playwright sprawdzono 24 różne scenariusze w czterech plikach. W pierwszej serii 18/23 przeszło, pięć wymagało poprawy. Po zmianach przeszły wszystkie pięć powtórek i obie ścieżki szybkiego doboru. Końcowy test szybkiego panelu wraz z HK top przeszedł 3/3. Nie jest to pełne lokalne E2E. TypeScript, lint 22 zmienionych plików, generowanie schematów i build przeszły. W Chromium bez sieci sprawdzono główny HTML, zmianę PL → EN, ponowne otwarcie projektu z TIP-ON oraz powrót z wymiarów do szybkiego panelu w pliku galerii.
+
+### Poprzedni przekrój
+
+[PR #26](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/26) · docs/selected-hardware-dossiers · 2026-12-19. Commit cb21339 łączy lokalne bd2ebf9, pracę nad LEGRABOX i nowsze 4a988a8 na tej samej gałęzi. Zachowano galerię oraz wcześniejsze poprawki AVENTOS, HK-XS i SILENTO.
+
+**26 PASS (w tym 19 PASS\*) / 16 PARTIAL / 4 MISSING.** [Checklista 46 okuć](hardware/selected/IMPLEMENTATION_CHECKLIST.md#lista-46-pozycji) jest punktem wznowienia. [Zakresy odbioru](hardware/selected/implementation-audit.md) i [reguły montażu](hardware/HARDWARE_ASSUMPTIONS.md) oddzielają dane źródłowe od założeń. Odbiór dotyczy praktycznego zakresu konkretnego wariantu. Brak kwalifikacji CNC. productionReady=false.
+
+- Studio → wnętrze pustego korpusu → szuflada → wymiary → rodzaj skrzynki. Jeden Drawer obejmuje MODERN BOX A–C, AXIS PRO A–D, LEGRABOX N/M/K/C/F i TANDEMBOX N/M/K/C/D. Wybór długości, soft-close lub nacisku zależy od zestawu. Warianty drewniane obejmują MODERN SLIDE PRO, Soft Move i TANDEM 560F B/T.
+- Formatki, znane otwory, znaczniki, wybrania, SVG z powiększeniem, zestaw, wysuw i kontrola wolnego miejsca korzystają ze wspólnego rozwiązania. Nowe skrzynki drewniane mają jawny profil open-rear@1. Layouty v4/v5 bez niego zachowują dawną konstrukcję. Wymiarów do szablonu nie zamieniamy na fikcyjne wiercenia.
+- Galeria /okucia/ ma 34 konfiguracje, w tym 25 szuflad. Każdą można otworzyć w Studio lub pobrać jako JSON. Lokalny wariant bez serwera generuje polecenie `node scripts/build-hardware-preview.mjs` do `dist/okucia/gptmeble-okucia.html`. W wersji plikowej działa również „Otwórz w Studio”. Zmiany zapisz przez „Pobierz projekt”, bo przeładowanie otwiera przykład początkowy.
+- Node 24.24.0. Generowanie schematów, TypeScript, ESLint zmienionych plików i Vite build przeszły. Vitest 95/95 w drawer-studio, drawer-preparation, selected-tip-on, technology i technology-integration. Chromium 6/6 scenariuszy szuflad i 1/1 galeria → Studio. Próba lokalnego HTML bez sieci potwierdziła 34 pozycje, wysuw i SVG dna LEGRABOX F. W kolejnej próbie bez dostępu do sieci otwarto F w Studio, zmieniono na C NL450 i sprawdzono pobrany JSON oraz tył 376 × 148 × 16 mm. Pełną regresję uruchamia GitHub Actions.
+- Najpierw potwierdzić mocowania tyłu MODERN BOX B i głębokość relingów B/C. Pozostają również sprzęgła, mocowania aktywatora i synchronizacji wybranych systemów. Ruch liniowy i profile są poglądowe. Test nie zastępuje próby fizycznej.
+
+`main` jest jedyną stałą bazą rozwoju. Prace nad listą 46 okuć mają jeden
+otwarty PR. Historyczne warianty i materiały pomocnicze są dostępne w
+[archiwum gałęzi](history/BRANCH_ARCHIVE.md).
+
+## 2026-12-14 — GTV MODERN SLIDE PRO i Blum TANDEM 560F TIP-ON w głównym Drawer (PR #26)
+
+Kontynuacja na `docs/selected-hardware-dossiers`, bazowy remote SHA `2b1365fdbebc208aa77b6e828c7f017a010cf2af`; fetch potwierdził, że gałąź PR nie przesunęła się. Nie zmieniono architektury Cabinet ani publicznego formatu projektu; używany jest wspólny `layoutVersion:4` i selekcja dokładnego SKU.
+
+- GTV MODERN SLIDE PRO NL300–550 / korpus18 mm jest podłączony do głównego Studio: po trzy znaczniki na stabilnym ID każdego boku w stacjach 37/165/261 mm, MATRIX GP3516SBO Ø3,5×16 BOM, sprzęgła L/P w zestawie, rysunki SVG, skrzynka, schematyczne człony prowadnic pod dnem, sprzęgła poruszające się ze skrzynką, live wysuw i zapis/odczyt. Wysokość montażu, wybrane miejsca w otworach i MATRIX są jawnymi założeniami warsztatowymi; nie powstają piloty CNC.
+- Konflikt nośności GTV 30/35 kg rozstrzygnięto konserwatywnie na 30 kg. W tej karcie `PASS` oznacza ograniczony praktyczny zakres; fizyczny montaż nie został pomierzony, a `productionReady=false`.
+- Blum TANDEM 560F TIP-ON `560F{NL}0T` można wybrać ręcznie z katalogu w Studio. Automatyczny dobór pozostaje przy wariancie bez TIP-ON. Wspólny Drawer wykorzystuje mapę stacji 560F, rysunki i BOM wariantu A Ø4×15 oraz osobną parę T51.1700.04; przycisk „naciśnij front” uruchamia i zamyka poglądowy wysuw. Otwory sprzęgieł pozostają unknown, a ruch nie modeluje sprężyny/odskoku OEM.
+- Macierz i checklistę zaktualizowano: **12 PASS, 30 PARTIAL, 4 MISSING**; pięć wyników PASS jest ograniczonych zakresem. Kolejnym przekrojem będzie pierwszy rzeczywiście zintegrowany standardowy system metalowej szuflady na wspólnym Cabinet/Drawer, począwszy od GTV MODERN BOX A; nie dodawać samych selectorów.
+
+Node `v24.22.3`: pełny Vitest **605/605** (27 plików); TypeScript, ESLint zmienionych plików i Vite build PASS. Chromium Drawer **1/1** PASS sprawdza GTV MODERN SLIDE PRO, 560F TIP-ON i BLUMOTION, w tym znaczniki/BOM/SVG, naciśnięcie frontu, wysuw i zapis/odczyt. Celowane `drawer-studio` + `front-system`: **62/62** PASS. `git diff --check` końcowo PASS. GitHub CI nowego SHA nie jest jeszcze uruchomiony; `productionReady=false`.
+
+## Historia — początkowa integracja drewnianej szuflady (PARTIAL w tamtym stanie)
+
+W istniejącym Cabinet dodano trwały moduł `layoutVersion:4` dla skrzynki
+drewnianej: wybór GTV MODERN SLIDE PRO albo Blum TANDEM 560F, zapis/import,
+formatki, undo/redo, podgląd pełnego wysuwu i zestawienie zamówieniowe. Studio
+pokazuje renderer-only stałe/ruchome człony prowadnicy i pozwala pobrać osobny
+SVG wymiarowy każdej formatki przez wspólny Drawing DTO. SVG jawnie nie zawiera
+niepotwierdzonych wierceń.
+
+Prowadnice w 3D są symbolem 6×10 mm, a nie modelem OEM ani podstawą montażu.
+Nie dodano otworów ani wkrętów. Dla Blum znana jest para L/P i jednostka SKU;
+dla GTV jednostka handlowa nadal unknown. Oba produkty pozostają PARTIAL, a
+bilans listy 46 bez zmian: **7 PASS / 35 PARTIAL / 4 MISSING**. Dokładna mapa
+stacji montażu do lokalnego datum i rysunki mocowania pozostają następną pracą.
+
+Node ujednolicono do24 (`.nvmrc`, `engines.node`, `engine-strict`, runtime guard);
+Playwright uruchamia Vite tym samym `process.execPath`.
+
+Weryfikacja Node24: generator schematów PASS; `tsc -b` PASS; testy celowane
+`drawer-preparation`, `drawer-studio`, `engine`, `front-system`, `api`: **101/101
+PASS**; ESLint PASS; Vite build PASS; Chromium drawer 1/1 PASS, w tym ręczny
+wybór 560F5000B, korekta grubości boku do18 mm, pobranie SVG, wysuw i ponowne
+otwarcie zapisanego layout v4. `git diff --check` PASS. GitHub Actions dla
+`9b5e4c6` wykrył tylko przestarzałą asercję w `product-ui.test.ts`, która
+zabraniała akcji `drawer`; test aktualizuje teraz rejestr oraz sprawdza
+dodanie/cofnięcie szuflady. Testy celowane po poprawce: 15/15 PASS. Rerun CI po
+poprawce: PENDING.
+
+Kolejny krok: zmapować zwymiarowane stacje Blum 560F na formatki szuflady,
+wyemitować wyłącznie potwierdzone znaczniki/wkręty i rysunek montażowy; następnie
+powielić ten wspólny przepływ na GTV MODERN SLIDE PRO i systemy BOX/AXIS.
+
+## 2026-12-14 — GTV MODERN SLIDE PRO P2O (dalszy przekrój; status PARTIAL)
+
+Rozszerzono wspólny wewnętrzny Drawer o odrębny selector P2O `PB-3D0FPO18-{NL}-PRO` dla NL250–600 co50, boków16–19 mm i obciążenia35 kg. Liczy `SKW=LW−49`, `SKL=NL−10`, minimalną głębokość standard NL+5 oraz wewnętrzną NL+X+5. Synchronizator `PB-SYNCHROP2O-PRO` może być jawnie dodany do BOM, lecz jego pozycja i cięcie pozostają unknown. Nie jest to wariant Soft Move 2w1.
+
+Karta gtv-modern-slide-pro pozostaje PARTIAL; licznik bez zmian (4 PASS / 31 PARTIAL / 11 MISSING). Wykorzystano oficjalną kartę P2O GTV 2024/25 oraz bieżącą stronę produktu, które zawierają wymiary skrzynki i SKU długości. Nie dodano wierceń, ruchu ani UI/zapisu. Testy celowane pokrywają standard/inner, limit głębokości, bok, długość i opcjonalny synchronizator; `productionReady=false`.
+
+## 2026-12-14 — GTV MODERN SLIDE PRO Soft Move 2w1 (PARTIAL)
+
+Dodano wewnętrzny selector kompletnego systemu 2w1: prowadnice 450/500 mm, dodatkowy mechanizm `PB-2IN1-MOTION` i poprzeczkę dobieraną z trzech zakresów KB 520–600, 600–820, 820–1000 mm. Wynik zawiera udokumentowane 35 kg, boki16–19 mm, pełny wysuw, 50 000 cykli oraz zakresy regulacji 0–3 mm, ±1,5 mm i 0–6 mm. Selector nie jest mylony z samym MODERN SLIDE PRO P2O.
+
+Nie ma dedykowanej poprzeczki w udostępnionej tabeli dla KB350–519 mm, więc ten zakres jest jawnie odrzucany zamiast konfigurowany na domysłach. Brak obliczeń formatek, operacji mocowania i publicznej integracji nadal blokuje PASS. Status gtv-soft-move MISSING→PARTIAL, licznik 46: 4 PASS / 31 PARTIAL / 11 MISSING. Źródła: bieżące strony produktów GTV, oficjalna instrukcja 2IN1 i katalog GTV prowadnic 2025. Testy obejmują SKU, wybór poprzeczki na granicach, NL, szerokość i grubość boku; `productionReady=false`.
+
+## 2026-12-14 — GTV MODERN BOX P2O (PARTIAL)
+
+Wspólny resolver dodaje wewnętrzny dobór klasycznych zestawów GTV MODERN BOX P2O: szare SKU `PB-D-P2O{NL}A/C`, długości NL250–550 co 50 mm. Tabela producenta nie wymienia wysokości B dla P2O, więc nie została udostępniona. Wymiary dna i drewnianego tyłu korzystają bez duplikacji z wcześniej dodanego resolvera MODERN BOX; wynik zawiera także limit katalogowy40 kg/60 000 cykli. Opcjonalnie można dodać lewy/prawy zestaw stabilizatora `PB-D-MBSTAB-00`.
+
+Status gtv-modern-box-p2o MISSING→PARTIAL; licznik 46: 4 PASS / 30 PARTIAL / 12 MISSING. Stabilizator nie ma współrzędnych, obowiązkowego zakresu szerokości ani operacji, zatem pozostaje opcjonalną pozycją BOM bez montażu; brak też wierceń, ruchu i publicznego UI/zapisu. Źródła: oficjalna karta GTV 2020 drukowana s.188–192 i aktualna strona produktu PB-D-P2O500A. Testy celowane pokrywają A/C, formatki, długość, głębokość i dobór opcjonalny. `productionReady=false`.
+
+## 2026-12-14 — GTV AXIS PRO P2O (PARTIAL)
+
+Wspólny resolver Drawer wybiera teraz zestaw GTV AXIS PRO Push-to-Open według wysokości A–D, długości 250–600 mm (krok50) i wykończenia antracyt/biały. Wylicza SKU kompletu, potwierdzone elementy zestawu A×4 i B×18, FS3,5 mm oraz – na żądanie – synchronizator `PB-AXISPRO-SYNCHRO-P2O` z cięciem `LW−127` dla pręta1200 mm. Do wyniku dołączono katalogowy luz mechanizmu2,5 mm, nieprzeliczany na pilot ani otwór.
+
+To kwalifikuje wyłącznie zestaw i długość poprzeczki, bez wierceń, położeń mocowań, pełnego ruchu i publicznego UI/zapisu. Karta gtv-axis-p2o zmieniła się z MISSING na PARTIAL; licznik 46: 4 PASS / 29 PARTIAL / 13 MISSING. Źródła: oficjalna karta GTV AXIS PRO, strony PDF3 i11; oficjalna karta produktu poprzeczki. Testy celowane weryfikują SKU, A×4/B×18, synchronizator, FS/luz i granice zakresu. `productionReady=false`.
+
+## 2026-12-14 — Blum TANDEM 560F TIP-ON (PARTIAL)
+
+Rozszerzono wspólne przygotowanie Drawer o deterministyczny zestaw prowadnic 560F TIP-ON dla długości NL250–600 i boków 17–19 mm. Wynik zawiera parę SKU `560F{NL}0T` 30 kg, parę blokad `T51.1700.04`, minimalną głębokość NL+3 oraz szczelinę FS3,5. Opcjonalny synchronizator `T57.1140S` jest cięty do `LW−39` z limitem katalogowym LW1179; dwa regulatory frontu `295.1000` można jawnie dołączyć jako opcjonalne wyposażenie.
+
+Status blum-tandem-tip-on pozostaje PARTIAL: brak mapy mocowań, wierceń, ruchu i publicznej integracji. Źródła: oficjalny katalog Blum 2027/28, drukowane s.536–537. Test `drawer-preparation.test.ts` obejmuje krańcowe NL, grubość boku, minimalną głębokość, synchronizator i opcjonalne regulatory. `productionReady=false`.
+
+## 2026-12-14 — TANDEMBOX TIP-ON BLUMOTION (PARTIAL)
+
+W istniejącym wewnętrznym module Drawer dodano deterministyczny dobór zestawów Blum TANDEMBOX TIP-ON BLUMOTION według długości nominalnej i deklarowanej masy załadowanej szuflady: S0/S1 dla NL270–300, L1/L3 dla NL350–600 oraz L5 dla NL450–650. Wynik zawiera zgodne pary prowadnic 578 (30 kg) lub 576 (65 kg), szczelinę frontu 2,5 mm i źródłowo opisany synchronizator: T60.300D dla LW238–286 albo T60.1125W + 2×T60.000D od LW287 do 1365, z długością cięcia. Uwzględniono także katalogowe elementy stabilizacji, z warunkowym wspornikiem relingu dla szuflady nad dnem/trawersem od KB750.
+
+To dobór rekomendowanych zakresów masy, nie weryfikacja rzeczywistej nośności gotowego mebla. Nie generuje punktów mocowania, operacji, geometrii/ruchu ani publicznych pól, UI i zapisu; `productionReady=false`. Karta `blum-tip-on-tandembox` zmieniła się z MISSING na PARTIAL, bilans 46 kart: 4 PASS / 28 PARTIAL / 14 MISSING. Źródła: oficjalny katalog Blum 2027/28, drukowane s.408–410 (`/pl/408/`–`/pl/410/`). Testy celowane dodane dla wariantów siły, par prowadnic, obu progów synchronizacji oraz odrzuceń obciążeń i szerokości.
+
+## 2026-12-14 — kontynuacja: Blum LEGRABOX TIP-ON (PARTIAL)
+
+Dodano do wspólnego modułu selekcję wariantu TIP-ON LEGRABOX bez BLUMOTION: para prowadnic `750.{NL}1T` dla 40 kg przy NL270–600 albo `753.{NL}1T` dla 70 kg przy NL450–650. Opcjonalny zestaw synchronizacji składa się z T57.7400.01 i drążka ZST.1160W przycinanego do `LW−229`, z limitem korpusu1389 mm. Uwzględniono szczelinę frontu3,5 mm; odrębność od TIP-ON BLUMOTION jest jawna. Nie generuje to jeszcze otworów, geometrii ruchu ani publicznego UI/zapisu.
+
+Karta `blum-tip-on-legrabox` wzrosła z MISSING do PARTIAL; licznik 46: 4 PASS / 27 PARTIAL / 15 MISSING. Test `drawer-preparation.test.ts`: 11/11 PASS, w tym zgodność NL/nośności, synchronizator, długość cięcia i odrzucenie przekroczenia zakresu.
+
+## 2026-12-14 — kontynuacja: formatki systemów Blum (PARTIAL)
+
+Rozszerzono wspólny wewnętrzny resolver Drawer o klasyczne skrzynki Blum LEGRABOX N/M/K/C/F i TANDEMBOX N/M/K/C/D. Wykorzystano osobne dane źródłowe rodzin: LEGRABOX płyta16 ma dno `LW−38 × NL−10` i tył `LW−38 × H` (39/63/101/148/212 mm), TANDEMBOX dno `LW−75 × NL−24` i tył `LW−87 × H` (69/84/116/167/199 mm). Oba wymagają głębokości korpusu co najmniej `NL+3`. Dokładna prowadnica i wariant nośności pozostają wyborem do dalszej implementacji.
+
+Nie dodano danych do publicznego kontraktu ani UI, technologicznych otworów, BOM zestawu lub wysuwu; to wewnętrzne przygotowanie E2, a `productionReady` pozostaje false. Statusy 10 kart wzrosły do PARTIAL; bieżący bilans 46 wynosi 4 PASS / 26 PARTIAL / 16 MISSING.
+
+Test `drawer-preparation.test.ts`: 10/10 PASS; obejmuje dziesięć wysokości systemowych, wzory formatki, minimalną głębokość i odrzucenie niewspieranego wariantu LEGRABOX D. `tsc -b`, ESLint zmienionych plików i build po poprzednim kroku były PASS; pełna regresja pozostaje w CI.
+
+## 2026-12-14 — kontynuacja: moduły GTV MODERN BOX i AXIS PRO (PARTIAL)
+
+Rozszerzono ten sam wewnętrzny Cabinet Drawer o źródłowo oparte formatki dla klasycznego GTV MODERN BOX A/B/C oraz AXIS PRO A–D. Klasyczny MODERN BOX liczy dno `LW−86 × NL−24` i tył `LW−97 × H` z wysokościami 84/135/199 mm; AXIS PRO liczy dno `LW−75 × NL−24` (wariant tylnej ścianki na dnie: `NL−10`) oraz tył `LW−87 × H`. Uwzględniono min. głębokość `NL+5` vs `NL+10`, limity długości rodzin, minimalny otwór AXIS PRO 115/147/198/230 mm, limit szerokości szuflady względem NL i potwierdzony BOM zawartych elementów `A ×4/8, B ×18` dla AXIS PRO.
+
+To nadal przygotowanie E2: nie dodano pola do publicznego v1/v2, UI, zapisu, technologii mocowań ani animacji. Wymiary zewnętrznych frontów i wymagane otwory nie są generowane. Statusy siedmiu kart wzrosły z MISSING do PARTIAL; bilans wynosi 4 PASS / 16 PARTIAL / 26 MISSING. Źródła i ograniczenia są przypięte do wyniku resolvera w `src/engine/cabinet/modules/system-drawers.ts` oraz w audycie biblioteki.
+
+Testy `drawer-preparation.test.ts`: 8/8 PASS, obejmują wymiary obu rodzin, wszystkie typy, alternatywną bazę tylnej ścianki AXIS PRO oraz ograniczenia szerokości, głębokości, wysokości i zakresu NL. Pełne CI zostaje dla GitHub Actions.
+
+## 2026-12-14 — kontynuacja: szuflady drewniane GTV/Blum (PARTIAL)
+
+Wspólny generator wewnętrzny Cabinet obsługuje teraz dopasowanie modułu Drawer także dla katalogowych prowadnic ukrytych. Do katalogu łączonego `selectedHardwareCatalogueInput()` @2.1.0 dodano dziewięć wariantów Blum TANDEM 560F BLUMOTION i TIP-ON (NL250–600) i wpięto wybór do istniejącego panelu technologii; zamrożony katalog GTV `gtvCatalogueInput()` @2.0.0 zachowuje dotychczasowe 95 konfiguracji. GTV MODERN SLIDE PRO i 560F wykorzystują profile producenta do szerokości skrzynki, jej długości i minimalnej głębokości; brakujące otwory, wybrany system wkrętów, wysuw i publiczny UI/zapis nie są fikcyjnie deklarowane.
+
+Testy `front-system.test.ts`, `drawer-preparation.test.ts`, `hardware.test.ts` i `catalogue.test.ts`: 163/163 PASS; `tsc -b`, ESLint zmienionych plików, `npm run build` oraz `git diff --check` PASS. Test przeglądarkowy panelu technologii: 1/1 PASS. Bilans listy 46 w tym etapie przed dodaniem obliczeń systemowych: 4 praktyczne PASS, 9 PARTIAL, 33 MISSING. Następny krok: kontynuować pozostałe wybrane zawiasy i GTV HORIZON SC, potem Blum/GTV systemy szuflad; 560F pozostaje z ograniczeniami montażowymi jawnie oznaczonymi.
+
+## 2026-12-13 — nadrzędny cel zamknięcia 46 okuć
+
+Właściciel rozszerzył bieżące zlecenie PR #26 na pełną listę 46 okuć oraz zezwolił na przejścia między rodzinami bez ponownej akceptacji. Zmieniono AGENTS.md i `docs/hardware/selected/qualification.md`; utworzono jeden rejestr istotnych niejasności `docs/hardware/HARDWARE_ASSUMPTIONS.md`. Zachowano cztery wcześniejsze praktyczne PASS. Dla ECHC PRESTIGE H04 potwierdzono z oficjalnych materiałów dokładne warianty, H0/4-otworowy prowadnik, Ø35×12, cup pitch 45, K wymiar 9,5 i kąt 100°. Nie udało się potwierdzić lokalnych współrzędnych czterech mocowań prowadnika ani dokładnej tabeli NF/K; nie skopiowano wartości FCHC/INHC, więc H04 bez runtime i bez PASS. To nie blokuje kolejnych produktów.
+
+**Następny wykonawczy krok:** zamknąć lub odnotować blokery 71B7550, 79B3558, H04 i HCKT 45, następnie przejść do obecnych referencji GTV HORIZON SC oraz AVENTOS. Dalej implementować wspólne przekroje szuflad drewnianych/systemowych oraz PUSH/TIP-ON w istniejącym silniku. Stan liczbowy pozostaje **4 PASS, 6 PARTIAL, 36 MISSING**; żadnego statusu nie zmieniono na podstawie samego audytu źródeł. PR #26 pozostaje bez scalania i bez wdrożenia.
+
+W ramach pierwszego podnośnika uzupełniono istniejący wariant Blum AVENTOS HK top: para komponentów mechanizmu/okuć ma jawny BOM (2× mechanizm, 2× mocowanie frontu, 2× osłona), a produkt mechanizmu w BOM podąża za doborem `planAventos` zależnym od power factor. Dla tej dokładnej rodziny w kwalifikowanym standardowym korpusie nie jest już dodawany ogólny blocker prototypu; źródłowo nieznane piloty pozostają znacznikami, nie fikcyjnymi otworami. Test celowany potwierdza wymiary, 16 operacji, kompletność ilości BOM oraz przełączenie 22K2510→22K2310 po zmianie masy. AVENTOS HK top pozostaje PARTIAL do kontroli UI w przeglądarce i potwierdzenia materiałów montażowych; nie zmieniono licznika 46. `productionReady=false`.
+
+## 2026-12-13 – praktyczny odbiór pierwszych trzech zawiasów Blum
+
+Kontynuacja istniejącego PR #26 na `docs/selected-hardware-dossiers`, po fast-forward do `3a25746b433f3c615fee96200c651a5ec8700b5b` zawierającego najnowsze kryteria właściciela. Oceniono istniejące definicje; nie przebudowywano biblioteki ani modeli. Praktyczny PASS przyznano wyłącznie wariantom `@3` i jawnym układom: 71B3550 — nakładany 18 mm / NF15 / TB4 / K4 / szczelina 3 mm; 71B3650 — półnakładany 18 mm / NF7,5 / K6 / szczelina 3 mm; 71B3750 — wpuszczany 18 mm / szczelina 3 mm. Wszystkie używają właściwego prowadnika i istniejącego MATRIX BOM 3,5×16 przy puszce oraz 3,5×17 przy prowadniku.
+
+Testy celowane weryfikują operacje na płytach, średnicę i głębokość puszki, BOM, 110° w podglądzie, pozycję frontu w p=0 i p=1 oraz powrót do p=0, rysunki z operacjami, wspólną przegrodę dla 71B3650 oraz zachowanie projektu. Główny edytor sprawdzono w rzeczywistej przeglądarce dla 71B3550@3: wybór, MATRIX BOM, bryły wkrętów i zapis/ponowne otwarcie — 1/1 PASS. Ruch pozostaje poglądowy. Możliwa kolizja nominalnych wkrętów z obu stron przegrody pozostaje ostrzeżeniem; nie przesuwano kotew ani nie skracano wkrętów. `productionReady` nadal false.
+
+Bilans wybranych 46 kart po zmianie kryteriów: **4 PASS (praktyczny zakres), 6 PARTIAL, 36 MISSING**. Kolejne SKU sprawdzono według ustalonej kolejności, bez wprowadzania danych domyślnych:
+
+- **Blum 71B7550** — bieżący katalog 2027/28 potwierdza dodatkowy wkręt przy 173L6100, zalecaną długość prowadnikowego wkrętu 17 mm i „zero entry”; wymiar frontu przy 90° wynosi jednak −2,3 mm, nie zero wysunięcia. Tabela szczelin zaczyna się od FD20, a oś dodatkowego wkrętu i dopasowanie FD18 nie są potwierdzone. Pozostaje PARTIAL; nie dodano wariantu MATRIX z niekompletnym BOM-em.
+- **Blum 79B3558** — bieżący katalog 2027/28 s.120–121 potwierdza 45°/110° i rozróżnia sytuację nr 9 (MD0, 173H7100), nr 24 (MD18, 175H7190.22) oraz nr 10 (50°, klin +5°). Wymiarowane przekroje nie są jeszcze mapą kotew do ukośnej płyty Cabinet; bez właściwego datum i transformacji nie dodano fikcyjnego montażu. Pozostaje PARTIAL.
+- **GTV PRESTIGE H04 09/08/07** — potwierdzono ponownie oficjalny pięciostronicowy PDF `ZM-ECHC_H04.pdf` z dokładnych kart SKU. Potwierdza warianty, H0/4-otworowy prowadnik, Ø35/raster45 i 100°, ale nie daje czytelnej tabeli NF/K oraz lokalnych współrzędnych czterech punktów prowadnika dla fixture 18/3. Starsza instrukcja ogólnej rodziny Prestige+ nie została użyta jako zamiennik dokładnej mapy ECHC H04. Trzy karty pozostają MISSING w runtime.
+- **GTV SILENTO PRO 155** — domknięto praktyczny przekrój exact SKU `ZM-HCSLKT155-3DBEO@1`: H0, regulowany prowadnik `PZ-HCSL3D-H0-BE0`, A37/raster32, Ø35×12 i NF15/K5 dla frontu 18 mm. Dodano do istniejącego wspólnego `frontReferences`, ręczny wybór Studio, MATRIX BOM i istniejącego podglądu ruchu; auto-dobór nie wybiera szerokokątnego zawiasu bez jawnej intencji. Dwa testy integracyjne (lewy/prawy) weryfikują operacje, śruby, rysunki i 0→155°→0. Ruch pośredni jest przybliżony, śruby nie są fizycznie sprawdzone, `productionReady=false`.
+- **GTV HCKT 45** — parametry części zawiasu są udokumentowane, ale to mocowanie do konstrukcji narożnej pod 45°; obecny cabinet nie udostępnia właściwego ukośnego datum i transformacji kotew. Runtime pozostaje MISSING.
+- **GTV HORIZON SC** — brak dokładnych, zweryfikowanych kotew i geometrii pozycji końcowej; runtime pozostaje MISSING.
+
+Celowana regresja `tests/front-system.test.ts`: **54/54 PASS**; `tsc -b`, schema i ESLint zmienionych plików PASS. Przeglądarkowy Studio test SILENTO: **1/1 PASS (49,7 s)** — ręczny wybór exact SKU, MATRIX BOM, wiercenia/rysunki, podgląd 3D 0→100→0 i zapis/ponowne otwarcie. Pełnej regresji lokalnie nie uruchamiano; pełną regresję i CI wykonuje GitHub Actions. Projekt demonstracyjny `hinge-matrix-showcase.v3.json` rozszerzono o 9. front SILENTO. Bez merge i deploy.
+
+**Commit tej iteracji:** `6dfab9109ab262036d447e87764c560184246974`.
+
+**Następny SKU:** HCKT 45. Dane zawiasu są dostępne, lecz główny Cabinet nie ma ukośnej płaszczyzny/podpory 45°; nie generować kotew na zastępczym boku. Po odnotowaniu tej blokady przejść do HORIZON SC, bez rozpoczynania modułu szuflad.
+
+Commity etapu: `f04526db0afc2d10a95d477e2b56af4098d00e55` (odbiór i dokumentacja trzech kart) oraz `d86ea9c9383b06fc5543cb921bd150a8e5dbb54e` (dodatkowy test trzpieni 16/17 mm na wszystkich trzech wariantach). Po drugim commicie celowane `front-system.test.ts` zakończyły się **52/52 PASS**; typecheck i ESLint testu PASS. Zdalny SHA był zgodny po każdym pushu. CI dla nowego head nie jest widoczne w aktualnym odczycie GitHub i pozostaje NOT_RUN/PENDING.
+
+## 2026-12-13 — domknięcie przekroju wkrętów MATRIX i zawiasów (PARTIAL)
+
+Kontynuowano istniejący draft PR #26 na `docs/selected-hardware-dossiers`.
+Baza przed zmianą: `3bd47a78cc380b81633b64b3862728dae773fb3e`; `origin`
+potwierdził ten sam SHA przez zweryfikowane TLS (backend Windows Schannel).
+PR #26 pozostaje otwarty i bez scalenia.
+
+Dodano wspólną, wersjonowaną bibliotekę `MATRIX@1` dla GP3516SBO
+(3,5×16 mm, puszka) i GP3517SBO (3,5×17 mm, prowadnik). Definicje Blum
+71B3550/3650/3750 `@3` oraz istniejące referencje GTV FCHC090/080/070
+`@4` wskazują na te same rekordy. Starsze wersje pozostały niezmienione.
+Wkręty są pozycjonowane z rzeczywistych operacji montażowych, a ich nominalne
+trzpienie są pokazywane w silniku 3D. Dwie strony wspólnej przegrody 18 mm są
+sprawdzone jako potencjalne, konserwatywne kolizje; nie skrócono wkrętów ani
+nie przesunięto kotew. Dodano demonstracyjny projekt
+[hinge-matrix-showcase.v3.json](../examples/hinge-matrix-showcase.v3.json)
+z ośmioma stacjami frontowymi, w tym zawiasami po obu stronach jednej przegrody.
+
+Granice kwalifikacji są jawne: MATRIX nie publikuje wymiarów łba i konwencji
+długości na sprawdzonych kartach produktu, a dopasowanie z konkretnym otworem
+okucia nie zostało fizycznie sprawdzone. Dlatego penetracja drewna pozostaje
+`null`, kolizja trzpieni jest tylko `potential`, piloty nie są
+wymyślane, a żaden produkt nie otrzymał PASS. Wersje pozostają PARTIAL.
+71B7550 nadal nie ma osi/stosu wymaganego trzeciego wkrętu. H04, SILENTO,
+HCKT45, 79B3558 i pozostałe wybrane zawiasy nie zostały sztucznie zastąpione
+innymi SKU. Bilans 46 kart bez zmian: **9 PARTIAL, 37 MISSING, 0 PASS**;
+w tym zakresie jest 11 dokładnych kart zawiasów (3 GTV PRESTIGE H04, 3 inne
+GTV, 5 Blum) i 3 dodatkowe istniejące referencje GTV poza tym licznikiem.
+
+Weryfikacja lokalna: `npm run schema`, `tsc -b`, `eslint .`,
+build Vite — PASS; pełny Vitest **571/571 PASS**; Playwright dla ręcznego wyboru
+Blum 71B3550 z MATRIX i zapisu/ponownego otwarcia **1/1 PASS**. `git diff
+--check` PASS. Pełny E2E i CI dla nowych commitów — NOT_RUN do wypchnięcia;
+brak pomiaru fizycznego oraz kwalifikacji OEM. Pierwsze ustawienie Vitest
+`--reporter=basic` nie było wspierane przez zainstalowaną wersję i nie
+uruchomiło testów; powtórzenie z domyślnym reporterem zakończyło się 571/571.
+
+Commit implementacji: `205cad25355b4552924206267d235ccfdee22209`; wypchnięty na istniejącą gałąź PR #26. CI i pełny E2E dla tego SHA: NOT_RUN / oczekują na bramkę PR.
+Pozostały zakres jest świadomie PARTIAL i nie zamyka rodziny zawiasów.
+Następny krok: uzyskać dla wybranych SKU brakujące, dokładne dane OEM lub pomiar
+fizyczny; kontynuować na tym samym PR. Bez AVENTOS, szuflad, merge i deploy.
+
+---
+
+## 2026-12-13 — Blum 110°: jawny BOM mocowań, przekrój częściowy
+
+Baza: istniejący draft PR #26, `docs/selected-hardware-dossiers`, head
+`7402fd3b954689de46a4c11f0f0b51c8fe5bc08f`. Rozszerzono ręczne definicje
+Blum 71B3550/71B3650 oraz 71B3750 o wersję danych `@2`; `@1` pozostaje bez zmian.
+
+`@2` jawnie wybiera wkrętowy prowadnik 175H7100 (37/32, H8,5) i wykazuje w
+BOM po dwa wkręty 609.1700 Ø3,5×17 przy puszce oraz prowadniku na stację.
+Operacje punktów montażowych korzystają z istniejącego wspólnego resolvera.
+Nie dodaje się pilotów: ich potrzeba zależy od zastosowania, a dokładna średnica
+i głębokość nie są potwierdzone. Osadzenie łbów pozostaje unknown, więc proxy
+nie staje się produkcyjnym modelem wkrętu. Ruch jest nadal koncepcyjny, a wybór
+pozostaje ręczny. Test silnika dla wspólnej przegrody 18 mm potwierdza dwa
+fronty 71B3650 `@2` na fizycznych stronach A/B i BOM każdej stacji. Osiem
+znaczników wierceń pozostaje unknown (po cztery na stronę); test nie kwalifikuje
+ich do produkcji. 71B3750 `@2` dodaje jawny BOM 173L6100/609.1700, pozostawiając
+piloty i ruch bez zmian.
+
+Weryfikacja: schema i kontrola driftu bez zmian generowanych plików; typecheck,
+build, repozytoryjny ESLint i pełny `vitest run` PASS; testy jednostkowe
+okuć/authoring/technologii **214/214 PASS**; scenariusz Studio dla 71B3550 `@2`
+**1/1 PASS**, obejmujący montaż, BOM, unknown pilots, zapis i ponowne otwarcie.
+Pierwsze uruchomienie E2E nie wystartowało przez systemowy Node18; końcowe
+powtórzenie użyło Node24.24.0, pobranego z nodejs.org i sprawdzonego SHA256,
+oraz PATH Node24 dla serwera podglądu. `git diff --check` PASS. To testy celowane,
+nie pełne E2E, fizyczna kwalifikacja ani odbiór OEM.
+
+Bilans 46 kart bez zmiany: **9 PARTIAL, 37 MISSING, 0 PASS**. Pozostałe braki
+71B3550 obejmują pełną pozycję frontu w stanie otwartym, wybór liczby do masy,
+oraz ewentualne piloty i osadzenie. Nie zwiększono licznika PASS. PR pozostaje
+draft; implementacyjny commit `6b81d2dbe44d43e2163764857b78e0bb0c5dbacb`;
+GitHub Actions PASS: https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/49144531054.
+
+**Następny krok:** 71B3750 `@2` automatycznie wybiera się dla wpustu, a jego
+BOM pozostaje jawny; zachowuje status PARTIAL. Następnie zbadać pozycję trzeciego
+wkrętu dla szerokokątnego 71B7550. Jeśli brak dokładnego punktu montażowego w
+dokumentacji, odnotować ten jeden bloker i przejść do GTV/AVENTOS. Nie scalać
+ani nie publikować.
+
+## 2026-12-13 — wybrana biblioteka GTV / Blum, przekrój implementacyjny (PARTIAL)
+
+Baza `origin/main` `5100762e84f63a591a5ac562876ed5c45ea4a4c7`, istniejący draft PR #26 `docs/selected-hardware-dossiers` (dokumentacja 46 kart). Włączono wcześniejsze, już przetestowane poprawki zawiasów z gałęzi `feat/front-hinges-refinement` przez cherry-pick jako `3269e14` i `ab2f0c5`; tamtej gałęzi nie usuwano. Implementacja i audyt: `db8e6bb20c91773238282a2e7e16c17ba20d5651`.
+
+W istniejącym Hardware Engine dodano ręczne warianty Blum 71B3550 i 71B3650 z tabelą 110° MD0, TB3–7 i właściwym prowadnikiem 173H7100. Niepromowane piloty oraz brakujące śruby pozostają `unknown`; ruch jest koncepcyjny. Poprawiono punkty mocowania na bokach AVENTOS HK/HF/HS/HL na podstawie rysunków Blum PL 2027/28, w definicjach @4. Starsze zapisane @3 zachowują poprzednie punkty; źródłowe punkty wkrętów @4 mają nieznany pilot, nie dziedziczą Ø5×11,5 z odmiennego mocowania systemowego. Nie rozpoczęto publicznego Drawer ani nowego silnika.
+
+[Audyt dokładnych 46 kart](hardware/selected/implementation-audit.md): 9 PARTIAL, 37 MISSING, 0 PASS. PRESTIGE H04 nadal nie ma potwierdzonej tabeli NF/K ani wszystkich kotew i śrub, więc nie podmieniono domyślnego FCHC090 na H04. FRONT COMPLETE nadal PARTIAL; bramka E2 zamknięta. Producent nie potwierdził ruchu i kompletnego montażu żadnej z 46 kart.
+
+Lokalnie: `extract-catalogue-pages.py` wyciął 19 PDF GTV z dostępnego pliku poza repo; katalogu Blum PDF nie było w worktree. `download-installation-pdfs.py` pobrał 24/27 unikalnych adresów do katalogu prywatnego; SILENTO: certyfikat serwera wygasły, dwie instrukcje TANDEMBOX: 404. Plików nie dodano do Git ani nie uznano za zweryfikowane. Node 24.24.0 pobrano i sprawdzono SHA256 poza repo. Zależności odtworzono przez `npm ci --ignore-scripts` (lokalny npm 9 nie uruchamia poprawnie postinstall na Node 24); `schema`, lint, typecheck, build PASS, Vitest 564/564 PASS, benchmark referencyjny 55 PASS + 10 unsupported (to nie test rzeczywistego AI). Pełny Playwright na własnym buildu: 89/91 PASS; test sieciowy miał stały port 4173, a test nagrywający przekroczył 60 s. Po korekcie testów i ponownym buildzie te dwa przypadki oraz nowy scenariusz ręcznego wyboru Blum 71B3550 przeszły 3/3. Nie jest to ponowny pełny przebieg 91/91. Lokalny pomiar 95 produktów: przebudowa pełnego pipeline median 0,722 ms, p95 2,566 ms (100 prób, Node/CPU, bez GPU). [CI dla `502321f`](https://github.com/Mateusz-Nalezinski/GPTMEBLE/actions/runs/49134691028) PASS. Pages zwróciło HTTP 200, ale wdrożony SHA `3a57dcc` jest starszy od bieżącego main; tej gałęzi nie wdrażano. Ręczna kwalifikacja OEM pozostaje **NOT_RUN**.
+
+**Następny krok:** dokończyć pełne E2E, zapisać ten przekrój w istniejącym PR #26, a następnie pozyskać dokładną kartę/montaż PRESTIGE H04 przed dodaniem go do automatycznego doboru. Nie oznaczać 46/46 ani FRONT COMPLETE jako DONE.
+
+## 2026-12-12 — FRONT HARDWARE CORE: kotwy i znaczniki wkrętów (PARTIAL)
+
+Korekta referencji GTV FCHC090 i wspólnej ścieżki proxy wkrętów; szczegóły, źródła, wyniki i bramki: [HINGE_REFINEMENT](hardware/authoring/HINGE_REFINEMENT.md). Wersja authoring 4 zachowuje historyczne osadzone definicje. Kod `fee29a5dbb487bdde19487b23c357972ba7fc868` wypchnięty. Vitest 561/561, lint/typecheck/schema/build i 3/3 Playwright authoring PASS; pełny E2E 90/91, a po korekcie oczekiwania 86/91, z wymienionymi w raporcie błędami innych przepływów. CI tej gałęzi NOT_RUN: PR nie powstał z powodu braku logowania `gh` i niedostępnego sterowania przeglądarką. FRONT COMPLETE pozostaje PARTIAL; bez szuflad i bez deklaracji mechaniki OEM.
+
 ## R5 hinge fit correction (PARTIAL)
 
 Manual replacement cup definitions may specify an explicit workshop/documented/measured `frontStandOff` (0..10 mm). Closed front stays at the requested total cabinet depth, body is shortened accordingly. Plate setback is measured from the real support face, not the rear of the moving front. Lab uses the same explicit offset. Historical definitions without the fact are unchanged. This is not a manufacturer clearance recommendation. Regression tests cover left/right/double. R5 synthetic prototype still requires full application and mechanical/fastener qualification. CI pending.
@@ -967,3 +1233,120 @@ Wznowić od danych/mocowań/osi konkretnych HF/HK/dolnych oraz referencji P1
 HS/HL/165°/push/stałych/uchwytu1-punktowego, zgodnie z listą w raporcie.
 Nie zastępować braków ruchem koncepcyjnym. Nie rozpoczynać szuflad bez akceptacji
 FRONT COMPLETE przez użytkownika. Nie scalać ani wdrażać automatycznie.
+## 2026-12-14 — TIP-ON GTV HORIZON i Blum (PARTIAL)
+
+Commit `f7ab18eec1bec9b7267992b9d4d72585901cf19b`. Dodano wewnętrzne, niepubliczne
+selektory Blum door TIP-ON, AVENTOS HK top TIP-ON oraz HK-XS TIP-ON. Dobór
+uwzględnia udokumentowane warianty, zakresy LF, krótką/długą jednostkę, rodzaj
+sprężyny i płytkę magnetyczną. Nie generuje osi wierceń, których źródła nie
+ustalają względem konkretnej płyty/frontu.
+
+Dodano też selector GTV HORIZON P2O na podstawie wysokości, efektywnej masy
+frontu z podwójną masą uchwytu, współczynnika F, grubości i koloru. Wynik zawiera
+SKU kompletu, dwie strony mechanizmu, zakres90–105°, zależności X/Y i liczbę
+wkrętów zestawu; pozycje kotew pozostają unknown. Karty źródłowe zaktualizowano.
+Bilans 46 kart: **4 PASS / 35 PARTIAL / 7 MISSING**; żadna z tych pozycji nie
+awansuje do PASS ani production-ready. Źródła: oficjalny katalog Blum 2027/28,
+katalog/instrukcja GTV HORIZON 22 i oficjalne karty produktów.
+
+Testy celowane `selected-tip-on` + regresja `drawer-preparation`: **22/22 PASS**;
+TypeScript build i ESLint zmienionych plików PASS. Pełna regresja pozostaje w CI.
+Następny krok: kontynuować pojedyncze SKU z pozostałych 7 brakujących i 35
+częściowych kart, bez domyślania brakujących danych i bez publicznego E2.
+## 2026-12-14 — GTV HORIZON SC (PARTIAL)
+
+Commit `18c0ade1053f16221b8b137b2b278afba652da27`. Dodano selector wariantów
+SC `PD-H-{LIGHT|MEDIUM|STRONG|STRONG-PLUS}-{10|80}` korzystający ze wspólnej
+reguły doboru HORIZON: F = H × (masa frontu + 2 × masa uchwytu), wymiary frontu,
+zakresy masy i grubość. Wynik zawiera zależności X/Y oraz udokumentowane 6+8
+wkrętów zestawu; bez dopisywania nieznanych SKU i kotew. Bilans 46 kart:
+**4 PASS / 36 PARTIAL / 6 MISSING**. SC pozostaje PARTIAL bez lokalizacji osi
+względem płyt i operacji technologicznych.
+
+Testy `selected-tip-on`:5/5 PASS; razem z przygotowaniem Drawer:23/23 PASS;
+TypeScript i ESLint zmienionych plików PASS. Źródła: oficjalna karta produktu
+GTV i aktualna instrukcja SC. Następny krok: kolejna karta z pozostałych pozycji,
+bez awansowania niezweryfikowanych danych.
+## 2026-12-14 — GTV push-to-open drzwi (PARTIAL)
+
+Commit `4cce1ec3d72f965c6b3a9355ef4203d34f257c94`. Dodano wybór dokładnych
+odbojników `AM-PL-DL-MAG`, `AM-PLA-DLU-0`, `AM-OWM-KR-GM-30` oraz
+`AM-OWM-DL-GM-30A`. Walidowane są typ montażu, końcówka, rodzaj działania
+zawiasu i minimalna szczelina2,5/3,5/4,5 mm. Potwierdzone średnica tłoka Ø10
+oraz dwa wkręty do korpusu tylko dla wariantu z kartą podającą ich liczbę;
+pozostałe ilości i SKU pozostają unknown. Bilans: **4 PASS / 37 PARTIAL /
+5 MISSING**. Brak kotew i punktu styku uniemożliwia technologię produkcyjną.
+
+Testy `selected-tip-on`:6/6 PASS; TypeScript build i ESLint zmienionych plików
+PASS. Źródła: bieżące strony produktów GTV. Następny krok: kolejny SKU z listy;
+nie przenosić tej selekcji do publicznego edytora ani projektu.
+## 2026-12-14 — Blum CLIP top BLUMOTION +45° II (PARTIAL)
+
+Commit `720ab6e2322db72017ee125e21292baf50c4fbea`. Dodano wewnętrzny resolver
+dokładnego SKU `79B3558`, odróżniający katalogową sytuację9/MD0 (`173H7100`)
+od sytuacji24/MD18 (`175H7190.22`). Wynik zachowuje kąt konstrukcji45°, kąt
+otwarcia110° i przypisane do rysunków wymiary, jawnie bez osi. Bilans: **4 PASS /
+38 PARTIAL / 4 MISSING**. Korpus nie ma ukośnej płaszczyzny i datum tej szafki
+narożnej, więc resolver planowania nie emituje mocowań, wierceń ani ruchu OEM.
+
+Test `selected-tip-on`:7/7 PASS; TypeScript build i ESLint zmienionych plików
+PASS. Pełny Vitest przed tym przyrostem:598/598; po zmianie wykonano test
+celowany. Następny krok: dalej realizować pozycje możliwe do obsłużenia bez
+nieistniejącej geometrii narożnej i nie zgadywać kotew.
+## 2026-12-14 — Pełna regresja selektorów na bieżącym stanie PR #26
+
+Po commicie `0b899d20afc67118ae89cc74acff6df68409e4fe` pełny Vitest: **599/599
+PASS (26 plików)**, TypeScript build PASS, ESLint zmienionych plików PASS,
+Vite build PASS (272 moduły). Zmiana ostatniego commita usuwała nieużywane
+wymiary wejściowe z resolvera +45°; nie dodano pól publicznych.
+
+GitHub Actions dla wcześniejszego head `f04526d` zakończył się SUCCESS (run
+104); nie jest to wynik bieżącego SHA. Automatyczny CI dla najnowszego head
+trzeba jeszcze zweryfikować. Worktree pozostaje na PR#26, bez merge/deploy.
+
+## 2026-12-14 — GTV HORIZON SC: źródłowe wymiary wkrętów
+
+Uzupełniono wewnętrzny selector SC o dane zestawu z instrukcji producenta: 6 wkrętów do korpusu Ø4×38 mm oraz 8 wkrętów do frontu Ø3,5×16 mm. SKU pozostaje unknown; nie przypisano ich do płyty, bo osie X/Y nie są jeszcze zmapowane na lokalne płaszczyzny Cabinet, a długość Ø4×38 wymaga kontroli grubości i kierunku rzeczywistego podłoża. Karta SC została poprawiona po bezpośrednim odczycie instrukcji s.1–4. HORIZON SC pozostaje PARTIAL; bilans bez zmian: 4 PASS / 38 PARTIAL / 4 MISSING.
+
+Test celowany selected-tip-on: 7/7 PASS; TypeScript build i ESLint zmienionych plików PASS. Nie wygenerowano otworów, śrub ani danych publicznego projektu.
+
+## 2026-12-14 — AVENTOS: dynamic mounting plan in shared resolver
+
+Poprawiono kwalifikację w front-hardware: brak authored operation nie jest już traktowany jako brak mocowania, gdy wersjonowany plan AVENTOS dostarczył operacje montażowe. Dodano regresję dla historycznej wersji HK oraz dla mapowania pozycji w aktualnym planie. To usuwa fałszywy brak diagnostyczny, ale nie zmienia statusu katalogowego: nie potwierdza wkrętów, wszystkich punktów mocowania ani kinematyki OEM. Bilans 46 kart bez zmian.
+
+Testy celowane front-system: 58/58 PASS; TypeScript build, ESLint zmienionych plików i Vite build PASS. Przeglądarkowy AVENTOS: 1/1 PASS, w tym wybór w Studio, zapis/ponowne otwarcie i ruch HF. Następny krok: zamykać kolejne pozycje według źródeł i bez awansowania niezweryfikowanych parametrów.
+
+## 2026-12-14 — praktyczne domknięcie AVENTOS HS i TANDEM 560F (PR #26)
+
+Kontynuacja na docs/selected-hardware-dossiers od bazy 2b1365fdbebc208aa77b6e828c7f017a010cf2af. Zastosowano złagodzone kryteria właściciela, bez zmiany wspólnego Hardware Engine.
+
+- AVENTOS HS top ma praktyczny PASS wyłącznie dla standardu 600×600×350 mm, płyt/frontu 18 mm i obciążenia przykładu: w Studio dobór SKU/ramienia, 16 punktów, znaczniki, BOM, rysunki, uproszczone bryły i poglądowy ruch up-and-over do 105° oraz zapis/odczyt. Ø4×35 dla mechanizmu jest jawnym założeniem warsztatowym przeniesionym z 22S2500 do 22S2501, opisanym w docs/hardware/HARDWARE_ASSUMPTIONS.md; nie jest parametrem potwierdzonym dla 22S2501. productionReady=false.
+- Blum TANDEM 560F ma praktyczny PASS dla NL250–600: wspólny Drawer w głównym Studio, dobór SKU, stacje katalogu s.477 przypisane do stabilnych ID boków, znaczniki bez fikcyjnych pilotów, BOM Ø4×15 wariant A + 2×T51.1700.04, rysunki, widoczne uproszczone śruby/prowadnice, wysuw live i zapis/odczyt layout v4. Pionowe datum prowadnicy jest warsztatowe; producent i SKU wkrętu nie są przypisane, a productionReady=false. Szczegóły w karcie 560F i HARDWARE_ASSUMPTIONS.md.
+- AVENTOS HK-XS ma praktyczny PASS dla standardu 600×300×350 mm/front18: oddzielne zawiasy 71B3550 i płytki175H3100 są na poziomej osi, z punktami 20/32, MATRIX3,5×16/17, BOM, rysunkami, prostymi 3D proxy oraz wspólnym ruchem105°. Stacje po szerokości są warsztatowym równym podziałem z odsunięciem100 mm; ruch pozostaje poglądowy.
+- Checklista trwałego wznowienia: docs/hardware/selected/IMPLEMENTATION_CHECKLIST.md. Bilans po tych trzech praktycznych domknięciach: 10 PASS (trzy w zakresie ograniczonym), 32 PARTIAL, 4 MISSING; żaden PASS nie oznacza productionReady.
+
+Weryfikacja Node 24.22.3: generator schematów PASS; TypeScript tsc -b PASS; pełny ESLint PASS; Vitest 603/603 PASS (27 plików); Vite build 275 modułów PASS. Chromium: Drawer Studio 1/1 PASS na bieżącym worktree; AVENTOS tests: 6/6 PASS dla suite oraz późniejszy celowany HS + HK-XS 2/2 PASS. Przeglądarkowe testy sprawdzają wybór w Studio, ruch oraz zapis/odczyt. Git diff --check PASS. GitHub CI nowego SHA: PENDING po push; nie traktować starszego wyniku jako bieżącego.
+
+Ograniczenia: brak pomiaru fizycznego; HS potrzebuje potwierdzenia przeniesionego rozmiaru wkrętu; 560F ma warsztatowe pionowe bazowanie i brak przypisanego SKU wkrętu; HK-XS wymaga jeszcze montażu dodatkowego zawiasu. Pozostałe rodziny prowadnic i warianty wspólnego Drawer są kolejnym krokiem; nie dodawać selektorów odłączonych od głównego Studio.
+
+
+## 2026-12-14 — praktyczna integracja GTV MODERN BOX A/B/C w PR #26
+
+Commit `abceeca4591d43075f9ee4f514ec9cf313f0cadf` dodaje jawny `layoutVersion:5` / `drawer-assembly@2`; layout v4 pozostaje odczytywalny bez migracji przy imporcie, a edycja przez Drawer wykonuje jawne przejście. Wspólny resolver obsługuje MODERN BOX A/B/C, formuły formatek, min. głębokość i wysokość, SKU kompletów oraz marks na stabilnych bokach korpusu. Główny Studio udostępnia wybór konstrukcji, wysokości i NL, listę BOM, rysunki SVG, lekkie boki metalowe 3D i wspólny poglądowy wysuw. Formatki metalowych boków nie są dodawane do cutlist.
+
+Założenia montażowe i ograniczenia: pierwszy datum 37 mm pochodzi z rysunku GTV; tylna pozycja NL−37 mm i pionowy środek są warsztatowe. Cztery MATRIX GP3516SBO Ø3,5×16 są pokazane jako wkręty i znaczniki; nie tworzą otworów pilotujących/CNC. Kryterium szerokości skrzynki względem NL ma niejednoznaczne datum i jest zgłaszane jawnie. Ruch i metalowe profile są schematyczne. `productionReady=false`. Szczegóły: `docs/hardware/HARDWARE_ASSUMPTIONS.md` i karty A/B/C. Checkpoint rodziny: 15 PASS / 27 PARTIAL / 4 MISSING; trzy PASS* są ograniczone do jawnie opisanego zakresu, nie oznaczają gotowości CNC.
+
+Node `v24.22.3`: generator schematów PASS; TypeScript PASS; ESLint zmienionych plików PASS; pełny Vitest **606/606 PASS (27 plików)**; Vite build PASS. Chromium: MODERN BOX w głównym Studio **1/1 PASS**, dotychczasowy drewniany Drawer/Blum **1/1 PASS** — ruch, SVG, project save/reload; niezależne uruchomienia uniknęły konkurencyjnego timeoutu w jednej równoległej próbie. `git diff --check` PASS. CI GitHub dla tego SHA oczekuje push.
+
+Następny krok: GTV AXIS PRO A–D w tym samym Drawer; korzystać z istniejącego `resolveAxisProPanels`, podłączyć wymiarowane formatki, oznaczenia, BOM i uproszczone człony. Nie rozpoczynać osobnego generatora.
+
+
+## 2026-12-14 — GTV AXIS PRO A–D we wspólnym Drawer (historyczny zapis bd2ebf9, zastąpiony aktualizacją z 19 grudnia)
+
+W worktree PR #26 ukończono praktyczną integrację GTV AXIS PRO A–D z layout v5 oraz istniejącym generatorem Drawer. Resolver używa `resolveAxisProPanels`, tworzy płytę dna i tyłu według danych GTV oraz wspólne formatki frontu; Studio udostępnia wybór wariantu/długości, BOM zestawu i warsztatowych wkrętów MATRIX, rysunki z punktami na stabilnych bokach i frontach, uproszczone profile/bryły i poglądowy wysuw. Zachowana jest wsteczna obsługa layout v4; zapis v5 jest jawny.
+
+Założenia i ograniczenia: boczne stacje korpusu 37/NL−37 oraz pozioma pozycja frontu 15,5 mm są warsztatowe; pionowe układy zaczepów Ø2×12 pochodzą z karty GTV. Znaczniki nie są operacjami CNC. Profile i wysuw są schematyczne, brak gwarancji rzeczywistego skoku OEM, `productionReady=false`. Braki opisano w `docs/hardware/HARDWARE_ASSUMPTIONS.md` i kartach AXIS PRO A–D. Checklista: 19 PASS / 23 PARTIAL / 4 MISSING.
+
+Node 24.22.3: schema PASS, TypeScript PASS, ESLint PASS, Vitest **607/607 PASS (27 plików)**, Vite build PASS, Chromium Drawer Studio **3/3 PASS** (drewniany/Blum, MODERN BOX A, AXIS PRO A–D), `git diff --check` PASS. CI GitHub dla nowego SHA nie został potwierdzony i pozostaje PENDING.
+
+Następny krok: integracja rodziny Blum LEGRABOX N–F przez wspólny Drawer; następnie TANDEMBOX N–D.

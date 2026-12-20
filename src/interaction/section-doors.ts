@@ -3,7 +3,11 @@ import {
   type SectionFront,
 } from "../domain/section-fronts";
 import type { Project } from "../domain/schema";
-import type { CabinetLayout } from "../domain/layout";
+import {
+  isSectionDoorLayout,
+  type CabinetLayout,
+  type SectionDoorLayout,
+} from "../domain/layout";
 import {
   layoutForCabinet,
   layoutCommand,
@@ -12,9 +16,9 @@ import {
 
 export function withSectionDoors(
   layout: CabinetLayout,
-): Extract<CabinetLayout, { layoutVersion: 3 }> {
+): SectionDoorLayout {
   const mounted = withAutomaticMounting(layout);
-  return mounted.layoutVersion === 3
+  return isSectionDoorLayout(mounted)
     ? mounted
     : {
         ...mounted,
@@ -59,6 +63,7 @@ export function updateSectionDoors(
   const parsed = sectionFrontSchema.safeParse({
     ...layout.fronts[index],
     ...patch,
+    ...(patch.hingeCount !== undefined ? { hingePolicy: undefined } : {}),
     ...(patch.hinges !== undefined && patch.hardwareSystem === undefined
       ? { hardwareSystem: undefined }
       : {}),
@@ -207,6 +212,7 @@ export function addFrontAssembly(
       target: targets[0],
       frontVersion: 3,
       hardwareSystem: { mode: "auto" },
+      ...(["swing","left","right","double"].includes(variant) ? {hingePolicy:"gtv-cup@1"} : {}),
       kind: variant === "double" ? "double" : "single",
       mechanism: ["left", "right", "double"].includes(variant)
         ? "swing"

@@ -9,7 +9,7 @@ import { resolveCabinetV1, type ResolvedCabinet } from "../engine/cabinet";
 import type { ProjectApi } from "../api";
 import type { HardwarePlan } from "../hardware/schema";
 import { loadCatalogue } from "../hardware/catalogue/library";
-import { gtvCatalogueInput } from "../hardware/catalogue/gtv";
+import { selectedHardwareCatalogueInput } from "../hardware/catalogue/gtv";
 import type { CatalogueProduct } from "../hardware/catalogue/schema";
 import {
   createTechnologySession,
@@ -27,7 +27,7 @@ import {
 } from "../hardware/technology/drawing";
 import { createHardwareViewport } from "../render/hardware";
 import { inspectMotionRange } from "../hardware/motion";
-const catalogue = loadCatalogue(gtvCatalogueInput());
+const catalogue = loadCatalogue(selectedHardwareCatalogueInput());
 const families = [...new Set(catalogue.search().map((p) => p.family))].sort();
 const readinessLabels: Record<string, string> = {
   visual: "Wizualizacja",

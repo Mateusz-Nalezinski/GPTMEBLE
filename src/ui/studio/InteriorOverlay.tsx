@@ -7,7 +7,7 @@ import type {
 import type { View } from "../../interaction/carcass";
 import { formatMm } from "./labels";
 export type InteriorSelection = {
-  kind: "space" | "module" | "front" | "part";
+  kind: "space" | "module" | "front" | "drawer" | "part";
   id: string;
 } | null;
 export function InteriorOverlay({
@@ -135,6 +135,53 @@ export function InteriorOverlay({
             </g>
           );
         })}
+      {!frontLayer && workspace.drawers.map((drawer, i) => {
+        const selected = selection?.kind === "drawer" && selection.id === drawer.definition.id;
+        const x = view.x + (origin[0] + drawer.x) * view.scale,
+          y = view.y - (origin[1] + drawer.y + drawer.height) * view.scale,
+          w = drawer.width * view.scale,
+          h = drawer.height * view.scale;
+        return (
+          <g
+            key={drawer.definition.id}
+            role="button"
+            tabIndex={0}
+            data-drawer-id={drawer.definition.id}
+            aria-label={`${ui("drawer.title")} ${i + 1}`}
+            aria-pressed={selected}
+            onFocus={() => onSelect({ kind: "drawer", id: drawer.definition.id })}
+            onPointerDown={(event) => {
+              event.stopPropagation();
+              event.preventDefault();
+              onSelect({ kind: "drawer", id: drawer.definition.id });
+            }}
+            onClick={(event) => event.stopPropagation()}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                event.stopPropagation();
+                onSelect({ kind: "drawer", id: drawer.definition.id });
+              }
+            }}
+          >
+            <rect
+              x={x}
+              y={y}
+              width={w}
+              height={h}
+              fill={materials?.find((material) => material.id === drawer.materialId)?.color ?? "#e5d9c4"}
+              stroke={selected ? "#1d4ed8" : "#64748b"}
+              strokeWidth={selected ? 2.5 : 1}
+            />
+            {w > 65 && h > 45 && (
+              <g pointerEvents="none" className="studio-front-label">
+                <rect x={x + w * 0.4} y={y + h * 0.45} width={w * 0.2} height={3} rx={1.5} fill="#697c91" stroke="none" />
+                <text x={x + w / 2} y={y + h - 10} textAnchor="middle">{ui("drawer.title")} {i + 1}</text>
+              </g>
+            )}
+          </g>
+        );
+      })}
       {frontLayer &&
         workspace.fronts.flatMap((f, index) =>
           f.panels.map((p) => {

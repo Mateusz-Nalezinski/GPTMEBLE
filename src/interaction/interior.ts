@@ -1,6 +1,10 @@
 import type { Command, Mutation } from "../api/commands";
 import type { Project } from "../domain/schema";
-import { type CabinetLayout, type InteriorModule } from "../domain/layout";
+import {
+  isSectionDoorLayout,
+  type CabinetLayout,
+  type InteriorModule,
+} from "../domain/layout";
 import { layoutForCabinet } from "../engine/cabinet/layout";
 export {
   layoutForCabinet,
@@ -99,8 +103,8 @@ export function updateInteriorModule(
   >,
 ): Command {
   const layout = structuredClone(layoutForCabinet(project, cabinetId));
-  if (patch.frontSetback !== undefined && layout.layoutVersion !== 3)
-    throw Error("Jawne cofnięcie wymaga layoutVersion3 z frontami.");
+  if (patch.frontSetback !== undefined && !isSectionDoorLayout(layout))
+    throw Error("Jawne cofnięcie wymaga układu z frontami.");
   const module = layout.modules.find((m) => m.id === moduleId);
   if (!module) throw new Error("Nie znaleziono modułu.");
   Object.assign(module, patch);
