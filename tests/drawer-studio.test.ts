@@ -11,6 +11,60 @@ import { identityFrame } from "../src/hardware/math";
 import { buildSheetDrawing, renderSheetSvg } from "../src/hardware/technology/drawing";
 
 describe("shared Cabinet drawer in Studio", () => {
+  it.each([
+    [{ pushToOpen: true }, "560F5000T", "560F4500T"],
+    [{ runnerFamily: "gtv-soft-move@1" as const }, "PB-2IN1-3D0SHX18-500-PRO", "PB-2IN1-3D0SHX18-450-PRO"],
+    [
+      {
+        construction: "blum-legrabox@1" as const,
+        legrabox: { type: "M" as const, nominalLength: 450 },
+        autoLength: true,
+      },
+      "770M5002S",
+      "770M4502S",
+    ],
+  ] as const)(
+    "keeps the automatic runner intent %j across resizing, undo and import",
+    (patch, long, short) => {
+      const api = createApi(studioProject());
+      const snapshot = () => api.getSnapshot().project;
+      const id = "corpus-1",
+        added = addDrawer(snapshot(), id);
+      expect(api.execute(added.command).ok).toBe(true);
+      expect(api.execute(updateDrawer(snapshot(), id, added.drawerId, patch)).ok).toBe(true);
+      const resolved = () => resolveProjectDrawers(snapshot(), id)[0];
+      const parts = () => generateParts(snapshot()).filter((p) => p.id.includes("/drawer/"));
+      const initial = parts();
+      expect(resolved().product.sku).toBe(long);
+      expect(api.execute({ op: "update_params", payload: { id, params: { depth: 490 } } }).ok).toBe(true);
+      expect(resolved().product.sku).toBe(short);
+      expect(parts().map((p) => p.id)).toEqual(initial.map((p) => p.id));
+      const bottom = (items: typeof initial) => items.find((p) => p.role === "drawer-bottom")!;
+      expect(bottom(parts()).size[2]).toBeCloseTo(bottom(initial).size[2] - 50);
+      expect(api.execute({ op: "undo", payload: {} }).ok).toBe(true);
+      expect(resolved().product.sku).toBe(long);
+      expect(api.execute({ op: "redo", payload: {} }).ok).toBe(true);
+      const restored = createApi();
+      expect(restored.importText(api.serializeProject()).ok).toBe(true);
+      expect(resolveProjectDrawers(restored.getSnapshot().project, id)[0].product.sku).toBe(short);
+      expect(generateCutlist(restored.getSnapshot().project)).toEqual(generateCutlist(snapshot()));
+    },
+  );
+
+  it("drops the Soft Move family on a deliberate switch to a metal box and restores it on undo", () => {
+    const api = createApi(studioProject()), id = "corpus-1";
+    const snapshot = () => api.getSnapshot().project;
+    const added = addDrawer(snapshot(), id);
+    expect(api.execute(added.command).ok).toBe(true);
+    expect(api.execute(updateDrawer(snapshot(), id, added.drawerId, {runnerFamily:"gtv-soft-move@1"})).ok).toBe(true);
+    expect(api.execute(updateDrawer(snapshot(), id, added.drawerId, {
+      construction:"blum-legrabox@1", autoLength: true, legrabox: {type:"M", nominalLength:450},
+    })).ok).toBe(true);
+    expect(resolveProjectDrawers(snapshot(),id)[0].product.sku).toBe("770M5002S");
+    expect(api.execute({op:"undo", payload:{}}).ok).toBe(true);
+    expect(resolveProjectDrawers(snapshot(),id)[0].softMove).not.toBeNull();
+  });
+
   it("adds a versioned drawer through the API and keeps one stable animated assembly", () => {
     const api = createApi(studioProject()),
       initial = api.getSnapshot().project,

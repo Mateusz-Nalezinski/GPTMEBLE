@@ -1,7 +1,7 @@
 import type { MessageKey } from "../i18n";
 import type { Project } from "../../domain/schema";
 import { addInteriorModule } from "../../interaction/interior";
-import { addSectionDoors } from "../../interaction/section-doors";
+import { addFrontAssembly } from "../../interaction/section-doors";
 import { addDrawer } from "../../interaction/drawers";
 
 export type ContextKind =
@@ -160,7 +160,7 @@ export function makeContextAddition(
     };
   }
   if (kind === "door") {
-    const added = addSectionDoors(project, cabinetId, target, "single");
+    const added = addFrontAssembly(project, cabinetId, target, "swing");
     return {
       command: added.command,
       selection: { kind: "front" as const, id: added.frontId },

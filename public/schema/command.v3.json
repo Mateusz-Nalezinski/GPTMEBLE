@@ -1907,6 +1907,10 @@
           },
           "$ref": "#/$defs/__schema39"
         },
+        "hingePolicy": {
+          "type": "string",
+          "const": "gtv-cup@1"
+        },
         "hingeCount": {
           "default": 2,
           "type": "integer",
@@ -4005,26 +4009,32 @@
         "woodenProfile": {
           "$ref": "#/$defs/__schema107"
         },
-        "construction": {
+        "autoLength": {
           "$ref": "#/$defs/__schema108"
         },
-        "modernBox": {
+        "runnerFamily": {
           "$ref": "#/$defs/__schema109"
         },
-        "axisPro": {
+        "construction": {
           "$ref": "#/$defs/__schema110"
         },
-        "pushToOpen": {
+        "modernBox": {
           "$ref": "#/$defs/__schema111"
         },
-        "loadedWeight": {
+        "axisPro": {
           "$ref": "#/$defs/__schema112"
         },
-        "tandembox": {
+        "pushToOpen": {
           "$ref": "#/$defs/__schema113"
         },
-        "legrabox": {
+        "loadedWeight": {
           "$ref": "#/$defs/__schema114"
+        },
+        "tandembox": {
+          "$ref": "#/$defs/__schema115"
+        },
+        "legrabox": {
+          "$ref": "#/$defs/__schema116"
         }
       },
       "required": [
@@ -4038,6 +4048,13 @@
       "const": "open-rear@1"
     },
     "__schema108": {
+      "type": "boolean"
+    },
+    "__schema109": {
+      "type": "string",
+      "const": "gtv-soft-move@1"
+    },
+    "__schema110": {
       "default": "wooden-box@1",
       "type": "string",
       "enum": [
@@ -4048,7 +4065,7 @@
         "blum-tandembox@1"
       ]
     },
-    "__schema109": {
+    "__schema111": {
       "type": "object",
       "properties": {
         "type": {
@@ -4098,7 +4115,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema110": {
+    "__schema112": {
       "type": "object",
       "properties": {
         "type": {
@@ -4153,15 +4170,15 @@
       ],
       "additionalProperties": false
     },
-    "__schema111": {
+    "__schema113": {
       "type": "boolean"
     },
-    "__schema112": {
+    "__schema114": {
       "type": "number",
       "minimum": 0,
       "maximum": 40
     },
-    "__schema113": {
+    "__schema115": {
       "type": "object",
       "properties": {
         "type": {
@@ -4217,7 +4234,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema114": {
+    "__schema116": {
       "type": "object",
       "properties": {
         "type": {

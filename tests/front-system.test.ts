@@ -60,6 +60,35 @@ function setup(variant: Parameters<typeof addFrontAssembly>[3] = "left") {
   };
 }
 describe("front hardware authoring v2 in the shared assembly", () => {
+  it("uses GTV p.56 for equal leaves and keeps the count consistent across machining and the BOM", () => {
+    const s = setup("double");
+    expect(s.set({ massKg: 24 }).ok).toBe(true);
+    const r = s.resolve(),
+      h = r.frontHardware[0];
+    expect(h.selection.selected?.hingeEstimate).toBe(4);
+    expect(h.operations.filter((o) => o.kind === "cup")).toHaveLength(8);
+    expect(r.billOfMaterials.frontSystems[0].components.map((c) => c.quantity)).toEqual([8, 16, 16]);
+    const id = "corpus-1/fronts/" + s.id;
+    expect(s.api.setFrontOpening(id, 1).ok).toBe(true);
+    expect(s.api.getSnapshot().doorAngles).toMatchObject({ [id + "/a"]: 90, [id + "/b"]: 90 });
+    expect(s.api.setFrontOpening(id + "/a", 0).ok).toBe(true);
+    expect(s.api.getSnapshot().doorAngles).toMatchObject({ [id + "/a"]: 0, [id + "/b"]: 90 });
+    expect(s.set({ division: 0.6 }).ok).toBe(true);
+    expect(s.resolve().frontHardware[0].selection.selected?.hingeEstimate).toBeNull();
+    expect(s.set({ division: 0.5, hingeCount: 3 }).ok).toBe(true);
+    expect(s.set({ massKg: 36 }).ok).toBe(true);
+    expect(s.resolve().frontHardware[0].operations.filter((o) => o.kind === "cup")).toHaveLength(6);
+  });
+  it("does not extrapolate hinge counts or migrate earlier front documents", () => {
+    const s = setup();
+    expect(s.set({ massKg: 21 }).ok).toBe(true);
+    expect(s.resolve().frontHardware[0].selection.selected?.hingeEstimate).toBeNull();
+    expect(s.set({ hingePolicy: undefined, massKg: 13 }).ok).toBe(true);
+    const restored = createApi();
+    expect(restored.importText(s.api.serializeProject()).ok).toBe(true);
+    const h = resolveSectionDoors(restored.getSnapshot().project, "corpus-1").frontHardware[0];
+    expect(h.operations.filter((o) => o.kind === "cup")).toHaveLength(2);
+  });
   it("compiles all source-backed reference sets without promoting unknown data", () => {
     for (const d of frontReferences())
       expect(compileFrontSystem(d).definition).toEqual(d);

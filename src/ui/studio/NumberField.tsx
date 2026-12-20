@@ -6,17 +6,19 @@ export function NumberField({
   value,
   onCommit,
   autoFocus = false,
+  unit = "mm",
   onClose,
   group,
 }: {
   group?: string;
   label: string;
-  value: number;
+  value: number | undefined;
   onCommit: (value: number) => boolean;
   autoFocus?: boolean;
+  unit?: string;
   onClose?: () => void;
 }) {
-  const [text, setText] = useState(String(value));
+  const [text, setText] = useState(String(value ?? ""));
   const [error, setError] = useState("");
   const handled = useRef(false);
   const focus = useCallback(
@@ -75,7 +77,7 @@ export function NumberField({
               e.preventDefault();
               e.stopPropagation();
               handled.current = true;
-              setText(String(value));
+              setText(String(value ?? ""));
               setError("");
               onClose?.();
               e.currentTarget.blur();
@@ -83,13 +85,13 @@ export function NumberField({
           }}
           onBlur={() => {
             if (!handled.current) {
-              setText(String(value));
+              setText(String(value ?? ""));
               setError("");
             }
             onClose?.();
           }}
         />
-        <span className="studio-unit">mm</span>
+        <span className="studio-unit">{unit}</span>
       </div>
       {error && <small role="alert">{t.invalid}</small>}
     </label>

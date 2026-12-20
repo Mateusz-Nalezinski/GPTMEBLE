@@ -63,6 +63,7 @@ export function updateSectionDoors(
   const parsed = sectionFrontSchema.safeParse({
     ...layout.fronts[index],
     ...patch,
+    ...(patch.hingeCount !== undefined ? { hingePolicy: undefined } : {}),
     ...(patch.hinges !== undefined && patch.hardwareSystem === undefined
       ? { hardwareSystem: undefined }
       : {}),
@@ -211,6 +212,7 @@ export function addFrontAssembly(
       target: targets[0],
       frontVersion: 3,
       hardwareSystem: { mode: "auto" },
+      ...(["swing","left","right","double"].includes(variant) ? {hingePolicy:"gtv-cup@1"} : {}),
       kind: variant === "double" ? "double" : "single",
       mechanism: ["left", "right", "double"].includes(variant)
         ? "swing"

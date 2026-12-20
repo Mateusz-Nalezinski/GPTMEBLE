@@ -50,8 +50,8 @@ export function FrontAssemblyControls({
               mechanism: e.target.value as SectionFront["mechanism"],
               kind: e.target.value === "swing" ? f.kind : "single",
               hand: "auto",
-              hardwareSystem: {mode:"auto"},
-              hinges: {mode:"auto"},
+              hardwareSystem: { mode: "auto" },
+              hinges: { mode: "auto" },
             });
           }}
         >
@@ -81,13 +81,25 @@ export function FrontAssemblyControls({
                 : "front.conceptual",
             )}
           </p>
-          {selection?.mode==="auto" && front.mechanism!=="fixed" && (
-            <p className="studio-format-note" data-ui-group="opening" data-front-auto-hardware={selection.selected?.definition.product.sku??"unresolved"}>
-              {t("front.autoAssigned")}: {selection.selected?.definition.product.label??t("front.autoUnresolved")}
-              {selection.selected?.planning?.blockers.length ? " — "+t("front.autoBlocked") : ""}
+          {selection?.mode === "auto" && front.mechanism !== "fixed" && (
+            <p
+              className="studio-format-note"
+              data-ui-group="opening"
+              data-front-auto-hardware={
+                selection.selected?.definition.product.sku ?? "unresolved"
+              }
+            >
+              {t("front.autoAssigned")}:{" "}
+              {selection.selected?.definition.product.label ??
+                t("front.autoUnresolved")}
+              {selection.selected?.planning?.blockers.length
+                ? " — " + t("front.autoBlocked")
+                : ""}
             </p>
           )}
-          {isBasicLift(selection?.selected?.definition ?? f.hardwareSystem?.definition) && (
+          {isBasicLift(
+            selection?.selected?.definition ?? f.hardwareSystem?.definition,
+          ) && (
             <p className="studio-format-note" data-ui-group="opening">
               {t("front.basicLiftNote")}
             </p>
@@ -244,21 +256,25 @@ export function FrontAssemblyControls({
               );
             })}
             <NumberField
+              unit="kg"
               label={t("front.handleMass")}
-              value={f.handleMassKg ?? 0}
+              value={f.handleMassKg}
               onCommit={(n) => onUpdate({ handleMassKg: n })}
             />
             <NumberField
+              unit="kg"
               label={t("front.mass")}
-              value={f.massKg ?? 0}
+              value={f.massKg}
               onCommit={(n) => onUpdate({ massKg: n || undefined })}
             />
             <NumberField
+              unit="kg/m³"
               label={t("front.density")}
               value={f.densityKgM3 ?? 0}
               onCommit={(n) => onUpdate({ densityKgM3: n || undefined })}
             />
             <NumberField
+              unit="kg"
               label={t("front.accessoryMass")}
               value={f.accessoryMassKg ?? 0}
               onCommit={(n) => onUpdate({ accessoryMassKg: n })}

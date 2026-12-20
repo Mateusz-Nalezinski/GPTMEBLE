@@ -705,6 +705,13 @@ export const boxDepthAllowance = {
   "blum-tandembox@1": 3,
 } as const;
 
+/** One length filter for the editor and saved, automatically sized sets. */
+export function fittingBoxLengths(family: BoxConstruction, type: string, width: number, depth: number) {
+  return boxLengths(family, type).filter(
+    (n) => n + boxDepthAllowance[family] <= depth && (!family.startsWith("gtv-") || n >= width),
+  );
+}
+
 // Catalogue 2027/28 pp. 248, 345: upper row A or A/B. No EURO-only or extra stability positions.
 function blumStations(leg: boolean, n: number) {
   if (leg) {
@@ -762,9 +769,11 @@ export function systemProfile(cabinet: ResolvedCabinet, def: DrawerAssemblyV5) {
           ? def.axisPro
           : def.modernBox;
   if (!params) throw Error("Wybierz wysokość i długość szuflady.");
-  const { type, nominalLength: n } = params;
+  const { type } = params;
+  const n = def.autoLength ? fittingBoxLengths(construction,type,width,cabinet.metrics.bodyDepth).at(-1) : params.nominalLength;
+  if (!n) throw Error("Brak pasującej długości prowadnicy. Sprawdź głębokość i szerokość korpusu.");
   if (!boxLengths(construction, type).includes(n)) throw Error("Wariant nie występuje w wybranej długości.");
-  const input = { ...params, key: def.id, floorY: def.floorY };
+  const input = { ...params, nominalLength:n, key: def.id, floorY: def.floorY };
   const minimumOpening = boxOpening(construction, type, push);
   if (def.floorY + minimumOpening > cabinet.effective.height - cabinet.effective.thickness)
     throw Error(`Brak miejsca na szufladę. Potrzeba ${minimumOpening} mm wolnej wysokości.`);

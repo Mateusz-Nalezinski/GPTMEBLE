@@ -336,6 +336,10 @@ Zmiana istniejącego projektu: zachowaj ID korpusów, modułów i frontów, wers
         }
       ]
     },
+    "hingePolicy": {
+      "type": "string",
+      "const": "gtv-cup@1"
+    },
     "hingeCount": {
       "default": 2,
       "type": "integer",
@@ -5048,6 +5052,10 @@ Zmiana istniejącego projektu: zachowaj ID korpusów, modułów i frontów, wers
                         }
                       ]
                     },
+                    "hingePolicy": {
+                      "type": "string",
+                      "const": "gtv-cup@1"
+                    },
                     "hingeCount": {
                       "default": 2,
                       "type": "integer",
@@ -7982,6 +7990,10 @@ Zmiana istniejącego projektu: zachowaj ID korpusów, modułów i frontów, wers
                           "additionalProperties": false
                         }
                       ]
+                    },
+                    "hingePolicy": {
+                      "type": "string",
+                      "const": "gtv-cup@1"
                     },
                     "hingeCount": {
                       "default": 2,
@@ -11028,6 +11040,10 @@ Zmiana istniejącego projektu: zachowaj ID korpusów, modułów i frontów, wers
                         }
                       ]
                     },
+                    "hingePolicy": {
+                      "type": "string",
+                      "const": "gtv-cup@1"
+                    },
                     "hingeCount": {
                       "default": 2,
                       "type": "integer",
@@ -13306,6 +13322,13 @@ Zmiana istniejącego projektu: zachowaj ID korpusów, modułów i frontów, wers
                     "woodenProfile": {
                       "type": "string",
                       "const": "open-rear@1"
+                    },
+                    "autoLength": {
+                      "type": "boolean"
+                    },
+                    "runnerFamily": {
+                      "type": "string",
+                      "const": "gtv-soft-move@1"
                     },
                     "construction": {
                       "default": "wooden-box@1",

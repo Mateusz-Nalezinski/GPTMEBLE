@@ -1,13 +1,15 @@
 import { useState } from "react";
 import {
-  boxLengths,
+  fittingBoxLengths,
   boxOpening,
   boxVariants,
-  boxDepthAllowance,
   type BoxConstruction,
 } from "../../engine/cabinet/modules/system-drawers";
 import type { DrawerAssembly, DrawerAssemblyV5 } from "../../domain/layout";
-import { buildDrawerSheetDrawing, tandem560fDrawingSource } from "../../engine/cabinet/modules/drawer-drawings";
+import {
+  buildDrawerSheetDrawing,
+  tandem560fDrawingSource,
+} from "../../engine/cabinet/modules/drawer-drawings";
 import type { ResolvedDrawer } from "../../engine/cabinet/modules/drawers";
 import { drawerSlideOptions, isBlumTandemTipOn } from "../../engine/cabinet/modules/drawers";
 import type { Part } from "../../engine/parts";
@@ -19,6 +21,7 @@ import { formatMm } from "./labels";
 type SlideOption = ReturnType<typeof drawerSlideOptions>[number];
 
 export function DrawerProperties({
+  quick = false,
   definition,
   bodyDepth,
   openingWidth,
@@ -30,6 +33,7 @@ export function DrawerProperties({
   onOpening,
   onRemove,
 }: {
+  quick?: boolean;
   bodyDepth: number;
   openingWidth: number;
   siblings: readonly ResolvedDrawer[];
@@ -47,15 +51,22 @@ export function DrawerProperties({
   const isSystemBox = !!system;
   const box = family === "wooden-box@1" ? undefined : family;
   const lengths = (kind: BoxConstruction, type: string) =>
-    boxLengths(kind, type).filter(
-      (n) => n + boxDepthAllowance[kind] <= bodyDepth && (!kind.startsWith("gtv-") || n >= openingWidth),
-    );
-  const selectBox = (kind: BoxConstruction, type: string, requested: number, push = false) => {
+    fittingBoxLengths(kind, type, openingWidth, bodyDepth);
+  const automatic = "autoLength" in definition && definition.autoLength === true;
+  const selectBox = (
+    kind: BoxConstruction,
+    type: string,
+    requested: number,
+    push = false,
+    autoLength = (quick && kind !== box) || automatic,
+  ) => {
     const available = lengths(kind, type);
-    const nominalLength = available.includes(requested)
-      ? requested
-      : (available.at(-1) ??
-        (kind === "gtv-modern-box@1" && bodyDepth >= requested + 5 ? requested : undefined));
+    const nominalLength = autoLength
+      ? available.at(-1)
+      : available.includes(requested)
+        ? requested
+        : (available.at(-1) ??
+          (kind === "gtv-modern-box@1" && bodyDepth >= requested + 5 ? requested : undefined));
     if (!nominalLength) return;
     const field = (
       {
@@ -68,6 +79,7 @@ export function DrawerProperties({
     const frontHeight = Math.max(definition.frontHeight, Math.ceil(boxOpening(kind, type, push)));
     onUpdate({
       construction: kind,
+      autoLength,
       [field]: { type, nominalLength },
       frontHeight,
       pushToOpen: push,
@@ -102,9 +114,19 @@ export function DrawerProperties({
       cabinetWidth >= 520 &&
       cabinetWidth <= 1000,
   );
+  const selectSoftMove = () =>
+    onUpdate({
+      construction: "wooden-box@1",
+      woodenProfile: "open-rear@1",
+      runnerFamily: "gtv-soft-move@1",
+      pushToOpen: false,
+      wall: Math.max(16, Math.min(19, definition.wall)),
+      frontSetback: 0,
+      slide: { mode: "auto" },
+    });
   const setSlide = (value: string) => {
     if (value === "auto") {
-      onUpdate({ slide: { mode: "auto" } });
+      onUpdate({ slide: { mode: "auto" }, pushToOpen: false });
       return;
     }
     const [identity, versionText] = value.split("@"),
@@ -117,6 +139,7 @@ export function DrawerProperties({
     onUpdate({
       construction: "wooden-box@1",
       woodenProfile: "open-rear@1",
+      pushToOpen: false,
       frontSetback: 0,
       slide: {
         mode: "manual",
@@ -163,6 +186,150 @@ export function DrawerProperties({
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
+  const familySelect = (
+    <label className="studio-module-policy">
+      {t("drawer.construction")}
+      <select
+        value={resolved.softMove ? "gtv-soft-move" : family}
+        onChange={(event) => {
+          const choice = families.find((row) => row[0] === event.target.value);
+          const soft = softLengths.at(-1);
+          if (event.target.value === "gtv-soft-move" && soft) selectSoftMove();
+          else if (choice) selectBox(choice[0], choice[2], choice[3]);
+          else
+            onUpdate({ construction: "wooden-box@1", woodenProfile: "open-rear@1", slide: { mode: "auto" } });
+        }}
+      >
+        <option value="wooden-box@1">{t("drawer.woodenBox")}</option>
+        <option value="gtv-soft-move" disabled={!softLengths.length}>
+          GTV Soft Move 2-in-1{softLengths.length ? "" : " · " + t("drawer.noFit")}
+        </option>
+        {families.map(([kind, name, type]) => {
+          const fits = lengths(kind, type).length > 0;
+          return (
+            <option
+              key={kind}
+              value={kind}
+              disabled={!fits && (quick || !(kind === "gtv-modern-box@1" && bodyDepth >= 455))}
+            >
+              {name}
+              {fits ? "" : " · " + t("drawer.noFit")}
+            </option>
+          );
+        })}
+      </select>
+    </label>
+  );
+  const variantSelect =
+    box && system ? (
+      <label className="studio-module-policy">
+        {labels[box]}
+        <select
+          value={system.type}
+          onChange={(event) => selectBox(box, event.target.value, system.nominalLength, system.push)}
+        >
+          {boxVariants[box].map((type) => (
+            <option
+              key={type}
+              value={type}
+              disabled={
+                (!automatic && !lengths(box, type).includes(system.nominalLength)) ||
+                !lengths(box, type).length ||
+                (system.push && box === "gtv-modern-box@1" && type === "B")
+              }
+            >
+              {type} · {formatMm(boxOpening(box, type, system.push))} mm
+            </option>
+          ))}
+        </select>
+      </label>
+    ) : null;
+  const systemOpening =
+    box && system && !(box === "gtv-modern-box@1" && system.type === "B") ? (
+      <label className="studio-module-policy">
+        {t("drawer.opening")}
+        <select
+          value={system.push ? "push" : "soft"}
+          onChange={(e) => selectBox(box, system.type, system.nominalLength, e.target.value === "push")}
+        >
+          <option value="soft">{t("drawer.soft")}</option>
+          <option value="push">{t("drawer.push")}</option>
+        </select>
+      </label>
+    ) : null;
+  const woodAuto = !system && !resolved.softMove && definition.slide.mode === "auto";
+  const length = "nominalLength" in resolved.fit ? resolved.fit.nominalLength : resolved.fit.railLength;
+  const woodOpening = woodAuto && (
+    <label className="studio-module-policy">
+      {t("drawer.opening")}
+      <select
+        value={hasPush ? "push" : "standard"}
+        onChange={(event) =>
+          onUpdate({
+            woodenProfile: "open-rear@1",
+            pushToOpen: event.target.value === "push",
+            slide: { mode: "auto" },
+          })
+        }
+      >
+        <option value="standard">{t("drawer.pull")}</option>
+        <option value="push">{t("drawer.push")}</option>
+      </select>
+    </label>
+  );
+  const weightControl = system && system.weight !== null && (
+    <NumberField
+      key={system.weight}
+      unit="kg"
+      label={t("drawer.mass")}
+      value={system.weight}
+      onCommit={(loadedWeight) => onUpdate({ loadedWeight })}
+    />
+  );
+  if (quick)
+    return (
+      <section className="studio-quick-fit" aria-label={t("drawer.quick")}>
+        {familySelect}
+        {variantSelect}
+        {systemOpening}
+        {woodOpening}
+        {weightControl}
+        {resolved.fitIssue ? (
+          <p className="studio-compatibility" role="alert">
+            {resolved.fitIssue}
+          </p>
+        ) : (
+          <div className="studio-quick-result" data-quick-runner={resolved.product.sku}>
+            <strong>
+              {t("drawer.quickPair")} · {formatMm(length)} mm
+            </strong>
+            <span>
+              {system
+                ? system.family + " " + system.type
+                : (resolved.softMove?.family ?? product?.label ?? resolved.product.sku)}
+            </span>
+            <span>
+              {t("drawer.frontHeight")} · {formatMm(definition.frontHeight)} mm
+            </span>
+            {!system && !resolved.mounting && <span>{t("drawer.mountingUnknown")}</span>}
+          </div>
+        )}
+        {box && system && !automatic && (
+          <button
+            type="button"
+            onClick={() => selectBox(box, system.type, system.nominalLength, system.push, true)}
+          >
+            {t("drawer.auto")}
+          </button>
+        )}
+        {!system && !resolved.softMove && !woodAuto && (
+          <button type="button" onClick={() => setSlide("auto")}>
+            {t("drawer.auto")}
+          </button>
+        )}
+        <small>{t("drawer.quickHint")}</small>
+      </section>
+    );
   return (
     <div
       className="studio-module-properties"
@@ -185,66 +352,26 @@ export function DrawerProperties({
         value={definition.floorY}
         onCommit={(value) => onUpdate({ floorY: value })}
       />
-      <label className="studio-module-policy">
-        {t("drawer.construction")}
-        <select
-          value={resolved.softMove ? "gtv-soft-move" : family}
-          onChange={(event) => {
-            const choice = families.find((row) => row[0] === event.target.value);
-            const soft = softLengths.at(-1);
-            if (event.target.value === "gtv-soft-move" && soft) setSlide("GTV/" + soft.sku + "@1");
-            else if (choice) selectBox(choice[0], choice[2], choice[3]);
-            else
-              onUpdate({ construction: "wooden-box@1", woodenProfile: "open-rear@1", slide: { mode: "auto" } });
-          }}
-        >
-          <option value="wooden-box@1">{t("drawer.woodenBox")}</option>
-          <option value="gtv-soft-move" disabled={!softLengths.length}>
-            GTV Soft Move 2-in-1{softLengths.length ? "" : " · " + t("drawer.noFit")}
-          </option>
-          {families.map(([kind, name, type]) => {
-            const fits = lengths(kind, type).length > 0;
-            return (
-              <option
-                key={kind}
-                value={kind}
-                disabled={!fits && !(kind === "gtv-modern-box@1" && bodyDepth >= 455)}
-              >
-                {name}
-                {fits ? "" : " · " + t("drawer.noFit")}
-              </option>
-            );
-          })}
-        </select>
-      </label>
+      {familySelect}
       {box && system ? (
         <>
           <div className="studio-field-grid">
-            <label className="studio-module-policy">
-              {labels[box]}
-              <select
-                value={system.type}
-                onChange={(event) => selectBox(box, event.target.value, system.nominalLength, system.push)}
-              >
-                {boxVariants[box].map((type) => (
-                  <option
-                    key={type}
-                    value={type}
-                    disabled={
-                      !lengths(box, type).length || (system.push && box === "gtv-modern-box@1" && type === "B")
-                    }
-                  >
-                    {type} · {formatMm(boxOpening(box, type, system.push))} mm
-                  </option>
-                ))}
-              </select>
-            </label>
+            {variantSelect}
             <label className="studio-module-policy">
               {t("drawer.nominalLength")}
               <select
-                value={system.nominalLength}
-                onChange={(event) => selectBox(box, system.type, Number(event.target.value), system.push)}
+                value={automatic ? "auto" : system.nominalLength}
+                onChange={(event) =>
+                  selectBox(
+                    box,
+                    system.type,
+                    Number(event.target.value),
+                    system.push,
+                    event.target.value === "auto",
+                  )
+                }
               >
+                <option value="auto">{t("drawer.auto")}</option>
                 {Array.from(new Set([...lengths(box, system.type), system.nominalLength])).map((n) => (
                   <option key={n} value={n}>
                     {n} mm
@@ -253,26 +380,8 @@ export function DrawerProperties({
               </select>
             </label>
           </div>
-          {!(box === "gtv-modern-box@1" && system.type === "B") && (
-            <label className="studio-module-policy">
-              {t("drawer.opening")}
-              <select
-                value={system.push ? "push" : "soft"}
-                onChange={(e) => selectBox(box, system.type, system.nominalLength, e.target.value === "push")}
-              >
-                <option value="soft">{t("drawer.soft")}</option>
-                <option value="push">{t("drawer.push")}</option>
-              </select>
-            </label>
-          )}
-          {system.weight !== null && (
-            <NumberField
-              key={system.weight}
-              label={t("drawer.mass")}
-              value={system.weight}
-              onCommit={(loadedWeight) => onUpdate({ loadedWeight })}
-            />
-          )}
+          {systemOpening}
+          {weightControl}
         </>
       ) : (
         <>
@@ -308,7 +417,13 @@ export function DrawerProperties({
       {resolved.softMove && (
         <label className="studio-module-policy">
           {t("drawer.slideLength")}
-          <select value={selectedValue} onChange={(event) => setSlide(event.target.value)}>
+          <select
+            value={selectedValue}
+            onChange={(event) =>
+              event.target.value === "auto" ? selectSoftMove() : setSlide(event.target.value)
+            }
+          >
+            <option value="auto">{t("drawer.auto")}</option>
             {softLengths.map((p) => (
               <option key={p.sku} value={"GTV/" + p.sku + "@1"}>
                 {p.length} mm
@@ -317,6 +432,7 @@ export function DrawerProperties({
           </select>
         </label>
       )}
+      {woodOpening}
       {!isSystemBox && !resolved.softMove && (
         <label className="studio-module-policy">
           {t("drawer.slide")}
@@ -346,10 +462,7 @@ export function DrawerProperties({
         </div>
         <div>
           <dt>{t("drawer.slideLength")}</dt>
-          <dd>
-            {formatMm("nominalLength" in resolved.fit ? resolved.fit.nominalLength : resolved.fit.railLength)}{" "}
-            mm
-          </dd>
+          <dd>{formatMm(length)} mm</dd>
         </div>
       </dl>
       {resolved.system && "minimumDepth" in resolved.fit && (

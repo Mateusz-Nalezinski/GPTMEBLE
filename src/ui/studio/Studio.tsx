@@ -50,7 +50,6 @@ import {
 import { I18nProvider, useI18n, localeDefinitions } from "../i18n";
 import { resolveCabinetLayout } from "../../domain/layout";
 import {
-  addSectionDoors,
   addFrontAssembly,
   updateSectionDoors,
   removeSectionDoors,
@@ -508,11 +507,11 @@ function StudioContent({
   const addFront = (target: string | string[], kind: "single" | "double") => {
     if (!opened) return;
     try {
-      const added = addSectionDoors(
+      const added = addFrontAssembly(
         api.getSnapshot().project,
         opened,
         target,
-        kind,
+        kind === "single" ? "swing" : "double",
       );
       if (run(added.command)) {
         setFrontLayer(true);
@@ -695,6 +694,91 @@ function StudioContent({
     }
     setPage(id);
   };
+  const equipmentPanel =
+    selectedFront && opened ? (
+      <Suspense fallback={<p>{ui("copy.d268e0c37dd0")}</p>}>
+        <DoorsPanel
+          quick={!page}
+          key={`${opened}/${selectedFront.definition.id}`}
+          project={active}
+          cabinetId={opened}
+          front={selectedFront}
+          angles={snapshot.doorAngles}
+          onPanelOpening={(id, progress) => {
+            const result = api.setFrontOpening(id, progress);
+            if (!result.ok) setMessage(result.errors.map((e) => e.message).join(" "));
+          }}
+          angle={
+            snapshot.doorAngles[`${opened}/fronts/${selectedFront.definition.id}`] ??
+            snapshot.doorAngles[selectedFront.panels[0].id] ??
+            snapshot.doorAngles[opened] ??
+            0
+          }
+          onAngle={(angle) => {
+            if (selectedFront.definition.frontVersion === 3) {
+              const result = api.setFrontOpening(
+                `${opened}/fronts/${selectedFront.definition.id}`,
+                angle / 90,
+              );
+              if (!result.ok) setMessage(result.errors.map((e) => e.message).join(" "));
+            } else
+              run({
+                op: "set_door_angle",
+                payload: { id: opened, angle },
+              });
+          }}
+          onUpdate={(patch) =>
+            runInterior(
+              () =>
+                updateSectionDoors(
+                  api.getSnapshot().project,
+                  opened,
+                  selectedFront.definition.id,
+                  patch,
+                ),
+              snapshot.revision,
+            )
+          }
+          onRemove={() =>
+            askRemoval(
+              removeSectionDoors(api.getSnapshot().project, opened, selectedFront.definition.id),
+              "front",
+            )
+          }
+        />
+      </Suspense>
+    ) : selectedDrawer && selectedResolvedDrawer && opened ? (
+      <DrawerProperties
+        quick={!page}
+        key={`${opened}/${selectedDrawer.definition.id}`}
+        definition={selectedDrawer.definition}
+        resolved={selectedResolvedDrawer}
+        siblings={resolvedDrawers}
+        bodyDepth={selectedResolvedDrawer.bodyDepth}
+        openingWidth={
+          selectedResolvedDrawer.fit.outerWidth + 2 * selectedResolvedDrawer.fit.clearance
+        }
+        parts={selectedDrawerParts}
+        opening={
+          (snapshot.doorAngles[`${opened}/drawers/${selectedDrawer.definition.id}`] ?? 0) / 90
+        }
+        onUpdate={(patch) =>
+          runInterior(
+            () =>
+              updateDrawer(api.getSnapshot().project, opened, selectedDrawer.definition.id, patch),
+            snapshot.revision,
+          )
+        }
+        onOpening={(progress) => {
+          const result = api.setFrontOpening(
+            `${opened}/drawers/${selectedDrawer.definition.id}`,
+            progress,
+          );
+          if (!result.ok) setMessage(result.errors.map((e) => e.message).join(" "));
+        }}
+        onRemove={removeSelectedDrawer}
+      />
+    ) : null;
   const hiddenFeatures =
     project.objects.some(
       (o) =>
@@ -873,6 +957,7 @@ function StudioContent({
               <ContextPanel
                 kind={contextKind}
                 blocked={blockedActions}
+                quick={!page ? equipmentPanel : undefined}
                 detail={page}
                 name={
                   selected
@@ -1003,106 +1088,7 @@ function StudioContent({
                         className="studio-properties"
                         aria-label={t.properties}
                       >
-                        {selectedFront && opened ? (
-                          <Suspense fallback={<p>{ui("copy.d268e0c37dd0")}</p>}>
-                            <DoorsPanel
-                              key={`${opened}/${selectedFront.definition.id}`}
-                              project={active}
-                              cabinetId={opened}
-                              front={selectedFront}
-                              angles={snapshot.doorAngles}
-                              onPanelOpening={(id, progress) => {
-                                const result = api.setFrontOpening(
-                                  id,
-                                  progress,
-                                );
-                                if (!result.ok)
-                                  setMessage(
-                                    result.errors
-                                      .map((e) => e.message)
-                                      .join(" "),
-                                  );
-                              }}
-                              angle={
-                                snapshot.doorAngles[
-                                  `${opened}/fronts/${selectedFront.definition.id}`
-                                ] ??
-                                snapshot.doorAngles[
-                                  selectedFront.panels[0].id
-                                ] ??
-                                snapshot.doorAngles[opened] ??
-                                0
-                              }
-                              onAngle={(angle) => {
-                                if (
-                                  selectedFront.definition.frontVersion === 3
-                                ) {
-                                  const result = api.setFrontOpening(
-                                    `${opened}/fronts/${selectedFront.definition.id}`,
-                                    angle / 90,
-                                  );
-                                  if (!result.ok)
-                                    setMessage(
-                                      result.errors
-                                        .map((e) => e.message)
-                                        .join(" "),
-                                    );
-                                } else
-                                  run({
-                                    op: "set_door_angle",
-                                    payload: { id: opened, angle },
-                                  });
-                              }}
-                              onUpdate={(patch) =>
-                                runInterior(
-                                  () =>
-                                    updateSectionDoors(
-                                      api.getSnapshot().project,
-                                      opened,
-                                      selectedFront.definition.id,
-                                      patch,
-                                    ),
-                                  snapshot.revision,
-                                )
-                              }
-                              onRemove={() =>
-                                askRemoval(
-                                  removeSectionDoors(
-                                    api.getSnapshot().project,
-                                    opened,
-                                    selectedFront.definition.id,
-                                  ),
-                                  "front",
-                                )
-                              }
-                            />
-                          </Suspense>
-                        ) : selectedDrawer && selectedResolvedDrawer && opened ? (
-                          <DrawerProperties
-                            key={`${opened}/${selectedDrawer.definition.id}`}
-                            definition={selectedDrawer.definition}
-                            resolved={selectedResolvedDrawer}
-                            siblings={resolvedDrawers}
-                            bodyDepth={selectedResolvedDrawer.bodyDepth}
-                            openingWidth={selectedResolvedDrawer.fit.outerWidth + 2 * selectedResolvedDrawer.fit.clearance}
-                            parts={selectedDrawerParts}
-                            opening={(snapshot.doorAngles[`${opened}/drawers/${selectedDrawer.definition.id}`] ?? 0) / 90}
-                            onUpdate={(patch) => runInterior(() => updateDrawer(
-                              api.getSnapshot().project,
-                              opened,
-                              selectedDrawer.definition.id,
-                              patch,
-                            ), snapshot.revision)}
-                            onOpening={(progress) => {
-                              const result = api.setFrontOpening(
-                                `${opened}/drawers/${selectedDrawer.definition.id}`,
-                                progress,
-                              );
-                              if (!result.ok) setMessage(result.errors.map((e) => e.message).join(" "));
-                            }}
-                            onRemove={removeSelectedDrawer}
-                          />
-                        ) : selectedModule && workspace ? (
+                        {equipmentPanel ? equipmentPanel : selectedModule && workspace ? (
                           <ModuleProperties
                             module={selectedModule}
                             workspace={workspace}

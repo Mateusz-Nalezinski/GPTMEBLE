@@ -590,7 +590,13 @@ export class ProjectApi {
             part.frontMotion.graph.some((motion) => motion.id === id)),
       );
       if (movingPart?.frontMotion) {
-        this.doorAngles[movingPart.frontMotion.assemblyId] = progress * 90;
+        // A paired door has one driver per leaf. Folds and drawers share a driver.
+        const { graph, assemblyId } = movingPart.frontMotion;
+        for (const motion of graph) {
+          if (id === assemblyId || motion.id === id) {
+            this.doorAngles[motion.driverId ?? motion.partIds[0]] = progress * 90;
+          }
+        }
         this.notify();
         return this.success(null);
       }

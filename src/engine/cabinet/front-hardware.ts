@@ -136,6 +136,41 @@ function exactBasicLiftLayout(
   return exact;
 }
 
+/** GTV Furniture Accessories 2025, printed p. 56. This is a planning aid,
+ * not a load rating. No height cut-offs are inferred from the illustration. */
+function supportsGtvCount(front: ResolvedSectionFront, d: FrontSystemDefinition) {
+  const f = front.definition;
+  if (
+    f.hingePolicy !== "gtv-cup@1" ||
+    f.hardwareSystem?.mode !== "auto" ||
+    d.product.manufacturer !== "GTV" ||
+    !/^ZM-FCHC0[789]0BEO$/.test(d.product.sku) ||
+    front.panels.some(
+      (p) => p.width > 600 || p.height > 2500 || p.height * BASIC_DOOR_POLICY.shortDoorInsetFraction < 90,
+    )
+  )
+    return false;
+  const [a, b] = front.panels;
+  if (
+    b &&
+    (a.width !== b.width ||
+      a.height !== b.height ||
+      a.thickness !== b.thickness ||
+      f.panelOverrides?.a ||
+      f.panelOverrides?.b)
+  )
+    return false;
+  return true;
+}
+
+function gtvHingeEstimate(kg: number | null, leaves: number) {
+  if (kg === null) return null;
+  const leafKg = kg / leaves;
+  if (leafKg < 4 || leafKg > 20) return null;
+  // At shared endpoints use the higher count.
+  return leafKg >= 17 ? 5 : leafKg >= 12 ? 4 : leafKg >= 6 ? 3 : 2;
+}
+
 export function selectFrontHardware(
   front: ResolvedSectionFront,
   object: Cabinet,
@@ -302,6 +337,9 @@ export function selectFrontHardware(
             reasons.push("NF_K_OR_THICKNESS_UNCONFIRMED");
           }
         }
+      const estimateByMass = supportsGtvCount(front, d);
+      const hingeEstimate = estimateByMass ? gtvHingeEstimate(description.mass.kg, front.panels.length) : null;
+      const hingeCount = hingeEstimate ?? front.definition.hingeCount;
       const silentoKit = d.product.manufacturer === "GTV" && d.product.sku === "ZM-HCSLKT155-3DBEO";
       const components = d.components.filter((component) =>
         !silentoKit || component.id !== "plate" || component.product?.sku !== "PZ-HCSL3D-H0-BE0",
@@ -336,7 +374,7 @@ export function selectFrontHardware(
             (plannedHingeCount === null && (!c.facts.resolve(k.quantity).trusted || c.facts.n(k.quantity) === undefined))
               ? null
               : individualHf ? 2 : plannedHingeCount ?? c.facts.n(k.quantity)! *
-                (d.hinge ? front.definition.hingeCount * front.panels.length : 1),
+                (d.hinge ? hingeCount * front.panels.length : 1),
           required: k.required,
           role: k.role,
         };
@@ -375,6 +413,8 @@ export function selectFrontHardware(
       if (d.mechanics.mode === "unknown") missing.push("OEM_MECHANICS_UNKNOWN");
       return {
         definition: d,
+        estimateByMass,
+        hingeEstimate,
         key: productIdentity(d.product),
         compatible: reasons.length === 0,
         reasons: [...new Set(reasons)],
@@ -475,7 +515,7 @@ export function installFrontHardware(
           BASIC_DOOR_POLICY.hingeEndInsetMm,
           door.height * BASIC_DOOR_POLICY.shortDoorInsetFraction,
         ),
-        count = front.definition.hingeCount;
+        count = selected.hingeEstimate ?? front.definition.hingeCount;
       return {
         id: `front-system-${front.definition.id}-${p.id.split("/").at(-1)}`,
         kind: "hinge" as const,

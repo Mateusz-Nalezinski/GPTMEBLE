@@ -810,6 +810,8 @@ export function resolveDrawerAssemblies(
     if ("construction" in definition && definition.construction !== "wooden-box@1")
       return resolveSystemDrawer(cabinet, definition);
     const manualRef = definition.slide.mode === "manual" ? definition.slide : undefined;
+    const push = "pushToOpen" in definition && definition.pushToOpen === true;
+    const soft = "runnerFamily" in definition && definition.runnerFamily === "gtv-soft-move@1";
     const candidates = manualRef
       ? [...products, ...softMoveRunners].filter(
           (p) =>
@@ -817,8 +819,9 @@ export function resolveDrawerAssemblies(
             p.sku === manualRef.sku &&
             p.version === manualRef.version,
         )
+      : soft ? softMoveRunners.slice().sort((a,b) => b.length - a.length)
       : products
-          .filter((product) => !isPushToOpenRunner(product))
+          .filter((product) => push ? isBlumTandemTipOn(product) : !isPushToOpenRunner(product))
           .slice()
           .sort((a, b) => {
             const familyRank = (p: CatalogueProduct) => (p.family === "slide.undermount" ? 0 : 1);
@@ -864,6 +867,7 @@ export function resolveDrawerAssemblies(
       }
     }
     if (previewFallback) return previewFallback;
+    if (push) throw new Error("Brak pasującej prowadnicy na nacisk. Sprawdź głębokość i grubość boku skrzynki.");
     throw new Error(
       lastError instanceof Error ? lastError.message : "Brak kompatybilnej prowadnicy w wybranym katalogu.",
     );

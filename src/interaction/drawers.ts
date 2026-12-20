@@ -89,6 +89,13 @@ export function updateDrawer(
     delete drawer.modernBox;
     delete drawer.loadedWeight;
     delete drawer.pushToOpen;
+    delete drawer.autoLength;
+    delete drawer.runnerFamily;
+    drawer.slide = { mode: "auto" };
+  }
+  if (patch.slide) {
+    delete drawer.runnerFamily;
+    if (patch.slide.mode === "manual") delete drawer.pushToOpen;
   }
   Object.assign(drawer, structuredClone(patch));
   return layoutCommand(project, layout);

@@ -18,6 +18,7 @@ export const sectionFrontSchema = z.strictObject({
   opening: z.enum(["handle", "edge", "push"]).default("handle"),
   hinges: equipmentChoiceSchema.default({ mode: "auto" }),
   handle: equipmentChoiceSchema.default({ mode: "auto" }),
+  hingePolicy: z.literal("gtv-cup@1").optional(),
   hingeCount: z.number().int().min(2).max(6).default(2),
   /** Explicit opt-in; absent fields preserve section-doors@1 geometry. */
   frontVersion: z.union([z.literal(2), z.literal(3)]).optional(),
@@ -170,6 +171,7 @@ export function resolveSectionFronts(
     if (
       definition.frontVersion !== 3 &&
       [
+        definition.hingePolicy,
         definition.hardwareSystem,
         definition.mechanism,
         definition.thickness,

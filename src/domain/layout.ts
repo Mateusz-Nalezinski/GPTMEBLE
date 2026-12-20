@@ -89,6 +89,8 @@ const layoutV4Schema = layoutV3Schema.extend({
 });
 const drawerAssemblyV5Schema = drawerAssemblySchema.extend({
   woodenProfile: z.literal("open-rear@1").optional(),
+  autoLength: z.boolean().optional(),
+  runnerFamily: z.literal("gtv-soft-move@1").optional(),
   construction: z.enum(["wooden-box@1", "gtv-modern-box@1", "gtv-axis-pro@1", "blum-legrabox@1", "blum-tandembox@1"]).default("wooden-box@1"),
   modernBox: z.strictObject({
     type: z.enum(["A", "B", "C"]),
@@ -111,8 +113,14 @@ const drawerAssemblyV5Schema = drawerAssemblySchema.extend({
 }).superRefine((drawer, context) => {
   if (drawer.construction === "blum-tandembox@1" && !drawer.tandembox)
     context.addIssue({ code: "custom", path: ["tandembox"], message: "Wybierz wariant i długość Blum TANDEMBOX." });
-  if (drawer.construction === "wooden-box@1" && drawer.pushToOpen)
+  if (drawer.construction === "wooden-box@1" && drawer.pushToOpen &&
+    (drawer.woodenProfile !== "open-rear@1" || drawer.slide.mode !== "auto"))
     context.addIssue({ code: "custom", path: ["pushToOpen"], message: "Dla skrzynki z płyty wybierz prowadnicę push-to-open." });
+  if (drawer.runnerFamily && (drawer.construction !== "wooden-box@1" || drawer.slide.mode !== "auto" ||
+      drawer.woodenProfile !== "open-rear@1" || drawer.pushToOpen))
+    context.addIssue({code:"custom",path:["runnerFamily"],message:"Dla Soft Move wybierz automatyczny dobór prowadnicy w skrzynce z płyty."});
+  if (drawer.construction === "wooden-box@1" && drawer.autoLength)
+    context.addIssue({code:"custom",path:["autoLength"],message:"Dla skrzynki z płyty za długość odpowiada wybór prowadnicy."});
   if (drawer.construction === "gtv-modern-box@1" && !drawer.modernBox)
     context.addIssue({ code: "custom", path: ["modernBox"], message: "Wybierz wariant i długość GTV MODERN BOX." });
   if (drawer.construction === "gtv-axis-pro@1" && !drawer.axisPro)

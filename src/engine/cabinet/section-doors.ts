@@ -221,11 +221,11 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
       ...installFrontHardware(f, object, parts, hardwareScene),
     }));
   const mounting = resolveInteriorMounts(project, cabinetId, library);
-  const operations = [
+  const frontOperations = [
     ...base.technology.operations,
     ...frontHardware.flatMap((f) => f.operations),
-    ...mounting.operations,
   ];
+  const operations = [...frontOperations, ...mounting.operations];
   const scene = {
     ...base.technology.scene,
     colliders: [...base.technology.scene.colliders, ...mounting.controls],
@@ -298,9 +298,31 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
         confidence: "exact-box",
       };
     });
-  const requirements = base.requirements.filter((r) =>
-    ["hinges", "handle", "fastenings"].includes(r.role),
+  // The legacy resolver skips hinges handled by front systems. Present the
+  // active selection on each leaf instead of reporting that hinges are off.
+  const hingeSelections = new Map(
+    resolved.fronts.flatMap((f) => {
+      const selection = frontHardware.find((h) => h.frontId === f.definition.id)?.selection;
+      if (f.mechanism !== "swing" || !selection || selection.mode === "none") return [];
+      return f.panels.map((p) => [p.id + "/component", selection] as const);
+    }),
   );
+  const requirements = base.requirements
+    .filter((r) => ["hinges", "handle", "fastenings"].includes(r.role))
+    .map((r): typeof r => {
+      const selection = r.role === "hinges" && hingeSelections.get(r.componentId);
+      if (!selection) return r;
+      const product = selection.selected?.definition.product;
+      return {
+        ...r,
+        status: product ? "resolved" : selection.mode === "generic" ? "unknown" : "incompatible",
+        message: product
+          ? `${product.manufacturer} ${product.sku}@${product.version} · dobór geometryczny`
+          : selection.mode === "generic"
+            ? "Model poglądowy bez doboru zawiasu."
+            : "Brak zgodnego doboru zawiasu. Sprawdź osadzenie, szczelinę i stronę otwierania.",
+      };
+    });
   for (const h of frontHardware)
     if (h.selection.mode !== "none")
       requirements.push({
@@ -335,7 +357,7 @@ export function resolveSectionDoors(project: Project, cabinetId: string) {
       })),
   ];
   const jointIds = new Set(mounting.operations.map((o) => o.id));
-  const proximity = base.technology.operations.flatMap((doorOp) => {
+  const proximity = frontOperations.flatMap((doorOp) => {
     const a = valueOf(doorOp.entry);
     if (!a) return [];
     return mounting.operations
