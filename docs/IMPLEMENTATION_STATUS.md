@@ -1,5 +1,18 @@
 ## Aktualny stan PR #26
 
+### 2026-12-20 · Dobór okuć w głównym edytorze
+
+Implementacja `3289f48` na bazie `8040572` w PR #26. Aktualny punkt pracy i wyniki testów są też w [checkliście](hardware/selected/IMPLEMENTATION_CHECKLIST.md).
+
+- Wejdź w pusty korpus i kliknij **Szuflada**. Panel przy kafelkach pozwala zmienić rodzaj, wariant i sposób otwierania. Przy zmianie głębokości program aktualizuje dobrane prowadnice oraz formatki. Dla zestawów Blum na nacisk sprawdź masę z zawartością. W **Wymiarach** pozostają rysunki, mocowania i ręczny wybór.
+- Wybierz **Drzwi** i sposób otwierania albo przeciągnij kafelek. System dobiera okucie na podstawie rzeczywistego nałożenia frontu. Sprawdź dobrany zestaw po zmianie strony i osadzenia. W zakresie wykresu GTV Ø35 wpisz masę, aby przeliczyć orientacyjną liczbę zawiasów, mocowania i wiercenia. Poza zakresem zweryfikuj liczbę z projektu. Dla HK wpisz też masę uchwytu.
+- Nowe zwykłe drzwi mają `frontVersion: 3`. Odczyt starych projektów nie włącza tych reguł. Naprawiono rozdzielenie ruchu na skrzydła, raportowanie doboru zamiast komunikatu o wyłączeniu zawiasów oraz sprawdzanie bliskości operacji frontu i połączeń wnętrza. [Założenia i ograniczenia](hardware/HARDWARE_ASSUMPTIONS.md#automatyczny-dobór-w-studio-pr-26).
+- Plik `dist/gptmeble.html` otwiera od razu główne Studio. Do wygenerowania obu plików offline użyj Node 24 i `node scripts/build-hardware-preview.mjs` po instalacji zależności. Przy przenoszeniu między komputerami zapisz projekt przyciskiem **Pobierz projekt**. Folder `dist` jest lokalnym wynikiem budowania, nie trafia do Git.
+
+Node 24.24.0. Vitest 220 różnych testów w dziewięciu plikach (219/219 oraz po dodaniu przypadku przejścia Soft Move → LEGRABOX ponownie 26/26 dla szuflad). W Playwright sprawdzono 24 różne scenariusze w czterech plikach. W pierwszej serii 18/23 przeszło, pięć wymagało poprawy. Po zmianach przeszły wszystkie pięć powtórek i obie ścieżki szybkiego doboru. Końcowy test szybkiego panelu wraz z HK top przeszedł 3/3. Nie jest to pełne lokalne E2E. TypeScript, lint 22 zmienionych plików, generowanie schematów i build przeszły. W Chromium bez sieci sprawdzono główny HTML, zmianę PL → EN, ponowne otwarcie projektu z TIP-ON oraz powrót z wymiarów do szybkiego panelu w pliku galerii.
+
+### Poprzedni przekrój
+
 [PR #26](https://github.com/Mateusz-Nalezinski/GPTMEBLE/pull/26) · docs/selected-hardware-dossiers · 2026-12-19. Commit cb21339 łączy lokalne bd2ebf9, pracę nad LEGRABOX i nowsze 4a988a8 na tej samej gałęzi. Zachowano galerię oraz wcześniejsze poprawki AVENTOS, HK-XS i SILENTO.
 
 **26 PASS (w tym 19 PASS\*) / 16 PARTIAL / 4 MISSING.** [Checklista 46 okuć](hardware/selected/IMPLEMENTATION_CHECKLIST.md#lista-46-pozycji) jest punktem wznowienia. [Zakresy odbioru](hardware/selected/implementation-audit.md) i [reguły montażu](hardware/HARDWARE_ASSUMPTIONS.md) oddzielają dane źródłowe od założeń. Odbiór dotyczy praktycznego zakresu konkretnego wariantu. Brak kwalifikacji CNC. productionReady=false.

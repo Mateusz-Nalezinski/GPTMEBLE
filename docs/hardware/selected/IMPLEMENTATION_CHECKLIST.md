@@ -117,6 +117,10 @@ Node 24.24.0. Przeszło 95 testów w pięciu plikach Vitest, 6 scenariuszy Chrom
 
 **Bieżący stan: 26 PASS (w tym 19 PASS*) / 16 PARTIAL / 4 MISSING.** Zakres i kryteria odbioru są opisane w kartach. Gotowość produkcyjna ma osobną bramkę.
 
+## Studio · PR #26 · 2026-12-20
+
+Gałąź `docs/selected-hardware-dossiers`, implementacja `3289f48` po `8040572`. Szybki panel przy kafelkach drzwi i szuflad działa na tym samym modelu co szczegóły. Dodano automatyczne długości, dobór na nacisk, Soft Move → skrzynka metalowa, orientacyjną liczbę standardowych zawiasów GTV w zakresie wykresu z s. 56, przeliczanie BOM i puszek oraz poprawę otwierania całego zespołu. Ręczne wybory i wcześniejsze projekty mają testy. Stan kwalifikacji 46 pozycji bez zmian. [Wyniki i instrukcja](../../IMPLEMENTATION_STATUS.md#aktualny-stan-pr-26) · Vitest 220 przypadków, Chromium 24 scenariusze celowane po poprawkach i osobna próba dwóch plików offline. Przed kolejnymi zmianami sprawdź wynik pełnej regresji dla bieżącego HEAD w PR.
+
 ## Następny krok
 
 Najpierw poz. 20 i 21. Potwierdzić wzór mocowania tyłu MODERN BOX B i głębokość relingu B/C. Nie przenosić Ø10 × 12 z TANDEMBOX. Potem uzupełnić osie sprzęgieł i uchwytów synchronizacji w poz. 17, 18, 36, 37, 38, 44. Zacząć od system-drawers.ts, drawers.ts i drawer-drawings.ts oraz testów drawer-studio. Nie powtarzać audytu całej biblioteki.
